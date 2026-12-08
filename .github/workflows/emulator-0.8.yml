@@ -17,10 +17,10 @@ jobs:
       - name: Decode the test APK
         run: |
           set -e
-          curl -fsSL -o app.apk "https://drive.usercontent.google.com/download?id=1-iw5jauEm2DKIILoyXtGBrB9gcRf0qcq&export=download&confirm=t"
+          curl -fsSL -o app.apk "https://drive.usercontent.google.com/download?id=1DtW3uUcwMvVkrnjXK3Ug0oNJtdQQhowY&export=download&confirm=t"
           mkdir -p out/receipt
           sha256sum app.apk | tee out/receipt/apk.txt
-          want=a147c35a36774c699551567f6bf1b757a2bc958439423f5006d679150bc1acd7
+          want=0bca6363c704ca161dd5d632e2488d40b303746dade96e55834f064c1bad55b4
           if grep -q "$want" out/receipt/apk.txt; then echo "APK hash matches"; else echo "APK HASH MISMATCH"; exit 1; fi
       - name: Write the explorer
         run: |
@@ -642,7 +642,7 @@ jobs:
             sleep 1
             adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei playertest 1 || true
             sleep 10
-            for s in 0 1 2; do adb exec-out run-as com.mrabuhaiba.widgets cat files/playertest_$s.png > out/receipt/playertest_$s.png 2>/dev/null || true; done
+            for s in 0 1 2 3 4; do adb exec-out run-as com.mrabuhaiba.widgets cat files/playertest_$s.png > out/receipt/playertest_$s.png 2>/dev/null || true; done
             ls -l out/receipt/playertest_*.png || true
             adb logcat -d -s MRBH | grep -E 'player fit|playertest ' | sort -u > out/receipt/playerfit.txt || true
             cat out/receipt/playerfit.txt || true
