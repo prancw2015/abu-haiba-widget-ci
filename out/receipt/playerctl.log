@@ -1,0 +1,14 @@
+CHECK the app playlist takes a file: PASS 1
+CHECK the settings tab is reachable: PASS ['كل ودجت أبو هيبة في مكان واحد', 'الرئيسية', 'تناظرية عريضة', '٤×٢ · ٦ ألوان · ٦ خطوط', 'أضف إلى الشاشة', 'الساعة', 'المعرض', 'تناظرية', '٢×٢', 'تناظرية', '٤×٢', 'تناظرية', 'التاريخ والمواقيت', 'الرئيسية', 'الرياضة', 'الودجت', 'استوديو', 'الصور', 'الحي', 'حسابي']
+CHECK settings opens the app player: PASS ['الإعدادات', 'حسابي', 'أ', 'أبو هيبة', 'الإصدار ٠٫١ · نسخة التصميم', 'اللغة', 'لغة الواجهة', 'العربية', 'الودجت ما بيتأثرش: النص اللي انت كتبه بيفضل زي ما هو.', 'المشغّل', 'ملفاتي', 'افتح المشغّل', 'إذن الإشعارات', 'مفعّل', 'المظهر', 'الثيم', 'داكن', 'أرقام عربية', 'نظام ٢٤ ساعة', 'الودجت', 'التصميم الافتراضي', 'تناظرية عريضة', 'تحديث كل دقيقة', 'محاذاة الشبكة', 'تلقائي', 'مواقيت الصلاة']
+CHECK the player screen lists the audio file: PASS ['المشغّل', 'ملفاتك من الموبايل، والكارت بيتحكم فيها زي أي مشغل', 'شغّال الآن', 'abeer.wav', 'من ملفاتك · 1 / 1', '⏮', '⏯', '⏭', 'أضف ملفات', 'قائمة التشغيل', '1', '▶', 'abeer.wav', 'فضّي القائمة']
+CHECK the card is told the file name as it is on the device: FAIL 12-09 00:06:05.601 12240 12240 I MRBH    : media publish source=local title= artist=من ملفاتك playing=false
+CHECK the player screen shows the file name it is playing: PASS ['المشغّل', 'ملفاتك من الموبايل، والكارت بيتحكم فيها زي أي مشغل', 'شغّال الآن', 'abeer.wav', 'من ملفاتك · 1 / 1', '⏮', '⏯', '⏭', 'أضف ملفات', 'قائمة التشغيل', '1', '▶', 'abeer.wav', 'فضّي القائمة']
+CHECK the player screen carries the play/pause button: PASS ['المشغّل', 'ملفاتك من الموبايل، والكارت بيتحكم فيها زي أي مشغل', 'شغّال الآن', 'abeer.wav', 'من ملفاتك · 1 / 1', '⏮', '⏯', '⏭', 'أضف ملفات', 'قائمة التشغيل', '1', '▶', 'abeer.wav', 'فضّي القائمة']
+CHECK the pause button reaches the app player: PASS 12-09 00:06:46.974 12350 12350 I MRBH    : local start action=com.mrabuhaiba.widgets.LOCAL what=toggle
+CHECK the card is told the player stopped: PASS 12-09 00:06:05.601 12240 12240 I MRBH    : media publish source=local title= artist=من ملفاتك playing=false
+CHECK the play button starts it again: FAIL 12-09 00:06:05.601 12240 12240 I MRBH    : media publish source=local title= artist=من ملفاتك playing=false
+CHECK the next button reaches the app player: PASS 12-09 00:06:58.892 12350 12350 I MRBH    : local start action=com.mrabuhaiba.widgets.LOCAL what=next
+CHECK the card path finds the app player busy: FAIL 
+CHECK the card path reaches the app player: FAIL 0
+PLAYERCTL SUMMARY 9/13 passed
