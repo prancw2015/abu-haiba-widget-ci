@@ -88,6 +88,12 @@ def logline(pat):
 
 
 def launch():
+    # the screen may have slept by the time this stage runs: wake it, drop the keyguard and go
+    # home first, or the dump reads the lock screen's media controls instead of the app
+    sh('adb shell input keyevent KEYCODE_WAKEUP')
+    sh('adb shell wm dismiss-keyguard')
+    sh('adb shell input keyevent KEYCODE_HOME')
+    time.sleep(2)
     sh('adb shell am force-stop ' + PKG)
     time.sleep(2)
     sh('adb shell monkey -p %s -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1' % PKG)
@@ -103,6 +109,11 @@ def main():
 
     ns = dump()
     st = tab(ns, SETTINGS)
+    if st is None:
+        shot('s26-start')
+        launch()
+        ns = dump()
+        st = tab(ns, SETTINGS)
     check('the settings tab is reachable', st is not None, texts(ns))
     if not st:
         return
