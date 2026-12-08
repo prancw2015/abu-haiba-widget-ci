@@ -598,7 +598,7 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: true
-          emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect
+          emulator-options: -no-window -no-boot-anim -gpu swiftshader_indirect
           script: |
             adb wait-for-device
             until adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; do sleep 2; done
