@@ -17,10 +17,10 @@ jobs:
       - name: Decode the test APK
         run: |
           set -e
-          curl -fsSL -o app.apk "https://drive.usercontent.google.com/download?id=1CCgWXEIxwS3ZEnnWCWMbDqPb2Rrr8egm&export=download&confirm=t"
+          curl -fsSL -o app.apk "https://drive.usercontent.google.com/download?id=1MiG-YrGmwik20rB9UXhCfGEQaTL8z-jA&export=download&confirm=t"
           mkdir -p out/receipt
           sha256sum app.apk | tee out/receipt/apk.txt
-          want=05ebde6f3ddc414deb4bee40695a7c466b8b1ce2d6e3b38e650641427b4ec7d7
+          want=fd4fe9ab19588b9e011b8278f0a928c0f98283147bf8da048350b12eb05870c3
           if grep -q "$want" out/receipt/apk.txt; then echo "APK hash matches"; else echo "APK HASH MISMATCH"; exit 1; fi
       - name: Write the explorer
         run: |
@@ -504,11 +504,14 @@ jobs:
               sh('adb shell input keyevent KEYCODE_HOME'); time.sleep(5)
               wb = ''
               for _w in range(12):
-                  wb = sh("adb logcat -d -s MRBH | grep 'widget bytes' | tail -2")
+                  wb = sh("adb logcat -d -s MRBH | grep 'widget bytes' | tail -4")
                   if wb.strip(): break
                   time.sleep(5)
               log('WIDGET BYTES >>> ' + wb.replace('\n', ' | ')[:400])
               check('the placed widget rendered its bitmap', 'widget bytes' in wb, wb[:160])
+              ratios = re.findall(r'inkratio=([0-9.]+)', wb)
+              check('the placed widget is not a blank card',
+                    bool(ratios) and max(float(r) for r in ratios) >= 0.02, str(ratios))
               lns2 = nodes('t17-digital-home')
               log('DIGITAL HOME >>> ' + str([n['t'] for n in lns2 if n['t']][:8]))
               check('the placed widget draws on the home screen',
