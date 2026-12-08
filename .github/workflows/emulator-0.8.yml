@@ -17,10 +17,10 @@ jobs:
       - name: Decode the test APK
         run: |
           set -e
-          curl -fsSL -o app.apk "https://drive.usercontent.google.com/download?id=16ZiUsH27fNHseKuRCK05J1IlUe0VCWQE&export=download&confirm=t"
+          curl -fsSL -o app.apk "https://drive.usercontent.google.com/download?id=1yudLSeFrFaGECjQ5zUZBmM2TiOwouXP7&export=download&confirm=t"
           mkdir -p out/receipt
           sha256sum app.apk | tee out/receipt/apk.txt
-          want=06a2f4d635214e43aaa56bc4f854e0bf80f8391797b628516a5551d552cdb384
+          want=d7762cf15c13bd9149a01a2ca765c21ca7cf05cbc67f8df65f34c4a017ff9e7a
           if grep -q "$want" out/receipt/apk.txt; then echo "APK hash matches"; else echo "APK HASH MISMATCH"; exit 1; fi
       - name: Write the explorer
         run: |
@@ -622,6 +622,9 @@ jobs:
             tail -30 out/receipt/player.log
             python3 ci/w28.py > out/receipt/localplayer.log 2>&1 || true
             tail -30 out/receipt/localplayer.log
+            python3 ci/w29.py > out/receipt/playerctl.log 2>&1 || true
+            tail -40 out/receipt/playerctl.log
+            if grep -q ': FAIL' out/receipt/playerctl.log; then echo PLAYERCTL-FAILED; exit 1; fi
             tail -60 out/receipt/explorer.log
             adb logcat -d > out/receipt/logcat.txt 2>&1 || true
             adb shell am force-stop com.mrabuhaiba.widgets || true
@@ -638,6 +641,15 @@ jobs:
             for s in 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do adb exec-out run-as com.mrabuhaiba.widgets cat files/prev_$s.png > out/receipt/prev_$s.png 2>/dev/null || true; done
             ls -l out/receipt/prev_*.png || true
             adb logcat -d -s MRBH | grep preview >> out/receipt/receipt.txt || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei playertest 1 || true
+            sleep 10
+            for s in 0 1 2; do adb exec-out run-as com.mrabuhaiba.widgets cat files/playertest_$s.png > out/receipt/playertest_$s.png 2>/dev/null || true; done
+            ls -l out/receipt/playertest_*.png || true
+            adb logcat -d -s MRBH | grep -E 'player fit|playertest ' | sort -u > out/receipt/playerfit.txt || true
+            cat out/receipt/playerfit.txt || true
+            awk '/player fit/ {n++; if ($0 ~ /ok=true/) good++; else bad++} END {printf "player fit rows=%d ok=%d bad=%d\n", n, good+0, bad+0; exit !(n>=8 && bad==0)}' out/receipt/playerfit.txt
             adb shell am force-stop com.mrabuhaiba.widgets || true
             sleep 1
             adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei contrastaudit 1 || true
