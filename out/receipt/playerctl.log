@@ -1,0 +1,15 @@
+CHECK the app player takes a file: FAIL 12-09 01:06:46.028 12348 12348 I MRBH    : seedtone file=/data/user/0/com.mrabuhaiba.widgets/files/abeer 1.wav len=352844 | 12-09 01:06:46.135 12348 12348 I MRBH    : local play file=/data/user/0/com.mrabuhaiba.widgets/files/abeer 1.wav exists=true len=352844 | 12-09 01:06:46.402 12348 12348 I MRBH    : local play erro
+CHECK the settings tab is reachable: PASS ['كل ودجت أبو هيبة في مكان واحد', 'الرئيسية', 'تناظرية عريضة', '٤×٢ · ٦ ألوان · ٦ خطوط', 'أضف إلى الشاشة', 'الساعة', 'المعرض', 'تناظرية', '٢×٢', 'تناظرية', '٤×٢', 'تناظرية', 'التاريخ والمواقيت', 'الرئيسية', 'الرياضة', 'الودجت', 'استوديو', 'الصور', 'الحي', 'حسابي']
+CHECK settings opens the app player: PASS ['الإعدادات', 'حسابي', 'أ', 'أبو هيبة', 'الإصدار ٠٫١ · نسخة التصميم', 'اللغة', 'لغة الواجهة', 'العربية', 'الودجت ما بيتأثرش: النص اللي انت كتبه بيفضل زي ما هو.', 'المشغّل', 'ملفاتي', 'افتح المشغّل', 'إذن الإشعارات', 'مفعّل', 'المظهر', 'الثيم', 'داكن', 'أرقام عربية', 'نظام ٢٤ ساعة', 'الودجت', 'التصميم الافتراضي', 'تناظرية عريضة', 'تحديث كل دقيقة', 'محاذاة الشبكة', 'تلقائي', 'مواقيت الصلاة']
+CHECK the player screen lists the audio file: PASS ['المشغّل', 'ملفاتك من الموبايل، والكارت بيتحكم فيها زي أي مشغل', 'شغّال الآن', 'abeer 1.wav', 'من ملفاتك · 1 / 1', '⏮', '⏯', '⏭', 'أضف ملفات', 'قائمة التشغيل', '1', '▶', 'abeer 1.wav', 'فضّي القائمة']
+CHECK the card is told the file name as it is on the device: FAIL 12-09 01:06:46.408 12348 12348 I MRBH    : media publish source=local title=abeer 1.wav artist=من ملفاتك playing=false
+CHECK the player screen shows the file name it is playing: PASS ['المشغّل', 'ملفاتك من الموبايل، والكارت بيتحكم فيها زي أي مشغل', 'شغّال الآن', 'abeer 1.wav', 'من ملفاتك · 1 / 1', '⏮', '⏯', '⏭', 'أضف ملفات', 'قائمة التشغيل', '1', '▶', 'abeer 1.wav', 'فضّي القائمة']
+CHECK the player screen carries the play/pause button: PASS ['المشغّل', 'ملفاتك من الموبايل، والكارت بيتحكم فيها زي أي مشغل', 'شغّال الآن', 'abeer 1.wav', 'من ملفاتك · 1 / 1', '⏮', '⏯', '⏭', 'أضف ملفات', 'قائمة التشغيل', '1', '▶', 'abeer 1.wav', 'فضّي القائمة']
+CHECK the pause button reaches the app player: PASS 12-09 01:07:22.844 12348 12348 I MRBH    : local start action=com.mrabuhaiba.widgets.LOCAL what=toggle live=true index=0
+CHECK the card is told the player stopped: PASS 12-09 01:07:22.902 12348 12348 I MRBH    : media publish source=local title=abeer 1.wav artist=من ملفاتك playing=false
+CHECK the play button starts it again: FAIL 
+CHECK the next button reaches the app player: PASS 12-09 01:07:34.768 12348 12348 I MRBH    : local start action=com.mrabuhaiba.widgets.LOCAL what=next live=true index=0
+CHECK the card keeps the file name after the buttons: PASS 12-09 01:07:34.826 12348 12348 I MRBH    : media publish source=local title=abeer 1.wav artist=من ملفاتك playing=false
+CHECK the card path finds the app player busy: PASS 12-09 01:07:45.875 12348 12348 I MRBH    : probe start localbusy=true owns=true
+CHECK the card path reaches the app player: PASS 2
+PLAYERCTL SUMMARY 11/14 passed
