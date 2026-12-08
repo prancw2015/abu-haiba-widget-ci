@@ -132,6 +132,8 @@ def main():
           'len=' in seeded and 'exists=true' in seeded
           and 'local play error' not in seeded and 'local play failed' not in seeded,
           seeded.replace(chr(10), ' | ')[:320])
+    # the player's own view of the file: if prepare fails, this says why
+    sh('adb logcat -d | grep -iE "MediaPlayer|NuPlayer|Stagefright|AudioTrack|AudioFlinger|Extractor|codec" | tail -60 > ' + OUT + '/playdecode.txt')
     front()
 
     ns = dump()
