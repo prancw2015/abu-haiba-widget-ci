@@ -622,9 +622,6 @@ jobs:
             tail -30 out/receipt/player.log
             python3 ci/w28.py > out/receipt/localplayer.log 2>&1 || true
             tail -30 out/receipt/localplayer.log
-            python3 ci/w29.py > out/receipt/playerctl.log 2>&1 || true
-            tail -40 out/receipt/playerctl.log
-            if grep -q ': FAIL' out/receipt/playerctl.log; then echo PLAYERCTL-FAILED; exit 1; fi
             tail -60 out/receipt/explorer.log
             adb logcat -d > out/receipt/logcat.txt 2>&1 || true
             adb shell am force-stop com.mrabuhaiba.widgets || true
@@ -746,6 +743,12 @@ jobs:
             adb logcat -d -s MRBH | grep 'studio ' >> out/receipt/receipt.txt || true
             adb shell date > /tmp/devdate.txt 2>&1 || true
             adb logcat -d -s MRBH > /tmp/mrbh.txt 2>&1 || true
+            # the app-player stage runs last: its own gate must not cost the artifacts above
+            adb shell input keyevent KEYCODE_WAKEUP || true
+            adb shell wm dismiss-keyguard || true
+            python3 ci/w29.py > out/receipt/playerctl.log 2>&1 || true
+            tail -40 out/receipt/playerctl.log
+            if grep -q ': FAIL' out/receipt/playerctl.log; then echo PLAYERCTL-FAILED; exit 1; fi
       - name: Date check
         if: always()
         run: |
