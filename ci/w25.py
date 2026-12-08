@@ -164,12 +164,16 @@ def main():
 
     # --- stage four: save, open, rename, duplicate
     save = None
-    for _ in range(6):
+    for i in range(8):
         ns = dump()
         save = find(ns, '^احفظ$')
         if save:
             break
-        sh('adb shell input swipe 540 1500 540 600 220')
+        # the save button sits at the top of the studio panel: scroll up first, then down
+        if i < 5:
+            sh('adb shell input swipe 540 600 540 1500 220')
+        else:
+            sh('adb shell input swipe 540 1500 540 600 220')
         time.sleep(0.9)
     shot('s21-saved')
     check('the studio has a save button', save is not None, texts(ns, 20))
