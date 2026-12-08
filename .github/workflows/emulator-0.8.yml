@@ -532,10 +532,15 @@ jobs:
               ad_add = find(ns, '^إضافة$')
               if ad_add:
                   tap(*center(ad_add['b']))
+              time.sleep(2)
               ns = nodes('t18-studio-library')
-              for _s in range(5):
+              for _s in range(10):
                   if find(ns, 'أضف الأذكار') is not None: break
-                  swipe_down(); ns = nodes('t18-studio-%d' % _s)
+                  # the library card scrolls inside the studio panel: go down, then back up if it ran past
+                  if _s < 6: swipe_down()
+                  else: swipe_up()
+                  time.sleep(1.0)
+                  ns = nodes('t18-studio-%d' % _s)
               check('studio library offers the adhkar element', find(ns,'ذكر يتغيّر') is not None and find(ns,'أضف الأذكار') is not None,
                     str([n['t'] for n in ns if n['t']][:16]))
               ad = find(ns,'^أضف الأذكار$')
