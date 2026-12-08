@@ -17,10 +17,10 @@ jobs:
       - name: Decode the test APK
         run: |
           set -e
-          curl -fsSL -o app.apk "https://drive.usercontent.google.com/download?id=1KrOjH9CUe_PkEcxVK1tmznYUrRhb9ksT&export=download&confirm=t"
+          curl -fsSL -o app.apk "https://drive.usercontent.google.com/download?id=1XYmkXrfvV5BHC4uQbNkUBUttRs1PhH_z&export=download&confirm=t"
           mkdir -p out/receipt
           sha256sum app.apk | tee out/receipt/apk.txt
-          want=3647231c09454c13a4e3026e185793618788ae37d0bd9c49c8b25c4997953ebf
+          want=526c55e8127b5bf3412074d704e58911e3948629ee1b506eb90489918a4c6527
           if grep -q "$want" out/receipt/apk.txt; then echo "APK hash matches"; else echo "APK HASH MISMATCH"; exit 1; fi
       - name: Write the explorer
         run: |
@@ -626,7 +626,7 @@ jobs:
             sleep 20
             adb logcat -d -s MRBH | grep 'audit palette=' | sort -u > out/receipt/contrast.txt || true
             cat out/receipt/contrast.txt || true
-            awk -F'textratio=' '{split($2,a," "); if (a[1]+0 < 0.02) bad++; n++} END {printf "contrast audit rows=%d below_floor=%d\n", n, bad+0; exit (bad>0)}' out/receipt/contrast.txt
+            awk -F'minratio=' '{split($2,a," "); if (a[1]+0 < 0.02) bad++; n++} END {printf "contrast audit rows=%d below_floor=%d\n", n, bad+0; exit (bad>0)}' out/receipt/contrast.txt
             adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei bigwidget 1 || true
             sleep 8
             adb logcat -d -s MRBH | grep bigwidget >> out/receipt/receipt.txt || true
