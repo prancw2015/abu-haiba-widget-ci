@@ -12,6 +12,7 @@ OUT = 'out/receipt'
 SETTINGS = '\u062d\u0633\u0627\u0628\u064a'        # حسابي
 MYFILES = '\u0645\u0644\u0641\u0627\u062a\u064a'    # ملفاتي
 TRACK = 'abeer 1.wav'
+NEXT = 'abeer 2.wav'
 TAB_BAR_Y = 2150
 
 
@@ -201,6 +202,17 @@ def main():
         time.sleep(3)
         got = logline('local start action=.*what=next')
         check('the next button reaches the app player', 'what=next' in got, got[:220])
+        pub = logline('media publish source=local')
+        check('next moves to the second file', NEXT in pub, pub[:220])
+        shot('s26-player-next')
+        ns = dump()
+        prv = find(ns, '^\u23ee$')
+        if prv:
+            sh('adb logcat -c')
+            tap(*center(prv['b']))
+            time.sleep(4)
+            pub = logline('media publish source=local')
+            check('previous comes back to the first file', TRACK in pub, pub[:220])
 
     # the card renders from the same state it shows: the file name must be the one playing
     sh('adb shell am start -n %s/.MainActivity --ei playertest 1 --ei keep 1' % PKG)
