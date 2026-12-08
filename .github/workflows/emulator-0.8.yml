@@ -17,10 +17,10 @@ jobs:
       - name: Decode the test APK
         run: |
           set -e
-          curl -fsSL -o app.apk "https://drive.usercontent.google.com/download?id=14z4rB9ZzQsdhQyG6WpE-cyLJDnFbOBXQ&export=download&confirm=t"
+          curl -fsSL -o app.apk "https://drive.usercontent.google.com/download?id=16ZiUsH27fNHseKuRCK05J1IlUe0VCWQE&export=download&confirm=t"
           mkdir -p out/receipt
           sha256sum app.apk | tee out/receipt/apk.txt
-          want=d42b865b1f234d1f87804356d0279b6bb6dd7246675ef8db29680336338e5276
+          want=06a2f4d635214e43aaa56bc4f854e0bf80f8391797b628516a5551d552cdb384
           if grep -q "$want" out/receipt/apk.txt; then echo "APK hash matches"; else echo "APK HASH MISMATCH"; exit 1; fi
       - name: Write the explorer
         run: |
@@ -331,6 +331,21 @@ jobs:
                   ns = nodes('t17a3-settings-%d' % _s2)
               check('settings names the data sources', find(ns, 'مصادر البيانات') is not None)
               check('settings has the prayer method row', find(ns, 'طريقة الحساب') is not None)
+              # the notification-permission screen must cover the Android 13 restricted-setting case
+              sh('adb shell am start -n %s/.PermActivity' % PKG); time.sleep(3)
+              pn2 = nodes('t18-perm')
+              ptxt = ' '.join([(n['t'] or '') for n in pn2])
+              log('PERM TEXT >>> ' + ptxt[:300])
+              check('permission screen explains the restricted setting', 'السماح بالإعدادات المقيدة' in ptxt)
+              b2 = find(pn2, 'افتح صفحة التطبيق في الإعدادات')
+              check('permission screen has the app-page button', b2 is not None)
+              if b2:
+                  tap(*center(b2['b'])); time.sleep(4)
+                  top = sh('adb shell dumpsys activity activities | grep -E "topResumedActivity" | head -1')
+                  log('PERM TOP >>> ' + top.strip()[:160])
+                  check('the app-page button opens the system app page',
+                        'settings' in top.lower() or 'Settings' in top, top[:120])
+                  sh('adb shell input keyevent 4'); time.sleep(2)
               sh('adb shell am force-stop %s' % PKG); time.sleep(1)
               sh('adb shell am start -n %s/.MainActivity --ei prayers 1' % PKG)
               time.sleep(3)
