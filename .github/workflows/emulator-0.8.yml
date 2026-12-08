@@ -17,10 +17,10 @@ jobs:
       - name: Decode the test APK
         run: |
           set -e
-          curl -fsSL -o app.apk "https://drive.usercontent.google.com/download?id=1XYmkXrfvV5BHC4uQbNkUBUttRs1PhH_z&export=download&confirm=t"
+          curl -fsSL -o app.apk "https://drive.usercontent.google.com/download?id=14z4rB9ZzQsdhQyG6WpE-cyLJDnFbOBXQ&export=download&confirm=t"
           mkdir -p out/receipt
           sha256sum app.apk | tee out/receipt/apk.txt
-          want=526c55e8127b5bf3412074d704e58911e3948629ee1b506eb90489918a4c6527
+          want=d42b865b1f234d1f87804356d0279b6bb6dd7246675ef8db29680336338e5276
           if grep -q "$want" out/receipt/apk.txt; then echo "APK hash matches"; else echo "APK HASH MISMATCH"; exit 1; fi
       - name: Write the explorer
         run: |
@@ -512,6 +512,9 @@ jobs:
               ratios = re.findall(r'inkratio=([0-9.]+)', wb)
               check('the placed widget is not a blank card',
                     bool(ratios) and max(float(r) for r in ratios) >= 0.02, str(ratios))
+              pn = sh("adb logcat -d -s MRBH | grep 'pinned render' | tail -1")
+              log('PIN RENDER >>> ' + pn[:200])
+              log('PIN RENDER OK >>> ' + str('pinned render ids=[' in pn))
               lns2 = nodes('t17-digital-home')
               log('DIGITAL HOME >>> ' + str([n['t'] for n in lns2 if n['t']][:8]))
               check('the placed widget draws on the home screen',
