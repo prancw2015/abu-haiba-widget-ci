@@ -95,8 +95,11 @@ def launch():
     sh('adb shell input keyevent KEYCODE_HOME')
     time.sleep(2)
     sh('adb shell am force-stop ' + PKG)
+    # the file picker is another app's task: it can still sit in front after our app is stopped
+    for other in ('com.google.android.documentsui', 'com.android.documentsui'):
+        sh('adb shell am force-stop ' + other)
     time.sleep(2)
-    sh('adb shell monkey -p %s -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1' % PKG)
+    sh('adb shell am start -n %s/.MainActivity --activity-clear-task' % PKG)
     time.sleep(9)
 
 
