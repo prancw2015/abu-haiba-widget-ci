@@ -108,6 +108,14 @@ def main():
     sh('adb shell cmd notification allow_listener %s/%s.Media' % (PKG, PKG))
     sh('adb logcat -c')
     time.sleep(1)
+    # put the file in the app player's playlist the way the picker does: same intent, same service,
+    # so this stage does not depend on the emulator's file picker
+    sh('adb shell run-as %s sh -c "cp /sdcard/Download/%s files/%s"' % (PKG, TRACK, TRACK))
+    sh('adb shell am start -n %s/.MainActivity --es seedlocal "file:///data/user/0/%s/files/%s"'
+       % (PKG, PKG, TRACK))
+    time.sleep(5)
+    seeded = sh("adb logcat -d -s MRBH | grep -c 'seedlocal '").strip()
+    check('the app playlist takes a file', seeded.isdigit() and int(seeded) > 0, seeded)
     launch()
 
     ns = dump()
