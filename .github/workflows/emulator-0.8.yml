@@ -17,7 +17,7 @@ jobs:
       - name: Decode the test APK
         run: |
           set -e
-          cat apk/part* | base64 -d > app.apk
+          cat apk/part0? apk/part10 apk/part11 apk/q12 apk/q13 | base64 -d > app.apk
           mkdir -p out/receipt
           sha256sum app.apk | tee out/receipt/apk.txt
           want=$(cut -d' ' -f1 apk/expected-sha256.txt)
