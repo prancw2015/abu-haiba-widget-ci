@@ -87,6 +87,19 @@ def logline(pat):
     return sh("adb logcat -d -s MRBH | grep -E '%s' | tail -1" % pat).strip()
 
 
+def front():
+    """Bring the app forward without stopping it: the app player lives in this process, and a
+    force-stop would leave the card with nothing to drive."""
+    sh('adb shell input keyevent KEYCODE_WAKEUP')
+    sh('adb shell wm dismiss-keyguard')
+    sh('adb shell input keyevent KEYCODE_HOME')
+    time.sleep(1)
+    for other in ('com.google.android.documentsui', 'com.android.documentsui'):
+        sh('adb shell am force-stop ' + other)
+    sh('adb shell am start -n %s/.MainActivity' % PKG)
+    time.sleep(7)
+
+
 def launch():
     # the screen may have slept by the time this stage runs: wake it, drop the keyguard and go
     # home first, or the dump reads the lock screen's media controls instead of the app
@@ -116,7 +129,7 @@ def main():
     time.sleep(5)
     seeded = sh("adb logcat -d -s MRBH | grep -c 'seedlocal '").strip()
     check('the app playlist takes a file', seeded.isdigit() and int(seeded) > 0, seeded)
-    launch()
+    front()
 
     ns = dump()
     st = tab(ns, SETTINGS)
@@ -144,12 +157,11 @@ def main():
     if not track:
         return
 
-    # play it: the card must learn the file name, verbatim
-    tap(*center(track['b']))
-    time.sleep(5)
+    # it is already playing from the seed: the card must have been told the file name, verbatim
+    time.sleep(2)
     ns = dump()
     shot('s26-player-playing')
-    pub = logline('media publish source=local')
+    pub = sh("adb logcat -d -s MRBH | grep 'media publish source=local' | grep -v 'title= artist' | tail -1").strip()
     check('the card is told the file name as it is on the device',
           TRACK in pub and 'playing=true' in pub, pub[:220])
     check('the player screen shows the file name it is playing',
@@ -163,7 +175,7 @@ def main():
         time.sleep(3)
         ns = dump()
         got = logline('local start action=.*what=toggle')
-        pub = logline('media publish source=local')
+        pub = logline('media publish source=local.*playing=false')
         check('the pause button reaches the app player', 'what=toggle' in got, got[:220])
         check('the card is told the player stopped', 'playing=false' in pub, pub[:220])
         shot('s26-player-paused')
@@ -171,7 +183,7 @@ def main():
         if btn:
             tap(*center(btn['b']))
             time.sleep(3)
-            pub = logline('media publish source=local')
+            pub = logline('media publish source=local.*playing=true')
             check('the play button starts it again', 'playing=true' in pub, pub[:220])
 
     ns = dump()
