@@ -504,6 +504,8 @@ jobs:
               sh('adb shell input keyevent KEYCODE_HOME'); time.sleep(5)
               lns2 = nodes('t17-digital-home')
               log('DIGITAL HOME >>> ' + str([n['t'] for n in lns2 if n['t']][:8]))
+              log('WIDGET LOAD >>> ' + sh("adb logcat -d | grep -iE 'TransactionTooLarge|Can.t load|AppWidget|RemoteViews|OutOfMemory' | tail -25").replace('\n', ' | ')[-2500:])
+              log('WIDGET UPDATES >>> ' + sh("adb logcat -d -s MRBH | grep 'update ids' | tail -4").replace('\n', ' | '))
               # the adhkar switch, on its own fresh launch
               sh('adb shell am force-stop com.mrabuhaiba.widgets'); time.sleep(2)
               sh('adb shell monkey -p com.mrabuhaiba.widgets -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1'); time.sleep(9)
