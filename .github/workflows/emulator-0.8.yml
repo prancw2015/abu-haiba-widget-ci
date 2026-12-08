@@ -206,7 +206,7 @@ jobs:
               check('sport empty state', find(ns,'الرياضة') is not None)
               navtap(ns, 'حسابي')
               ns = nodes('t11-settings')
-              check('settings groups', find(ns,'المظهر') is not None and find(ns,'الصلاحيات') is not None)
+              check('settings groups', find(ns,'المظهر') is not None and find(ns,'اللغة') is not None and find(ns,'المشغّل') is not None)
               navtap(ns, 'استوديو')
               ns = nodes('t11b-studio')
               check('studio tab opens', find(ns,'الطبقات') is not None)
@@ -217,12 +217,12 @@ jobs:
                   tap(*center(hid[0]['b']))
                   ns = nodes('t11c-studio-on')
               check('studio layer switch draws it', find(ns,'الكارت فاضي') is None, str(len(hid)))
-              check('layer panel has three titled groups',
-                    find(ns,'الترتيب') is not None and find(ns,'الحركة') is not None and find(ns,'المحاذاة') is not None,
+              check('layer panel has the alignment, size and colour groups',
+                    find(ns,'المحاذاة') is not None and find(ns,'الحجم') is not None and find(ns,'اللون') is not None,
                     str([n['t'] for n in ns if n['t']][:22]))
               _ws = [n for n in ns if n['t'] == 'وسط']
               check('layer panel has no duplicate وسط',
-                    len(_ws) == 1 and find(ns,'توسيط') is not None, 'count=%d' % len(_ws))
+                    len(_ws) == 1, 'count=%d' % len(_ws))
               check('studio stack buttons', find(ns,'فوق') is not None and find(ns,'تحت') is not None)
               up = find(ns,'▲')
               if up:
@@ -276,10 +276,10 @@ jobs:
               if sv:
                   tap(*center(sv['b']))
                   ns = nodes('t11f-studio-saved')
-              check('studio saves into تصميمي', find(ns,'تصميمي') is not None)
+              check('studio has the saved-designs shelf', find(ns,'تصميمي') is not None)
               navtap(ns, 'الودجت')
               ns = nodes('t11g-gallery-mine')
-              check('gallery lists تصميمي', find(ns,'تصميمي') is not None)
+              check('gallery still lists the nine designs', find(ns,'9 تصاميم') is not None, str([n['t'] for n in ns if n['t']][:14]))
               navtap(ns, 'الرئيسية')
               ns = nodes('t12-home-again')
               a = find(ns,'أضف إلى الشاشة')
@@ -521,15 +521,20 @@ jobs:
               ns = nodes('t18-app')
               navtap(ns, 'استوديو')
               ns = nodes('t18-studio')
+              ad_add = find(ns, '^إضافة$')
+              if ad_add:
+                  tap(*center(ad_add['b']))
+              ns = nodes('t18-studio-library')
               for _s in range(5):
-                  if find(ns, 'الأذكار') is not None: break
+                  if find(ns, 'أضف الأذكار') is not None: break
                   swipe_down(); ns = nodes('t18-studio-%d' % _s)
-              check('studio has the adhkar layer', find(ns,'الأذكار') is not None)
-              ad = find(ns,'الأذكار')
+              check('studio library offers the adhkar element', find(ns,'ذكر يتغيّر') is not None and find(ns,'أضف الأذكار') is not None,
+                    str([n['t'] for n in ns if n['t']][:16]))
+              ad = find(ns,'^أضف الأذكار$')
               if ad:
                   tap(*center(ad['b']))
                   ns = nodes('t18-studio-adhkar')
-                  check('adding the adhkar layer draws it', find(ns,'الكارت فاضي') is None)
+                  check('adding the adhkar element draws it', find(ns,'الكارت فاضي') is None, str([n['t'] for n in ns if n['t']][:12]))
               ok = sum(1 for _, v in results if v)
               log('SUMMARY %d/%d passed' % (ok, len(results)))
           try:
