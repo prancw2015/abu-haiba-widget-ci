@@ -1,0 +1,11 @@
+12-08 23:34:43.576 11711 11711 I MRBH    : playertest 0 cells=4x2 px=512x300
+12-08 23:34:43.599 11711 11711 I MRBH    : playertest 1 cells=4x4 px=362x424
+12-08 23:34:43.620 11711 11711 I MRBH    : player fit w=340 h=340 wide=false art=102 artRight=221 artBottom=131 textLeft=29 textTop=146 textBottom=245 btnTop=260 btnBottom=311 clear=15 ok=true
+12-08 23:34:43.620 11711 11711 I MRBH    : player fit w=400 h=300 wide=true art=94 artRight=120 artBottom=197 textLeft=133 textTop=26 textBottom=201 btnTop=215 btnBottom=275 clear=14 ok=true
+12-08 23:34:43.620 11711 11711 I MRBH    : player fit w=512 h=300 wide=true art=120 artRight=146 artBottom=210 textLeft=159 textTop=26 textBottom=201 btnTop=215 btnBottom=275 clear=14 ok=true
+12-08 23:34:43.620 11711 11711 I MRBH    : player fit w=512 h=760 wide=false art=228 artRight=370 artBottom=272 textLeft=44 textTop=295 textBottom=617 btnTop=640 btnBottom=716 clear=23 ok=true
+12-08 23:34:43.620 11711 11711 I MRBH    : player fit w=641 h=1126 wide=false art=338 artRight=489 artBottom=392 textLeft=54 textTop=421 textBottom=947 btnTop=975 btnBottom=1072 clear=29 ok=true
+12-08 23:34:43.620 11711 11711 I MRBH    : player fit w=641 h=375 wide=true art=151 artRight=183 artBottom=263 textLeft=199 textTop=32 textBottom=251 btnTop=268 btnBottom=343 clear=17 ok=true
+12-08 23:34:43.620 11711 11711 I MRBH    : player fit w=641 h=751 wide=false art=225 artRight=433 artBottom=280 textLeft=54 textTop=309 textBottom=572 btnTop=600 btnBottom=697 clear=29 ok=true
+12-08 23:34:43.620 11711 11711 I MRBH    : player fit w=700 h=260 wide=true art=165 artRight=187 artBottom=212 textLeft=198 textTop=22 textBottom=174 btnTop=186 btnBottom=238 clear=12 ok=true
+12-08 23:34:43.620 11711 11711 I MRBH    : playertest 2 cells=4x6 px=296x519
