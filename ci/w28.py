@@ -170,6 +170,11 @@ def main():
         tap(*center(got['b']))
         time.sleep(5)
         ns = dump()
+        if find(ns, '^' + ADDFILES + '$') is None:
+            # the picker can leave a preview of the file in front: come back to the app
+            sh('adb shell input keyevent KEYCODE_BACK')
+            time.sleep(3)
+            ns = dump()
         shot('s25-player-playing')
         check('the picked file lands in the playlist',
               find(ns, '^' + PLAYLIST + '$') is not None and find(ns, TRACK) is not None, texts(ns))
