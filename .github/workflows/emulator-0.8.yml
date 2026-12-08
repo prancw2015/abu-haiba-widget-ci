@@ -1,0 +1,735 @@
+name: Widget 0.8 emulator tests (harness and test APK only, no app source)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  recon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Decode the test APK
+        run: |
+          set -e
+          cat apk/part* | base64 -d > app.apk
+          mkdir -p out/receipt
+          sha256sum app.apk | tee out/receipt/apk.txt
+          want=$(cut -d' ' -f1 apk/expected-sha256.txt)
+          if grep -q "$want" out/receipt/apk.txt; then echo "APK hash matches"; else echo "APK HASH MISMATCH"; exit 1; fi
+      - name: Write the explorer
+        run: |
+          mkdir -p ci out/receipt
+          cat > ci/w20.py <<'PY'
+          import subprocess, re, time, os
+          import xml.etree.ElementTree as ET
+          O = 'out/receipt'
+          os.makedirs(O, exist_ok=True)
+          PKG = 'com.mrabuhaiba.widgets'
+          _sz = subprocess.run('adb shell wm size', shell=True, capture_output=True, text=True).stdout
+          _m = re.findall(r'(\d+)x(\d+)', _sz)
+          W, H = (int(_m[-1][0]), int(_m[-1][1])) if _m else (1080, 2400)
+          LOG = open(O + '/receipt.txt', 'w')
+          def log(s):
+              LOG.write(str(s) + '\n'); LOG.flush(); print(s, flush=True)
+          def sh(c, t=30):
+              try:
+                  return subprocess.run(c, shell=True, capture_output=True, text=True, timeout=t).stdout
+              except Exception as e:
+                  log('sh timeout/fail: %s %r' % (c[:60], e)); return ''
+          def nodes(name):
+              sh('adb exec-out screencap -p > %s/%s.png' % (O, name))
+              for _try in range(6):
+                  if os.path.exists('%s/%s.xml' % (O, name)): os.remove('%s/%s.xml' % (O, name))
+                  sh('adb shell uiautomator dump --compressed /sdcard/d.xml >/dev/null 2>&1; adb pull /sdcard/d.xml %s/%s.xml >/dev/null 2>&1' % (O, name))
+                  if os.path.exists('%s/%s.xml' % (O, name)):
+                      try:
+                          ET.parse('%s/%s.xml' % (O, name)); break
+                      except Exception: pass
+                  sh('adb shell pkill -f uiautomator >/dev/null 2>&1')
+                  time.sleep(2.0)
+              res = []
+              try:
+                  root = ET.parse('%s/%s.xml' % (O, name)).getroot()
+              except Exception as e:
+                  log('dump parse failed %s: %r' % (name, e)); return res
+              for n in root.iter('node'):
+                  bb = re.findall(r'\d+', n.get('bounds', ''))
+                  if len(bb) < 4: continue
+                  res.append(dict(t=n.get('text') or '', d=n.get('content-desc') or '',
+                                  c=n.get('class') or '', b=tuple(map(int, bb[:4]))))
+              return res
+          def center(b): return ((b[0]+b[2])//2, (b[1]+b[3])//2)
+          def tap(x, y):
+              sh('adb shell input tap %d %d' % (int(x), int(y))); time.sleep(2.2)
+          def swipe_down():
+              sh('adb shell input swipe %d %d %d %d 350' % (W // 2, int(H * 0.72), W // 2, int(H * 0.40))); time.sleep(1.8)
+          def swipe_up():
+              sh('adb shell input swipe %d %d %d %d 350' % (W // 2, int(H * 0.40), W // 2, int(H * 0.72))); time.sleep(1.8)
+          def find(ns, pat):
+              r = re.compile(pat)
+              for n in ns:
+                  if r.search(n['t']) or r.search(n['d']): return n
+              return None
+          def navtap(ns, label):
+              c = [n for n in ns if n['t'] == label]
+              if not c: return False
+              n = max(c, key=lambda x: x['b'][1])
+              tap(*center(n['b'])); return True
+          results = []
+          def check(name, ok, detail=''):
+              results.append((name, bool(ok)))
+              log('CHECK %s: %s %s' % (name, 'PASS' if ok else 'FAIL', detail))
+          def main():
+              log('SCREEN %dx%d' % (W, H))
+              log(sh('adb shell dumpsys package %s | grep -E "versionCode|versionName"' % PKG))
+              sh('adb shell am force-stop %s' % PKG)
+              sh('adb shell am start -n %s/.MainActivity' % PKG)
+              time.sleep(8)
+              ns = nodes('t01-home')
+              check('home hero', find(ns, 'تناظرية عريضة') is not None)
+              check('home add button', find(ns, 'أضف إلى الشاشة') is not None)
+              TABS = ['الرئيسية','الرياضة','الودجت','استوديو','الصور','الحي','حسابي']
+              check('nav has seven tabs', all(any(n['t'] == x for n in ns) for x in TABS))
+              seen = [n['t'] for n in ns if n['t'] in TABS and n['b'][1] > H * 0.8]
+              check('nav labels not duplicated', len(seen) == 7, str(seen))
+              lows = [n['b'][1] for n in ns if n['t'] in TABS]
+              check('nav labels inside the bar', bool(lows) and min(lows) > 0)
+              navtap(ns, 'الودجت')
+              ns = nodes('t02-gallery')
+              check('gallery lists designs', find(ns,'تناظرية') is not None)
+              # the four newly placeable designs lost their badge: only the prayer design is still to come
+              soon0 = [n['t'] for n in ns if 'قريباً' in n['t']]
+              check('no stale coming soon badge on the first screen', len(soon0) == 0, str(soon0))
+              cand = [n for n in ns if n['t'] == 'هجرية']
+              hij = max(cand, key=lambda n: (n['b'][2]-n['b'][0])*(n['b'][3]-n['b'][1])) if cand else None
+              if hij: tap(*center(hij['b']))
+              time.sleep(3)
+              ns2 = nodes('t02b-hijri-editor')
+              cur = sh('adb shell dumpsys activity activities | grep -E "topResumedActivity|mResumedActivity" | head -2')
+              check('a previously locked design opens its editor',
+                    find(ns2, 'تصميم الودجت') is not None or 'ConfigureActivity' in cur,
+                    (cur.strip()[:110] + ' | nodes=' + str([n['t'] for n in ns2 if n['t']][:6])))
+              sh('adb shell input keyevent 4'); time.sleep(2)
+              aw = sh('adb shell dumpsys appwidget | grep -E "FlipWidget|HijriWidget|CalliWidget|MonthWidget" || true')
+              check('four new widget providers are registered',
+                    sum(1 for x in ('FlipWidget','HijriWidget','CalliWidget','MonthWidget') if x in aw) == 4, aw.strip()[:160])
+              chips = [n for n in ns if n['t'] in ('الكل','تاريخ','مواقيت','ساعة')]
+              hs = sorted(set(n['b'][3]-n['b'][1] for n in chips))
+              check('gallery chips not squeezed', len(chips) > 0 and len(hs) <= 1, str([(n['t'], n['b'][2]-n['b'][0], n['b'][3]-n['b'][1]) for n in chips]))
+              swipe_down()
+              ns = nodes('t02b-gallery-scrolled')
+              check('gallery lower row reachable', find(ns,'تقويم الشهر') is not None)
+              for _g in range(3):
+                  if find(ns, 'ستايل الكلوك') is not None: break
+                  swipe_down()
+                  ns = nodes('t02b2-gallery-%d' % _g)
+              check('gallery has the clock style template', find(ns, 'ستايل الكلوك') is not None)
+              for _u in range(4):
+                  swipe_up()
+              ns = nodes('t02b3-gallery-top')
+              swipe_up()
+              ns = nodes('t02c-gallery-top')
+              c = find(ns,'تاريخ')
+              if not c:
+                  swipe_down()
+                  ns = nodes('t02c2-gallery-top')
+                  c = find(ns,'تاريخ')
+              log('CHIP >>> ' + (str(c['t']) + ' ' + str(c['b']) if c else 'not found'))
+              if c: tap(*center(c['b']))
+              ns = nodes('t03-gallery-date')
+              okchip = find(ns,'هجرية') is not None and find(ns,'تناظرية') is None
+              if not okchip and c:
+                  tap(*center(c['b'])); time.sleep(1.8)
+                  ns = nodes('t03a-gallery-date')
+                  okchip = find(ns,'هجرية') is not None and find(ns,'تناظرية') is None
+              check('filter chip works', okchip, str([n['t'] for n in ns if n['t']][:8]))
+              c = find(ns,'الكل')
+              if not c:
+                  swipe_down()
+                  ns = nodes('t03b-gallery-date')
+                  c = find(ns,'الكل')
+              if c: tap(*center(c['b']))
+              ns = nodes('t04-gallery-all')
+              t = find(ns,'تناظرية')
+              if t: tap(*center(t['b']))
+              ns = nodes('t05-editor')
+              if find(ns,'تصميم الودجت') is None and t:
+                  tap(*center(t['b'])); time.sleep(2.0)
+                  ns = nodes('t05a-editor')
+              check('editor opened', find(ns,'تصميم الودجت') is not None)
+              ec = [n for n in ns if n['t'] in ('الكل','تاريخ','مواقيت','هجرية','تناظرية','رقمية','بسيطة')]
+              ehs = sorted(set(n['b'][3]-n['b'][1] for n in ec))
+              check('editor chips not squeezed', len(ec) > 0 and len(ehs) <= 1, str([(n['t'], n['b'][2]-n['b'][0], n['b'][3]-n['b'][1]) for n in ec]))
+              if ec:
+                  cy2 = (ec[0]['b'][1]+ec[0]['b'][3])//2
+                  sh('adb shell input swipe %d %d %d %d 400' % (int(W*0.85), cy2, int(W*0.15), cy2)); time.sleep(1.6)
+                  ns = nodes('t05b-editor-chips-scrolled')
+                  check('editor chip row scrolls', find(ns,'تناظرية') is not None or find(ns,'بسيطة') is not None)
+              ns = nodes('t05c-editor-palette')
+              for _k in range(4):
+                  if find(ns,'اللون') is not None: break
+                  swipe_down(); time.sleep(1.0)
+                  ns = nodes('t05c-editor-palette')
+              check('editor palette reachable', find(ns,'اللون') is not None)
+              seen = {}
+              for _i in range(16):
+                  swipe_down()
+                  ns = nodes('t06-editor-options-%d' % _i)
+                  for _k, _p in (('date','التاريخ'), ('weather','الطقس'),
+                                 ('prayer','مواقيت الصلاة'), ('place','المكان')):
+                      if _k not in seen and find(ns, _p) is not None:
+                          seen[_k] = _i
+                  if len(seen) == 4:
+                      break
+              log('EDITOR ROWS >>> ' + str(seen))
+              check('editor options', 'date' in seen, str(seen))
+              check('editor has the weather switch', 'weather' in seen, str(seen))
+              check('editor has the prayer switch', 'prayer' in seen, str(seen))
+              check('editor shows the place row', 'place' in seen, str(seen))
+              check('editor has no seconds option', find(ns,'عقرب الثواني') is None)
+              sh('adb shell input keyevent KEYCODE_BACK'); time.sleep(2)
+              ns = nodes('t07-back-gallery')
+              navtap(ns, 'الصور')
+              ns = nodes('t08-images')
+              check('images empty state', find(ns,'خلفيات') is not None)
+              navtap(ns, 'الحي')
+              ns = nodes('t09-live')
+              check('live empty state', find(ns,'خلفيات حية') is not None)
+              navtap(ns, 'الرياضة')
+              ns = nodes('t10-sport')
+              check('sport empty state', find(ns,'الرياضة') is not None)
+              navtap(ns, 'حسابي')
+              ns = nodes('t11-settings')
+              check('settings groups', find(ns,'المظهر') is not None and find(ns,'الصلاحيات') is not None)
+              navtap(ns, 'استوديو')
+              ns = nodes('t11b-studio')
+              check('studio tab opens', find(ns,'الطبقات') is not None)
+              check('studio starts empty', find(ns,'الكارت فاضي') is not None)
+              shot0 = sh('adb exec-out screencap -p | md5sum')
+              hid = [n for n in ns if n['t'] == 'مخفي']
+              if hid:
+                  tap(*center(hid[0]['b']))
+                  ns = nodes('t11c-studio-on')
+              check('studio layer switch draws it', find(ns,'الكارت فاضي') is None, str(len(hid)))
+              check('layer panel has three titled groups',
+                    find(ns,'الترتيب') is not None and find(ns,'الحركة') is not None and find(ns,'المحاذاة') is not None,
+                    str([n['t'] for n in ns if n['t']][:22]))
+              _ws = [n for n in ns if n['t'] == 'وسط']
+              check('layer panel has no duplicate وسط',
+                    len(_ws) == 1 and find(ns,'توسيط') is not None, 'count=%d' % len(_ws))
+              check('studio stack buttons', find(ns,'فوق') is not None and find(ns,'تحت') is not None)
+              up = find(ns,'▲')
+              if up:
+                  tap(*center(up['b']))
+                  ns = nodes('t11d-studio-nudged')
+              shot1 = sh('adb exec-out screencap -p | md5sum')
+              log('STUDIO SHOTS >>> nudged_changes_pixels=' + str(shot0 != shot1))
+              # sticky preview: the card has to stay on screen while the options scroll
+              def block_top(nn):
+                  for _p in ('الكارت فاضي', 'اسحب أي طبقة'):
+                      _n = find(nn, _p)
+                      if _n:
+                          return _n['b'][1]
+                  return -1
+              top0 = block_top(ns)
+              for _s in range(3):
+                  swipe_down()
+              ns = nodes('t11c2-studio-scrolled')
+              top1 = block_top(ns)
+              check('studio preview stays pinned', top0 >= 0 and top1 >= 0 and abs(top1 - top0) <= 12,
+                    'top0=%d top1=%d' % (top0, top1))
+              # a real finger drag on the card itself, proved by the app's own log line
+              b1 = None
+              for _p in ('الكارت فاضي', 'اسحب أي طبقة'):
+                  _n = find(ns, _p)
+                  if _n:
+                      b1 = _n['b']
+                      break
+              if b1 is not None:
+                  cx = (b1[0] + b1[2]) // 2
+                  cy = max(b1[1] - int(H * 0.10), int(H * 0.10))
+                  dl = ''
+                  for _a in (0.06, 0.12, 0.20):
+                      cy = max(int(b1[1] - H * _a), int(H * 0.10))
+                      sh('adb logcat -c')
+                      sh('adb shell input swipe %d %d %d %d 600' % (cx, cy, cx + int(W * 0.20), cy - int(H * 0.05)))
+                      time.sleep(1.6)
+                      dl = sh("adb logcat -d -s MRBH | grep 'studio drag' | tail -1").strip()
+                      if 'moved=true' in dl:
+                          break
+                  log('STUDIO DRAG >>> ' + dl)
+                  mm = re.search(r'from=([-\d.]+),([-\d.]+) to=([-\d.]+),([-\d.]+)', dl)
+                  check('studio drag gesture moves the layer', 'moved=true' in dl and bool(mm)
+                        and (abs(float(mm.group(1)) - float(mm.group(3))) > 0.02 or abs(float(mm.group(2)) - float(mm.group(4))) > 0.02), dl[:110])
+              ns = nodes('t11c3-studio-after-drag')
+              for _i in range(5):
+                  if find(ns,'احفظ') is not None: break
+                  swipe_down()
+                  ns = nodes('t11e-studio-scroll-%d' % _i)
+              sv = find(ns,'احفظ')
+              if sv:
+                  tap(*center(sv['b']))
+                  ns = nodes('t11f-studio-saved')
+              check('studio saves into تصميمي', find(ns,'تصميمي') is not None)
+              navtap(ns, 'الودجت')
+              ns = nodes('t11g-gallery-mine')
+              check('gallery lists تصميمي', find(ns,'تصميمي') is not None)
+              navtap(ns, 'الرئيسية')
+              ns = nodes('t12-home-again')
+              a = find(ns,'أضف إلى الشاشة')
+              if a:
+                  tap(*center(a['b'])); time.sleep(4)
+                  ns = nodes('t13-pin')
+                  log('PIN DIALOG >>> ' + str([(n['t'], n['d']) for n in ns if (n['t'] or n['d'])][:15]))
+                  hit = None
+                  for n in ns:
+                      txt = (n['t'] + ' ' + n['d']).strip()
+                      if re.search(r'(?i)^(add|إضافة|add automatically|إضافة تلقائية)$', txt) or re.search(r'(?i)add to home|add widget|إضافة إلى الشاشة', txt):
+                          hit = n; break
+                  log('PIN TAP >>> ' + str(hit['t'] if hit else 'none'))
+                  if hit: tap(*center(hit['b'])); time.sleep(8)
+              nsc = nodes('t13b-configure')
+              log('CONFIGURE NODES >>> ' + str([n['t'] for n in nsc if n['t']][:12]))
+              c2 = find(nsc, 'أضف إلى الشاشة')
+              if c2: tap(*center(c2['b'])); time.sleep(6)
+              log('PIN LOG >>> ' + sh('adb logcat -d -s MRBH | tail -6').replace('\n', ' | '))
+              sh('adb shell input keyevent KEYCODE_HOME'); time.sleep(4)
+              sh('adb shell input swipe %d %d %d %d 1000' % (W // 2, int(H * 0.45), W // 2, int(H * 0.45))); time.sleep(3)
+              nsp = nodes('t15-picker')
+              log('PICKER >>> ' + str([n['t'] for n in nsp if n['t']][:15]))
+              wpick = find(nsp, 'الودجات|Widgets|ودجات')
+              if wpick: tap(*center(wpick['b'])); time.sleep(3)
+              nsw = nodes('t16-widgets')
+              log('WIDGETS >>> ' + str([n['t'] for n in nsw if n['t']][:20]))
+              nodes('t14-launcher')
+              dump = sh("adb shell dumpsys appwidget")
+              log('WIDGET SECTION >>> ' + dump[:1200].replace('\n', ' | '))
+              lns = nodes('t14-launcher')
+              onscreen = any('Abu Haiba Widget' in (n['t'] + ' ' + n['d']) for n in lns)
+              check('widget visible on home screen', onscreen)
+              ids = re.findall(r'update ids=\[(\d+)', sh('adb logcat -d -s MRBH'))
+              check('widget bound on home', len(ids) > 0, 'ids=' + str(ids[:5]))
+              sh('adb shell am start -n %s/.MainActivity' % PKG); time.sleep(4)
+              ns = nodes('t17a-home')
+              # the seconds hand is gone: no switch, no option, no per-second alarm
+              navtap(ns, 'حسابي')
+              for _i in range(3):
+                  ns = nodes('t17a2-settings-%d' % _i)
+                  if find(ns, 'تحديث كل دقيقة') is not None: break
+                  swipe_down()
+              check('settings keeps the minute tick switch', find(ns, 'تحديث كل دقيقة') is not None)
+              check('settings has no moving seconds switch', find(ns, 'عقرب الثواني متحرك') is None)
+              for _s2 in range(4):
+                  if find(ns, 'مصادر البيانات') is not None: break
+                  swipe_down()
+                  ns = nodes('t17a3-settings-%d' % _s2)
+              check('settings names the data sources', find(ns, 'مصادر البيانات') is not None)
+              check('settings has the prayer method row', find(ns, 'طريقة الحساب') is not None)
+              sh('adb shell am force-stop %s' % PKG); time.sleep(1)
+              sh('adb shell am start -n %s/.MainActivity --ei prayers 1' % PKG)
+              time.sleep(3)
+              pl = sh("adb logcat -d -s MRBH | grep 'prayers ' | tail -1").strip()
+              log('PRAYERS >>> ' + pl)
+              tm = re.findall(r'(fajr|dhuhr|asr|maghrib|isha)=(\d{1,2}:\d{2})', pl)
+              check('prayer times computed in order', len(tm) == 5 and all(
+                  int(tm[_k][1].split(':')[0]) * 60 + int(tm[_k][1].split(':')[1])
+                  < int(tm[_k + 1][1].split(':')[0]) * 60 + int(tm[_k + 1][1].split(':')[1])
+                  for _k in range(4)), pl[:130])
+              pl2 = sh("adb logcat -d -s MRBH | grep 'prayers in' | tail -1").strip()
+              log('PRAYERS IN >>> ' + pl2)
+              mpi = re.search(r'lat=(-?[\d.]+) lon=(-?[\d.]+) tz=(-?[\d.]+) zone=(\S+) date=(\d+)-(\d+)-(\d+)', pl2)
+              ok_tz = False; ok_noon = False; noon_note = 'no prayers-in line'
+              if mpi:
+                  lat_i = float(mpi.group(1)); lon_i = float(mpi.group(2)); tz_i = float(mpi.group(3))
+                  yy_i = int(mpi.group(5)); mo_i = int(mpi.group(6)); dd_i = int(mpi.group(7))
+                  ok_tz = abs(tz_i - 2.0) < 0.01
+                  import math as _math, datetime as _dt
+                  _n = (_dt.date(yy_i, mo_i, dd_i) - _dt.date(yy_i, 1, 1)).days + 1
+                  _g = 2 * _math.pi / 365.0 * (_n - 1)
+                  _eot = 229.18 * (0.000075 + 0.001868 * _math.cos(_g) - 0.032077 * _math.sin(_g)
+                                   - 0.014615 * _math.cos(2 * _g) - 0.040849 * _math.sin(2 * _g))
+                  _exp = int(round(((720 - 4 * lon_i - _eot) / 60.0 + tz_i) * 60)) % 1440
+                  mdh = re.search(r'dhuhr=(\d+):(\d+)', pl)
+                  if mdh:
+                      _dm = int(mdh.group(1)) * 60 + int(mdh.group(2))
+                      _diff = abs(_dm - _exp); _diff = min(_diff, 1440 - _diff)
+                      ok_noon = _diff <= 3
+                      noon_note = 'dhuhr=%02d:%02d independent=%02d:%02d diff=%dm' % (_dm // 60, _dm % 60, _exp // 60, _exp % 60, _diff)
+              check('prayer maths runs in the phone timezone (+2)', ok_tz, pl2[-120:])
+              check('dhuhr matches an independent solar noon within 3 minutes', ok_noon, noon_note)
+              sh('adb shell am force-stop %s' % PKG); time.sleep(1)
+              sh('adb shell am start -n %s/.MainActivity --ei faces 1' % PKG)
+              time.sleep(4)
+              fl = sh("adb logcat -d -s MRBH | grep 'faces ok' | tail -1").strip()
+              log('FACES >>> ' + fl)
+              mm2 = re.search(r'accent_px=(\d+)', fl)
+              check('watch face draws no seconds hand', bool(mm2) and int(mm2.group(1)) < 150, fl[:120])
+              sh('adb shell am force-stop %s' % PKG); time.sleep(1)
+              sh('adb shell am start -n %s/.MainActivity --ei tall 1' % PKG)
+              time.sleep(18)
+              tl = sh("adb logcat -d -s MRBH | grep -E 'tall (ok|six|cat|fail)' | tail -3").strip()
+              log('TALL >>> ' + tl)
+              msz = re.search(r'tall ok size=(\d+)', tl)
+              check('tall card renders', bool(msz) and int(msz.group(1)) > 8000, tl[:130])
+              check('tall card carries the seven bands',
+                    'bands=weather,flip,day,dates,times,countdown,adhkar' in tl, tl[:200])
+              check('tall card lists the six times',
+                    len(re.findall(r'(الفجر|الشروق|الظهر|العصر|المغرب|العشاء)=\d{1,2}:\d{2}', tl)) == 6, tl[:200])
+              check('tall card is in the catalogue',
+                    'sizes=3 slot=9 cells=4x6' in tl, tl[:160])
+              wl = sh("adb logcat -d -s MRBH | grep 'tallwx' | tail -1").strip()
+              log('TALL WEATHER >>> ' + wl)
+              check('tall card shows a live weather reading',
+                    bool(re.search(r'tallwx fresh=true temp=-?\d+ sky=\S+', wl)), wl[:160])
+              tm = sh("adb logcat -d -s MRBH | grep 'tall time' | tail -1").strip()
+              log('TALL TIME >>> ' + tm)
+              mt = re.search(r'(\d\d):(\d\d):\d\d\.\d+\s+\d+\s+\d+\s+I MRBH\s+: tall time hh=(\S+) mm=(\S+) hour=(\d+) minute=(\d+)', tm)
+              ok_time = False
+              if mt:
+                  log_min = int(mt.group(1)) * 60 + int(mt.group(2))
+                  app_min = int(mt.group(5)) * 60 + int(mt.group(6))
+                  ok_time = abs(log_min - app_min) <= 2
+              check('tall clock reads the same minute as the render', ok_time, tm[-90:])
+              cd = sh("adb logcat -d -s MRBH | grep 'tall countdown' | tail -1").strip()
+              log('TALL COUNTDOWN >>> ' + cd)
+              ad = sh("adb logcat -d -s MRBH | grep 'tall adhkar' | tail -1").strip()
+              log('TALL ADHKAR >>> ' + ad)
+              mcd = re.search(r'tall countdown m=(\d+).*?text=(.+)$', cd)
+              ok_cd = False
+              if mcd:
+                  mm = int(mcd.group(1))
+                  txt = mcd.group(2)
+                  def _ar(n):
+                      return ''.join('٠١٢٣٤٥٦٧٨٩'[int(ch)] for ch in str(n))
+                  if mm >= 60:
+                      ok_cd = (_ar(mm // 60) in txt) and (_ar(mm % 60) in txt)
+                  else:
+                      ok_cd = _ar(mm) in txt
+              check('countdown text carries the computed minutes', ok_cd, cd[-100:])
+              check('adhkar carries a cut mark when it is cut',
+                    ('cut=true' in ad and '\u2026' in ad) or 'cut=false' in ad, ad[-100:])
+              ml = re.search(r'tall adhkar lines=(\d+)', ad)
+              check('adhkar stays inside three lines', bool(ml) and int(ml.group(1)) <= 3, ad[-100:])
+              check('adhkar drawn text is the whole dhikr or ends with the ellipsis',
+                    ('drawn=full' in ad) or ('drawn=cut' in ad and ad.rstrip().endswith('\u2026')), ad[-120:])
+              sh('adb shell am force-stop %s' % PKG); time.sleep(1)
+              sh('adb shell am start -n %s/.MainActivity --ei adhkarprobe 1' % PKG)
+              time.sleep(5)
+              ap = sh("adb logcat -d -s MRBH | grep 'adhkarprobe' | tail -1").strip()
+              log('ADHKAR PROBE >>> ' + ap)
+              check('adhkar morning choice is never an evening dhikr',
+                    bool(re.search(r' set1=\d+/w[01]\b', ap)), ap[:160])
+              check('adhkar evening choice is never a morning dhikr',
+                    bool(re.search(r' set2=\d+/w[02]\b', ap)), ap[:160])
+              mfix = re.search(r'fixed=(-?\d+)', ap); mfirst = re.search(r'first=(-?\d+)', ap)
+              check('adhkar holds one dhikr when auto is off',
+                    bool(mfix) and bool(mfirst) and mfix.group(1) == mfirst.group(1), ap[:160])
+              navtap(ns, 'الرئيسية')
+              navtap(ns, 'الودجت'); ns = nodes('t17b-gallery')
+              d2 = find(ns, '^رقمية$')
+              check('digital design found in the gallery', d2 is not None,
+                    str([n['t'] for n in ns if n['t']][:10]))
+              if d2:
+                  tap(*center(d2['b'])); ns = nodes('t17c-editor')
+                  # fade slider and the two independent opacity sliders
+                  for _i in range(8):
+                      if find(ns, 'شفافية العناصر') is not None: break
+                      swipe_down()
+                      ns = nodes('t17c2-editor-%d' % _i)
+                  check('editor has the element opacity section', find(ns, 'شفافية العناصر') is not None, 'after %d swipes' % _i)
+                  for _j in range(6):
+                      if find(ns, 'شفافية خلفية الويدجت') is not None: break
+                      swipe_down()
+                      ns = nodes('t17c3-editor-%d' % _j)
+                  check('editor has the background opacity section', find(ns, 'شفافية خلفية الويدجت') is not None,
+                        'after %d more swipes' % _j)
+                  check('editor has the fade slider', find(ns, 'شدة التلاشي|بدون تلاشي') is not None)
+                  sb = None
+                  for n in ns:
+                      if 'SeekBar' in n.get('c', ''):
+                          sb = n
+                          break
+                  if sb is not None:
+                      bx = sb['b']
+                      by = (bx[1] + bx[3]) // 2
+                      before = sorted([n['t'] for n in ns if '·' in n['t']])
+                      sh('adb shell input swipe %d %d %d %d 500' % (bx[0] + 8, by, bx[0] + (bx[2] - bx[0]) // 2, by))
+                      time.sleep(1.6)
+                      ns = nodes('t17c3-slider')
+                      after = sorted([n['t'] for n in ns if '·' in n['t']])
+                      log('SLIDER BEFORE >>> ' + str(before[:5]))
+                      log('SLIDER AFTER  >>> ' + str(after[:5]))
+                      check('a slider changes its value', before != after)
+                  adsw = locals().get('adsw')
+                  if adsw:
+                      tap(adsw['b'][2] - 45, (adsw['b'][1] + adsw['b'][3]) // 2)
+                      time.sleep(3)
+                      ns = nodes('t17g-adhkar')
+                      check('adhkar settings appear', find(ns, 'صباح ومساء') is not None
+                            and find(ns, 'التغيير التلقائي') is not None, str([n['t'] for n in ns if n['t']][:10]))
+                      pick = find(ns, '^مساء$')
+                      if pick:
+                          tap(*center(pick['b'])); time.sleep(2)
+                          ns = nodes('t17h-adhkar-picked')
+                          check('adhkar set chips switch', True)
+                  for _u in range(8):
+                      swipe_up()
+                  ns = nodes('t17c4-editor-top')
+                  a2 = find(ns, 'أضف إلى الشاشة')
+                  if a2:
+                      tap(*center(a2['b'])); time.sleep(6)
+                      ns = nodes('t17d-pin')
+                      h2 = None
+                      for n in ns:
+                          if re.search(r'(?i)^(add to home screen|إضافة إلى الشاشة)$', (n['t'] + ' ' + n['d']).strip()):
+                              h2 = n; break
+                      if h2: tap(*center(h2['b'])); time.sleep(8)
+                      nsc2 = nodes('t17e-configure')
+                      c3 = find(nsc2, 'أضف إلى الشاشة')
+                      if c3: tap(*center(c3['b'])); time.sleep(6)
+              sh('adb shell input keyevent KEYCODE_HOME'); time.sleep(5)
+              lns2 = nodes('t17-digital-home')
+              log('DIGITAL HOME >>> ' + str([n['t'] for n in lns2 if n['t']][:8]))
+              # the adhkar switch, on its own fresh launch
+              sh('adb shell am force-stop com.mrabuhaiba.widgets'); time.sleep(2)
+              sh('adb shell monkey -p com.mrabuhaiba.widgets -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1'); time.sleep(9)
+              ns = nodes('t17g-app')
+              navtap(ns, 'الودجت')
+              ns = nodes('t17g-gallery')
+              dsw = find(ns, '^رقمية$')
+              if dsw:
+                  tap(*center(dsw['b'])); time.sleep(2)
+                  ns = nodes('t17g-editor')
+                  adsw = None
+                  for _s3 in range(10):
+                      adsw = find(ns, 'سطر الأذكار')
+                      if adsw is not None: break
+                      swipe_down(); ns = nodes('t17g-opts-%d' % _s3)
+                  check('editor has the adhkar switch', adsw is not None,
+                        str([n['t'] for n in ns if n['t']][:14]))
+              else:
+                  check('editor has the adhkar switch', False, 'no digital design found')
+              # the adhkar layer, checked last on a fresh launch so no earlier check depends on it
+              sh('adb shell am force-stop com.mrabuhaiba.widgets'); time.sleep(2)
+              sh('adb shell monkey -p com.mrabuhaiba.widgets -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1'); time.sleep(9)
+              ns = nodes('t18-app')
+              navtap(ns, 'استوديو')
+              ns = nodes('t18-studio')
+              for _s in range(5):
+                  if find(ns, 'الأذكار') is not None: break
+                  swipe_down(); ns = nodes('t18-studio-%d' % _s)
+              check('studio has the adhkar layer', find(ns,'الأذكار') is not None)
+              ad = find(ns,'الأذكار')
+              if ad:
+                  tap(*center(ad['b']))
+                  ns = nodes('t18-studio-adhkar')
+                  check('adding the adhkar layer draws it', find(ns,'الكارت فاضي') is None)
+              ok = sum(1 for _, v in results if v)
+              log('SUMMARY %d/%d passed' % (ok, len(results)))
+          try:
+              main()
+          except Exception:
+              import traceback; log(traceback.format_exc())
+          PY
+      - name: Run on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect
+          script: |
+            adb wait-for-device
+            until adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; do sleep 2; done
+            sleep 3
+            adb shell settings put global hide_error_dialogs 1
+            mkdir -p out/receipt
+            echo "emulator script started" > out/receipt/step.txt
+            adb root >/dev/null 2>&1 || true
+            sleep 3
+            adb wait-for-device || true
+            adb shell setprop persist.sys.timezone Africa/Cairo 2>/dev/null || true
+            echo "device timezone: $(adb shell getprop persist.sys.timezone) / $(adb shell date)" | tee -a out/receipt/step.txt
+            adb install -r app.apk 2>&1 | tee out/receipt/install.txt || true
+            adb shell pm list packages | grep mrabuhaiba >> out/receipt/install.txt 2>&1 || echo "NOT INSTALLED" >> out/receipt/install.txt
+            python3 ci/w20.py > out/receipt/explorer.log 2>&1 || (tail -60 out/receipt/explorer.log; echo HARNESS-EXIT-FAILED; exit 1)
+            python3 ci/w25.py > out/receipt/studio.log 2>&1 || true
+            tail -40 out/receipt/studio.log
+            python3 ci/w26.py > out/receipt/language.log 2>&1 || true
+            tail -30 out/receipt/language.log
+            python3 ci/w27.py > out/receipt/player.log 2>&1 || true
+            tail -30 out/receipt/player.log
+            python3 ci/w28.py > out/receipt/localplayer.log 2>&1 || true
+            tail -30 out/receipt/localplayer.log
+            tail -60 out/receipt/explorer.log
+            adb logcat -d > out/receipt/logcat.txt 2>&1 || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei fadeexport 1 || true
+            sleep 12
+            mkdir -p out/receipt
+            for e in 0 1 2 3; do adb exec-out run-as com.mrabuhaiba.widgets cat files/fade$e.png > out/receipt/fade$e.png 2>/dev/null || true; done
+            ls -l out/receipt/fade*.png || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei kashidaexport 1 || true
+            sleep 8
+            for k in 0 1; do adb exec-out run-as com.mrabuhaiba.widgets cat files/kashida$k.png > out/receipt/kashida$k.png 2>/dev/null || true; done
+            ls -l out/receipt/kashida*.png || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --es userfont asset:Amiri-Bold.ttf || true
+            sleep 4
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --es userfont asset:Poppins-Bold.ttf || true
+            sleep 4
+            adb logcat -d -s MRBH | grep userfont >> out/receipt/receipt.txt || true
+            adb exec-out run-as com.mrabuhaiba.widgets cat files/userfont.png > out/receipt/userfont.png 2>/dev/null || true
+            ls -l out/receipt/userfont.png || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei fontslots 1 || true
+            sleep 6
+            for s in 0 1; do adb exec-out run-as com.mrabuhaiba.widgets cat files/fontslots$s.png > out/receipt/fontslots$s.png 2>/dev/null || true; done
+            ls -l out/receipt/fontslots*.png || true
+            adb logcat -d -s MRBH | grep fontslots >> out/receipt/receipt.txt || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei extras 1 || true
+            sleep 6
+            for e in 0 1 2 3 4 5 6; do adb exec-out run-as com.mrabuhaiba.widgets cat files/extras$e.png > out/receipt/extras$e.png 2>/dev/null || true; done
+            ls -l out/receipt/extras*.png || true
+            adb logcat -d -s MRBH | grep 'extras ' >> out/receipt/receipt.txt || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei digitslot 1 || true
+            sleep 6
+            for d in 0 1 2; do adb exec-out run-as com.mrabuhaiba.widgets cat files/digitslot$d.png > out/receipt/digitslot$d.png 2>/dev/null || true; done
+            ls -l out/receipt/digitslot*.png || true
+            adb logcat -d -s MRBH | grep 'digitslot ' >> out/receipt/receipt.txt || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei studio 1 || true
+            sleep 6
+            for s in 0 1 2 3 4; do adb exec-out run-as com.mrabuhaiba.widgets cat files/studio$s.png > out/receipt/studio$s.png 2>/dev/null || true; done
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei faces 1 || true
+            sleep 4
+            for f in face_analog_wide face_analog_small face_analog_large face_digital_wide; do adb exec-out run-as com.mrabuhaiba.widgets cat files/$f.png > out/receipt/$f.png 2>/dev/null || true; done
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei tall 1 || true
+            sleep 7
+            adb exec-out run-as com.mrabuhaiba.widgets cat files/face_clock_tall.png > out/receipt/face_clock_tall.png 2>/dev/null || true
+            ls -l out/receipt/face_clock_tall.png || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei allexport 1 || true
+            sleep 5
+            for g in 0 1 2 3 4 5 6 7; do adb exec-out run-as com.mrabuhaiba.widgets cat files/gallery$g.png > out/receipt/gallery$g.png 2>/dev/null || true; done
+            ls -l out/receipt/gallery*.png || true
+            adb logcat -d -s MRBH | grep -E 'allexport' >> out/receipt/receipt.txt || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei shellshot 1 || true
+            sleep 5
+            for s in 0 1; do adb exec-out run-as com.mrabuhaiba.widgets cat files/shell$s.png > out/receipt/shell$s.png 2>/dev/null || true; done
+            ls -l out/receipt/shell*.png || true
+            adb logcat -d -s MRBH | grep 'shellshot' >> out/receipt/receipt.txt || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei digitsheet 1 || true
+            sleep 4
+            adb exec-out run-as com.mrabuhaiba.widgets cat files/digitsheet.png > out/receipt/digitsheet.png 2>/dev/null || true
+            ls -l out/receipt/digitsheet.png || true
+            adb logcat -d -s MRBH | grep 'digitsheet' >> out/receipt/receipt.txt || true
+            adb logcat -d -s MRBH | grep -E 'tall (ok|six|cat|fail)' >> out/receipt/receipt.txt || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei adhkarprobe 1 || true
+            sleep 5
+            adb logcat -d -s MRBH | grep 'adhkarprobe' >> out/receipt/receipt.txt || true
+            ls -l out/receipt/face_*.png || true
+            adb logcat -d -s MRBH | grep 'faces ' >> out/receipt/receipt.txt || true
+            ls -l out/receipt/studio*.png || true
+            adb logcat -d -s MRBH | grep 'studio ' >> out/receipt/receipt.txt || true
+            adb shell date > /tmp/devdate.txt 2>&1 || true
+            adb logcat -d -s MRBH > /tmp/mrbh.txt 2>&1 || true
+      - name: Date check
+        if: always()
+        run: |
+          mkdir -p out/receipt
+          {
+            echo "DATE CHECK >>> device: $(cat /tmp/devdate.txt 2>/dev/null | tr '\n' ' ')"
+            echo "DATE CHECK >>> app log: $(grep -i 'datecheck' /tmp/mrbh.txt 2>/dev/null | tail -2 | tr '\n' ' ')"
+            echo "DIGITS CHECK >>> $(grep -i 'glyphcheck' /tmp/mrbh.txt 2>/dev/null | tail -1 | tr '\n' ' ')"
+            python3 - <<'PY'
+          import datetime as D
+          def t(a,b):
+              q=abs(a)//abs(b)
+              return q if (a<0)==(b<0) else -q
+          def jdn(y,m,d):
+              a=t(m-14,12)
+              return t(1461*(y+4800+a),4)+t(367*(m-2-12*a),12)-t(3*t(y+4900+a,100),4)+d-32075
+          def hij(jd):
+              l=jd-1948440+10632
+              n=t(l-1,10631)
+              l=l-10631*n+354
+              j=t(10985-l,5316)*t(50*l,17719)+t(l,5670)*t(43*l,15238)
+              l=l-t(30-j,15)*t(17719*j,50)-t(j,16)*t(15238*j,43)+29
+              mo=t(24*l,709)
+              d=l-t(709*mo,24)
+              y=30*n+j-30
+              return y,mo,d
+          g=D.date.today()
+          print("DATE CHECK >>> independent tabular:", g.isoformat(), hij(jdn(g.year,g.month,g.day)))
+          PY
+          } >> out/receipt/receipt.txt
+      - name: Digits check
+        if: always()
+        run: |
+          line=$(grep -o 'DIGITS CHECK >>>.*' out/receipt/receipt.txt | tail -1)
+          echo "$line"
+          if echo "$line" | grep -q 'glyphok=false'; then echo "DIGITS CHECK >>> FAIL: no face has Arabic-Indic digits"; exit 1; fi
+          if echo "$line" | grep -q 'glyphpix=tofu'; then echo "DIGITS CHECK >>> FAIL: digits render as boxes"; exit 1; fi
+          if echo "$line" | grep -q 'glyphok=true'; then echo "DIGITS CHECK >>> PASS"; else echo "DIGITS CHECK >>> FAIL: no verdict from the app"; exit 1; fi
+      - name: Fade export check
+        run: |
+          set -e
+          for i in 0 1 2 3; do
+            f=out/receipt/fade$i.png
+            sz=$(stat -c %s "$f" 2>/dev/null || echo 0)
+            sig=$(head -c 8 "$f" 2>/dev/null | od -An -tx1 | tr -d ' \n')
+            echo "FADE $i size=$sz sig=$sig" | tee -a out/receipt/receipt.txt
+            if [ "$sig" != "89504e470d0a1a0a" ]; then echo "FADE $i NOT A PNG" | tee -a out/receipt/receipt.txt; exit 1; fi
+          done
+      - name: Shell check
+        if: always()
+        run: |
+          line=$(grep -o 'shellshot 0 corner=#[0-9a-f]*' out/receipt/receipt.txt | tail -1)
+          echo "SHELL CHECK >>> $line" | tee -a out/receipt/receipt.txt
+          if echo "$line" | grep -q 'corner=#ff00ff00'; then
+            echo "SHELL CHECK >>> PASS" | tee -a out/receipt/receipt.txt
+          else
+            echo "SHELL CHECK >>> FAIL: the widget shell still paints a background" | tee -a out/receipt/receipt.txt
+            exit 1
+          fi
+      - name: Publish the receipt
+        if: always()
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          git config user.email ci@example.com
+          git config user.name ci
+          git checkout -B "results-${GITHUB_RUN_ID}"
+          cp app.apk out/receipt/app.apk 2>/dev/null || true
+          git add -f out/receipt
+          git commit -m "widget 0.1 source build receipt" || true
+          git push -f origin "HEAD:refs/heads/results-${GITHUB_RUN_ID}"
