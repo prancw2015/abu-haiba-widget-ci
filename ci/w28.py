@@ -166,7 +166,8 @@ def main():
         time.sleep(5)
         ns = dump()
         shot('s25-player-playing')
-        check('the picked file lands in the playlist', find(ns, TRACK) is not None, texts(ns))
+        check('the picked file lands in the playlist',
+              find(ns, '^' + PLAYLIST + '$') is not None and find(ns, TRACK) is not None, texts(ns))
         log = sh('adb logcat -d -s MRBH | grep -c "local play failed"').strip()
         check('the player reports no failure', log.isdigit() and int(log) == 0, log)
         hits = sh('adb logcat -d -s MRBH | grep -c "media title="').strip()
