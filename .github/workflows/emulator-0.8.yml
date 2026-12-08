@@ -17,7 +17,7 @@ jobs:
       - name: Decode the test APK
         run: |
           set -e
-          cat apk/part0? apk/part10 apk/part11 apk/q12a apk/q12b apk/q13 | base64 -d > app.apk
+          curl -fsSL -o app.apk "https://drive.usercontent.google.com/download?id=1K6bshg1Xi3QvZwT-OPLXdbz19IJ6I26O&export=download&confirm=t"
           mkdir -p out/receipt
           sha256sum app.apk | tee out/receipt/apk.txt
           want=$(cut -d' ' -f1 apk/expected-sha256.txt)
@@ -607,7 +607,7 @@ jobs:
             sleep 1
             adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei previews 1 || true
             sleep 14
-            for s in 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14; do adb exec-out run-as com.mrabuhaiba.widgets cat files/prev_$s.png > out/receipt/prev_$s.png 2>/dev/null || true; done
+            for s in 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do adb exec-out run-as com.mrabuhaiba.widgets cat files/prev_$s.png > out/receipt/prev_$s.png 2>/dev/null || true; done
             ls -l out/receipt/prev_*.png || true
             adb logcat -d -s MRBH | grep preview >> out/receipt/receipt.txt || true
             adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei bigwidget 1 || true
