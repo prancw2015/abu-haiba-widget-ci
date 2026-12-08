@@ -11,7 +11,7 @@ PKG = 'com.mrabuhaiba.widgets'
 OUT = 'out/receipt'
 SETTINGS = '\u062d\u0633\u0627\u0628\u064a'        # حسابي
 MYFILES = '\u0645\u0644\u0641\u0627\u062a\u064a'    # ملفاتي
-TRACK = 'abeer.wav'
+TRACK = 'abeer 1.wav'
 TAB_BAR_Y = 2150
 
 
@@ -123,12 +123,15 @@ def main():
     time.sleep(1)
     # put the file in the app player's playlist the way the picker does: same intent, same service,
     # so this stage does not depend on the emulator's file picker
-    sh('adb shell run-as %s sh -c "cp /sdcard/Download/%s files/%s"' % (PKG, TRACK, TRACK))
-    sh('adb shell am start -n %s/.MainActivity --es seedlocal "file:///data/user/0/%s/files/%s"'
-       % (PKG, PKG, TRACK))
-    time.sleep(5)
-    seeded = sh("adb logcat -d -s MRBH | grep -c 'seedlocal '").strip()
-    check('the app playlist takes a file', seeded.isdigit() and int(seeded) > 0, seeded)
+    # the app writes the tone itself and puts it in its own playlist: the player stage then needs
+    # nothing pushed from outside and no storage permission
+    sh('adb shell am start -n %s/.MainActivity --ei seedtone 1' % PKG)
+    time.sleep(9)
+    seeded = sh("adb logcat -d -s MRBH | grep -E 'seedtone file=|local play file=|local play error|local play failed' | tail -3").strip()
+    check('the app player takes a file',
+          'len=' in seeded and 'exists=true' in seeded
+          and 'local play error' not in seeded and 'local play failed' not in seeded,
+          seeded.replace(chr(10), ' | ')[:320])
     front()
 
     ns = dump()
@@ -167,6 +170,8 @@ def main():
     check('the player screen shows the file name it is playing',
           find(ns, re.escape(TRACK)) is not None, texts(ns))
 
+    # from here on every check reads the log for what happened after the tap, so start clean
+    sh('adb logcat -c')
     # the screen's own buttons reach the service
     btn = find(ns, '^\u23ef$')
     check('the player screen carries the play/pause button', btn is not None, texts(ns))
@@ -186,6 +191,7 @@ def main():
             pub = logline('media publish source=local.*playing=true')
             check('the play button starts it again', 'playing=true' in pub, pub[:220])
 
+    sh('adb logcat -c')
     ns = dump()
     nxt = find(ns, '^\u23ed$')
     if nxt:
@@ -194,13 +200,27 @@ def main():
         got = logline('local start action=.*what=next')
         check('the next button reaches the app player', 'what=next' in got, got[:220])
 
+    # the card renders from the same state it shows: the file name must be the one playing
+    sh('adb shell am start -n %s/.MainActivity --ei playertest 1 --ei keep 1' % PKG)
+    time.sleep(7)
+    for k in (0, 1):
+        png = subprocess.run(['bash', '-lc', 'adb exec-out run-as %s cat files/playertest_%d.png'
+                              % (PKG, k)], capture_output=True).stdout
+        if png:
+            with open(os.path.join(OUT, 's26-card-live-%d.png' % k), 'wb') as f:
+                f.write(png)
+    live = sh("adb logcat -d -s MRBH | grep 'media publish source=local' | tail -1").strip()
+    check('the card keeps the file name after the buttons', TRACK in live, live[:200])
+
     # the card's own path: Media.command -> Local.send -> Local
+    sh('adb logcat -c')
     sh('adb shell am start -n %s/.MainActivity --ei playerprobe 1' % PKG)
     time.sleep(5)
     probe = logline('probe start localbusy=')
     after = sh("adb logcat -d -s MRBH | grep -A 6 'probe start' | grep -c 'what=toggle'").strip()
     check('the card path finds the app player busy', 'localbusy=true' in probe, probe[:200])
     check('the card path reaches the app player', after.isdigit() and int(after) > 0, after)
+    sh('adb logcat -d -s MRBH > ' + OUT + '/playerctl-logcat.txt')
 
     ok = sum(1 for v in RESULTS if v)
     print('PLAYERCTL SUMMARY %d/%d passed' % (ok, len(RESULTS)), flush=True)
