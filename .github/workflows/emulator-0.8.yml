@@ -449,7 +449,12 @@ jobs:
                       ns = nodes('t17c3-editor-%d' % _j)
                   check('editor has the background opacity section', find(ns, 'شفافية خلفية الويدجت') is not None,
                         'after %d more swipes' % _j)
-                  check('editor has the fade slider', find(ns, 'شدة التلاشي|بدون تلاشي') is not None)
+                  for _k in range(6):
+                      if find(ns, 'شدة التلاشي|بدون تلاشي') is not None: break
+                      swipe_down()
+                      ns = nodes('t17c4-editor-%d' % _k)
+                  check('editor has the fade slider', find(ns, 'شدة التلاشي|بدون تلاشي') is not None,
+                        'after %d more swipes' % _k)
                   sb = None
                   for n in ns:
                       if 'SeekBar' in n.get('c', ''):
@@ -459,13 +464,16 @@ jobs:
                       bx = sb['b']
                       by = (bx[1] + bx[3]) // 2
                       before = sorted([n['t'] for n in ns if '·' in n['t']])
-                      sh('adb shell input swipe %d %d %d %d 500' % (bx[0] + 8, by, bx[0] + (bx[2] - bx[0]) // 2, by))
+                      x0 = bx[0] + max(28, (bx[2] - bx[0]) // 6)
+                      sh('adb shell input swipe %d %d %d %d 500' % (x0, by, bx[0] + (bx[2] - bx[0]) // 2, by))
                       time.sleep(1.6)
                       ns = nodes('t17c3-slider')
                       after = sorted([n['t'] for n in ns if '·' in n['t']])
                       log('SLIDER BEFORE >>> ' + str(before[:5]))
                       log('SLIDER AFTER  >>> ' + str(after[:5]))
-                      check('a slider changes its value', before != after)
+                      check('a slider changes its value',
+                            before != after and find(ns, 'شدة التلاشي|بدون تلاشي') is not None,
+                            'after=' + str(after[:4]))
                   adsw = locals().get('adsw')
                   if adsw:
                       tap(adsw['b'][2] - 45, (adsw['b'][1] + adsw['b'][3]) // 2)
