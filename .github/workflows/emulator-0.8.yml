@@ -504,6 +504,9 @@ jobs:
               sh('adb shell input keyevent KEYCODE_HOME'); time.sleep(5)
               lns2 = nodes('t17-digital-home')
               log('DIGITAL HOME >>> ' + str([n['t'] for n in lns2 if n['t']][:8]))
+              check('the placed widget draws on the home screen',
+                    not any("Can't load widget" in (n['t'] or '') for n in lns2),
+                    str([n['t'] for n in lns2 if n['t']][:6]))
               log('WIDGET LOAD >>> ' + sh("adb logcat -d | grep -iE 'TransactionTooLarge|Can.t load|AppWidget|RemoteViews|OutOfMemory' | tail -25").replace('\n', ' | ')[-2500:])
               log('WIDGET UPDATES >>> ' + sh("adb logcat -d -s MRBH | grep 'update ids' | tail -4").replace('\n', ' | '))
               # the adhkar switch, on its own fresh launch
@@ -598,6 +601,13 @@ jobs:
             mkdir -p out/receipt
             for e in 0 1 2 3; do adb exec-out run-as com.mrabuhaiba.widgets cat files/fade$e.png > out/receipt/fade$e.png 2>/dev/null || true; done
             ls -l out/receipt/fade*.png || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei previews 1 || true
+            sleep 14
+            for s in 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14; do adb exec-out run-as com.mrabuhaiba.widgets cat files/prev_$s.png > out/receipt/prev_$s.png 2>/dev/null || true; done
+            ls -l out/receipt/prev_*.png || true
+            adb logcat -d -s MRBH | grep preview >> out/receipt/receipt.txt || true
             adb shell am force-stop com.mrabuhaiba.widgets || true
             sleep 1
             adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei kashidaexport 1 || true
