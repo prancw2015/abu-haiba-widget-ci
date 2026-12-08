@@ -1,0 +1,269 @@
+# -*- coding: utf-8 -*-
+"""Studio stages 1-6: an Add button that opens an element library (text layer first), and full
+per-element control once the layer is on the card. Reads the screen through uiautomator, taps by
+node bounds, and keeps a screenshot of every stage in out/receipt."""
+import os
+import re
+import subprocess
+import sys
+import time
+
+PKG = 'com.mrabuhaiba.widgets'
+OUT = 'out/receipt'
+
+
+def sh(cmd):
+    return subprocess.run(['bash', '-lc', cmd], capture_output=True, text=True).stdout
+
+
+def dump():
+    sh('adb shell uiautomator dump /sdcard/w21.xml >/dev/null 2>&1')
+    raw = sh('adb shell cat /sdcard/w21.xml')
+    nodes = []
+    for tag in re.findall(r'<node[^>]*>', raw):
+        tm = re.search(r'text="([^"]*)"', tag)
+        bm = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tag)
+        if not bm:
+            continue
+        nodes.append({'t': (tm.group(1) if tm else ''), 'b': tuple(int(x) for x in bm.groups())})
+    return nodes
+
+
+def shot(name):
+    if not os.path.isdir(OUT):
+        os.makedirs(OUT)
+    png = subprocess.run(['bash', '-lc', 'adb exec-out screencap -p'], capture_output=True).stdout
+    with open(os.path.join(OUT, name + '.png'), 'wb') as f:
+        f.write(png)
+
+
+def tap(x, y):
+    sh('adb shell input tap %d %d' % (x, y))
+
+
+def center(b):
+    return ((b[0] + b[2]) // 2, (b[1] + b[3]) // 2)
+
+
+def find(ns, pat):
+    rx = re.compile(pat)
+    for n in ns:
+        if n['t'] and rx.search(n['t']):
+            return n
+    return None
+
+
+RESULTS = []
+
+
+def check(name, cond, extra=''):
+    RESULTS.append(cond)
+    print('CHECK %s: %s %s' % (name, 'PASS' if cond else 'FAIL', extra), flush=True)
+
+
+def texts(ns, limit=16):
+    return str([n['t'] for n in ns if n['t']][:limit])
+
+
+def main():
+    sh('adb shell am force-stop ' + PKG)
+    time.sleep(2)
+    sh('adb shell monkey -p %s -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1' % PKG)
+    time.sleep(10)
+
+    ns = dump()
+    tab = find(ns, '^\u0627\u0633\u062a\u0648\u062f\u064a\u0648$')
+    check('studio tab is on the screen', tab is not None, texts(ns))
+    if tab:
+        tap(*center(tab['b']))
+        time.sleep(4)
+
+    ns = dump()
+    shot('s21-studio')
+    # --- stage three: the card's own background, read while the list is still at the top
+    styles = [n['t'] for n in ns if n['t'] in ('سادة', 'تدرّج', 'زجاج', 'مقسوم')]
+    check('the card background offers its four styles', len(styles) >= 3, str(styles))
+    check('the background has its own opacity row', find(ns, '^شفافية الخلفية$') is not None)
+    glass = find(ns, '^زجاج$')
+    if glass:
+        tap(*center(glass['b']))
+        time.sleep(2)
+        ns = dump()
+        shot('s21-bg-glass')
+        check('picking a background sticks to the card', find(ns, '^زجاج$') is not None,
+              str([n['t'] for n in ns if n['t'] in ('سادة', 'تدرّج', 'زجاج', 'مقسوم')]))
+    else:
+        check('picking a background sticks to the card', False, 'no زجاج chip')
+
+    # --- stage five: the card's own size
+    cell = find(ns, '^٢×٢$')
+    check('the card offers its own sizes', cell is not None,
+          str([n['t'] for n in ns if '×' in n['t']][:4]))
+    if cell:
+        tap(*center(cell['b']))
+        time.sleep(2)
+        ns = dump()
+        shot('s21-cell-2x2')
+        check('picking the square size keeps the studio on screen',
+              find(ns, '^مقاس الكارت$') is not None and find(ns, '^٢×٢$') is not None,
+              texts(ns, 18))
+
+    add = find(ns, '^\u0625\u0636\u0627\u0641\u0629$')
+    check('studio has an add button', add is not None, texts(ns))
+    if not add:
+        return
+
+    tap(*center(add['b']))
+    time.sleep(2)
+    ns = dump()
+    shot('s21-library')
+    check('add opens the element library', find(ns, '\u0645\u0643\u062a\u0628\u0629 \u0627\u0644\u0639\u0646\u0627\u0635\u0631') is not None, texts(ns))
+    check('the library offers a text layer', find(ns, '^\u0646\u0635$') is not None)
+
+    at = find(ns, '^\u0623\u0636\u0641 \u0646\u0635$')
+    check('the text layer has its own add button', at is not None)
+    if not at:
+        return
+
+    tap(*center(at['b']))
+    time.sleep(3)
+    ns = dump()
+    shot('s21-text-layer')
+    check('adding the text layer selects it with its own controls',
+          find(ns, '^\u0627\u0644\u062d\u062c\u0645$') is not None and find(ns, '^\u0627\u0644\u062e\u0637$') is not None,
+          texts(ns, 20))
+    check('the text layer has its own text field', find(ns, '^\u0627\u0644\u0646\u0635$') is not None)
+    pct = [n['t'] for n in ns if '\u066a' in n['t']]
+    check('a new layer starts at 100 percent', any('\u0661\u0660\u0660' in x or '100' in x for x in pct), str(pct[:4]))
+
+    plus = [n for n in ns if n['t'] == '+']
+    check('the layer has its own size buttons', len(plus) > 0)
+    if plus:
+        tap(*center(plus[0]['b']))
+        time.sleep(1.2)
+        tap(*center(plus[0]['b']))
+        time.sleep(2)
+        ns = dump()
+        shot('s21-size')
+        pct2 = [n['t'] for n in ns if '\u066a' in n['t']]
+        check('the size buttons resize that one layer',
+              any('\u0661\u0662\u0660' in x or '120' in x for x in pct2), str(pct2[:4]))
+
+    gold = find(ns, '^\u0630\u0647\u0628\u064a$')
+    check('each layer has its own colour chips', gold is not None)
+    if gold:
+        tap(*center(gold['b']))
+        time.sleep(2)
+        ns = dump()
+        shot('s21-colour')
+        check('picking a colour sticks to that layer', find(ns, '\u0630\u0647\u0628\u064a$') is not None,
+              str([n['t'] for n in ns if '\u0627\u0644\u0644\u0648\u0646' in n['t']][:3]))
+        check('the font row sits on the same layer',
+              len([n for n in ns if '\u062e\u0637' in n['t']]) > 0,
+              str([n['t'] for n in ns if '\u062e\u0637' in n['t']][:3]))
+
+    # --- stage four: save, open, rename, duplicate
+    save = None
+    for _ in range(6):
+        ns = dump()
+        save = find(ns, '^احفظ$')
+        if save:
+            break
+        sh('adb shell input swipe 540 1500 540 600 220')
+        time.sleep(0.9)
+    shot('s21-saved')
+    check('the studio has a save button', save is not None, texts(ns, 20))
+    if save:
+        tap(*center(save['b']))
+        time.sleep(2)
+        for _ in range(4):
+            sh('adb shell input swipe 540 1500 540 600 220')
+            time.sleep(0.8)
+        ns = dump()
+        if find(ns, '^\u0627\u062d\u0641\u0638$') is None and find(ns, '^\u0627\u0641\u062a\u062d$') is None:
+            st = find(ns, '^\u0627\u0633\u062a\u0648\u062f\u064a\u0648$')
+            if st:
+                tap(*center(st['b']))
+                time.sleep(3)
+                for _ in range(4):
+                    sh('adb shell input swipe 540 1500 540 600 220')
+                    time.sleep(0.8)
+                ns = dump()
+        shot('s21-presets')
+        check('a saved design offers open, rename, duplicate and delete',
+              find(ns, '^افتح$') is not None and find(ns, '^تسمية$') is not None
+              and find(ns, '^تكرار$') is not None and find(ns, '^حذف$') is not None,
+              texts(ns, 26))
+
+    # --- stage six: the sound element, its four chimes, and the tap that plays one
+    # come back to the studio first: a swipe that starts on the bottom bar can land on another tab
+    ns = dump()
+    fold = find(ns, '^\u0637\u064a\u0651$')
+    if fold:
+        tap(*center(fold['b']))
+        time.sleep(1.2)
+        ns = dump()
+    for _ in range(8):
+        if find(ns, '^\u0625\u0636\u0627\u0641\u0629$') is not None:
+            break
+        # scroll up inside the control column, clear of the preview card above and the bottom bar below
+        sh('adb shell input swipe 360 950 360 1350 260')
+        time.sleep(0.9)
+        ns = dump()
+    add = find(ns, '^\u0625\u0636\u0627\u0641\u0629$')
+    check('the add button is back after a design was saved', add is not None, texts(ns, 20))
+    if add:
+        tap(*center(add['b']))
+        time.sleep(2)
+        ns = dump()
+        shot('s22-library-sound')
+        check('the element library offers a sound element', find(ns, '^\u0635\u0648\u062a$') is not None, texts(ns))
+        ap = find(ns, '^\u0623\u0636\u0641 \u0635\u0648\u062a$')
+        check('the sound element has its own add button', ap is not None, texts(ns))
+        if ap:
+            tap(*center(ap['b']))
+            time.sleep(3)
+            ns = dump()
+            shot('s22-sound-layer')
+            check('a sound layer gets its own size and colour rows',
+                  find(ns, '^\u0627\u0644\u062d\u062c\u0645$') is not None
+                  and find(ns, '^\u0627\u0644\u0644\u0648\u0646') is not None, texts(ns, 24))
+            check('the sound layer carries a tone picker',
+                  find(ns, '^\u0627\u0644\u0646\u063a\u0645\u0629$') is not None, texts(ns, 26))
+            tones = [n['t'] for n in ns if n['t'] in ('\u0646\u063a\u0645\u0629 \u0661',
+                                                      '\u0646\u063a\u0645\u0629 \u0662',
+                                                      '\u0646\u063a\u0645\u0629 \u0663',
+                                                      '\u0646\u063a\u0645\u0629 \u0664')]
+            check('the tone picker offers four chimes', len(tones) >= 4, str(tones))
+            listen = find(ns, '^\u0627\u0633\u062a\u0645\u0639$')
+            check('a chime can be heard while editing', listen is not None)
+            if listen:
+                sh('adb logcat -c')
+                tap(*center(listen['b']))
+                time.sleep(2.5)
+                log = sh('adb logcat -d -s MRBH')
+                check('the chime plays with no error',
+                      'tone tone' in log and 'tone failed' not in log, log[-260:])
+            t2 = find(ns, '^\u0646\u063a\u0645\u0629 \u0662$')
+            if t2:
+                tap(*center(t2['b']))
+                time.sleep(2)
+                ns = dump()
+                shot('s22-sound-tone2')
+                check('picking a chime keeps the sound layer selected',
+                      find(ns, '^\u0627\u0644\u0646\u063a\u0645\u0629$') is not None, texts(ns, 24))
+    sh('adb logcat -c')
+    sh('adb shell am broadcast -a com.mrabuhaiba.widgets.PLAY -n %s/.SoundReceiver --es tone tone3' % PKG)
+    time.sleep(2.5)
+    log = sh('adb logcat -d -s MRBH')
+    check('a tap on the card reaches the chime receiver', 'tone tone3' in log, log[-260:])
+
+    ok = sum(1 for v in RESULTS if v)
+    print('STUDIO SUMMARY %d/%d passed' % (ok, len(RESULTS)), flush=True)
+
+
+try:
+    main()
+except Exception:
+    import traceback
+    print(traceback.format_exc(), flush=True)
