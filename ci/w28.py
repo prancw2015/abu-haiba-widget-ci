@@ -113,6 +113,11 @@ def main():
     sh('adb shell cmd notification allow_listener %s/%s.Media' % (PKG, PKG))
     sh('adb shell settings put secure enabled_notification_listeners %s/%s.Media' % (PKG, PKG))
     make_tone()
+    # the screen can sleep between stages: a dump of the lock screen reads as a missing row
+    sh('adb shell input keyevent KEYCODE_WAKEUP')
+    sh('adb shell wm dismiss-keyguard')
+    sh('adb shell input keyevent KEYCODE_HOME')
+    time.sleep(1)
     sh('adb shell am force-stop ' + PKG)
     time.sleep(2)
     sh('adb shell monkey -p %s -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1' % PKG)
