@@ -65,6 +65,29 @@ def texts(ns, limit=16):
     return str([n['t'] for n in ns if n['t']][:limit])
 
 
+def to_top(times=10):
+    for _ in range(times):
+        sh('adb shell input swipe 540 800 540 2100 120')
+        time.sleep(0.3)
+
+
+def find_scroll(pat, tries=30):
+    """Sweep the studio panel from the top downwards until a node shows up."""
+    to_top()
+    ns = dump()
+    r = find(ns, pat)
+    if r is not None:
+        return r, ns
+    for _ in range(tries):
+        sh('adb shell input swipe 540 1800 540 1000 250')
+        time.sleep(0.6)
+        ns = dump()
+        r = find(ns, pat)
+        if r is not None:
+            return r, ns
+    return None, ns
+
+
 def main():
     sh('adb shell am force-stop ' + PKG)
     time.sleep(2)
@@ -163,18 +186,8 @@ def main():
               str([n['t'] for n in ns if '\u062e\u0637' in n['t']][:3]))
 
     # --- stage four: save, open, rename, duplicate
-    save = None
-    for i in range(8):
-        ns = dump()
-        save = find(ns, '^احفظ$')
-        if save:
-            break
-        # the save button sits at the top of the studio panel: scroll up first, then down
-        if i < 5:
-            sh('adb shell input swipe 540 600 540 1500 220')
-        else:
-            sh('adb shell input swipe 540 1500 540 600 220')
-        time.sleep(0.9)
+    # the save button sits below every layer row, so sweep the panel from the top down
+    save, ns = find_scroll('^احفظ$')
     shot('s21-saved')
     check('the studio has a save button', save is not None, texts(ns, 20))
     if save:
@@ -283,16 +296,24 @@ def main():
         return cands[0] if cands else None
 
     def find_delete():
-        ns = dump()
-        for _ in range(12):
-            b = delete_button(ns)
-            if b is not None:
-                return b, ns
-            sh('adb shell input swipe 540 600 540 2000 200')
-            time.sleep(0.8)
-            ns = dump()
-        return None, ns
+        row, ns = find_scroll(HIJRI)
+        if row is None:
+            return None, ns
+        y = (row['b'][1] + row['b'][3]) // 2
+        cands = [n for n in ns if n['t'] == 'حذف'
+                 and abs((n['b'][1] + n['b'][3]) // 2 - y) < 90]
+        return (cands[0] if cands else None), ns
 
+    # a fresh launch puts the studio panel back at a known place before the removal stage
+    sh('adb shell am force-stop ' + PKG)
+    time.sleep(2)
+    sh('adb shell monkey -p %s -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1' % PKG)
+    time.sleep(9)
+    ns = dump()
+    tab = find(ns, '^استوديو$')
+    if tab:
+        tap(*center(tab['b']))
+        time.sleep(4)
     sh('adb logcat -c')
     btn, ns = find_delete()
     check('the card lists its hijri layer', find(ns, HIJRI) is not None, texts(ns, 24))
