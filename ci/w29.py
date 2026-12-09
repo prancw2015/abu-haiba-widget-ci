@@ -230,6 +230,41 @@ def main():
             pub = logline('media publish source=local')
             check('previous comes back to the first file', TRACK in pub, pub[:220])
 
+    # the cover path runs even when a file carries no picture, and the card still draws
+    sh('adb logcat -c')
+    got = logline('local cover')
+    check('the player looks for the cover inside the file',
+          'local cover' in got, got[:200])
+
+    # repeat and shuffle are controls of their own
+    ns = dump()
+    rep = find(ns, '^\u062a\u0643\u0631\u0627\u0631')
+    if rep:
+        sh('adb logcat -c')
+        tap(*center(rep['b']))
+        time.sleep(3)
+        got = logline('local repeat=')
+        check('the repeat control reaches the app player', 'local repeat=1' in got, got[:200])
+        for _ in range(2):
+            ns = dump()
+            rep = find(ns, '^\u062a\u0643\u0631\u0627\u0631')
+            if rep:
+                tap(*center(rep['b']))
+                time.sleep(2)
+    ns = dump()
+    shf = find(ns, '^\u0639\u0634\u0648\u0627\u0626\u064a')
+    if shf:
+        sh('adb logcat -c')
+        tap(*center(shf['b']))
+        time.sleep(3)
+        got = logline('local shuffle=')
+        check('the shuffle control reaches the app player', 'local shuffle=true' in got, got[:200])
+        ns = dump()
+        shf = find(ns, '^\u0639\u0634\u0648\u0627\u0626\u064a')
+        if shf:
+            tap(*center(shf['b']))
+            time.sleep(2)
+
     # the card renders from the same state it shows: the file name must be the one playing
     sh('adb shell am start -n %s/.MainActivity --ei playertest 1 --ei keep 1' % PKG)
     time.sleep(7)
