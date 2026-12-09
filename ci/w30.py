@@ -148,6 +148,33 @@ def shade():
     sh('adb shell cmd statusbar collapse')
 
 
+def queue():
+    """The queue's own order: the arrows have to move a track and the list has to show it."""
+    sh('adb shell am force-stop ' + PKG)
+    time.sleep(2)
+    sh('adb shell am start -n %s/.MainActivity --ei seedtone 1' % PKG)
+    time.sleep(12)
+    sh('adb shell am start -n %s/.PlayerActivity' % PKG)
+    time.sleep(6)
+    ns = dump()
+    shot('s27-queue-before')
+    arrows = [n for n in ns if n['t'] == '\u25BC']
+    check('the queue shows a way to reorder it', len(arrows) >= 1, texts(ns))
+    if not arrows:
+        return
+    before = sh('adb logcat -d -s MRBH | grep -c "local move from="').strip()
+    tap(*center(arrows[0]['b']))
+    time.sleep(4)
+    after = sh('adb logcat -d -s MRBH | grep -c "local move from="').strip()
+    moved = before.isdigit() and after.isdigit() and int(after) > int(before)
+    check('the down arrow moves the track', moved,
+          'before=%s after=%s %s' % (before, after, logtail('local move from=', 2).replace(chr(10), ' | ')[:200]))
+    ns = dump()
+    shot('s27-queue-after')
+    order = [n['t'] for n in ns if n['t'] in ('abeer 1.wav', 'abeer 2.wav')]
+    check('the list shows the new order', order[:2] == ['abeer 2.wav', 'abeer 1.wav'], str(order))
+
+
 def position():
     """The player screen's progress line: the position, the total, and the bar's own reading."""
     sh('adb shell am start -n %s/.PlayerActivity' % PKG)
@@ -172,6 +199,7 @@ def main():
     sh('adb shell wm dismiss-keyguard')
     cover_render()
     shade()
+    queue()
     position()
     ok = sum(1 for v in RESULTS if v)
     print('NOTIF SUMMARY %d/%d passed' % (ok, len(RESULTS)), flush=True)
