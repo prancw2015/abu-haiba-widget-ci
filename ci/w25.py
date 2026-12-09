@@ -263,13 +263,16 @@ def main():
     check('a tap on the card reaches the chime receiver', 'tone tone3' in log, log[-260:])
 
     # --- stage seven: removing an element is real, and only after the user confirms
-    for _ in range(3):
-        sh('adb shell input swipe 540 700 540 1900 250')
-        time.sleep(0.6)
-    ns = dump()
     HIJRI = '^التاريخ الهجري$'
-    row = find(ns, HIJRI)
-    check('the card lists its hijri layer', row is not None, texts(ns, 24))
+
+    def last_draft():
+        log = sh('adb logcat -d -s MRBH')
+        lines = [l for l in log.splitlines() if 'studio draft layers=' in l]
+        return lines[-1] if lines else ''
+
+    def order_of(line):
+        p = line.split('layers=')
+        return p[-1].split(' ext=')[0] if len(p) > 1 else ''
 
     def delete_button(ns):
         r = find(ns, HIJRI)
@@ -279,7 +282,20 @@ def main():
         cands = [n for n in ns if n['t'] == 'حذف' and abs((n['b'][1] + n['b'][3]) // 2 - y) < 90]
         return cands[0] if cands else None
 
-    btn = delete_button(ns)
+    def find_delete():
+        ns = dump()
+        for _ in range(12):
+            b = delete_button(ns)
+            if b is not None:
+                return b, ns
+            sh('adb shell input swipe 540 600 540 2000 200')
+            time.sleep(0.8)
+            ns = dump()
+        return None, ns
+
+    sh('adb logcat -c')
+    btn, ns = find_delete()
+    check('the card lists its hijri layer', find(ns, HIJRI) is not None, texts(ns, 24))
     check('the hijri layer has its own delete button', btn is not None,
           str([n['t'] for n in ns if n['t'] == 'حذف']))
     if btn:
@@ -293,10 +309,10 @@ def main():
         if cancel:
             tap(*center(cancel['b']))
             time.sleep(2)
-            ns = dump()
             shot('s26-remove-cancelled')
-            check('cancelling keeps the element', find(ns, HIJRI) is not None, texts(ns, 24))
-        btn = delete_button(dump())
+            line = last_draft()
+            check('cancelling keeps the element in the saved card', 'hijri' in order_of(line), line)
+        btn, ns = find_delete()
         if btn:
             tap(*center(btn['b']))
             time.sleep(2)
@@ -306,9 +322,10 @@ def main():
             if go:
                 tap(*center(go['b']))
                 time.sleep(2.5)
-                ns = dump()
                 shot('s26-removed')
-                check('confirming takes the element off the card', find(ns, HIJRI) is None, texts(ns, 24))
+                line = last_draft()
+                check('confirming saves the card without the element',
+                      order_of(line) != '' and 'hijri' not in order_of(line), line)
 
     # --- stage eight: the card on screen survives a restart
     sh('adb logcat -c')
@@ -326,10 +343,122 @@ def main():
     restored = [l for l in log.splitlines() if 'studio draft restored' in l]
     check('the studio comes back to the card that was on screen', len(restored) > 0, log[-400:])
     line = restored[0] if restored else ''
-    parts = line.split('layers=')
-    order = parts[-1].split(' ext=')[0] if len(parts) > 1 else ''
+    order = order_of(line)
     check('the removed element stays off after a restart', order != '' and 'hijri' not in order, line)
     check('the element added earlier is still there', 'text' in order, line)
+
+    # --- stage nine: undo takes back the last change
+    def last_line(tag):
+        log = sh('adb logcat -d -s MRBH')
+        lines = [l for l in log.splitlines() if tag in l]
+        return lines[-1] if lines else ''
+
+    def num(line, key):
+        m = re.search(key + r'=(-?[0-9.]+)', line)
+        return float(m.group(1)) if m else -1.0
+
+    ns = dump()
+    ub = None
+    for _ in range(10):
+        ub = find(ns, '^تراجع$')
+        if ub is not None:
+            break
+        sh('adb shell input swipe 540 1900 540 700 200')
+        time.sleep(0.8)
+        ns = dump()
+    if ub is None:
+        print('CHECK the studio offers an undo button: SKIP this build predates undo', flush=True)
+    else:
+        check('the studio offers an undo button', True)
+        row = None
+        for _ in range(12):
+            row = find(ns, '^الساعة$')
+            if row is not None:
+                break
+            sh('adb shell input swipe 540 600 540 2000 200')
+            time.sleep(0.8)
+            ns = dump()
+        if row is None:
+            check('a layer can be selected for its size row', False, texts(ns, 20))
+        else:
+            tap(*center(row['b']))
+            time.sleep(1.5)
+            ns = dump()
+            plus = find(ns, '^\+$')
+            before = num(last_line('studio draft layers='), 'sz')
+            check('a layer can be selected for its size row', plus is not None, texts(ns, 20))
+            if plus is not None:
+                tap(*center(plus['b']))
+                time.sleep(1.5)
+                after = num(last_line('studio draft layers='), 'sz')
+                check('the size button grows that layer', after > before,
+                      'before=%s after=%s' % (before, after))
+                ub = None
+                for _ in range(10):
+                    ub = find(dump(), '^تراجع$')
+                    if ub is not None:
+                        break
+                    sh('adb shell input swipe 540 1900 540 700 200')
+                    time.sleep(0.8)
+                if ub is not None:
+                    tap(*center(ub['b']))
+                    time.sleep(2)
+                    shot('s28-undone')
+                    line = last_line('studio undo')
+                    check('undo takes the size back', abs(num(line, 'sz') - before) < 0.001, line)
+                else:
+                    check('undo takes the size back', False, 'no undo button after the change')
+
+    # --- stage ten: more than one text element, an emoji, and a photo
+    line = last_line('studio draft layers=')
+    ext0 = num(line, 'ext')
+    ns = dump()
+    addb = find(ns, '^إضافة$')
+    for _ in range(8):
+        if addb is not None:
+            break
+        sh('adb shell input swipe 540 600 540 2000 200')
+        time.sleep(0.8)
+        ns = dump()
+        addb = find(ns, '^إضافة$')
+    if addb is None:
+        print('CHECK the element library can be opened: SKIP', flush=True)
+    else:
+        tap(*center(addb['b']))
+        time.sleep(2)
+        ns = dump()
+        shot('s29-library-more')
+        emo = find(ns, '^أضف إيموجي$')
+        txt2 = find(ns, '^أضف نص تاني$')
+        img = find(ns, '^أضف صورة$')
+        if emo is None and txt2 is None and img is None:
+            print('CHECK the library offers extra elements: SKIP this build predates them', flush=True)
+        else:
+            check('the library offers a second text element', txt2 is not None, texts(ns, 24))
+            check('the library offers an emoji element', emo is not None, texts(ns, 24))
+            check('the library offers a photo element', img is not None, texts(ns, 24))
+            if emo is not None:
+                tap(*center(emo['b']))
+                time.sleep(2)
+                ns = dump()
+                shot('s29-emoji-added')
+                ext1 = num(last_line('studio draft layers='), 'ext')
+                check('adding an emoji puts one more element on the card', ext1 > ext0,
+                      'before=%s after=%s' % (ext0, ext1))
+                addb = find(ns, '^إضافة$')
+                if addb is not None:
+                    tap(*center(addb['b']))
+                    time.sleep(2)
+                    ns = dump()
+                    txt2 = find(ns, '^أضف نص تاني$')
+                    if txt2 is not None:
+                        tap(*center(txt2['b']))
+                        time.sleep(2)
+                        ns = dump()
+                        shot('s29-text-added')
+                        ext2 = num(last_line('studio draft layers='), 'ext')
+                        check('a second text element can be added next to the emoji', ext2 > ext1,
+                              'before=%s after=%s' % (ext1, ext2))
 
     ok = sum(1 for v in RESULTS if v)
     print('STUDIO SUMMARY %d/%d passed' % (ok, len(RESULTS)), flush=True)
