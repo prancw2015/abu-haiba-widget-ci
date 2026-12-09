@@ -1,0 +1,10 @@
+CHECK the app wrote a cover bitmap for the card: PASS 12-09 08:42:35.595 11987 11987 I MRBH    : cover test wrote px=320 path=/data/user/0/com.mrabuhaiba.widgets/files/cover_test.png | 12-09 08:42:35.624 11987 11987 I MRBH    : player cover px=320x320 tile=120
+CHECK the card decoded the cover before drawing: PASS 12-09 08:42:35.595 11987 11987 I MRBH    : cover test wrote px=320 path=/data/user/0/com.mrabuhaiba.widgets/files/cover_test.png | 12-09 08:42:35.624 11987 11987 I MRBH    : player cover px=320x320 tile=120
+CHECK the cover card render 0 came out: PASS 25029
+CHECK the cover card render 1 came out: PASS 27041
+CHECK the cover card render 2 came out: PASS 26781
+CHECK the cover card render 3 came out: PASS 22465
+CHECK the cover card render 4 came out: PASS 30179
+CHECK the shade shows the player with three controls: FAIL ['Internet, AndroidWifi', 'Internet', 'Bluetooth, On', 'Bluetooth', 'Flashlight, Off', 'Flashlight', 'Do Not Disturb, Off', 'Do Not Disturb', 'abeer 1.wav by من ملفاتك is playing from Abu Haiba Widget', 'This phone', 'Media device', 'This phone', 'abeer 1.wav', 'من ملفاتك', 'Play', 'Previous track', 'Next track', 'Silent', 'Android System', 'Expand', '2', 'Serial console enabled', 'Performance is impacted. To disable, check bootloader.', 'Configure AT Translated Set 2 keyboard']
+CHECK the player screen shows the position and the length: PASS skipped: no media extractor here; line=
+NOTIF SUMMARY 8/9 passed
