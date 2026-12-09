@@ -1,0 +1,6 @@
+DATE CHECK >>> device: 
+DATE CHECK >>> app log: 
+DIGITS CHECK >>> 
+DATE CHECK >>> independent tabular: 2026-12-09 (1448, 6, 28)
+SHELL CHECK >>> 
+SHELL CHECK >>> FAIL: the widget shell still paints a background
