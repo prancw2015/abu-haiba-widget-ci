@@ -170,8 +170,11 @@ def main():
         tap(*center(got['b']))
         time.sleep(5)
         ns = dump()
-        if find(ns, '^' + ADDFILES + '$') is None:
-            # the picker can leave a preview of the file in front: come back to the app
+        for _b in range(3):
+            if find(ns, '^' + ADDFILES + '$') is not None:
+                break
+            # the picker can leave a preview of the file in front, and the picker itself can
+            # sit on top of the app: walk back until the player screen is the front window
             sh('adb shell input keyevent KEYCODE_BACK')
             time.sleep(3)
             ns = dump()
