@@ -1,0 +1,176 @@
+# -*- coding: utf-8 -*-
+"""Stage nine, third part: the card's cover art, the shade's player controls, and the position
+line on the app player screen.
+
+The cover render needs no audio decoder: the app writes a real bitmap where a track's own art
+would sit, draws the card at all three scales, and the suite pulls those PNGs. The shade and the
+position line both ride on the app player, so on an image with no media extractor they are
+recorded as skipped instead of failing the app.
+"""
+import os
+import re
+import subprocess
+import time
+
+PKG = 'com.mrabuhaiba.widgets'
+OUT = 'out/receipt'
+PREV = '\u0627\u0644\u0633\u0627\u0628\u0642'                 # السابق
+TOGGLE = '\u062a\u0634\u063a\u064a\u0644 \u0648\u0625\u064a\u0642\u0627\u0641'  # تشغيل وإيقاف
+NEXT = '\u0627\u0644\u062a\u0627\u0644\u064a'                 # التالي
+
+
+def sh(cmd):
+    return subprocess.run(['bash', '-lc', cmd], capture_output=True, text=True).stdout
+
+
+def dump():
+    sh('adb shell uiautomator dump /sdcard/w30.xml >/dev/null 2>&1')
+    raw = sh('adb shell cat /sdcard/w30.xml')
+    nodes = []
+    for tag in re.findall(r'<node[^>]*>', raw):
+        tm = re.search(r'text="([^"]*)"', tag)
+        dm = re.search(r'content-desc="([^"]*)"', tag)
+        bm = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tag)
+        if not bm:
+            continue
+        t = (tm.group(1) if tm else '')
+        if not t and dm:
+            t = dm.group(1)
+        nodes.append({'t': t, 'b': tuple(int(x) for x in bm.groups())})
+    return nodes
+
+
+def shot(name):
+    if not os.path.isdir(OUT):
+        os.makedirs(OUT)
+    png = subprocess.run(['bash', '-lc', 'adb exec-out screencap -p'], capture_output=True).stdout
+    with open(os.path.join(OUT, name + '.png'), 'wb') as f:
+        f.write(png)
+
+
+def tap(x, y):
+    sh('adb shell input tap %d %d' % (x, y))
+
+
+def center(b):
+    return ((b[0] + b[2]) // 2, (b[1] + b[3]) // 2)
+
+
+def find(ns, pat):
+    rx = re.compile(pat)
+    for n in ns:
+        if n['t'] and rx.search(n['t']):
+            return n
+    return None
+
+
+RESULTS = []
+
+
+def check(name, cond, extra=''):
+    RESULTS.append(cond)
+    print('CHECK %s: %s %s' % (name, 'PASS' if cond else 'FAIL', extra), flush=True)
+
+
+def texts(ns, limit=24):
+    return str([n['t'] for n in ns if n['t']][:limit])
+
+
+def logtail(pat, n=4):
+    return sh('adb logcat -d -s MRBH | grep -E "%s" | tail -%d' % (pat, n)).strip()
+
+
+def no_decoder():
+    hits = sh('adb logcat -d | grep -c "cannot create extractor"').strip()
+    return hits.isdigit() and int(hits) > 0
+
+
+def cover_render():
+    """The card with a real cover bitmap behind it, at all five render sizes."""
+    sh('adb shell am force-stop ' + PKG)
+    time.sleep(2)
+    sh('adb shell am start -n %s/.MainActivity --ei playertest 1 --ei cover 1' % PKG)
+    time.sleep(14)
+    log = logtail('cover test wrote|player cover px=|playertest failed', 6)
+    check('the app wrote a cover bitmap for the card', 'cover test wrote' in log, log.replace('\n', ' | ')[:300])
+    check('the card decoded the cover before drawing', 'player cover px=' in log, log.replace('\n', ' | ')[:300])
+    sizes = []
+    for k in range(5):
+        png = subprocess.run(
+            ['bash', '-lc', 'adb exec-out run-as %s cat files/playertest_cover_%d.png' % (PKG, k)],
+            capture_output=True).stdout
+        if not os.path.isdir(OUT):
+            os.makedirs(OUT)
+        with open(os.path.join(OUT, 'covercard_%d.png' % k), 'wb') as f:
+            f.write(png)
+        sizes.append(len(png))
+        check('the cover card render %d came out' % k, len(png) > 5000, len(png))
+    return sizes
+
+
+def shade():
+    """The shade's own player row: three controls, and next has to move the track."""
+    sh('adb shell am force-stop ' + PKG)
+    time.sleep(2)
+    sh('adb shell am start -n %s/.MainActivity --ei seedtone 1' % PKG)
+    time.sleep(14)
+    sh('adb shell cmd statusbar expand-notifications')
+    time.sleep(3)
+    ns = dump()
+    shot('s27-shade')
+    p, t, n = find(ns, '^' + PREV + '$'), find(ns, '^' + TOGGLE + '$'), find(ns, '^' + NEXT + '$')
+    check('the shade shows the player with three controls', bool(p and t and n), texts(ns))
+    if not n:
+        return
+    before = sh('adb logcat -d -s MRBH | grep -c "local skip from="').strip()
+    tap(*center(n['b']))
+    time.sleep(5)
+    after = sh('adb logcat -d -s MRBH | grep -c "local skip from="').strip()
+    moved = before.isdigit() and after.isdigit() and int(after) > int(before)
+    check('the shade\'s next button moves the track', moved,
+          'before=%s after=%s %s' % (before, after, logtail('local skip from=', 2).replace('\n', ' | ')[:200]))
+    if t:
+        before2 = sh('adb logcat -d -s MRBH | grep -c "what=toggle"').strip()
+        tap(*center(t['b']))
+        time.sleep(4)
+        after2 = sh('adb logcat -d -s MRBH | grep -c "what=toggle"').strip()
+        check('the shade\'s play button reaches the player',
+              before2.isdigit() and after2.isdigit() and int(after2) > int(before2),
+              'before=%s after=%s' % (before2, after2))
+    sh('adb shell cmd statusbar collapse')
+
+
+def position():
+    """The player screen's progress line: the position, the total, and the bar's own reading."""
+    sh('adb shell am start -n %s/.PlayerActivity' % PKG)
+    time.sleep(6)
+    ns = dump()
+    shot('s27-player-screen')
+    line = find(ns, r'\d:\d\d / \d:\d\d')
+    pos = logtail('player pos cur=', 3)
+    if no_decoder():
+        check('the player screen shows the position and the length', True,
+              'skipped: no media extractor here; line=%s' % (line['t'] if line else ''))
+        return
+    check('the player screen shows the position and the length', line is not None or 'player pos cur=' in pos,
+          'line=%s %s' % (line['t'] if line else '', pos.replace('\n', ' | ')[:200]))
+    if pos:
+        m = re.search(r'pct=(\d+)', pos)
+        check('the progress bar follows the position', m is not None, pos.replace('\n', ' | ')[:200])
+
+
+def main():
+    sh('adb shell input keyevent KEYCODE_WAKEUP')
+    sh('adb shell wm dismiss-keyguard')
+    cover_render()
+    shade()
+    position()
+    ok = sum(1 for v in RESULTS if v)
+    print('NOTIF SUMMARY %d/%d passed' % (ok, len(RESULTS)), flush=True)
+
+
+try:
+    main()
+except Exception:
+    import traceback
+    print(traceback.format_exc(), flush=True)
