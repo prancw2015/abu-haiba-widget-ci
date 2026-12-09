@@ -131,6 +131,7 @@ def main():
     seeded = sh("adb logcat -d -s MRBH | grep -E 'seedtone file=|local play file=|local play error|local play failed' | tail -3").strip()
     # this emulator image has no media extractors at all ("cannot create extractor"), so a track
     # can be queued and skipped here but never actually decoded: say so instead of failing the app
+    sh('adb logcat -d | grep -iE "MediaPlayer|NuPlayer|Stagefright|AudioTrack|AudioFlinger|Extractor|codec" | tail -60 > ' + OUT + '/playdecode.txt')
     nodecode = False
     try:
         dec = open(os.path.join(OUT, 'playdecode.txt'), encoding='utf-8').read()
@@ -142,8 +143,6 @@ def main():
           'len=' in seeded and 'exists=true' in seeded
           and (nodecode or ('local play error' not in seeded and 'local play failed' not in seeded)),
           seeded.replace(chr(10), ' | ')[:320])
-    # the player's own view of the file: if prepare fails, this says why
-    sh('adb logcat -d | grep -iE "MediaPlayer|NuPlayer|Stagefright|AudioTrack|AudioFlinger|Extractor|codec" | tail -60 > ' + OUT + '/playdecode.txt')
     front()
 
     ns = dump()
@@ -230,9 +229,9 @@ def main():
             pub = logline('media publish source=local')
             check('previous comes back to the first file', TRACK in pub, pub[:220])
 
-    # the cover path runs even when a file carries no picture, and the card still draws
-    sh('adb logcat -c')
-    got = logline('local cover')
+    # the cover path runs even when a file carries no picture, and the card still draws.
+    # it is logged once, when a track loads, so read the whole buffer instead of clearing it
+    got = sh("adb logcat -d -s MRBH | grep 'local cover' | tail -1").strip()
     check('the player looks for the cover inside the file',
           'local cover' in got, got[:200])
 
