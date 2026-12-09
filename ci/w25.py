@@ -262,6 +262,75 @@ def main():
     log = sh('adb logcat -d -s MRBH')
     check('a tap on the card reaches the chime receiver', 'tone tone3' in log, log[-260:])
 
+    # --- stage seven: removing an element is real, and only after the user confirms
+    for _ in range(3):
+        sh('adb shell input swipe 540 700 540 1900 250')
+        time.sleep(0.6)
+    ns = dump()
+    HIJRI = '^التاريخ الهجري$'
+    row = find(ns, HIJRI)
+    check('the card lists its hijri layer', row is not None, texts(ns, 24))
+
+    def delete_button(ns):
+        r = find(ns, HIJRI)
+        if r is None:
+            return None
+        y = (r['b'][1] + r['b'][3]) // 2
+        cands = [n for n in ns if n['t'] == 'حذف' and abs((n['b'][1] + n['b'][3]) // 2 - y) < 90]
+        return cands[0] if cands else None
+
+    btn = delete_button(ns)
+    check('the hijri layer has its own delete button', btn is not None,
+          str([n['t'] for n in ns if n['t'] == 'حذف']))
+    if btn:
+        tap(*center(btn['b']))
+        time.sleep(2)
+        ns = dump()
+        shot('s26-remove-ask')
+        check('deleting an element asks first', find(ns, 'إزالة العنصر') is not None, texts(ns, 24))
+        cancel = find(ns, '^إلغاء$')
+        check('the ask offers a way out', cancel is not None, texts(ns, 24))
+        if cancel:
+            tap(*center(cancel['b']))
+            time.sleep(2)
+            ns = dump()
+            shot('s26-remove-cancelled')
+            check('cancelling keeps the element', find(ns, HIJRI) is not None, texts(ns, 24))
+        btn = delete_button(dump())
+        if btn:
+            tap(*center(btn['b']))
+            time.sleep(2)
+            ns = dump()
+            go = find(ns, '^إزالة$')
+            check('the ask offers the removal itself', go is not None, texts(ns, 24))
+            if go:
+                tap(*center(go['b']))
+                time.sleep(2.5)
+                ns = dump()
+                shot('s26-removed')
+                check('confirming takes the element off the card', find(ns, HIJRI) is None, texts(ns, 24))
+
+    # --- stage eight: the card on screen survives a restart
+    sh('adb logcat -c')
+    sh('adb shell am force-stop ' + PKG)
+    time.sleep(2)
+    sh('adb shell monkey -p %s -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1' % PKG)
+    time.sleep(9)
+    ns = dump()
+    tab = find(ns, '^استوديو$')
+    if tab:
+        tap(*center(tab['b']))
+        time.sleep(4)
+    log = sh('adb logcat -d -s MRBH')
+    shot('s27-after-restart')
+    restored = [l for l in log.splitlines() if 'studio draft restored' in l]
+    check('the studio comes back to the card that was on screen', len(restored) > 0, log[-400:])
+    line = restored[0] if restored else ''
+    parts = line.split('layers=')
+    order = parts[-1].split(' ext=')[0] if len(parts) > 1 else ''
+    check('the removed element stays off after a restart', order != '' and 'hijri' not in order, line)
+    check('the element added earlier is still there', 'text' in order, line)
+
     ok = sum(1 for v in RESULTS if v)
     print('STUDIO SUMMARY %d/%d passed' % (ok, len(RESULTS)), flush=True)
 
