@@ -658,7 +658,7 @@ jobs:
             sleep 1
             python3 ci/w30.py > out/receipt/notif.log 2>&1 || true
             tail -50 out/receipt/notif.log || true
-            if grep -q ': FAIL' out/receipt/notif.log; then echo NOTIF-FAILED; exit 1; fi
+            if grep -q ': FAIL' out/receipt/notif.log; then echo NOTIF-FAILED; touch out/notif.failed; fi
             adb shell am force-stop com.mrabuhaiba.widgets || true
             sleep 1
             adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei contrastaudit 1 || true
@@ -761,6 +761,7 @@ jobs:
             python3 ci/w29.py > out/receipt/playerctl.log 2>&1 || true
             tail -40 out/receipt/playerctl.log
             if grep -q ': FAIL' out/receipt/playerctl.log; then echo PLAYERCTL-FAILED; exit 1; fi
+            if [ -f out/notif.failed ]; then echo NOTIF-FAILED; exit 1; fi
       - name: Date check
         if: always()
         run: |
