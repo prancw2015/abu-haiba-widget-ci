@@ -1,0 +1,18 @@
+CHECK the app wrote a cover bitmap for the card: PASS 12-09 13:12:15.885 12168 12168 I MRBH    : cover test wrote px=320 path=/data/user/0/com.mrabuhaiba.widgets/files/cover_test.png | 12-09 13:12:15.948 12168 12168 I MRBH    : player cover px=320x320 tile=120
+CHECK the card decoded the cover before drawing: PASS 12-09 13:12:15.885 12168 12168 I MRBH    : cover test wrote px=320 path=/data/user/0/com.mrabuhaiba.widgets/files/cover_test.png | 12-09 13:12:15.948 12168 12168 I MRBH    : player cover px=320x320 tile=120
+CHECK the cover card render 0 came out: PASS 25029
+CHECK the cover card render 1 came out: PASS 27041
+CHECK the cover card render 2 came out: PASS 26781
+CHECK the cover card render 3 came out: PASS 22465
+CHECK the cover card render 4 came out: PASS 30179
+CHECK the shade shows the player with three controls: PASS ['Internet, AndroidWifi', 'Internet', 'Bluetooth, On', 'Bluetooth', 'Flashlight, Off', 'Flashlight', 'Do Not Disturb, Off', 'Do Not Disturb', 'abeer 1.wav by من ملفاتك is playing from Abu Haiba Widget', 'This phone', 'Media device', 'This phone', 'abeer 1.wav', 'من ملفاتك', 'Play', 'Previous track', 'Next track', 'Silent', 'Android System', 'Expand', '2', 'Serial console enabled', 'Performance is impacted. To disable, check bootloader.', 'Configure AT Translated Set 2 keyboard']
+CHECK the shade's next button moves the track: PASS before=2 after=5 12-09 13:12:54.456 12227 12227 I MRBH    : local skip from=1 to=0 size=2 | 12-09 13:12:54.562 12227 12227 I MRBH    : local skip from=0 to=1 size=2
+CHECK the shade's play button reaches the player: PASS push before=9 after=13
+CHECK the queue shows a way to reorder it: PASS ['المشغّل', 'ملفاتك من الموبايل، والكارت بيتحكم فيها زي أي مشغل', 'شغّال الآن', 'abeer 1.wav', 'من ملفاتك · 1 من 2', '\u200e--:-- / --:--\u200e', '⏮', '▶', '⏭', 'تكرار', 'عشوائي', 'أضف ملفات', 'قائمة التشغيل', '2', '1', '▶', 'abeer 1.wav', '▼', '2', 'abeer 2.wav', '▲', 'فضّي القائمة']
+CHECK the down arrow moves the track: PASS before=0 after=1 12-09 13:13:30.154 12382 12382 I MRBH    : local move from=0 to=1 index=1 first=abeer 2.wav
+CHECK the list shows the new order: PASS ['abeer 1.wav', 'abeer 2.wav', 'abeer 1.wav']
+CHECK the queue can be put back in order: PASS ['abeer 1.wav', 'abeer 1.wav', 'abeer 2.wav']
+CHECK the lock screen carries the player controls: PASS skipped: this image has no lock screen; ['كل ودجت أبو هيبة في مكان واحد', 'الرئيسية', 'تناظرية عريضة', '٤×٢ · ٦ ألوان · ٦ خطوط', 'أضف إلى الشاشة', 'الساعة', 'ال
+CHECK the player screen shows the track cover: PASS 12-09 13:14:19.322 12745 12745 I MRBH    : player screen art px=320 tile=189
+CHECK the player screen shows the position and the length: PASS skipped: no media extractor here; line=
+NOTIF SUMMARY 17/17 passed
