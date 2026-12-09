@@ -17,10 +17,10 @@ jobs:
       - name: Decode the test APK
         run: |
           set -e
-          curl -fsSL -o app.apk "https://drive.usercontent.google.com/download?id=1PkQJnN6Y36yYPxEhAnahGzTG5Yb6PJSm&export=download&confirm=t"
+          curl -fsSL -o app.apk "https://drive.usercontent.google.com/download?id=1ClKXazcmWvkyKR7yjjCDJCXH5OL3JODu&export=download&confirm=t"
           mkdir -p out/receipt
           sha256sum app.apk | tee out/receipt/apk.txt
-          want=e548f1313f3dfb6e408eba6ccc999cf053578cc6f65e823e9f378a372442491f
+          want=291c9fd8b7324de5dd64f56a21724f46aa3b536838612468775a01dc308935ec
           if grep -q "$want" out/receipt/apk.txt; then echo "APK hash matches"; else echo "APK HASH MISMATCH"; exit 1; fi
       - name: Write the explorer
         run: |
@@ -466,7 +466,7 @@ jobs:
                         'after %d more swipes' % _j)
                   for _k in range(6):
                       if find(ns, 'شدة التلاشي|بدون تلاشي') is not None: break
-                      swipe_down()
+                      swipe_up()
                       ns = nodes('t17c4-editor-%d' % _k)
                   check('editor has the fade slider', find(ns, 'شدة التلاشي|بدون تلاشي') is not None,
                         'after %d more swipes' % _k)
