@@ -15,12 +15,17 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - name: Decode the test APK
+        env:
+          APK_PASS: ${{ secrets.CI_APK_PASS }}
         run: |
           set -e
-          curl -fsSL -o app.apk "https://drive.usercontent.google.com/download?id=1eLOMuiz0IIjkskxR_LyS8-1y2Xt82bfO&export=download&confirm=t"
+          # the test APK never sits on a public link: the hosted file is AES ciphertext and the
+          # key lives in a repository secret, so only this workflow can turn it back into an APK
+          curl -fsSL -o app.enc "https://drive.usercontent.google.com/download?id=1MJcQe8i27hHCvIc3H2I9dX5u87tf3Yy4&export=download&confirm=t"
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in app.enc -out app.apk -pass env:APK_PASS
           mkdir -p out/receipt
           sha256sum app.apk | tee out/receipt/apk.txt
-          want=f83e28c29739e3392bab40b6262f4e3e0411cfbfd51a384b4a05ebdd8a209e3c
+          want=4b587c7a367d1a5224619260b329bd69702d920e4c29dcc99670f2e2a3769f1d
           if grep -q "$want" out/receipt/apk.txt; then echo "APK hash matches"; else echo "APK HASH MISMATCH"; exit 1; fi
       - name: Write the explorer
         run: |
