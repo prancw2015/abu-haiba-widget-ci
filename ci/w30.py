@@ -118,7 +118,15 @@ def shade():
     time.sleep(3)
     ns = dump()
     shot('s27-shade')
-    p, t, n = find(ns, '^' + PREV + '$'), find(ns, '^' + TOGGLE + '$'), find(ns, '^' + NEXT + '$')
+    # the system draws the media row itself, so its buttons may carry its own English labels
+    def ctl(*names):
+        for n in ns:
+            if n['t'] in names:
+                return n
+        return None
+    p = ctl(PREV, 'Previous track')
+    t = ctl(TOGGLE, 'Play', 'Pause')
+    n = ctl(NEXT, 'Next track')
     check('the shade shows the player with three controls', bool(p and t and n), texts(ns))
     if not n:
         return
