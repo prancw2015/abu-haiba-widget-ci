@@ -65,26 +65,50 @@ def texts(ns, limit=16):
     return str([n['t'] for n in ns if n['t']][:limit])
 
 
-def to_top(times=10):
-    for _ in range(times):
-        sh('adb shell input swipe 540 800 540 2100 120')
-        time.sleep(0.3)
+def _sig(ns):
+    return tuple(n['t'] for n in ns if n['t'])
 
 
-def find_scroll(pat, tries=30):
-    """Sweep the studio panel from the top downwards until a node shows up."""
-    to_top()
+def scroll_step(down=True):
+    """One scroll of the options panel. Swipes are retried at other x/y until the screen really moves,
+    because a swipe that lands on the card preview or on a chip row scrolls nothing."""
     ns = dump()
+    before = _sig(ns)
+    # short slow drags: a fast swipe flings past rows and the dump never sees them
+    coords = ([(540, 1600, 540, 1100), (200, 1600, 200, 1100), (900, 1600, 900, 1100)] if down else
+              [(540, 1100, 540, 1600), (200, 1100, 200, 1600), (900, 1100, 900, 1600)])
+    for (x1, y1, x2, y2) in coords:
+        sh('adb shell input swipe %d %d %d %d 800' % (x1, y1, x2, y2))
+        time.sleep(0.6)
+        ns = dump()
+        if _sig(ns) != before:
+            return True, ns
+    return False, ns
+
+
+def to_top(steps=14):
+    ns = dump()
+    for _ in range(steps):
+        moved, ns2 = scroll_step(down=False)
+        if not moved:
+            return ns2
+        ns = ns2
+    return ns
+
+
+def find_scroll(pat, steps=40):
+    """Sweep the studio panel from its top downwards until the node shows up."""
+    ns = to_top()
     r = find(ns, pat)
     if r is not None:
         return r, ns
-    for _ in range(tries):
-        sh('adb shell input swipe 540 1800 540 1000 250')
-        time.sleep(0.6)
-        ns = dump()
+    for _ in range(steps):
+        moved, ns = scroll_step(down=True)
         r = find(ns, pat)
         if r is not None:
             return r, ns
+        if not moved:
+            break
     return None, ns
 
 
@@ -314,6 +338,7 @@ def main():
     if tab:
         tap(*center(tab['b']))
         time.sleep(4)
+    shot('s25-studio-entry')
     sh('adb logcat -c')
     btn, ns = find_delete()
     check('the card lists its hijri layer', find(ns, HIJRI) is not None, texts(ns, 24))
