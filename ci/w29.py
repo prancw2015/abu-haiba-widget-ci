@@ -126,9 +126,18 @@ def main():
     # so this stage does not depend on the emulator's file picker
     # the app writes the tone itself and puts it in its own playlist: the player stage then needs
     # nothing pushed from outside and no storage permission
+    sh('adb shell am force-stop %s' % PKG)
+    time.sleep(2)
     sh('adb shell am start -n %s/.MainActivity --ei seedtone 1' % PKG)
-    time.sleep(9)
+    time.sleep(10)
     seeded = sh("adb logcat -d -s MRBH | grep -E 'seedtone file=|local play file=|local play error|local play failed' | tail -3").strip()
+    if 'local play file=' not in seeded:
+        # the intent can be swallowed when the activity is already alive: start it clean once more
+        sh('adb shell am force-stop %s' % PKG)
+        time.sleep(2)
+        sh('adb shell am start -n %s/.MainActivity --ei seedtone 1' % PKG)
+        time.sleep(12)
+        seeded = sh("adb logcat -d -s MRBH | grep -E 'seedtone file=|local play file=|local play error|local play failed' | tail -3").strip()
     # this emulator image has no media extractors at all ("cannot create extractor"), so a track
     # can be queued and skipped here but never actually decoded: say so instead of failing the app
     sh('adb logcat -d | grep -iE "MediaPlayer|NuPlayer|Stagefright|AudioTrack|AudioFlinger|Extractor|codec" | tail -60 > ' + OUT + '/playdecode.txt')
