@@ -241,7 +241,7 @@ def position():
 def sizes():
     """The card drawn for three shapes, and the launcher's own options read back for the placed
     widget: the card is laid out for its new shape instead of being stretched."""
-    for des in (3, 1):
+    for des in (3, 5, 6, 1):
         sh('adb shell am force-stop ' + PKG)
         time.sleep(2)
         sh('adb shell am start -n %s/.MainActivity --ei sizeshot 1 --ei sizedesign %d' % (PKG, des))
@@ -255,6 +255,20 @@ def sizes():
             with open(os.path.join(OUT, 'size_d%d_%d.png' % (des, i)), 'wb') as f:
                 f.write(png)
             print('SIZESHOT design=%d shape=%d bytes=%d' % (des, i, len(png)), flush=True)
+    # the launcher picker thumbnail for the new wide cards: the app renders one per provider slot
+    sh('adb shell am force-stop ' + PKG)
+    time.sleep(2)
+    sh('adb shell am start -n %s/.MainActivity --ei previews 1' % PKG)
+    time.sleep(12)
+    plog = sh("adb logcat -d -s MRBH | grep -E 'preview slot=|previews ok' | tail -6").strip()
+    check('the app exports a preview for every provider slot', 'previews ok' in plog,
+          plog.replace('\n', ' | ')[:300])
+    for slot in (16, 17, 18):
+        png = subprocess.run(['bash', '-lc', 'adb exec-out run-as %s cat files/prev_%d.png' % (PKG, slot)],
+                             capture_output=True).stdout
+        with open(os.path.join(OUT, 'prevw_%d.png' % slot), 'wb') as f:
+            f.write(png)
+        print('PREVIEW slot=%d bytes=%d' % (slot, len(png)), flush=True)
     opts = sh("adb logcat -d -s MRBH | grep -E 'options id=|resized id=' | tail -4").strip()
     print('OPTIONS >>> ' + opts.replace('\n', ' | '), flush=True)
 
