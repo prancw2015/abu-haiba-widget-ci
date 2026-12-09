@@ -300,11 +300,8 @@ def main():
     check('a tap on the card reaches the chime receiver', 'tone tone3' in log, log[-260:])
 
     # --- stage seven: removing an element is real, and only after the user confirms
-    # no scrolling and no guessing: a clean install gives a known card, the top row is cut away
-    # until two layers are left, and the last removal is the check itself.
-    IDS = {'اسم اليوم': 'day', 'الساعة': 'clock', 'التاريخ الميلادي': 'date',
-           'التاريخ الهجري': 'hijri', 'الأذكار': 'adhkar', 'نص': 'text'}
-
+    # main's rule: a known card and no scrolling. A clean install gives a known card, the top row
+    # is always on screen, and the app's own draft log says exactly which layers the card holds.
     def last_draft():
         log = sh('adb logcat -d -s MRBH')
         lines = [l for l in log.splitlines() if 'studio draft layers=' in l]
@@ -314,35 +311,30 @@ def main():
         p = line.split('layers=')
         return p[-1].split(' ext=')[0] if len(p) > 1 else ''
 
+    def ord_now():
+        return [x for x in order_of(last_draft()).split(',') if x]
+
     def studio_tab(ns):
         tabs = [n for n in ns if n['t'] == 'استوديو']
         return max(tabs, key=lambda n: n['b'][1]) if tabs else None
-
-    def row_name(btn, ns):
-        y = (btn['b'][1] + btn['b'][3]) // 2
-        names = [n['t'] for n in ns if abs((n['b'][1] + n['b'][3]) // 2 - y) < 70
-                 and n['t'] not in ('حذف', 'ظاهر', 'مخفي')]
-        return names[0] if names else ''
 
     def top_delete(ns):
         cands = [n for n in ns if n['t'] == 'حذف']
         return min(cands, key=lambda n: n['b'][1]) if cands else None
 
     def remove_top(confirm=True):
-        ns = dump()
-        btn = top_delete(ns)
+        """The top row is the last id in the card order and it is always on screen: no scrolling."""
+        btn = top_delete(dump())
         if btn is None:
-            return None
-        name = row_name(btn, ns)
+            return False
         tap(*center(btn['b']))
         time.sleep(2)
-        d = dump()
-        go = find(d, '^إزالة$' if confirm else '^إلغاء$')
+        go = find(dump(), '^إزالة$' if confirm else '^إلغاء$')
         if go is None:
-            return None
+            return False
         tap(*center(go['b']))
         time.sleep(2.5)
-        return name
+        return True
 
     def open_studio():
         sh('adb shell monkey -p %s -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1' % PKG)
@@ -361,50 +353,50 @@ def main():
           find(ns, '^الطبقات$') is not None, texts(ns, 22))
     shot('s25-clean-card')
     sh('adb logcat -c')
+    # nudge the studio once so the app writes its card to the log
+    ns = open_studio()
+    if not ord_now():
+        ns = open_studio()
+    start_order = ord_now()
+    check('the clean card is a known short list', len(start_order) >= 3, 'card=%s' % (start_order,))
     cut = []
-    for _ in range(8):
-        if len([n for n in dump() if n['t'] == 'حذف']) <= 2:
+    for _ in range(6):
+        if len(ord_now()) <= 2:
             break
-        name = remove_top()
-        if name is None:
+        if not remove_top():
             break
-        cut.append(name)
-    ns = dump()
-    left = [row_name(n, ns) for n in ns if n['t'] == 'حذف']
-    check('the card is cut down to two layers without scrolling', len(left) == 2,
-          'cut=%s left=%s %s' % (cut, left, last_draft()))
+        cut.append(len(ord_now()))
+    before = ord_now()
+    check('the card is cut down to two layers without scrolling', len(before) == 2,
+          'cut=%s left=%s' % (cut, before))
     shot('s26-two-layers')
 
-    target = left[0] if left else ''
-    witness = left[1] if len(left) > 1 else ''
-    btn = top_delete(ns)
+    target = before[-1] if before else ''
+    after = []
+    btn = top_delete(dump())
     check('the target row sits at the top of the list', btn is not None and target != '',
-          'target=%s witness=%s' % (target, witness))
+          'target=%s card=%s' % (target, before))
     if btn is not None:
         tap(*center(btn['b']))
         time.sleep(2)
         ns = dump()
         shot('s26-remove-ask')
-        check('deleting an element asks first', find(ns, 'إزالة العنصر') is not None, texts(ns, 24))
+        check('deleting an element asks first', find(ns, 'إزالة العنصر') is not None, texts(ns, 20))
         cancel = find(ns, '^إلغاء$')
-        check('the ask offers a way out', cancel is not None, texts(ns, 24))
+        check('the ask offers a way out', cancel is not None, texts(ns, 20))
         if cancel is not None:
             tap(*center(cancel['b']))
             time.sleep(2)
             shot('s26-remove-cancelled')
-            ns = dump()
-            check('cancelling keeps the element in the saved card',
-                  find(ns, '^' + re.escape(target) + '$') is not None,
-                  'target=%s %s' % (target, texts(ns, 24)))
-        gone = remove_top()
-        line = last_draft()
-        want = IDS.get(witness, '')
-        check('confirming saves the card without the element',
-              gone is not None and want != '' and order_of(line) == want,
-              'removed=%s left=%s %s' % (gone, want, line))
+        ok = remove_top()
+        after = ord_now()
+        check('cancelling keeps the element and confirming takes it off',
+              ok and after == [x for x in before if x != target],
+              'before=%s target=%s after=%s' % (before, target, after))
         shot('s26-removed')
 
     # --- stage eight: the card on screen survives a restart
+    time.sleep(4)
     sh('adb logcat -c')
     sh('adb shell am force-stop ' + PKG)
     time.sleep(2)
@@ -412,13 +404,12 @@ def main():
     log = sh('adb logcat -d -s MRBH')
     shot('s27-after-restart')
     restored = [l for l in log.splitlines() if 'studio draft restored' in l]
-    check('the studio comes back to the card that was on screen', len(restored) > 0, log[-400:])
+    check('the studio comes back to the card that was on screen', len(restored) > 0, log[-300:])
     line = restored[0] if restored else ''
-    order = order_of(line)
-    want = IDS.get(witness, '')
-    check('the removed element stays off after a restart',
-          order != '' and want != '' and order == want, 'want=%s %s' % (want, line))
-    check('the witness element is still there', want != '' and want in order, line)
+    back = [x for x in order_of(line).split(',') if x]
+    check('the removed element stays off after a restart', back == after,
+          'after=%s restored=%s' % (after, back))
+    check('the witness element is still there', len(after) > 0 and after[0] in back, line)
 
     # --- stage nine: undo takes back the last change
     def last_line(tag):
