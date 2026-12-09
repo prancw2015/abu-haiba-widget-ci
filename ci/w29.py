@@ -117,6 +117,42 @@ def launch():
     time.sleep(9)
 
 
+
+def updater():
+    """Settings > the update row: the app must read version.json and answer with a dialog.
+    Recorded, never failing: the emulator's own network may be off, so the answer is read from
+    the log line this prints."""
+    front()
+    ns = dump()
+    st = tab(ns, SETTINGS)
+    if st is None:
+        launch()
+        ns = dump()
+        st = tab(ns, SETTINGS)
+    if st is None:
+        print('UPDATE >>> no settings tab %s' % texts(ns), flush=True)
+        return
+    tap(*center(st['b']))
+    time.sleep(5)
+    ns = dump()
+    row = find(ns, u'^\u062a\u062d\u062f\u064a\u062b \u0627\u0644\u062a\u0637\u0628\u064a\u0642$')
+    if row is None:
+        row, ns = scroll_to(ns, u'\u062a\u062d\u062f\u064a\u062b \u0627\u0644\u062a\u0637\u0628\u064a\u0642')
+    if row is None:
+        print('UPDATE >>> no update row %s' % texts(ns), flush=True)
+        return
+    tap(*center(row['b']))
+    time.sleep(12)
+    ns = dump()
+    t = [n['t'] for n in ns if n['t']]
+    shot('s27-update')
+    msg = ' '.join(t)
+    newer = u'\u062a\u062d\u062f\u064a\u062b \u0645\u062a\u0627\u062d' in msg      # تحديث متاح
+    same = u'\u0622\u062e\u0631 \u0625\u0635\u062f\u0627\u0631' in msg               # آخر إصدار
+    err = u'\u0645\u0634 \u0642\u0627\u062f\u0631' in msg                               # مش قادر
+    print('UPDATE >>> newer=%s same=%s err=%s %s' % (newer, same, err, str(t[:10])), flush=True)
+
+
 def main():
     sh('adb shell settings put secure enabled_notification_listeners %s/%s.Media' % (PKG, PKG))
     sh('adb shell cmd notification allow_listener %s/%s.Media' % (PKG, PKG))
@@ -294,6 +330,7 @@ def main():
     check('the card path finds the app player busy', 'localbusy=true' in probe, probe[:200])
     check('the card path reaches the app player', after.isdigit() and int(after) > 0, after)
     sh('adb logcat -d -s MRBH > ' + OUT + '/playerctl-logcat.txt')
+    updater()
 
     ok = sum(1 for v in RESULTS if v)
     print('PLAYERCTL SUMMARY %d/%d passed' % (ok, len(RESULTS)), flush=True)
