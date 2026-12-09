@@ -176,6 +176,33 @@ def queue():
     # the now-playing block repeats the track's name above the list, so read the last two rows
     order = [n['t'] for n in ns if n['t'] in ('abeer 1.wav', 'abeer 2.wav')]
     check('the list shows the new order', order[-2:] == ['abeer 2.wav', 'abeer 1.wav'], str(order))
+    # put the queue back: the stage after this one drives the same two files in their own order
+    ups = [n for n in ns if n['t'] == '\u25B2']
+    if ups:
+        tap(*center(ups[-1]['b']))
+        time.sleep(4)
+        ns = dump()
+        back = [n['t'] for n in ns if n['t'] in ('abeer 1.wav', 'abeer 2.wav')]
+        check('the queue can be put back in order', back[-2:] == ['abeer 1.wav', 'abeer 2.wav'], str(back))
+
+
+def lockscreen():
+    """The lock screen should carry the same media controls the shade does."""
+    sh('adb shell am force-stop ' + PKG)
+    time.sleep(2)
+    sh('adb shell am start -n %s/.MainActivity --ei seedtone 1' % PKG)
+    time.sleep(12)
+    sh('adb shell input keyevent KEYCODE_SLEEP')
+    time.sleep(2)
+    sh('adb shell input keyevent KEYCODE_WAKEUP')
+    time.sleep(3)
+    ns = dump()
+    shot('s27-lockscreen')
+    nxt = find(ns, '^Next track$')
+    prv = find(ns, '^Previous track$')
+    check('the lock screen carries the player controls', bool(nxt and prv), texts(ns))
+    sh('adb shell wm dismiss-keyguard')
+    time.sleep(1)
 
 
 def position():
@@ -210,6 +237,7 @@ def main():
     cover_render()
     shade()
     queue()
+    lockscreen()
     position()
     ok = sum(1 for v in RESULTS if v)
     print('NOTIF SUMMARY %d/%d passed' % (ok, len(RESULTS)), flush=True)
