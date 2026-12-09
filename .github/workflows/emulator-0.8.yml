@@ -20,7 +20,7 @@ jobs:
           curl -fsSL -o app.apk "https://drive.usercontent.google.com/download?id=1eLOMuiz0IIjkskxR_LyS8-1y2Xt82bfO&export=download&confirm=t"
           mkdir -p out/receipt
           sha256sum app.apk | tee out/receipt/apk.txt
-          want=2ebe5ac76a20fc2f70c544a473d176facb8831ba34f084933e54c4cd03b754c9
+          want=f83e28c29739e3392bab40b6262f4e3e0411cfbfd51a384b4a05ebdd8a209e3c
           if grep -q "$want" out/receipt/apk.txt; then echo "APK hash matches"; else echo "APK HASH MISMATCH"; exit 1; fi
       - name: Write the explorer
         run: |
