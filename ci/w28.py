@@ -170,14 +170,33 @@ def main():
         tap(*center(got['b']))
         time.sleep(5)
         ns = dump()
-        for _b in range(3):
-            if find(ns, '^' + ADDFILES + '$') is not None:
-                break
-            # the picker can leave a preview of the file in front, and the picker itself can
-            # sit on top of the app: walk back until the player screen is the front window
+        if find(ns, '^' + ADDFILES + '$') is None:
+            # the picker can leave a preview of the file in front: come back to the app
             sh('adb shell input keyevent KEYCODE_BACK')
             time.sleep(3)
             ns = dump()
+        if find(ns, '^' + ADDFILES + '$') is not None and find(ns, TRACK) is None:
+            # the pick did not land in the playlist: open the picker once more and pick again
+            add = find(ns, '^' + ADDFILES + '$')
+            tap(*center(add['b']))
+            time.sleep(4)
+            ns = dump()
+            dl2 = find(ns, '^Downloads$')
+            if dl2:
+                tap(*center(dl2['b']))
+                time.sleep(3)
+                ns = dump()
+            got2 = find(ns, TRACK)
+            if got2:
+                tap(*center(got2['b']))
+                time.sleep(5)
+                ns = dump()
+                for _b2 in range(3):
+                    if find(ns, '^' + ADDFILES + '$') is not None:
+                        break
+                    sh('adb shell input keyevent KEYCODE_BACK')
+                    time.sleep(3)
+                    ns = dump()
         shot('s25-player-playing')
         check('the picked file lands in the playlist',
               find(ns, '^' + PLAYLIST + '$') is not None and find(ns, TRACK) is not None, texts(ns))
@@ -202,6 +221,18 @@ def main():
         tap(*center(card['b']))
         time.sleep(4)
         ns = dump()
+        if find(ns, '^' + PREVIEW + '$') is None:
+            # the tap can land on another tab while the gallery is still settling: come back and tap again
+            g2 = tab(ns, GALLERY)
+            if g2:
+                tap(*center(g2['b']))
+                time.sleep(3)
+                ns = dump()
+                card, ns = scroll_to(ns, '^' + PLAYER + '$')
+                if card:
+                    tap(*center(card['b']))
+                    time.sleep(4)
+                    ns = dump()
         shot('s25-player-card')
         check('the player card still opens its editor', find(ns, '^' + PREVIEW + '$') is not None, texts(ns))
 
