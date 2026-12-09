@@ -17,10 +17,10 @@ jobs:
       - name: Decode the test APK
         run: |
           set -e
-          curl -fsSL -o app.apk "https://drive.usercontent.google.com/download?id=173U2dB7hZn2OuaulB_GdTtL8sBDsmXCM&export=download&confirm=t"
+          curl -fsSL -o app.apk "https://drive.usercontent.google.com/download?id=1fqGkzE7r35kPRZqI5YShEWXQtHZ8sCGj&export=download&confirm=t"
           mkdir -p out/receipt
           sha256sum app.apk | tee out/receipt/apk.txt
-          want=19db06cfdacd3790549f8dd03747c3220fd8be5978b142e80f83de74590b6584
+          want=f5cb31b07b046afa9a5e32e65bc0de0a11e0433339ec9ad03fac03a9b34f6009
           if grep -q "$want" out/receipt/apk.txt; then echo "APK hash matches"; else echo "APK HASH MISMATCH"; exit 1; fi
       - name: Write the explorer
         run: |
@@ -647,6 +647,11 @@ jobs:
             adb logcat -d -s MRBH | grep -E 'player fit|playertest |player text' | sort -u > out/receipt/playerfit.txt || true
             cat out/receipt/playerfit.txt || true
             awk '/player fit/ {n++; if ($0 ~ /ok=true/) good++; else bad++} /player text/ {t++; if ($0 ~ /ok=true/) tok++; else tbad++} END {printf "player fit rows=%d ok=%d bad=%d | player text rows=%d ok=%d bad=%d\n", n, good+0, bad+0, t, tok+0, tbad+0; exit !(n>=8 && bad==0 && t>=8 && tbad==0)}' out/receipt/playerfit.txt
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            python3 ci/w30.py > out/receipt/notif.log 2>&1 || true
+            tail -50 out/receipt/notif.log || true
+            if grep -q ': FAIL' out/receipt/notif.log; then echo NOTIF-FAILED; exit 1; fi
             adb shell am force-stop com.mrabuhaiba.widgets || true
             sleep 1
             adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei contrastaudit 1 || true
