@@ -1,0 +1,176 @@
+SCREEN 1080x2400
+    versionCode=16 minSdk=26 targetSdk=34
+    versionName=0.8.8
+
+CHECK home hero: PASS 
+CHECK home add button: PASS 
+CHECK nav has seven tabs: PASS 
+CHECK nav labels not duplicated: PASS ['الرئيسية', 'الرياضة', 'الودجت', 'استوديو', 'الصور', 'الحي', 'حسابي']
+CHECK nav labels inside the bar: PASS 
+CHECK gallery lists designs: PASS 
+CHECK no stale coming soon badge on the first screen: PASS []
+CHECK a previously locked design opens its editor: PASS topResumedActivity=ActivityRecord{af1662 u0 com.mrabuhaiba.widgets/.ConfigureActivity t8} | nodes=['معاينة', 'تصميم الودجت', 'إغلاق', 'التصميم', 'تناظرية', 'رقمية']
+CHECK four new widget providers are registered: PASS [37] provider ProviderId{user:0, app:10192, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.FlipWidget}}
+  [38] provider ProviderId{user:0, app:
+CHECK gallery chips not squeezed: PASS [('الكل', 125, 88), ('ساعة', 138, 88), ('تاريخ', 140, 88), ('مواقيت', 167, 88)]
+CHECK gallery lower row reachable: PASS 
+CHECK gallery has the clock style template: PASS 
+CHIP >>> تاريخ (593, 345, 733, 433)
+CHECK filter chip works: PASS ['كل التصاميم', 'الودجت', 'الكل', 'ساعة', 'تاريخ', 'مواقيت', 'مشغل', '9 تصاميم · 9 جاهزة الآن']
+CHECK editor opened: PASS 
+CHECK editor chips not squeezed: PASS [('تناظرية', 165, 88), ('رقمية', 143, 88), ('هجرية', 155, 88)]
+CHECK editor chip row scrolls: PASS 
+CHECK editor palette reachable: PASS 
+EDITOR ROWS >>> {'date': 3, 'weather': 3, 'prayer': 3, 'place': 3}
+CHECK editor options: PASS {'date': 3, 'weather': 3, 'prayer': 3, 'place': 3}
+CHECK editor has the weather switch: PASS {'date': 3, 'weather': 3, 'prayer': 3, 'place': 3}
+CHECK editor has the prayer switch: PASS {'date': 3, 'weather': 3, 'prayer': 3, 'place': 3}
+CHECK editor shows the place row: PASS {'date': 3, 'weather': 3, 'prayer': 3, 'place': 3}
+CHECK editor has no seconds option: PASS 
+CHECK images empty state: PASS 
+CHECK live empty state: PASS 
+CHECK sport empty state: PASS 
+CHECK settings groups: PASS 
+CHECK studio tab opens: PASS 
+CHECK studio starts empty: PASS 
+CHECK studio layer switch draws it: PASS 3
+CHECK layer panel has the alignment, size and colour groups: PASS ['صمّم كارت بنفسك', 'استوديو', 'المعاينة', 'طيّ', 'اسحب أي طبقة على الكارت، وكبّرها بإصبعين، ورتّبها بفوق وتحت.', 'الطبقات', 'الأعلى في القائمة هو اللي فوق في الكارت', 'إضافة', 'خلفية الكارت', 'سادة', 'تدرّج', 'زجاج', 'مقسوم', 'شفافية الخلفية', '−', '١٠٠٪', '+', 'مقاس الكارت', '٢×٢', '٤×٢', 'التاريخ الهجري', 'ظاهر']
+CHECK layer panel has no duplicate وسط: PASS count=1
+CHECK studio stack buttons: PASS 
+STUDIO SHOTS >>> nudged_changes_pixels=True
+CHECK studio preview stays pinned: PASS top0=1029 top1=1029
+STUDIO DRAG >>> 12-09 16:13:21.550  4090  4090 I MRBH    : studio drag id=hijri from=0.5,0.85 to=0.72423697,0.6373425 moved=true
+CHECK studio drag gesture moves the layer: PASS 12-09 16:13:21.550  4090  4090 I MRBH    : studio drag id=hijri from=0.5,0.85 to=0.72423697,0.6373425 moved=tr
+CHECK studio has the saved-designs shelf: PASS 
+CHECK gallery still lists the nine designs: PASS ['كل التصاميم', 'الودجت', 'الكل', 'ساعة', 'تاريخ', 'مواقيت', 'مشغل', '9 تصاميم · 9 جاهزة الآن', 'تناظرية', 'قرص كلاسيكي بعقارب', 'قلّابة', 'أرقام تتقلّب كل دقيقة', 'خط عربي', 'رقمية']
+PIN DIALOG >>> [('Abu Haiba Widget', ''), ('Touch & hold the widget to move it around the home screen', ''), ('Abu Haiba · تناظرية ٤×٢', 'Abu Haiba · تناظرية ٤×٢ widget'), ('4 × 2', '4 wide by 2 high'), ('قرص تناظري عريض مع اليوم والتاريخ', ''), ('Cancel', ''), ('Add to home screen', '')]
+PIN TAP >>> Add to home screen
+CONFIGURE NODES >>> ['كل ودجت أبو هيبة في مكان واحد', 'الرئيسية', 'تناظرية عريضة', '٤×٢ · ٦ ألوان · ٦ خطوط', 'أضف إلى الشاشة', 'الساعة', 'المعرض', 'تناظرية', '٢×٢', 'تناظرية', '٤×٢', 'تناظرية']
+PIN LOG >>> 12-09 16:14:00.521  4090  4090 I MRBH    : options id=2 dp=368x124 cells=6x2 | 12-09 16:14:00.521  4090  4090 I MRBH    : resized id=2 declared=4x2 now=6x2 | 12-09 16:14:00.534  4090  4090 I MRBH    : glyphcheck slot=الشهر الهجري arabic=true glyphok=true glyphpix=ok | 12-09 16:14:00.534  4090  4090 I MRBH    : glyphcheck slot=الأرقام arabic=true glyphok=true glyphpix=ok | 12-09 16:14:00.536  4090  4090 I MRBH    : datecheck greg=9 دِيسَمْبِر | hijri_umalqura=29 جُمَادَى الآخِرَة 1448 | hijri_tabular=1448-6-28 | at=Wed Dec 09 16:14:00 GMT+02:00 2026 | 12-09 16:14:00.572  4090  4090 I MRBH    : widget bytes id=2 design=0 size=1 px=627x245 bytes=614460 inkratio=0.991 palette=0 inkA=100 bg=0/100 ink=#ffffffff ink2=#ff8b93a1 font=0 userFont= szClock=1.0 date=true hijri=true arabic=true ext=[-] | 
+PICKER >>> ['Wallpaper & style', 'Widgets', 'Home settings']
+WIDGETS >>> ['Abu Haiba Widget', '18 widgets', 'Android System Intelligence', '1 shortcut', 'Battery', '1 widget', 'Calendar', '2 widgets', 'Widgets', 'Search', 'Gmail', '3 × 2']
+WIDGET SECTION >>> Providers: |   [0] provider ProviderId{user:0, app:10149, cmp:ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch}} |     min=(67585x12289)   minResize=(67585x12289) updatePeriodMillis=0 resizeMode=3 widgetCategory=5 autoAdvanceViewId=-1 initialLayout=#7f0e0241 initialKeyguardLayout=#0   zombie=false |   [1] provider ProviderId{user:0, app:10149, cmp:ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino}} |     min=(28161x28161)   minResize=(28161x28161) updatePeriodMillis=0 resizeMode=0 widgetCategory=1 autoAdvanceViewId=-1 initialLayout=#7f0e023e initialKeyguardLayout=#0   zombie=false |   [2] provider ProviderId{user:0, app:10149, cmp:ComponentInfo{com.android.chrome/com.google.android.apps.chrome.appwidget.bookmarks.BookmarkThumbnailWidgetProvider}} |     min=(46081x38401)   minResize=(16385x12289) updatePeriodMillis=86400000 resizeMode=3 widgetCategory=1 autoAdvanceViewId=-1 initialLayout=#7f0e0068 initialKeyguardLayout=#0   zombie=false |   [3] provider ProviderId{user:0, app:10149, cmp:Comp
+CHECK widget visible on home screen: PASS 
+CHECK widget bound on home: PASS ids=['2']
+CHECK settings keeps the minute tick switch: PASS 
+CHECK settings has no moving seconds switch: PASS 
+CHECK settings names the data sources: PASS 
+CHECK settings has the prayer method row: PASS 
+PERM TEXT >>>   إذن الإشعارات أربع خطوات بسيطة، وبتدوس بنفسك مرة واحدة بس بالعربي ١  اضغط «افتح إعدادات الإشعارات» تحت ٢  فعّل «السماح بالوصول إلى الإشعارات» ٣  لو المفتاح معطّل ومكتوب «لا يمكن»: اضغط «افتح صفحة التطبيق»، ومن النقط الثلاث فوق اختار «السماح بالإعدادات المقيدة» ٤  ارجع فعّل المفتاح، وبعدها ارجع للت
+CHECK permission screen explains the restricted setting: PASS 
+CHECK permission screen has the app-page button: PASS 
+PERM TOP >>> topResumedActivity=ActivityRecord{6c60c4c u0 com.android.settings/.spa.SpaActivity t11}
+CHECK the app-page button opens the system app page: PASS     topResumedActivity=ActivityRecord{6c60c4c u0 com.android.settings/.spa.SpaActivity t11}
+
+PRAYERS >>> 12-09 16:15:06.136  7517  7517 I MRBH    : prayers fajr=5:08 dhuhr=11:48 asr=14:37 maghrib=16:56 isha=18:19 tz=Africa/Cairo
+CHECK prayer times computed in order: PASS 12-09 16:15:06.136  7517  7517 I MRBH    : prayers fajr=5:08 dhuhr=11:48 asr=14:37 maghrib=16:56 isha=18:19 tz=Africa/Cairo
+PRAYERS IN >>> 12-09 16:15:06.136  7517  7517 I MRBH    : prayers in lat=30.04440 lon=31.23570 tz=2.00 zone=Africa/Cairo date=2026-12-9 method=0 madhab=0
+CHECK prayer maths runs in the phone timezone (+2): PASS   7517  7517 I MRBH    : prayers in lat=30.04440 lon=31.23570 tz=2.00 zone=Africa/Cairo date=2026-12-9 method=0 madhab=0
+CHECK dhuhr matches an independent solar noon within 3 minutes: PASS dhuhr=11:48 independent=11:48 diff=0m
+FACES >>> 12-09 16:15:10.347  7573  7573 I MRBH    : faces ok accent_px=21 analog_wide=35161 analog_small=18772 digital_wide=21174
+CHECK watch face draws no seconds hand: PASS 12-09 16:15:10.347  7573  7573 I MRBH    : faces ok accent_px=21 analog_wide=35161 analog_small=18772 digital_wide=21174
+TALL >>> 12-09 16:15:15.547  7633  7633 I MRBH    : tall ok size=105594 px=610x1073 nonbg=646627
+12-09 16:15:15.548  7633  7633 I MRBH    : tall cat sizes=3 slot=9 cells=4x6 label=طويل
+12-09 16:15:15.548  7633  7633 I MRBH    : tall six الفجر=5:07 الشروق=6:40 الظهر=11:47 العصر=14:35 المغرب=16:53 العشاء=18:17 next=المغرب in=38 bands=weather,flip,day,dates,times,countdown,adhkar
+CHECK tall card renders: PASS 12-09 16:15:15.547  7633  7633 I MRBH    : tall ok size=105594 px=610x1073 nonbg=646627
+12-09 16:15:15.548  7633  7633 I MRBH    :
+CHECK tall card carries the seven bands: PASS 12-09 16:15:15.547  7633  7633 I MRBH    : tall ok size=105594 px=610x1073 nonbg=646627
+12-09 16:15:15.548  7633  7633 I MRBH    : tall cat sizes=3 slot=9 cells=4x6 label=طويل
+12-09 16:15:15.548  7633
+CHECK tall card lists the six times: PASS 12-09 16:15:15.547  7633  7633 I MRBH    : tall ok size=105594 px=610x1073 nonbg=646627
+12-09 16:15:15.548  7633  7633 I MRBH    : tall cat sizes=3 slot=9 cells=4x6 label=طويل
+12-09 16:15:15.548  7633
+CHECK tall card is in the catalogue: PASS 12-09 16:15:15.547  7633  7633 I MRBH    : tall ok size=105594 px=610x1073 nonbg=646627
+12-09 16:15:15.548  7633  7633 I MRBH    : tall cat sizes=3 slot=9 cells
+TALL WEATHER >>> 12-09 16:15:17.094  7633  7656 I MRBH    : tallwx fresh=true temp=17 sky=غائم جزئياً max=17 min=11 wind=14 hum=46 rain=-1 size=120863
+CHECK tall card shows a live weather reading: PASS 12-09 16:15:17.094  7633  7656 I MRBH    : tallwx fresh=true temp=17 sky=غائم جزئياً max=17 min=11 wind=14 hum=46 rain=-1 size=120863
+TALL TIME >>> 12-09 16:15:17.061  7633  7656 I MRBH    : tall time hh=١٦ mm=١٥ hour=16 minute=15 sec=17 tz=Africa/Cairo
+CHECK tall clock reads the same minute as the render: PASS 061  7633  7656 I MRBH    : tall time hh=١٦ mm=١٥ hour=16 minute=15 sec=17 tz=Africa/Cairo
+TALL COUNTDOWN >>> 12-09 16:15:17.064  7633  7656 I MRBH    : tall countdown m=38 next=المغرب text=باقي ٣٨ دقيقة على المغرب
+TALL ADHKAR >>> 12-09 16:15:17.067  7633  7656 I MRBH    : tall adhkar lines=2 size=31 h=116 band=120 cut=false drawn=full pick=16/16/34 mw=574/543 w=542/543 [0 y=0 h=63 t=حَسْبِيَ اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ عَلَيهِ تَوَكَّلتُ وَهُوَ رَبُّ الْعَرْشِ ] [1 y=63 h=53 t=الْعَظِيمِ] text=حَسْبِيَ اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ عَلَيهِ تَوَكَّلتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ
+CHECK countdown text carries the computed minutes: PASS 9 16:15:17.064  7633  7656 I MRBH    : tall countdown m=38 next=المغرب text=باقي ٣٨ دقيقة على المغرب
+CHECK adhkar carries a cut mark when it is cut: PASS ِ] text=حَسْبِيَ اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ عَلَيهِ تَوَكَّلتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ
+CHECK adhkar stays inside three lines: PASS ِ] text=حَسْبِيَ اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ عَلَيهِ تَوَكَّلتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ
+CHECK adhkar drawn text is the whole dhikr or ends with the ellipsis: PASS =63 h=53 t=الْعَظِيمِ] text=حَسْبِيَ اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ عَلَيهِ تَوَكَّلتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ
+ADHKAR PROBE >>> 12-09 16:15:34.708  7726  7726 I MRBH    : adhkarprobe items=34 set0=16/w0 set1=16/w0 set2=33/w0 first=0 fixed=0 rotating=16 fixedText=الْحَمْدُ لِلَّهِ وَحْدَهُ، وَالصَّلاَةُ وَالسَّلاَمُ عَلَى مَنْ لاَ نَبِيَّ بَعْدَهُ half=1
+CHECK adhkar morning choice is never an evening dhikr: PASS 12-09 16:15:34.708  7726  7726 I MRBH    : adhkarprobe items=34 set0=16/w0 set1=16/w0 set2=33/w0 first=0 fixed=0 rotating=16 fixedText=الْحَمْدُ لِلَّهِ وَحْدَه
+CHECK adhkar evening choice is never a morning dhikr: PASS 12-09 16:15:34.708  7726  7726 I MRBH    : adhkarprobe items=34 set0=16/w0 set1=16/w0 set2=33/w0 first=0 fixed=0 rotating=16 fixedText=الْحَمْدُ لِلَّهِ وَحْدَه
+CHECK adhkar holds one dhikr when auto is off: PASS 12-09 16:15:34.708  7726  7726 I MRBH    : adhkarprobe items=34 set0=16/w0 set1=16/w0 set2=33/w0 first=0 fixed=0 rotating=16 fixedText=الْحَمْدُ لِلَّهِ وَحْدَه
+CHECK digital design found in the gallery: PASS ['كل التصاميم', 'الودجت', 'الكل', 'ساعة', 'تاريخ', 'مواقيت', 'مشغل', '9 تصاميم · 9 جاهزة الآن', 'تناظرية', 'قرص كلاسيكي بعقارب']
+CHECK editor has the element opacity section: PASS after 3 swipes
+CHECK editor has the background opacity section: PASS after 0 more swipes
+CHECK editor has the fade slider: PASS after 0 more swipes
+SLIDER BEFORE >>> ['الخلفية · ١٠٠٪', 'العناصر · ١٠٠٪', 'بدون تلاشي · ٠٪']
+SLIDER AFTER  >>> ['الخلفية · ١٠٠٪', 'العناصر · ١٠٠٪', 'شدة التلاشي · ٥٠٪']
+CHECK a slider changes its value: PASS after=['الخلفية · ١٠٠٪', 'العناصر · ١٠٠٪', 'شدة التلاشي · ٥٠٪']
+WIDGET BYTES >>> 12-09 16:15:00.524  4090  4090 I MRBH    : widget bytes id=2 design=0 size=1 px=627x245 bytes=614460 inkratio=0.991 palette=0 inkA=100 bg=0/100 ink=#ffffffff ink2=#ff8b93a1 font=0 userFont= szClock=1.0 date=true hijri=true arabic=true ext=[-] | 12-09 16:15:17.572  7633  7655 I MRBH    : widget bytes id=2 design=0 size=1 px=627x245 bytes=614460 inkratio=0.991 palette=0 inkA=100 bg=0/100 ink=#ffffff
+CHECK the placed widget rendered its bitmap: PASS 12-09 16:15:00.524  4090  4090 I MRBH    : widget bytes id=2 design=0 size=1 px=627x245 bytes=614460 inkratio=0.991 palette=0 inkA=100 bg=0/100 ink=#ffffffff in
+CHECK the placed widget is not a blank card: PASS ['0.991', '0.991', '0.992', '0.992']
+PIN RENDER >>> 12-09 16:16:39.617  7726  7726 I MRBH    : pinned render ids=[3]
+
+PIN RENDER OK >>> True
+DIGITAL HOME >>> ['Phone', 'Messages', 'Chrome', 'Abu Haiba Widget']
+CHECK the placed widget draws on the home screen: PASS ['Phone', 'Messages', 'Chrome', 'Abu Haiba Widget']
+WIDGET HEAD >>> 12-09 16:14:08.995  1086  1086 I LauncherAppWidgetHostView: App widget created with id: 2 | 12-09 16:14:08.996  1086  1086 I LauncherAppWidgetHostView: App widget with id: 2 loaded | 12-09 16:14:19.120  1086  1086 I LauncherAppWidgetHostView: App widget created with id: -1 | 12-09 16:14:19.168  1086  1086 I LauncherAppWidgetHostView: App widget created with id: -1 | 12-09 16:14:19.180  1086  1086 I LauncherAppWidgetHostView: App widget created with id: -1 | 12-09 16:15:31.862  1086  1086 I LauncherAppWidgetHostView: App widget created with id: 2 | 
+WIDGET INFLATE >>> 
+WIDGET LOAD >>> MinSize=220 token=WCT{RemoteToken{94dc746 Task{3c95de6 #16 type=standard A=10169:com.google.android.apps.nexuslauncher}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null } | 12-09 16:16:51.985  1086  1143 D AddWorkspaceItemsTask: Adding item info to workspace: LauncherAppWidgetInfo(id=8 type=WIDGET container=# com.android.launcher3.logger.LauncherAtom$ContainerInfo@21a3b8d targetComponent=ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalWide} screen=1 cell(0,2) span(4,2) minSpan(3,2) rank=0 user=UserHandle{0} title=null providerName=ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalWide} appWidgetId=3) | 12-09 16:16:52.039  1086  1086 I LauncherAppWidgetHostView: App widget created with id: 3 | 12-09 16:16:52.039  1086  1086 I LauncherAppWidgetHostView: App widget with id: 3 loaded | 
+WIDGET UPDATES >>> 12-09 16:13:47.585  4090  4090 I MRBH    : update ids=[2] | 12-09 16:16:39.421  7726  7726 I MRBH    : update ids=[3] | 
+CHECK editor has the adhkar switch: PASS ['معاينة', 'تصميم الودجت', 'إغلاق', 'العناصر · ١٠٠٪', 'بتخفّف النصوص والعقارب والرموز اللي جوه الكارت', 'شفافية خلفية الويدجت', 'الخلفية · ١٠٠٪', 'بتخفّف لون خلفية الكارت نفسه، من غير ما تأثر على اللي جواه', 'الحركة', 'بدون', 'نبض', 'تمايل', 'ظهور واختفاء', 'تبديل ثلاثي']
+CHECK studio library offers the adhkar element: PASS ['صمّم كارت بنفسك', 'استوديو', 'المعاينة', 'طيّ', 'الكارت فاضي. شغّل طبقة من تحت واسحبها على الكارت.', 'التاريخ الهجري', 'التاريخ الهجري', 'اختيار', 'الأذكار', 'ذكر يتغيّر', 'أضف الأذكار', 'خلفية الكارت', 'سادة', 'تدرّج', 'زجاج', 'مقسوم']
+CHECK adding the adhkar element draws it: PASS ['صمّم كارت بنفسك', 'استوديو', 'المعاينة', 'طيّ', 'اسحب أي طبقة على الكارت، وكبّرها بإصبعين، ورتّبها بفوق وتحت.', 'الأذكار', 'ظاهر', 'المحاذاة', 'يمين', 'وسط', 'شمال', 'الحجم']
+SUMMARY 73/73 passed
+12-09 16:25:36.436 11711 11711 I MRBH    : preview slot=0 design=0 size=0 px=362x424 bytes=613952
+12-09 16:25:36.492 11711 11711 I MRBH    : preview slot=1 design=0 size=1 px=512x300 bytes=614400
+12-09 16:25:36.501 11711 11711 I MRBH    : preview slot=2 design=0 size=2 px=362x424 bytes=613952
+12-09 16:25:36.511 11711 11711 I MRBH    : preview slot=3 design=1 size=0 px=362x424 bytes=613952
+12-09 16:25:36.519 11711 11711 I MRBH    : preview slot=4 design=1 size=1 px=512x300 bytes=614400
+12-09 16:25:36.527 11711 11711 I MRBH    : preview slot=10 design=2 size=0 px=362x424 bytes=613952
+12-09 16:25:36.546 11711 11711 I MRBH    : preview slot=11 design=3 size=0 px=362x424 bytes=613952
+12-09 16:25:36.555 11711 11711 I MRBH    : preview slot=16 design=3 size=1 px=512x300 bytes=614400
+12-09 16:25:36.566 11711 11711 I MRBH    : preview slot=12 design=4 size=0 px=362x424 bytes=613952
+12-09 16:25:36.577 11711 11711 I MRBH    : preview slot=13 design=5 size=0 px=362x424 bytes=613952
+12-09 16:25:36.585 11711 11711 I MRBH    : preview slot=17 design=5 size=1 px=512x300 bytes=614400
+12-09 16:25:36.598 11711 11711 I MRBH    : preview slot=14 design=6 size=0 px=362x424 bytes=613952
+12-09 16:25:36.606 11711 11711 I MRBH    : preview slot=18 design=6 size=1 px=512x300 bytes=614400
+12-09 16:25:36.616 11711 11711 I MRBH    : preview slot=5 design=7 size=0 px=362x424 bytes=613952
+12-09 16:25:36.623 11711 11711 I MRBH    : preview slot=6 design=7 size=1 px=512x300 bytes=614400
+12-09 16:25:36.633 11711 11711 I MRBH    : preview slot=7 design=8 size=0 px=362x424 bytes=613952
+12-09 16:25:36.642 11711 11711 I MRBH    : preview slot=8 design=8 size=1 px=512x300 bytes=614400
+12-09 16:25:36.668 11711 11711 I MRBH    : preview slot=9 design=8 size=2 px=296x520 bytes=615680
+12-09 16:25:36.677 11711 11711 I MRBH    : preview slot=15 design=9 size=0 px=512x300 bytes=614400
+12-09 16:25:36.677 11711 11711 I MRBH    : previews ok count=19
+12-09 16:29:59.706 13044 13044 I MRBH    : bigwidget slot=9 ids=[]
+12-09 16:27:48.209  5579  5603 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-09 16:30:18.415 13167 13167 I MRBH    : userfont ok font-1796826618255.ttf src=Amiri-Bold.ttf files=1 renderdiffers=true bytes=42884
+12-09 16:30:23.377 13207 13207 I MRBH    : userfont reject الخط لا يحتوي الحروف العربية src=Poppins-Bold.ttf
+12-09 16:30:28.740 13266 13266 I MRBH    : fontslots ok diff=true a=36402 b=37637
+12-09 16:30:36.725 13321 13321 I MRBH    : extras ok motionlive=true plain=36402 pulse=37301 bob=37309 fade=37275 flip=37332
+12-09 16:30:43.292 13391 13391 I MRBH    : digitslot ok thuluthReal=false guardDiffers=true sizes=36402/38244/36402
+12-09 16:31:10.101 13599 13599 I MRBH    : allexport ok count=10
+12-09 16:31:16.319 13679 13679 I MRBH    : shellshot 0 corner=#ff00ff00 card=#ff111419 w=362 h=424
+12-09 16:31:16.334 13679 13679 I MRBH    : shellshot 1 corner=#ff00ff00 card=#ff35d0ba w=362 h=424
+12-09 16:31:16.334 13679 13679 I MRBH    : shellshot ok
+12-09 16:31:22.443 13735 13735 I MRBH    : digitsheet row=0 face=كايرو width=305
+12-09 16:31:22.445 13735 13735 I MRBH    : digitsheet row=1 face=تجوال width=264
+12-09 16:31:22.449 13735 13735 I MRBH    : digitsheet row=2 face=أميري width=350
+12-09 16:31:22.452 13735 13735 I MRBH    : digitsheet row=3 face=ريم كوفي width=300
+12-09 16:31:22.477 13735 13735 I MRBH    : digitsheet row=4 face=نوتو كوفي width=340
+12-09 16:31:22.481 13735 13735 I MRBH    : digitsheet row=5 face=المصري width=260
+12-09 16:31:22.484 13735 13735 I MRBH    : digitsheet row=6 face=ثلث width=226
+12-09 16:31:22.537 13735 13735 I MRBH    : digitsheet ok rows=7
+12-09 16:31:01.934 13548 13548 I MRBH    : tall ok size=121907 px=610x1073 nonbg=646627
+12-09 16:31:01.935 13548 13548 I MRBH    : tall cat sizes=3 slot=9 cells=4x6 label=طويل
+12-09 16:31:01.935 13548 13548 I MRBH    : tall six الفجر=5:07 الشروق=6:40 الظهر=11:47 العصر=14:35 المغرب=16:53 العشاء=18:17 next=المغرب in=22 bands=weather,flip,day,dates,times,countdown,adhkar
+12-09 16:31:27.796 13790 13790 I MRBH    : adhkarprobe items=34 set0=16/w0 set1=16/w0 set2=33/w0 first=0 fixed=0 rotating=16 fixedText=الْحَمْدُ لِلَّهِ وَحْدَهُ، وَالصَّلاَةُ وَالسَّلاَمُ عَلَى مَنْ لاَ نَبِيَّ بَعْدَهُ half=1
+12-09 16:30:56.587 13449 13449 I MRBH    : faces ok accent_px=21 analog_wide=34449 analog_small=18000 digital_wide=18416
+12-09 16:30:50.557 13449 13449 I MRBH    : studio ok drag=true align=true empty=6631 clock=8189 all=17567
+DATE CHECK >>> device: Wed Dec  9 16:31:32 EET 2026 
+DATE CHECK >>> app log: 12-09 16:27:35.350 12277 12277 I MRBH    : datecheck greg=9 دِيسَمْبِر | hijri_umalqura=29 جُمَادَى الآخِرَة 1448 | hijri_tabular=1448-6-28 | at=Wed Dec 09 16:27:35 GMT+02:00 2026 12-09 16:27:35.379 12277 12277 I MRBH    : datecheck greg=9 دِيسَمْبِر | hijri_umalqura=29 جُمَادَى الآخِرَة 1448 | hijri_tabular=1448-6-28 | at=Wed Dec 09 16:27:35 GMT+02:00 2026 
+DIGITS CHECK >>> 12-09 16:31:27.953 13790 13790 I MRBH    : glyphcheck slot=الساعة arabic=true glyphok=true glyphpix=ok 
+DATE CHECK >>> independent tabular: 2026-12-09 (1448, 6, 28)
+FADE 0 size=19254 sig=89504e470d0a1a0a
+FADE 1 size=26396 sig=89504e470d0a1a0a
+FADE 2 size=21328 sig=89504e470d0a1a0a
+FADE 3 size=32609 sig=89504e470d0a1a0a
+SHELL CHECK >>> shellshot 0 corner=#ff00ff00
+SHELL CHECK >>> PASS
