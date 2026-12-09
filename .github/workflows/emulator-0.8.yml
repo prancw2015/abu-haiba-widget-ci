@@ -17,10 +17,10 @@ jobs:
       - name: Decode the test APK
         run: |
           set -e
-          curl -fsSL -o app.apk "https://drive.usercontent.google.com/download?id=1n2ZqXGKCslQ0qUSPg12168ARRxegZtTJ&export=download&confirm=t"
+          curl -fsSL -o app.apk "https://drive.usercontent.google.com/download?id=1PkQJnN6Y36yYPxEhAnahGzTG5Yb6PJSm&export=download&confirm=t"
           mkdir -p out/receipt
           sha256sum app.apk | tee out/receipt/apk.txt
-          want=14b933a82ad546080ade78d7a1954930e01fae0f5f2758a11bbf936a07a7616e
+          want=e548f1313f3dfb6e408eba6ccc999cf053578cc6f65e823e9f378a372442491f
           if grep -q "$want" out/receipt/apk.txt; then echo "APK hash matches"; else echo "APK HASH MISMATCH"; exit 1; fi
       - name: Write the explorer
         run: |
