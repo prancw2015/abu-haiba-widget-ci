@@ -173,16 +173,24 @@ def queue():
           'before=%s after=%s %s' % (before, after, logtail('local move from=', 2).replace(chr(10), ' | ')[:200]))
     ns = dump()
     shot('s27-queue-after')
+    # the now-playing block repeats the track's name above the list, so read the last two rows
     order = [n['t'] for n in ns if n['t'] in ('abeer 1.wav', 'abeer 2.wav')]
-    check('the list shows the new order', order[:2] == ['abeer 2.wav', 'abeer 1.wav'], str(order))
+    check('the list shows the new order', order[-2:] == ['abeer 2.wav', 'abeer 1.wav'], str(order))
 
 
 def position():
-    """The player screen's progress line: the position, the total, and the bar's own reading."""
+    """The player screen: the track's cover, the progress line and the bar's own reading."""
+    sh('adb shell am force-stop ' + PKG)
+    time.sleep(2)
+    sh('adb shell am start -n %s/.MainActivity --ei coverprep 1' % PKG)
+    time.sleep(8)
     sh('adb shell am start -n %s/.PlayerActivity' % PKG)
     time.sleep(6)
     ns = dump()
     shot('s27-player-screen')
+    art = logtail('player screen art', 2)
+    check('the player screen shows the track cover', 'player screen art px=' in art,
+          art.replace(chr(10), ' | ')[:200])
     line = find(ns, r'\d:\d\d / \d:\d\d')
     pos = logtail('player pos cur=', 3)
     if no_decoder():
