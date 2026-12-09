@@ -237,6 +237,28 @@ def position():
         check('the progress bar follows the position', m is not None, pos.replace('\n', ' | ')[:200])
 
 
+
+def sizes():
+    """The card drawn for three shapes, and the launcher's own options read back for the placed
+    widget: the card is laid out for its new shape instead of being stretched."""
+    for des in (3, 1):
+        sh('adb shell am force-stop ' + PKG)
+        time.sleep(2)
+        sh('adb shell am start -n %s/.MainActivity --ei sizeshot 1 --ei sizedesign %d' % (PKG, des))
+        time.sleep(14)
+        log = sh("adb logcat -d -s MRBH | grep -E 'sizeshot' | tail -4").strip()
+        check('the card renders at three shapes (design %d)' % des, 'sizeshot ok' in log,
+              log.replace('\n', ' | ')[:300])
+        for i in range(3):
+            png = subprocess.run(['bash', '-lc', 'adb exec-out run-as %s cat files/sizeshot_%d.png'
+                                  % (PKG, i)], capture_output=True).stdout
+            with open(os.path.join(OUT, 'size_d%d_%d.png' % (des, i)), 'wb') as f:
+                f.write(png)
+            print('SIZESHOT design=%d shape=%d bytes=%d' % (des, i, len(png)), flush=True)
+    opts = sh("adb logcat -d -s MRBH | grep -E 'options id=|resized id=' | tail -4").strip()
+    print('OPTIONS >>> ' + opts.replace('\n', ' | '), flush=True)
+
+
 def main():
     sh('adb shell input keyevent KEYCODE_WAKEUP')
     sh('adb shell wm dismiss-keyguard')
@@ -245,6 +267,7 @@ def main():
     queue()
     lockscreen()
     position()
+    sizes()
     ok = sum(1 for v in RESULTS if v)
     print('NOTIF SUMMARY %d/%d passed' % (ok, len(RESULTS)), flush=True)
 
