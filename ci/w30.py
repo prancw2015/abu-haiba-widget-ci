@@ -138,13 +138,15 @@ def shade():
     check('the shade\'s next button moves the track', moved,
           'before=%s after=%s %s' % (before, after, logtail('local skip from=', 2).replace('\n', ' | ')[:200]))
     if t:
-        before2 = sh('adb logcat -d -s MRBH | grep -c "what=toggle"').strip()
+        # the system's play button drives the media session, so the player answers with a push
+        # rather than the service's own command extra
+        before2 = sh('adb logcat -d -s MRBH | grep -c "local push index="').strip()
         tap(*center(t['b']))
-        time.sleep(4)
-        after2 = sh('adb logcat -d -s MRBH | grep -c "what=toggle"').strip()
+        time.sleep(5)
+        after2 = sh('adb logcat -d -s MRBH | grep -c "local push index="').strip()
         check('the shade\'s play button reaches the player',
               before2.isdigit() and after2.isdigit() and int(after2) > int(before2),
-              'before=%s after=%s' % (before2, after2))
+              'push before=%s after=%s' % (before2, after2))
     sh('adb shell cmd statusbar collapse')
 
 
