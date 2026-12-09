@@ -25,7 +25,7 @@ jobs:
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in app.enc -out app.apk -pass env:APK_PASS
           mkdir -p out/receipt
           sha256sum app.apk | tee out/receipt/apk.txt
-          want=a20912781dd92f24cf3f27399109aaee9d2aed8f7c37f482a7e7f48c0fe94952
+          want=ac49379713a600e608102aa3afbbbda6da0ce68cefd9d8e35305e7423e074c30
           if grep -q "$want" out/receipt/apk.txt; then echo "APK hash matches"; else echo "APK HASH MISMATCH"; exit 1; fi
       - name: Write the explorer
         run: |
