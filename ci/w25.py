@@ -331,8 +331,9 @@ def main():
             tap(*center(cancel['b']))
             time.sleep(2)
             shot('s26-remove-cancelled')
-            line = last_draft()
-            check('cancelling keeps the element in the saved card', 'hijri' in order_of(line), line)
+            # cancel changes nothing, so no new draft log line appears: prove it from the card itself
+            row, ns_c = find_scroll(HIJRI)
+            check('cancelling keeps the element in the saved card', row is not None, texts(ns_c, 24))
         btn, ns = find_delete()
         if btn:
             tap(*center(btn['b']))
