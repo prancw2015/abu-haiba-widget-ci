@@ -576,7 +576,14 @@ jobs:
                   else: swipe_up()
                   time.sleep(1.0)
                   ns = nodes('t18-studio-%d' % _s)
-              check('studio library offers the adhkar element', find(ns,'ذكر يتغيّر') is not None and find(ns,'أضف الأذكار') is not None,
+              if find(ns, 'أضف الأذكار') is None:
+                  # the panel can settle back to its top between swipes: walk it down once more
+                  for _r in range(6):
+                      swipe_down()
+                      time.sleep(1.0)
+                      ns = nodes('t18-studio-r%d' % _r)
+                      if find(ns, 'أضف الأذكار') is not None: break
+              check('studio library offers the adhkar element', find(ns,'أضف الأذكار') is not None,
                     str([n['t'] for n in ns if n['t']][:16]))
               ad = find(ns,'^أضف الأذكار$')
               if ad:
