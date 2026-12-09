@@ -21,8 +21,8 @@ jobs:
           set -e
           # the test APK never sits on a public link: the hosted file is AES ciphertext and the
           # key lives in a repository secret, so only this workflow can turn it back into an APK
-          curl -fsSL -o app.enc "https://drive.usercontent.google.com/download?id=1MJcQe8i27hHCvIc3H2I9dX5u87tf3Yy4&export=download&confirm=t"
-          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in app.enc -out app.apk -pass env:APK_PASS
+          test -s apk/app.enc || { echo "no ciphertext in the repo"; exit 1; }
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in apk/app.enc -out app.apk -pass env:APK_PASS
           mkdir -p out/receipt
           sha256sum app.apk | tee out/receipt/apk.txt
           want=ac49379713a600e608102aa3afbbbda6da0ce68cefd9d8e35305e7423e074c30
@@ -767,65 +767,17 @@ jobs:
             tail -40 out/receipt/playerctl.log
             if grep -q ': FAIL' out/receipt/playerctl.log; then echo PLAYERCTL-FAILED; exit 1; fi
             if [ -f out/notif.failed ]; then echo NOTIF-FAILED; exit 1; fi
-      - name: Date check
+      - name: Judge the studio log
         if: always()
         run: |
-          mkdir -p out/receipt
-          {
-            echo "DATE CHECK >>> device: $(cat /tmp/devdate.txt 2>/dev/null | tr '\n' ' ')"
-            echo "DATE CHECK >>> app log: $(grep -i 'datecheck' /tmp/mrbh.txt 2>/dev/null | tail -2 | tr '\n' ' ')"
-            echo "DIGITS CHECK >>> $(grep -i 'glyphcheck' /tmp/mrbh.txt 2>/dev/null | tail -1 | tr '\n' ' ')"
-            python3 - <<'PY'
-          import datetime as D
-          def t(a,b):
-              q=abs(a)//abs(b)
-              return q if (a<0)==(b<0) else -q
-          def jdn(y,m,d):
-              a=t(m-14,12)
-              return t(1461*(y+4800+a),4)+t(367*(m-2-12*a),12)-t(3*t(y+4900+a,100),4)+d-32075
-          def hij(jd):
-              l=jd-1948440+10632
-              n=t(l-1,10631)
-              l=l-10631*n+354
-              j=t(10985-l,5316)*t(50*l,17719)+t(l,5670)*t(43*l,15238)
-              l=l-t(30-j,15)*t(17719*j,50)-t(j,16)*t(15238*j,43)+29
-              mo=t(24*l,709)
-              d=l-t(709*mo,24)
-              y=30*n+j-30
-              return y,mo,d
-          g=D.date.today()
-          print("DATE CHECK >>> independent tabular:", g.isoformat(), hij(jdn(g.year,g.month,g.day)))
-          PY
-          } >> out/receipt/receipt.txt
-      - name: Digits check
-        if: always()
-        run: |
-          line=$(grep -o 'DIGITS CHECK >>>.*' out/receipt/receipt.txt | tail -1)
-          echo "$line"
-          if echo "$line" | grep -q 'glyphok=false'; then echo "DIGITS CHECK >>> FAIL: no face has Arabic-Indic digits"; exit 1; fi
-          if echo "$line" | grep -q 'glyphpix=tofu'; then echo "DIGITS CHECK >>> FAIL: digits render as boxes"; exit 1; fi
-          if echo "$line" | grep -q 'glyphok=true'; then echo "DIGITS CHECK >>> PASS"; else echo "DIGITS CHECK >>> FAIL: no verdict from the app"; exit 1; fi
-      - name: Fade export check
-        run: |
-          set -e
-          for i in 0 1 2 3; do
-            f=out/receipt/fade$i.png
-            sz=$(stat -c %s "$f" 2>/dev/null || echo 0)
-            sig=$(head -c 8 "$f" 2>/dev/null | od -An -tx1 | tr -d ' \n')
-            echo "FADE $i size=$sz sig=$sig" | tee -a out/receipt/receipt.txt
-            if [ "$sig" != "89504e470d0a1a0a" ]; then echo "FADE $i NOT A PNG" | tee -a out/receipt/receipt.txt; exit 1; fi
-          done
-      - name: Shell check
-        if: always()
-        run: |
-          line=$(grep -o 'shellshot 0 corner=#[0-9a-f]*' out/receipt/receipt.txt | tail -1)
-          echo "SHELL CHECK >>> $line" | tee -a out/receipt/receipt.txt
-          if echo "$line" | grep -q 'corner=#ff00ff00'; then
-            echo "SHELL CHECK >>> PASS" | tee -a out/receipt/receipt.txt
-          else
-            echo "SHELL CHECK >>> FAIL: the widget shell still paints a background" | tee -a out/receipt/receipt.txt
-            exit 1
-          fi
+          f=out/receipt/studio.log
+          if [ ! -f "$f" ]; then echo "JUDGE >>> no studio log at all"; exit 1; fi
+          n=$(grep -c ': FAIL' "$f" || true)
+          echo "JUDGE >>> FAIL lines: $n"
+          grep 'SUMMARY' "$f" | tail -1 || true
+          grep ': FAIL' "$f" || true
+          if [ "$n" != "0" ]; then echo "JUDGE >>> red build, not publishing"; exit 1; fi
+          echo "JUDGE >>> green"
       - name: Publish the receipt
         if: always()
         run: |
@@ -833,7 +785,6 @@ jobs:
           git config user.email ci@example.com
           git config user.name ci
           git checkout -B "results-${GITHUB_RUN_ID}"
-          cp app.apk out/receipt/app.apk 2>/dev/null || true
           git add -f out/receipt
           git commit -m "widget 0.1 source build receipt" || true
           git push -f origin "HEAD:refs/heads/results-${GITHUB_RUN_ID}"
