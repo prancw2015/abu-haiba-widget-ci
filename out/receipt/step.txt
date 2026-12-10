@@ -1,0 +1,2 @@
+emulator script started
+device timezone: Africa/Cairo / Thu Dec 10 08:06:32 EET 2026
