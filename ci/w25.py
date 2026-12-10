@@ -456,14 +456,39 @@ def main():
             time.sleep(1.5)
             ns = dump()
             before = num(last_line('studio draft layers='), 'sz')
-            plus = find(ns, '^\+$')
-            check('a layer can be selected for its size row', plus is not None, texts(ns, 20))
+            # the panel has more than one plus (background opacity, card size, this layer): take the
+            # one that belongs to the الحجم row, i.e. the first plus below it on the screen
+            hg, ns = find_scroll('^الحجم$')
+            plus = None
+            if hg is not None:
+                hy = hg['b'][1]
+                cands = [n for n in ns if n['t'] == '+' and n['b'][1] >= hy]
+                if cands:
+                    plus = min(cands, key=lambda n: n['b'][1] - hy)
+            check('a layer can be selected for its size row', plus is not None,
+                  'hijm=%s %s' % (hg is not None, texts(ns, 24)))
             if plus is not None:
+                def pct_near(nodes, pn):
+                    py = (pn['b'][1] + pn['b'][3]) // 2
+                    cs = [n for n in nodes if n['t'] and re.match('^[\u0660-\u06690-9]+\u066a$', n['t'])
+                          and n['b'][2] <= pn['b'][0]]
+                    if not cs:
+                        return ''
+                    return min(cs, key=lambda n: abs((n['b'][1] + n['b'][3]) // 2 - py))['t']
+                lab0 = pct_near(ns, plus)
                 tap(*center(plus['b']))
                 time.sleep(1.5)
                 after = num(last_line('studio draft layers='), 'sz')
-                check('the size button grows that layer', after > before,
-                      'before=%s after=%s' % (before, after))
+                ns3 = dump()
+                hg3 = find(ns3, '^الحجم$')
+                plus3 = None
+                if hg3 is not None:
+                    cands3 = [n for n in ns3 if n['t'] == '+' and n['b'][1] >= hg3['b'][1]]
+                    if cands3:
+                        plus3 = min(cands3, key=lambda n: n['b'][1] - hg3['b'][1])
+                lab1 = pct_near(ns3, plus3) if plus3 is not None else ''
+                check('the size button grows that layer', after > before and lab1 != lab0,
+                      'before=%s after=%s label %s -> %s' % (before, after, lab0, lab1))
                 ub, ns2 = find_scroll('^تراجع$')
                 if ub is not None:
                     tap(*center(ub['b']))
