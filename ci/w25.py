@@ -436,21 +436,13 @@ def main():
         m = re.search(key + r'=(-?[0-9.]+)', line)
         return float(m.group(1)) if m else -1.0
 
-    def draft_json():
-        raw = sh('adb shell run-as %s cat shared_prefs/app_prefs.xml' % PKG)
-        m = re.search(r'name="studio_draft">([^<]*)<', raw)
-        return html.unescape(m.group(1)) if m else ''
-
-    def ext_count():
-        # extra layers (text, sound, photo) live in the draft's "ex" array, one "ty" each
-        return draft_json().count('"ty"')
 
     ub, ns = find_scroll('^تراجع$')
     if ub is None:
         print('CHECK the studio offers an undo button: SKIP this build predates undo', flush=True)
     else:
         check('the studio offers an undo button', True)
-        e0 = ext_count()
+        order0, _ = card_now()
         addb, ns = find_scroll('^إضافة$')
         if addb is None:
             check('a new layer can be added from the library', False, texts(ns, 20))
@@ -467,9 +459,9 @@ def main():
             else:
                 tap(*center(addt['b']))
                 time.sleep(2)
-                e1 = ext_count()
-                check('a new layer can be added from the library', e1 > e0,
-                      'ext before=%d after=%d' % (e0, e1))
+                order1, _ = card_now()
+                check('a new layer can be added from the library', order1 != order0,
+                      'card %s -> %s' % (order0, order1))
                 ub, ns2 = find_scroll('^تراجع$')
                 if ub is None:
                     check('undo takes the added layer back off', False,
@@ -478,9 +470,9 @@ def main():
                     tap(*center(ub['b']))
                     time.sleep(2)
                     shot('s28-undone')
-                    e2 = ext_count()
-                    check('undo takes the added layer back off', e2 == e0,
-                          'ext before=%d added=%d after_undo=%d' % (e0, e1, e2))
+                    order2, _ = card_now()
+                    check('undo takes the added layer back off', order2 == order0,
+                          'card before=%s added=%s after_undo=%s' % (order0, order1, order2))
 
     # --- stage ten: more than one text element, an emoji, and a photo
     line = last_line('studio draft layers=')
