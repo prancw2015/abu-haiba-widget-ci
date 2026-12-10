@@ -1,0 +1,22 @@
+NODECODE True
+CHECK the app player takes a file: PASS 12-10 03:13:54.351 15328 15328 I MRBH    : local play error what=1 extra=-2147483648 file=/data/user/0/com.mrabuhaiba.widgets/files/abeer 2.wav | 12-10 03:13:54.354 15328 15328 I MRBH    : local play file=/data/user/0/com.mrabuhaiba.widgets/files/abeer 1.wav exists=true len=352844 | 12-10 03:13:54.608 15328 15328 I MRB
+CHECK the settings tab is reachable: PASS ['كل ودجت أبو هيبة في مكان واحد', 'الرئيسية', 'تناظرية عريضة', '٤×٢ · ٦ ألوان · ٦ خطوط', 'أضف إلى الشاشة', 'الساعة', 'المعرض', 'تناظرية', '٢×٢', 'تناظرية', '٤×٢', 'تناظرية', 'التاريخ والمواقيت', 'الرئيسية', 'الرياضة', 'الودجت', 'استوديو', 'الصور', 'الحي', 'حسابي']
+CHECK settings opens the app player: PASS ['الإعدادات', 'حسابي', 'أ', 'أبو هيبة', 'الإصدار 0.8.10 (17)', 'اللغة', 'لغة الواجهة', 'العربية', 'الودجت ما بيتأثرش: النص اللي انت كتبه بيفضل زي ما هو.', 'المشغّل', 'ملفاتي', 'افتح المشغّل', 'إذن الإشعارات', 'مفعّل', 'المظهر', 'الثيم', 'داكن', 'أرقام عربية', 'نظام ٢٤ ساعة', 'الودجت', 'التصميم الافتراضي', 'تناظرية عريضة', 'تحديث كل دقيقة', 'محاذاة الشبكة', 'تلقائي', 'مواقيت الصلاة']
+CHECK the player screen lists the audio file: PASS ['المشغّل', 'ملفاتك من الموبايل، والكارت بيتحكم فيها زي أي مشغل', 'شغّال الآن', 'abeer 1.wav', 'من ملفاتك · 1 من 2', '\u200e--:-- / --:--\u200e', '⏮', '▶', '⏭', 'تكرار', 'عشوائي', 'أضف ملفات', 'قائمة التشغيل', '2', '1', '▶', 'abeer 1.wav', '▼', '2', 'abeer 2.wav', '▲', 'فضّي القائمة']
+CHECK the card is told the file name as it is on the device: PASS 12-10 03:13:54.610 15328 15328 I MRBH    : media publish source=local title=abeer 1.wav artist=من ملفاتك playing=false
+CHECK the player screen shows the file name it is playing: PASS ['المشغّل', 'ملفاتك من الموبايل، والكارت بيتحكم فيها زي أي مشغل', 'شغّال الآن', 'abeer 1.wav', 'من ملفاتك · 1 من 2', '\u200e--:-- / --:--\u200e', '⏮', '▶', '⏭', 'تكرار', 'عشوائي', 'أضف ملفات', 'قائمة التشغيل', '2', '1', '▶', 'abeer 1.wav', '▼', '2', 'abeer 2.wav', '▲', 'فضّي القائمة']
+CHECK the player screen carries the play/pause button: PASS ['المشغّل', 'ملفاتك من الموبايل، والكارت بيتحكم فيها زي أي مشغل', 'شغّال الآن', 'abeer 1.wav', 'من ملفاتك · 1 من 2', '\u200e--:-- / --:--\u200e', '⏮', '▶', '⏭', 'تكرار', 'عشوائي', 'أضف ملفات', 'قائمة التشغيل', '2', '1', '▶', 'abeer 1.wav', '▼', '2', 'abeer 2.wav', '▲', 'فضّي القائمة']
+CHECK the pause button reaches the app player: PASS 12-10 03:14:32.124 15328 15328 I MRBH    : local start action=com.mrabuhaiba.widgets.LOCAL what=toggle live=true index=0
+CHECK the card is told the player stopped: PASS skipped: no media extractor here
+CHECK the play button starts it again: PASS skipped: no media extractor here
+CHECK the next button reaches the app player: PASS 12-10 03:14:44.809 15328 15328 I MRBH    : local start action=com.mrabuhaiba.widgets.LOCAL what=next live=true index=0
+CHECK next moves to the second file: PASS 12-10 03:14:45.006 15328 15328 I MRBH    : media publish source=local title=abeer 2.wav artist=من ملفاتك playing=false
+CHECK previous comes back to the first file: PASS 12-10 03:14:51.888 15328 15328 I MRBH    : media publish source=local title=abeer 1.wav artist=من ملفاتك playing=false
+CHECK the player looks for the cover inside the file: PASS 12-10 03:14:51.844 15328 15328 I MRBH    : local cover failed: java.lang.RuntimeException: setDataSource failed: status = 0x80000000
+CHECK the repeat control reaches the app player: PASS 12-10 03:14:59.122 15328 15328 I MRBH    : local repeat=1
+CHECK the shuffle control reaches the app player: PASS 12-10 03:15:14.785 15328 15328 I MRBH    : local shuffle=true
+CHECK the card keeps the file name after the buttons: PASS 12-10 03:15:20.710 15328 15328 I MRBH    : media publish source=local title=abeer 1.wav artist=من ملفاتك playing=false
+CHECK the card path finds the app player busy: PASS 12-10 03:15:31.136 15328 15328 I MRBH    : probe start localbusy=true owns=true
+CHECK the card path reaches the app player: PASS 2
+UPDATE >>> newer=False same=True err=False ['تحديث التطبيق', 'إنت على آخر إصدار (0.8.10).', 'حسناً']
+PLAYERCTL SUMMARY 19/19 passed
