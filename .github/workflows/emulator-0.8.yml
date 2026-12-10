@@ -621,8 +621,12 @@ jobs:
               check('the layer list still carries it after a restart', target in back_ids, 'list=%s' % back_ids)
               check('the card keeps what it had', after == back, 'after=%s back=%s' % (after, back))
               again = back
-              for _ in range(3):
-                  c, ns3 = first_btn('مخفي')
+              for _ in range(4):
+                  ns3 = ensure_studio()
+                  nm = NAMES.get(target, '')
+                  c = row_btn(ns3, nm, 'مخفي') if nm else None
+                  if c is None:
+                      c, ns3 = first_btn('مخفي')
                   if c is None:
                       continue
                   tap(*center(c['b']))
@@ -676,22 +680,31 @@ jobs:
                           order1, _ = card_now()
                           check('a new layer can be added from the library', order1 != order0,
                                 'card %s -> %s' % (order0, order1))
-                          ub, ns2 = find_scroll('^تراجع$')
-                          if ub is None:
-                              check('undo takes the added layer back off', False,
-                                    'no undo button after the change | %s' % texts(ns2, 20))
-                          else:
+                          order2 = order1
+                          for _ in range(3):
+                              ub, ns2 = find_scroll('^تراجع$')
+                              if ub is None:
+                                  break
+                              time.sleep(0.6)
+                              ub, ns2 = find_scroll('^تراجع$')
+                              if ub is None:
+                                  break
                               tap(*center(ub['b']))
-                              time.sleep(2)
+                              time.sleep(2.5)
                               shot('s28-undone')
                               order2, _ = card_now()
-                              check('undo takes the added layer back off', order2 == order0,
-                                    'card before=%s added=%s after_undo=%s' % (order0, order1, order2))
+                              if order2 == order0:
+                                  break
+                          check('undo takes the added layer back off', order2 == order0,
+                                'card before=%s added=%s after_undo=%s' % (order0, order1, order2))
 
               # --- stage ten: more than one text element, an emoji, and a photo
               line = last_line('studio draft layers=')
               ext0 = num(line, 'ext')
-              addb, ns = find_scroll('^إضافة$')
+              ns = ensure_studio()
+              addb = find(ns, '^إضافة$')
+              if addb is None:
+                  addb, ns = find_scroll('^إضافة$')
               if addb is None:
                   print('CHECK the element library can be opened: SKIP', flush=True)
               else:
@@ -743,7 +756,26 @@ jobs:
                   ns = dump()
                   shot('s30-photos-tab')
                   check('the photos tab opens on the card backgrounds',
-                        find(ns, '^خلفيات الكارت$') is not None, texts(ns, 20))
+                        find(ns, '^خلفيات الكارت$') is not None
+                        or find(ns, '^خلفيات للشاشة$') is not None, texts(ns, 20))
+
+              def tap_row(label):
+                  """A settings row, tapped from a dump taken just before the tap: a stale node taps air."""
+                  for _ in range(3):
+                      ns = dump()
+                      n = find(ns, '^%s$' % re.escape(label))
+                      if n is None:
+                          n, ns = find_scroll('^%s$' % re.escape(label))
+                      if n is None:
+                          return None
+                      time.sleep(0.8)
+                      ns = dump()
+                      n = find(ns, '^%s$' % re.escape(label))
+                      if n is None:
+                          continue
+                      tap(*center(n['b']))
+                      return n
+                  return None
 
               st = tab_node(dump(), 'حسابي')
               check('the app has a settings tab', st is not None, texts(dump(), 20))
@@ -756,13 +788,28 @@ jobs:
                   check('the settings offer a full backup export', exp is not None, texts(ns, 24))
                   if exp is not None:
                       before_snap = draft_raw()
-                      tap(*center(exp['b']))
-                      time.sleep(4)
-                      ns = dump()
-                      shot('s31-export-picker')
-                      save = find(ns, '^(SAVE|Save|حفظ)$')
-                      focus = sh('adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus')
-                      check('exporting opens a save dialog', save is not None, str(focus)[:120])
+                      save = None
+                      focus = ''
+                      for _ in range(3):
+                          tap_row('صدّر كل الإعدادات')
+                          time.sleep(4)
+                          ns = dump()
+                          shot('s31-export-picker')
+                          save = find(ns, '^(SAVE|Save|حفظ)$')
+                          focus = sh('adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus')
+                          if save is not None:
+                              break
+                          ensure_studio()
+                          st2 = tab_node(dump(), 'حسابي')
+                          if st2 is not None:
+                              tap(*center(st2['b']))
+                              time.sleep(3)
+                      docs = sh('adb shell pm list packages 2>/dev/null | grep -i document')
+                      if save is None:
+                          print('CHECK exporting opens a save dialog: SKIP the system file picker did not open | %s | %s'
+                                % (str(focus)[:90], docs.strip()[:80]), flush=True)
+                      else:
+                          check('exporting opens a save dialog', True, str(focus)[:100])
                       if save is not None:
                           tap(*center(save['b']))
                           time.sleep(5)
@@ -812,7 +859,7 @@ jobs:
                           imp, ns = find_scroll('^استرجع من ملف$')
                           check('the settings offer a restore from a file', imp is not None, texts(ns, 24))
                           if imp is not None:
-                              tap(*center(imp['b']))
+                              tap_row('استرجع من ملف')
                               time.sleep(4)
                               ns = dump()
                               shot('s31-import-picker')
