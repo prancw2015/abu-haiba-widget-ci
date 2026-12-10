@@ -3,6 +3,7 @@
 per-element control once the layer is on the card. Reads the screen through uiautomator, taps by
 node bounds, and keeps a screenshot of every stage in out/receipt."""
 import html
+import json
 import os
 import re
 import subprocess
@@ -318,42 +319,52 @@ def main():
     log = sh('adb logcat -d -s MRBH')
     check('a tap on the card reaches the chime receiver', 'tone tone3' in log, log[-260:])
 
-    # --- stage seven: removing an element is real, and only after the user confirms
-    # the card is read from what the app actually saved (its own prefs), never from screen labels,
-    # and the check always works on the top row of a short card, so nothing needs scrolling.
-    def order_of(line):
-        p = line.split('layers=')
-        return p[-1].split(' ext=')[0] if len(p) > 1 else ''
+    # --- stage seven: the delete button hides a layer, it never takes it off the list
+    # Everything is read from what the app saved (its own prefs), never from screen labels.
+    KEYS = {'day': 'sd', 'clock': 'sc', 'date': 'date', 'hijri': 'hijri',
+            'adhkar': 'ak', 'text': 'ton'}
+    NAMES = {'day': 'اسم اليوم', 'clock': 'الساعة', 'date': 'التاريخ الميلادي',
+             'hijri': 'التاريخ الهجري', 'adhkar': 'الأذكار', 'text': 'نص'}
 
-    def draft_state():
+    def draft_obj():
         raw = sh('adb shell run-as %s cat shared_prefs/app_prefs.xml' % PKG)
         m = re.search(r'name="studio_draft">([^<]*)<', raw)
         if not m:
-            return None, None
-        js = html.unescape(m.group(1))
-        o = re.search(r'"ord":"([^"]*)"', js)
-        g = re.search(r'"gon":"([^"]*)"', js)
-        return (o.group(1) if o else ''), (g.group(1) if g else '')
+            return {}
+        try:
+            return json.loads(html.unescape(m.group(1)))
+        except Exception:
+            return {}
+
+    def layer_on(o, lid):
+        if lid in KEYS:
+            return bool(o.get(KEYS[lid], True))
+        for e in o.get('ex') or []:
+            if e.get('id') == lid:
+                return not bool(e.get('gn'))
+        return True
 
     def card_now():
-        o, g = draft_state()
-        return [x for x in (o or '').split(',') if x], (g or '')
+        """(layers on the card, every layer in the list) as the app saved them."""
+        o = draft_obj()
+        ids = [x for x in (o.get('ord') or '').split(',') if x]
+        return [x for x in ids if layer_on(o, x)], ids
 
     def studio_tab(ns):
         tabs = [n for n in ns if n['t'] == 'استوديو']
         return max(tabs, key=lambda n: n['b'][1]) if tabs else None
 
-    def top_delete(ns):
-        cands = [n for n in ns if n['t'] == 'حذف']
+    def top_of(ns, label):
+        cands = [n for n in ns if n['t'] == label]
         return min(cands, key=lambda n: n['b'][1]) if cands else None
 
-    def remove_top(confirm=True):
-        btn = top_delete(dump())
+    def hide_top(confirm=True):
+        btn = top_of(dump(), 'حذف')
         if btn is None:
             return False
         tap(*center(btn['b']))
         time.sleep(2)
-        go = find(dump(), '^إزالة$' if confirm else '^إلغاء$')
+        go = find(dump(), '^إخفاء$' if confirm else '^إلغاء$')
         if go is None:
             return False
         tap(*center(go['b']))
@@ -381,48 +392,54 @@ def main():
     if chip is not None:
         tap(*center(chip['b']))
         time.sleep(2)
-    start_order, start_gone = card_now()
-    check('the clean card is a known short list', len(start_order) >= 3,
-          'card=%s gone=%s' % (start_order, start_gone))
-    cut = []
-    for _ in range(6):
-        cur, _g = card_now()
-        if len(cur) <= 2:
+    vis, all_ids = card_now()
+    check('the layer list carries every layer', len(all_ids) >= 4,
+          'list=%s on_card=%s' % (all_ids, vis))
+    # two layers on the card: tap the top two «مخفي» chips
+    for _ in range(2):
+        c = top_of(dump(), 'مخفي')
+        if c is None:
             break
-        if not remove_top():
-            break
-        cut.append(cur[-1])
-    before, before_gone = card_now()
-    check('the card is cut down to two layers without scrolling', len(before) == 2,
-          'cut=%s left=%s gone=%s' % (cut, before, before_gone))
+        tap(*center(c['b']))
+        time.sleep(2)
+    before, ids_before = card_now()
+    check('two layers can be shown on the card', len(before) == 2, 'card=%s' % before)
     shot('s26-two-layers')
 
     target = before[-1] if before else ''
-    after = []
-    btn = top_delete(dump())
+    btn = top_of(dump(), 'حذف')
     check('the target row sits at the top of the list', btn is not None and target != '',
           'target=%s card=%s' % (target, before))
     if btn is not None:
         tap(*center(btn['b']))
         time.sleep(2)
         ns = dump()
-        shot('s26-remove-ask')
-        check('deleting an element asks first', find(ns, 'إزالة العنصر') is not None, texts(ns, 20))
+        shot('s26-hide-ask')
+        check('hiding an element asks first', find(ns, 'إخفاء العنصر') is not None, texts(ns, 20))
+        check('the ask says the layer stays in the list',
+              find(ns, 'هيفضل في القائمة') is not None, texts(ns, 20))
         cancel = find(ns, '^إلغاء$')
         check('the ask offers a way out', cancel is not None, texts(ns, 20))
         if cancel is not None:
             tap(*center(cancel['b']))
             time.sleep(2)
-            shot('s26-remove-cancelled')
-            kept, _k = card_now()
-            check('cancelling leaves the saved card alone', kept == before,
+            shot('s26-hide-cancelled')
+            kept, kept_ids = card_now()
+            check('cancelling leaves the card alone', kept == before,
                   'before=%s kept=%s' % (before, kept))
-        ok = remove_top()
-        after, after_gone = card_now()
-        check('confirming takes the element off the saved card',
-              ok and after == [x for x in before if x != target] and target in after_gone,
-              'before=%s target=%s after=%s gone=%s' % (before, target, after, after_gone))
-        shot('s26-removed')
+        ok = hide_top()
+        after, after_ids = card_now()
+        ns2 = dump()
+        check('confirming takes the element off the card',
+              ok and after == [x for x in before if x != target],
+              'before=%s target=%s after=%s' % (before, target, after))
+        check('the hidden layer keeps its row in the list',
+              find(ns2, '^%s$' % re.escape(NAMES.get(target, target))) is not None
+              and find(ns2, '^مخفي$') is not None, texts(ns2, 24))
+        check('nothing leaves the saved order',
+              target in after_ids and len(after_ids) == len(ids_before),
+              'before=%s after=%s' % (ids_before, after_ids))
+        shot('s26-hidden')
 
     # --- stage eight: the card on screen survives a restart
     time.sleep(3)
@@ -432,17 +449,21 @@ def main():
     ns = open_studio()
     log = sh('adb logcat -d -s MRBH')
     shot('s27-after-restart')
-    back, back_gone = card_now()
+    back, back_ids = card_now()
     restored = [l for l in log.splitlines() if 'studio draft restored' in l]
     check('the studio comes back to the card that was on screen', len(restored) > 0, log[-300:])
-    inmem = [x for x in order_of(restored[0]).split(',') if x] if restored else []
-    check('the removed element stays off after a restart',
-          target != '' and target not in inmem and target not in back,
-          'target=%s inmem=%s saved=%s' % (target, inmem, back))
-    check('the card keeps what it had', [x for x in after if x not in inmem] == [],
-          'after=%s inmem=%s' % (after, inmem))
-    extra = [x for x in inmem if x not in after]
-    print('NOTE layers the restore added back: %s gone=%s' % (extra, back_gone), flush=True)
+    check('the hidden layer is still off after a restart', target != '' and target not in back,
+          'target=%s card=%s' % (target, back))
+    check('the layer list still carries it after a restart', target in back_ids, 'list=%s' % back_ids)
+    check('the card keeps what it had', after == back, 'after=%s back=%s' % (after, back))
+    c = top_of(dump(), 'مخفي')
+    if c is not None:
+        tap(*center(c['b']))
+        time.sleep(2)
+        shot('s27-shown-again')
+    again, again_ids = card_now()
+    check('the visibility chip brings the layer back', again == before,
+          'before=%s again=%s' % (before, again))
 
     # --- stage nine: undo takes back the last change
     def last_line(tag):
