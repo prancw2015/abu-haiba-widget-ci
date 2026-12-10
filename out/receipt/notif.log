@@ -1,0 +1,39 @@
+CHECK the app wrote a cover bitmap for the card: PASS 12-10 01:54:58.845 13381 13381 I MRBH    : cover test wrote px=320 path=/data/user/0/com.mrabuhaiba.widgets/files/cover_test.png | 12-10 01:54:58.930 13381 13381 I MRBH    : player cover px=320x320 tile=120
+CHECK the card decoded the cover before drawing: PASS 12-10 01:54:58.845 13381 13381 I MRBH    : cover test wrote px=320 path=/data/user/0/com.mrabuhaiba.widgets/files/cover_test.png | 12-10 01:54:58.930 13381 13381 I MRBH    : player cover px=320x320 tile=120
+CHECK the cover card render 0 came out: PASS 25029
+CHECK the cover card render 1 came out: PASS 27041
+CHECK the cover card render 2 came out: PASS 26781
+CHECK the cover card render 3 came out: PASS 22465
+CHECK the cover card render 4 came out: PASS 30179
+CHECK the shade shows the player with three controls: PASS ['Internet, AndroidWifi', 'Internet', 'Bluetooth, On', 'Bluetooth', 'Flashlight, Off', 'Flashlight', 'Do Not Disturb, Off', 'Do Not Disturb', 'abeer 1.wav by من ملفاتك is playing from Abu Haiba Widget', 'This phone', 'Media device', 'This phone', 'abeer 1.wav', 'من ملفاتك', 'Play', 'Previous track', 'Next track', 'Silent', 'Android System', 'Expand', '2', 'Serial console enabled', 'Performance is impacted. To disable, check bootloader.', 'Configure AT Translated Set 2 keyboard']
+CHECK the shade's next button moves the track: PASS before=2 after=5 12-10 01:55:37.228 13439 13439 I MRBH    : local skip from=1 to=0 size=2 | 12-10 01:55:37.351 13439 13439 I MRBH    : local skip from=0 to=1 size=2
+CHECK the shade's play button reaches the player: PASS push before=9 after=13
+CHECK the queue shows a way to reorder it: PASS ['المشغّل', 'ملفاتك من الموبايل، والكارت بيتحكم فيها زي أي مشغل', 'شغّال الآن', 'abeer 1.wav', 'من ملفاتك · 1 من 2', '\u200e--:-- / --:--\u200e', '⏮', '▶', '⏭', 'تكرار', 'عشوائي', 'أضف ملفات', 'قائمة التشغيل', '2', '1', '▶', 'abeer 1.wav', '▼', '2', 'abeer 2.wav', '▲', 'فضّي القائمة']
+CHECK the down arrow moves the track: PASS before=0 after=1 12-10 01:56:12.575 13593 13593 I MRBH    : local move from=0 to=1 index=1 first=abeer 2.wav
+CHECK the list shows the new order: PASS ['abeer 1.wav', 'abeer 2.wav', 'abeer 1.wav']
+CHECK the queue can be put back in order: PASS ['abeer 1.wav', 'abeer 1.wav', 'abeer 2.wav']
+CHECK the lock screen carries the player controls: PASS skipped: this image has no lock screen; ['كل ودجت أبو هيبة في مكان واحد', 'الرئيسية', 'تناظرية عريضة', '٤×٢ · ٦ ألوان · ٦ خطوط', 'أضف إلى الشاشة', 'الساعة', 'ال
+CHECK the player screen shows the track cover: PASS 12-10 01:57:01.313 13932 13932 I MRBH    : player screen art px=320 tile=189
+CHECK the player screen shows the position and the length: PASS skipped: no media extractor here; line=
+CHECK the card renders at three shapes (design 3): PASS 12-10 01:57:15.030 14111 14111 I MRBH    : sizeshot 0 design=3 cells=2x1 px=320x189 ink=0.988 | 12-10 01:57:15.095 14111 14111 I MRBH    : sizeshot 1 design=3 cells=4x2 px=512x300 ink=0.987 | 12-10 01:57:15.152 14111 14111 I MRBH    : sizeshot 2 design=3 cells=4x4 px=362x424 ink=0.981 | 12-10 01:57:
+SIZESHOT design=3 shape=0 bytes=9059
+SIZESHOT design=3 shape=1 bytes=15329
+SIZESHOT design=3 shape=2 bytes=17661
+CHECK the card renders at three shapes (design 5): PASS 12-10 01:57:32.092 14176 14176 I MRBH    : sizeshot 0 design=5 cells=2x1 px=320x189 ink=0.988 | 12-10 01:57:32.153 14176 14176 I MRBH    : sizeshot 1 design=5 cells=4x2 px=512x300 ink=0.987 | 12-10 01:57:32.197 14176 14176 I MRBH    : sizeshot 2 design=5 cells=4x4 px=362x424 ink=0.981 | 12-10 01:57:
+SIZESHOT design=5 shape=0 bytes=10975
+SIZESHOT design=5 shape=1 bytes=19785
+SIZESHOT design=5 shape=2 bytes=20326
+CHECK the card renders at three shapes (design 6): PASS 12-10 01:57:49.321 14230 14230 I MRBH    : sizeshot 0 design=6 cells=2x1 px=320x189 ink=0.988 | 12-10 01:57:49.363 14230 14230 I MRBH    : sizeshot 1 design=6 cells=4x2 px=512x300 ink=0.987 | 12-10 01:57:49.406 14230 14230 I MRBH    : sizeshot 2 design=6 cells=4x4 px=362x424 ink=0.981 | 12-10 01:57:
+SIZESHOT design=6 shape=0 bytes=6204
+SIZESHOT design=6 shape=1 bytes=9902
+SIZESHOT design=6 shape=2 bytes=10872
+CHECK the card renders at three shapes (design 1): PASS 12-10 01:58:06.615 14285 14285 I MRBH    : sizeshot 0 design=1 cells=2x1 px=320x189 ink=0.988 | 12-10 01:58:06.660 14285 14285 I MRBH    : sizeshot 1 design=1 cells=4x2 px=512x300 ink=0.987 | 12-10 01:58:06.703 14285 14285 I MRBH    : sizeshot 2 design=1 cells=4x4 px=362x424 ink=0.981 | 12-10 01:58:
+SIZESHOT design=1 shape=0 bytes=9960
+SIZESHOT design=1 shape=1 bytes=16226
+SIZESHOT design=1 shape=2 bytes=19926
+CHECK the app exports a preview for every provider slot: PASS 12-10 01:58:23.994 14337 14337 I MRBH    : preview slot=6 design=7 size=1 px=512x300 bytes=614400 | 12-10 01:58:24.006 14337 14337 I MRBH    : preview slot=7 design=8 size=0 px=362x424 bytes=613952 | 12-10 01:58:24.018 14337 14337 I MRBH    : preview slot=8 design=8 size=1 px=512x300 bytes=614400 | 
+PREVIEW slot=16 bytes=15329
+PREVIEW slot=17 bytes=19785
+PREVIEW slot=18 bytes=9902
+OPTIONS >>> 12-10 01:56:32.012 13749 13749 I MRBH    : options id=2 dp=368x124 cells=6x2 | 12-10 01:56:32.012 13749 13749 I MRBH    : resized id=2 declared=4x2 now=6x2 | 12-10 01:56:32.076 13749 13749 I MRBH    : options id=3 dp=368x124 cells=6x2 | 12-10 01:56:32.076 13749 13749 I MRBH    : resized id=3 declared=4x2 now=6x2
+NOTIF SUMMARY 22/22 passed
