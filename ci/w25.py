@@ -2,6 +2,7 @@
 """Studio stages 1-6: an Add button that opens an element library (text layer first), and full
 per-element control once the layer is on the card. Reads the screen through uiautomator, taps by
 node bounds, and keeps a screenshot of every stage in out/receipt."""
+import html
 import os
 import re
 import subprocess
@@ -300,19 +301,25 @@ def main():
     check('a tap on the card reaches the chime receiver', 'tone tone3' in log, log[-260:])
 
     # --- stage seven: removing an element is real, and only after the user confirms
-    # main's rule: a known card and no scrolling. A clean install gives a known card, the top row
-    # is always on screen, and the app's own draft log says exactly which layers the card holds.
-    def last_draft():
-        log = sh('adb logcat -d -s MRBH')
-        lines = [l for l in log.splitlines() if 'studio draft layers=' in l]
-        return lines[-1] if lines else ''
-
+    # the card is read from what the app actually saved (its own prefs), never from screen labels,
+    # and the check always works on the top row of a short card, so nothing needs scrolling.
     def order_of(line):
         p = line.split('layers=')
         return p[-1].split(' ext=')[0] if len(p) > 1 else ''
 
-    def ord_now():
-        return [x for x in order_of(last_draft()).split(',') if x]
+    def draft_state():
+        raw = sh('adb shell run-as %s cat shared_prefs/app_prefs.xml' % PKG)
+        m = re.search(r'name="studio_draft">([^<]*)<', raw)
+        if not m:
+            return None, None
+        js = html.unescape(m.group(1))
+        o = re.search(r'"ord":"([^"]*)"', js)
+        g = re.search(r'"gon":"([^"]*)"', js)
+        return (o.group(1) if o else ''), (g.group(1) if g else '')
+
+    def card_now():
+        o, g = draft_state()
+        return [x for x in (o or '').split(',') if x], (g or '')
 
     def studio_tab(ns):
         tabs = [n for n in ns if n['t'] == 'استوديو']
@@ -323,7 +330,6 @@ def main():
         return min(cands, key=lambda n: n['b'][1]) if cands else None
 
     def remove_top(confirm=True):
-        """The top row is the last id in the card order and it is always on screen: no scrolling."""
         btn = top_delete(dump())
         if btn is None:
             return False
@@ -350,27 +356,27 @@ def main():
     time.sleep(2)
     ns = open_studio()
     check('a clean install opens the studio on the layer list',
-          find(ns, '^الطبقات$') is not None, texts(ns, 22))
+          find(ns, '^الطبقات$') is not None, texts(ns, 20))
     shot('s25-clean-card')
-    sh('adb logcat -c')
-    # the studio only writes its card to the log when something changes: nudge the card size chips
-    for pat in ('^٢×٢$', '^٤×٢$', '^٢×٢$'):
-        c = find(dump(), pat)
-        if c is not None:
-            tap(*center(c['b']))
-            time.sleep(1.5)
-    start_order = ord_now()
-    check('the clean card is a known short list', len(start_order) >= 3, 'card=%s' % (start_order,))
+    # one card-size tap makes the studio save its card, so the saved state can be read from prefs
+    chip = find(dump(), '^٤×٢$')
+    if chip is not None:
+        tap(*center(chip['b']))
+        time.sleep(2)
+    start_order, start_gone = card_now()
+    check('the clean card is a known short list', len(start_order) >= 3,
+          'card=%s gone=%s' % (start_order, start_gone))
     cut = []
     for _ in range(6):
-        if len(ord_now()) <= 2:
+        cur, _g = card_now()
+        if len(cur) <= 2:
             break
         if not remove_top():
             break
-        cut.append(len(ord_now()))
-    before = ord_now()
+        cut.append(cur[-1])
+    before, before_gone = card_now()
     check('the card is cut down to two layers without scrolling', len(before) == 2,
-          'cut=%s left=%s' % (cut, before))
+          'cut=%s left=%s gone=%s' % (cut, before, before_gone))
     shot('s26-two-layers')
 
     target = before[-1] if before else ''
@@ -390,31 +396,35 @@ def main():
             tap(*center(cancel['b']))
             time.sleep(2)
             shot('s26-remove-cancelled')
+            kept, _k = card_now()
+            check('cancelling leaves the saved card alone', kept == before,
+                  'before=%s kept=%s' % (before, kept))
         ok = remove_top()
-        after = ord_now()
-        check('cancelling keeps the element and confirming takes it off',
-              ok and after == [x for x in before if x != target],
-              'before=%s target=%s after=%s' % (before, target, after))
+        after, after_gone = card_now()
+        check('confirming takes the element off the saved card',
+              ok and after == [x for x in before if x != target] and target in after_gone,
+              'before=%s target=%s after=%s gone=%s' % (before, target, after, after_gone))
         shot('s26-removed')
 
     # --- stage eight: the card on screen survives a restart
-    time.sleep(4)
+    time.sleep(3)
     sh('adb logcat -c')
     sh('adb shell am force-stop ' + PKG)
     time.sleep(2)
     ns = open_studio()
     log = sh('adb logcat -d -s MRBH')
     shot('s27-after-restart')
+    back, back_gone = card_now()
     restored = [l for l in log.splitlines() if 'studio draft restored' in l]
     check('the studio comes back to the card that was on screen', len(restored) > 0, log[-300:])
-    line = restored[0] if restored else ''
-    back = [x for x in order_of(line).split(',') if x]
+    inmem = [x for x in order_of(restored[0]).split(',') if x] if restored else []
     check('the removed element stays off after a restart',
-          target != '' and target not in back, 'target=%s after=%s restored=%s' % (target, after, back))
-    check('nothing else fell off the card', [x for x in after if x not in back] == [],
-          'after=%s restored=%s' % (after, back))
-    extra = [x for x in back if x not in after]
-    print('NOTE layers the restore added back: %s' % (extra,), flush=True)
+          target != '' and target not in inmem and target not in back,
+          'target=%s inmem=%s saved=%s' % (target, inmem, back))
+    check('the card keeps what it had', [x for x in after if x not in inmem] == [],
+          'after=%s inmem=%s' % (after, inmem))
+    extra = [x for x in inmem if x not in after]
+    print('NOTE layers the restore added back: %s gone=%s' % (extra, back_gone), flush=True)
 
     # --- stage nine: undo takes back the last change
     def last_line(tag):
