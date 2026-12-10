@@ -1,0 +1,60 @@
+12-10 13:52:52.952  1027  1027 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mrabuhaiba.widgets
+12-10 13:52:52.952  1027  1027 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-10 13:52:52.952  1027  1027 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PAUSED(2), position=0, buffered position=0, speed=1.0, updated=1689975, actions=54, custom actions=[], active item id=-1, error=null}
+12-10 13:52:52.953  1027  1027 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mrabuhaiba.widgets : PlaybackState {state=PAUSED(2), position=0, buffered position=0, speed=1.0, updated=1689975, actions=54, custom actions=[], active item id=-1, error=null}
+12-10 13:52:52.953  1027  1027 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mrabuhaiba.widgets tried to update with no new data
+12-10 13:52:52.953  1027  1027 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mrabuhaiba.widgets : PlaybackState {state=PAUSED(2), position=0, buffered position=0, speed=1.0, updated=1689975, actions=54, custom actions=[], active item id=-1, error=null}
+12-10 13:52:52.953  1027  1027 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mrabuhaiba.widgets tried to update with no new data
+12-10 13:52:52.955   476 15846 E GenericSource: initFromDataSource, cannot create extractor!
+12-10 13:52:52.956 15812 15825 E MediaPlayerNative: error (1, -2147483648)
+12-10 13:52:54.098 15812 15812 E MediaPlayer: Error (1,-2147483648)
+12-10 13:52:54.098 15812 15812 E MediaPlayerNative: stop called in state 0, mPlayer(0x745b12ce44a0)
+12-10 13:52:54.098 15812 15812 E MediaPlayerNative: error (-38, 0)
+12-10 13:52:54.099 15812 15812 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-10 13:52:54.099 15812 15812 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-10 13:52:54.099   476  3567 D NuPlayerDriver: reset(0x7b4e5a614850) at state 2
+12-10 13:52:54.099   476 15843 D NuPlayerDriver: notifyResetComplete(0x7b4e5a614850)
+12-10 13:52:54.113   476  3379 D NuPlayerDriver: NuPlayerDriver(0x7b4e5a613890) created, clientPid(15812)
+12-10 13:52:54.114   476  3379 D MediaPlayerService: OMX service is not available
+12-10 13:52:54.157  1027  1027 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mrabuhaiba.widgets
+12-10 13:52:54.157  1027  1027 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-10 13:52:54.157  1027  1027 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PAUSED(2), position=0, buffered position=0, speed=1.0, updated=1691172, actions=54, custom actions=[], active item id=-1, error=null}
+12-10 13:52:54.157  1027  1027 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mrabuhaiba.widgets : PlaybackState {state=PAUSED(2), position=0, buffered position=0, speed=1.0, updated=1691172, actions=54, custom actions=[], active item id=-1, error=null}
+12-10 13:52:54.157  1027  1027 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mrabuhaiba.widgets tried to update with no new data
+12-10 13:52:54.157  1027  1027 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mrabuhaiba.widgets
+12-10 13:52:54.157  1027  1027 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-10 13:52:54.157  1027  1027 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PAUSED(2), position=0, buffered position=0, speed=1.0, updated=1691172, actions=54, custom actions=[], active item id=-1, error=null}
+12-10 13:52:54.158  1027  1027 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mrabuhaiba.widgets : PlaybackState {state=PAUSED(2), position=0, buffered position=0, speed=1.0, updated=1691172, actions=54, custom actions=[], active item id=-1, error=null}
+12-10 13:52:54.158  1027  1027 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mrabuhaiba.widgets tried to update with no new data
+12-10 13:52:54.166   476 15853 E GenericSource: initFromDataSource, cannot create extractor!
+12-10 13:52:54.166 15812 15826 E MediaPlayerNative: error (1, -2147483648)
+12-10 13:52:54.360 15812 15812 W MediaPlayer: mediaplayer went away with unhandled events
+12-10 13:52:54.360 15812 15812 E MediaPlayer: Error (1,-2147483648)
+12-10 13:52:54.361 15812 15812 E MediaPlayerNative: stop called in state 0, mPlayer(0x745b12ce44a0)
+12-10 13:52:54.361 15812 15812 E MediaPlayerNative: error (-38, 0)
+12-10 13:52:54.361 15812 15812 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-10 13:52:54.362 15812 15812 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-10 13:52:54.362   476  3567 D NuPlayerDriver: reset(0x7b4e5a613890) at state 2
+12-10 13:52:54.362   476 15852 D NuPlayerDriver: notifyResetComplete(0x7b4e5a613890)
+12-10 13:52:54.367   476  3567 D NuPlayerDriver: NuPlayerDriver(0x7b4e5a614850) created, clientPid(15812)
+12-10 13:52:54.369   476  3567 D MediaPlayerService: OMX service is not available
+12-10 13:52:54.395  1027  1027 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mrabuhaiba.widgets
+12-10 13:52:54.396  1027  1027 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-10 13:52:54.396  1027  1027 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PAUSED(2), position=0, buffered position=0, speed=1.0, updated=1691432, actions=54, custom actions=[], active item id=-1, error=null}
+12-10 13:52:54.398  1027  1027 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mrabuhaiba.widgets : PlaybackState {state=PAUSED(2), position=0, buffered position=0, speed=1.0, updated=1691432, actions=54, custom actions=[], active item id=-1, error=null}
+12-10 13:52:54.399  1027  1027 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mrabuhaiba.widgets tried to update with no new data
+12-10 13:52:54.399  1027  1027 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mrabuhaiba.widgets
+12-10 13:52:54.399  1027  1027 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-10 13:52:54.399  1027  1027 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PAUSED(2), position=0, buffered position=0, speed=1.0, updated=1691432, actions=54, custom actions=[], active item id=-1, error=null}
+12-10 13:52:54.400  1027  1027 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mrabuhaiba.widgets : PlaybackState {state=PAUSED(2), position=0, buffered position=0, speed=1.0, updated=1691432, actions=54, custom actions=[], active item id=-1, error=null}
+12-10 13:52:54.400  1027  1027 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mrabuhaiba.widgets tried to update with no new data
+12-10 13:52:54.401   476 15856 E GenericSource: initFromDataSource, cannot create extractor!
+12-10 13:52:54.403 15812 15826 E MediaPlayerNative: error (1, -2147483648)
+12-10 13:52:54.540 15812 15812 W MediaPlayer: mediaplayer went away with unhandled events
+12-10 13:52:54.541 15812 15812 E MediaPlayer: Error (1,-2147483648)
+12-10 13:52:54.543  1027  1027 W AudioMediaPlayerWrapper: onMetadataChanged(): com.mrabuhaiba.widgets tried to update with no new data
+12-10 13:52:54.543  1027  1027 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mrabuhaiba.widgets : PlaybackState {state=PAUSED(2), position=0, buffered position=0, speed=1.0, updated=1691581, actions=54, custom actions=[], active item id=-1, error=null}
+12-10 13:52:54.543  1027  1027 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mrabuhaiba.widgets tried to update with no new data
+12-10 13:52:54.543  1027  1027 W AudioMediaPlayerWrapper: onMetadataChanged(): com.mrabuhaiba.widgets tried to update with no new data
+12-10 13:52:54.543  1027  1027 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mrabuhaiba.widgets : PlaybackState {state=PAUSED(2), position=0, buffered position=0, speed=1.0, updated=1691581, actions=54, custom actions=[], active item id=-1, error=null}
+12-10 13:52:54.543  1027  1027 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.mrabuhaiba.widgets tried to update with no new data

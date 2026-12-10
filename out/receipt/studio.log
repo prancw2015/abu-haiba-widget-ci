@@ -1,0 +1,59 @@
+CHECK studio tab is on the screen: PASS ['كل ودجت أبو هيبة في مكان واحد', 'الرئيسية', 'تناظرية عريضة', '٤×٢ · ٦ ألوان · ٦ خطوط', 'أضف إلى الشاشة', 'الساعة', 'المعرض', 'تناظرية', '٢×٢', 'تناظرية', '٤×٢', 'تناظرية', 'التاريخ والمواقيت', 'الرئيسية', 'الرياضة', 'الودجت']
+CHECK the card background offers its four styles: PASS ['سادة', 'تدرّج', 'زجاج', 'مقسوم']
+CHECK the background has its own opacity row: PASS 
+CHECK picking a background sticks to the card: PASS ['سادة', 'تدرّج', 'زجاج', 'مقسوم']
+CHECK the card offers its own sizes: PASS ['٢×٢', '٤×٢']
+CHECK picking the square size keeps the studio on screen: PASS ['صمّم كارت بنفسك', 'استوديو', 'المعاينة', 'طيّ', 'اسحب أي طبقة على الكارت، وكبّرها بإصبعين، ورتّبها بفوق وتحت.', 'الطبقات', 'الأعلى في القائمة هو اللي فوق في الكارت', 'إضافة', 'خلفية الكارت', 'سادة', 'تدرّج', 'زجاج', 'مقسوم', 'شفافية الخلفية', '−', '١٠٠٪', '+', 'مقاس الكارت']
+CHECK studio has an add button: PASS ['صمّم كارت بنفسك', 'استوديو', 'المعاينة', 'طيّ', 'اسحب أي طبقة على الكارت، وكبّرها بإصبعين، ورتّبها بفوق وتحت.', 'الطبقات', 'الأعلى في القائمة هو اللي فوق في الكارت', 'إضافة', 'خلفية الكارت', 'سادة', 'تدرّج', 'زجاج', 'مقسوم', 'شفافية الخلفية', '−', '١٠٠٪']
+CHECK add opens the element library: PASS ['صمّم كارت بنفسك', 'استوديو', 'المعاينة', 'طيّ', 'اسحب أي طبقة على الكارت، وكبّرها بإصبعين، ورتّبها بفوق وتحت.', 'الطبقات', 'الأعلى في القائمة هو اللي فوق في الكارت', 'مكتبة العناصر', '✕', 'اختار عنصر، وبعد ما يتحط على الكارت تتحكم في مقاسه ومكانه ولونه وخطه', 'نص', 'نص تكتبه بنفسك', 'أضف نص', 'صوت', 'نغمة تشغّلها من الكارت', 'أضف صوت']
+CHECK the library offers a text layer: PASS 
+CHECK the text layer has its own add button: PASS 
+CHECK adding the text layer selects it with its own controls: PASS ['صمّم كارت بنفسك', 'استوديو', 'المعاينة', 'طيّ', 'اسحب أي طبقة على الكارت، وكبّرها بإصبعين، ورتّبها بفوق وتحت.', 'نص', 'ظاهر', 'حذف', 'المحاذاة', 'يمين', 'وسط', 'شمال', 'الحجم', '−', '١٠٠٪', '+', 'اللون · افتراضي', 'افتراضي', 'أبيض', 'تركواز']
+CHECK the text layer has its own text field: PASS 
+CHECK a new layer starts at 100 percent: PASS ['١٠٠٪']
+CHECK the layer has its own size buttons: PASS 
+CHECK the size buttons resize that one layer: PASS ['١٢٠٪']
+CHECK each layer has its own colour chips: PASS 
+CHECK picking a colour sticks to that layer: PASS ['اللون · ذهبي']
+CHECK the font row sits on the same layer: PASS ['الخط', 'خط الكارت']
+CHECK the studio has a save button: PASS ['صمّم كارت بنفسك', 'استوديو', 'المعاينة', 'طيّ', 'اسحب أي طبقة على الكارت، وكبّرها بإصبعين، ورتّبها بفوق وتحت.', 'اسم اليوم', 'ظاهر', 'حذف', 'الاسم', 'تصميمي ١', 'احفظ', 'أضف إلى الشاشة', 'طبّق على ودجت الشاشة', 'تراجع', 'تصميمي', 'الرئيسية', 'الرياضة', 'الودجت', 'استوديو', 'الصور']
+CHECK a saved design offers open, rename, duplicate and delete: PASS ['صمّم كارت بنفسك', 'استوديو', 'المعاينة', 'طيّ', 'اسحب أي طبقة على الكارت، وكبّرها بإصبعين، ورتّبها بفوق وتحت.', 'تصميمي', 'تصميمي ١', 'افتح', 'تسمية', 'تكرار', 'حذف', 'الرئيسية', 'الرياضة', 'الودجت', 'استوديو', 'الصور', 'الحي', 'حسابي']
+CHECK the add button is back after a design was saved: PASS ['صمّم كارت بنفسك', 'استوديو', 'المعاينة', 'كبّر', 'اسحب أي طبقة على الكارت، وكبّرها بإصبعين، ورتّبها بفوق وتحت.', 'إضافة', 'خلفية الكارت', 'سادة', 'تدرّج', 'زجاج', 'مقسوم', 'شفافية الخلفية', '−', '١٠٠٪', '+', 'مقاس الكارت', '٢×٢', '٤×٢', 'نص', 'ظاهر']
+CHECK the element library offers a sound element: PASS ['صمّم كارت بنفسك', 'استوديو', 'المعاينة', 'كبّر', 'اسحب أي طبقة على الكارت، وكبّرها بإصبعين، ورتّبها بفوق وتحت.', 'مكتبة العناصر', '✕', 'اختار عنصر، وبعد ما يتحط على الكارت تتحكم في مقاسه ومكانه ولونه وخطه', 'نص', 'نص تكتبه بنفسك', 'اختيار', 'صوت', 'نغمة تشغّلها من الكارت', 'أضف صوت', 'اسم اليوم', 'اسم اليوم']
+CHECK the sound element has its own add button: PASS ['صمّم كارت بنفسك', 'استوديو', 'المعاينة', 'كبّر', 'اسحب أي طبقة على الكارت، وكبّرها بإصبعين، ورتّبها بفوق وتحت.', 'مكتبة العناصر', '✕', 'اختار عنصر، وبعد ما يتحط على الكارت تتحكم في مقاسه ومكانه ولونه وخطه', 'نص', 'نص تكتبه بنفسك', 'اختيار', 'صوت', 'نغمة تشغّلها من الكارت', 'أضف صوت', 'اسم اليوم', 'اسم اليوم']
+CHECK a sound layer gets its own size and colour rows: PASS ['صمّم كارت بنفسك', 'استوديو', 'المعاينة', 'كبّر', 'اسحب أي طبقة على الكارت، وكبّرها بإصبعين، ورتّبها بفوق وتحت.', 'صوت', 'ظاهر', 'حذف', 'المحاذاة', 'يمين', 'وسط', 'شمال', 'الحجم', '−', '١٠٠٪', '+', 'اللون · افتراضي', 'افتراضي', 'أبيض', 'تركواز', 'ذهبي', 'أحمر', 'بنفسجي', 'أسود']
+CHECK the sound layer carries a tone picker: PASS ['صمّم كارت بنفسك', 'استوديو', 'المعاينة', 'كبّر', 'اسحب أي طبقة على الكارت، وكبّرها بإصبعين، ورتّبها بفوق وتحت.', 'صوت', 'ظاهر', 'حذف', 'المحاذاة', 'يمين', 'وسط', 'شمال', 'الحجم', '−', '١٠٠٪', '+', 'اللون · افتراضي', 'افتراضي', 'أبيض', 'تركواز', 'ذهبي', 'أحمر', 'بنفسجي', 'أسود', 'الخط', '‹']
+CHECK the tone picker offers four chimes: PASS ['نغمة ١', 'نغمة ٢', 'نغمة ٣', 'نغمة ٤']
+CHECK a chime can be heard while editing: PASS 
+CHECK the chime plays with no error: PASS --------- beginning of main
+12-10 13:36:46.870  8749  8749 I MRBH    : tone tone1
+
+CHECK picking a chime keeps the sound layer selected: PASS ['صمّم كارت بنفسك', 'استوديو', 'المعاينة', 'كبّر', 'اسحب أي طبقة على الكارت، وكبّرها بإصبعين، ورتّبها بفوق وتحت.', 'صوت', 'ظاهر', 'حذف', 'المحاذاة', 'يمين', 'وسط', 'شمال', 'الحجم', '−', '١٠٠٪', '+', 'اللون · افتراضي', 'افتراضي', 'أبيض', 'تركواز', 'ذهبي', 'أحمر', 'بنفسجي', 'أسود']
+CHECK a tap on the card reaches the chime receiver: PASS --------- beginning of main
+12-10 13:36:54.811  8749  8749 I MRBH    : tone tone3
+12-10 13:36:54.811  8749  8749 I MRBH    : tone tone3
+
+CHECK a clean install opens the studio on the layer list: PASS ['صمّم كارت بنفسك', 'استوديو', 'المعاينة', 'طيّ', 'اسحب أي طبقة على الكارت، وكبّرها بإصبعين، ورتّبها بفوق وتحت.', 'الطبقات', 'الأعلى في القائمة هو اللي فوق في الكارت', 'إضافة', 'خلفية الكارت', 'سادة', 'تدرّج', 'زجاج', 'مقسوم', 'شفافية الخلفية', '−', '١٠٠٪', '+', 'مقاس الكارت', '٢×٢', '٤×٢']
+CHECK the layer list carries every layer: PASS list=['day', 'clock', 'date', 'hijri'] on_card=['day', 'clock', 'date', 'hijri']
+CHECK the clean card carries more than one layer: PASS card=['day', 'clock', 'date', 'hijri']
+CHECK the target row sits at the top of the list: PASS target=hijri card=['day', 'clock', 'date', 'hijri']
+CHECK hiding an element asks first: PASS ['إخفاء العنصر؟', 'هيفضل في القائمة وتقدر ترجّعه.', 'إلغاء', 'إخفاء']
+CHECK the ask says the layer stays in the list: PASS ['إخفاء العنصر؟', 'هيفضل في القائمة وتقدر ترجّعه.', 'إلغاء', 'إخفاء']
+CHECK the ask offers a way out: PASS ['إخفاء العنصر؟', 'هيفضل في القائمة وتقدر ترجّعه.', 'إلغاء', 'إخفاء']
+CHECK cancelling leaves the card alone: PASS before=['day', 'clock', 'date', 'hijri'] kept=['day', 'clock', 'date', 'hijri']
+CHECK confirming takes the element off the card: PASS before=['day', 'clock', 'date', 'hijri'] target=hijri after=['day', 'clock', 'date']
+CHECK the hidden layer keeps its row in the list: PASS ['صمّم كارت بنفسك', 'استوديو', 'المعاينة', 'طيّ', 'اسحب أي طبقة على الكارت، وكبّرها بإصبعين، ورتّبها بفوق وتحت.', 'الطبقات', 'الأعلى في القائمة هو اللي فوق في الكارت', 'إضافة', 'خلفية الكارت', 'سادة', 'تدرّج', 'زجاج', 'مقسوم', 'شفافية الخلفية', '−', '١٠٠٪', '+', 'مقاس الكارت', '٢×٢', '٤×٢', 'التاريخ الهجري', 'مخفي', 'حذف', 'المحاذاة']
+CHECK nothing leaves the saved order: PASS before=['day', 'clock', 'date', 'hijri'] after=['day', 'clock', 'date', 'hijri']
+CHECK the studio comes back to the card that was on screen: PASS 8 10308 I MRBH    : glyphcheck slot=الساعة arabic=true glyphok=true glyphpix=ok
+12-10 13:38:10.456 10308 10308 I MRBH    : glyphcheck slot=الشهر الميلادي arabic=true glyphok=true glyphpix=ok
+12-10 13:38:10.456 10308 10308 I MRBH    : glyphcheck slot=الشهر الهجري arabic=true glyphok=true glyphpix=ok
+
+CHECK the hidden layer is still off after a restart: PASS target=hijri card=['day', 'clock', 'date']
+CHECK the layer list still carries it after a restart: PASS list=['day', 'clock', 'date', 'hijri', 'adhkar']
+CHECK the card keeps what it had: PASS after=['day', 'clock', 'date'] back=['day', 'clock', 'date']
+CHECK the visibility chip brings the layer back: PASS before=['day', 'clock', 'date', 'hijri'] again=['day', 'clock', 'date', 'hijri']
+CHECK the studio offers an undo button: PASS 
+CHECK a new layer can be added from the library: PASS card ['day', 'clock', 'date', 'hijri'] -> ['day', 'clock', 'date', 'hijri', 'text']
+CHECK undo takes the added layer back off: PASS card before=['day', 'clock', 'date', 'hijri'] added=['day', 'clock', 'date', 'hijri', 'text'] after_undo=['day', 'clock', 'date', 'hijri']
+CHECK the library offers extra elements: SKIP this build predates them
+STUDIO SUMMARY 49/49 passed
