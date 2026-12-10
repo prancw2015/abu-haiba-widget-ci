@@ -358,16 +358,35 @@ def main():
         tabs = [n for n in ns if n['t'] == 'استوديو']
         return max(tabs, key=lambda n: n['b'][1]) if tabs else None
 
-    def row_view(name):
-        """Scroll the layer list until the row with this title is on screen."""
-        ns = to_top()
-        for _ in range(12):
+    ID_OF = dict((v, k) for k, v in NAMES.items())
+
+    def show_row(name):
+        """Bring a row on screen with panel-only swipes: the wide swipes in scroll_step can land
+        on the bottom bar and leave the studio."""
+        ns = dump()
+        for _ in range(4):
             if find(ns, '^%s$' % re.escape(name)) is not None:
                 return ns
-            moved, ns = scroll_step(down=True)
-            if not moved:
-                break
+            sh('adb shell input swipe 360 1400 360 950 400')
+            time.sleep(0.9)
+            ns = dump()
+            if find(ns, '^الطبقات$') is None and find(ns, '^إضافة$') is None:
+                tab = studio_tab(ns)
+                if tab is not None:
+                    tap(*center(tab['b']))
+                    time.sleep(3)
+                    ns = dump()
         return ns
+
+    def top_card_row(ns, card):
+        """The topmost row on screen whose layer is on the card: that is the layer to hide."""
+        best = None
+        for n in ns:
+            if n['t'] in ID_OF and ID_OF[n['t']] in card:
+                b = row_btn(ns, n['t'], 'حذف')
+                if b is not None and (best is None or n['b'][1] < best[0]):
+                    best = (n['b'][1], n['t'], b)
+        return (best[1], best[2]) if best else (None, None)
 
     def row_btn(ns, name, label):
         """The button on the row whose title is `name` (rows carry several of each label)."""
@@ -384,7 +403,7 @@ def main():
         """Hide one layer through its own row, and check the saved card really lost it."""
         before, _ = card_now()
         for _ in range(3):
-            ns = row_view(name)
+            ns = show_row(name)
             btn = row_btn(ns, name, 'حذف')
             if btn is None:
                 return False
@@ -430,10 +449,10 @@ def main():
         cur, _i = card_now()
         if len(cur) <= 2:
             break
-        name = NAMES.get(cur[-1], '')
-        if not name:
+        name, btn = top_card_row(dump(), cur)
+        if btn is None:
             break
-        cut.append(cur[-1])
+        cut.append(ID_OF.get(name, name))
         if not hide_row(name):
             break
     before, ids_before = card_now()
@@ -442,8 +461,9 @@ def main():
     shot('s26-two-layers')
 
     target = before[-1] if before else ''
-    tname = NAMES.get(target, '')
-    btn = row_btn(row_view(tname), tname, 'حذف') if tname else None
+    tname, btn = top_card_row(dump(), before) if before else ('', None)
+    if tname:
+        target = ID_OF.get(tname, target)
     check('the target row sits at the top of the list', btn is not None and target != '',
           'target=%s card=%s' % (target, before))
     if btn is not None:
@@ -465,7 +485,7 @@ def main():
                   'before=%s kept=%s' % (before, kept))
         ok = hide_row(tname)
         after, after_ids = card_now()
-        ns2 = row_view(tname)
+        ns2 = show_row(tname)
         check('confirming takes the element off the card',
               ok and after == [x for x in before if x != target],
               'before=%s target=%s after=%s' % (before, target, after))
@@ -494,7 +514,7 @@ def main():
     check('the card keeps what it had', after == back, 'after=%s back=%s' % (after, back))
     # the chip on the target's own row, not just the topmost one: after a restart another
     # hidden layer can sit above it
-    ns3 = row_view(tname)
+    ns3 = show_row(tname)
     c = row_btn(ns3, tname, 'مخفي')
     if c is not None:
         tap(*center(c['b']))
