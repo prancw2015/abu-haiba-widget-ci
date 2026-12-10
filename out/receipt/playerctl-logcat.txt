@@ -1,0 +1,31 @@
+--------- beginning of main
+12-10 23:09:50.562 17723 17723 I MRBH    : probe start localbusy=true owns=true
+12-10 23:09:50.563 17723 17723 I MRBH    : local send what=toggle
+12-10 23:09:50.564 17723 17723 I MRBH    : local send what=next
+12-10 23:09:50.564 17723 17723 I MRBH    : probe done
+12-10 23:09:50.569 17723 17723 I MRBH    : local start action=com.mrabuhaiba.widgets.LOCAL what=toggle live=true index=0
+12-10 23:09:50.587 17723 17723 I MRBH    : local play file=/data/user/0/com.mrabuhaiba.widgets/files/abeer 1.wav exists=true len=352844
+12-10 23:09:50.598 17723 17723 I MRBH    : local cover failed: java.lang.RuntimeException: setDataSource failed: status = 0x80000000
+12-10 23:09:50.601 17723 17723 I MRBH    : local push index=0 uris=2 names=2 title=abeer 1.wav playing=false
+12-10 23:09:50.604 17723 17723 I MRBH    : media publish source=local title=abeer 1.wav artist=من ملفاتك playing=false
+12-10 23:09:50.613 17723 17723 I MRBH    : local start action=com.mrabuhaiba.widgets.LOCAL what=next live=true index=0
+12-10 23:09:50.615 17723 17723 I MRBH    : local skip from=0 to=1 size=2
+12-10 23:09:50.621 17723 17723 I MRBH    : local play file=/data/user/0/com.mrabuhaiba.widgets/files/abeer 2.wav exists=true len=352844
+12-10 23:09:50.626 17723 17723 I MRBH    : local cover failed: java.lang.RuntimeException: setDataSource failed: status = 0x80000000
+12-10 23:09:50.627 17723 17723 I MRBH    : local push index=1 uris=2 names=2 title=abeer 2.wav playing=false
+12-10 23:09:50.627 17723 17723 I MRBH    : media publish source=local title=abeer 2.wav artist=من ملفاتك playing=false
+12-10 23:09:50.660 17723 17723 I MRBH    : local play error what=1 extra=-2147483648 file=/data/user/0/com.mrabuhaiba.widgets/files/abeer 2.wav
+12-10 23:09:50.660 17723 17723 I MRBH    : local skip from=1 to=0 size=2
+12-10 23:09:50.662 17723 17723 I MRBH    : local play file=/data/user/0/com.mrabuhaiba.widgets/files/abeer 1.wav exists=true len=352844
+12-10 23:09:50.689 17723 17723 I MRBH    : local cover failed: java.lang.RuntimeException: setDataSource failed: status = 0x80000000
+12-10 23:09:50.693 17723 17723 I MRBH    : local push index=0 uris=2 names=2 title=abeer 1.wav playing=false
+12-10 23:09:50.694 17723 17723 I MRBH    : media publish source=local title=abeer 1.wav artist=من ملفاتك playing=false
+12-10 23:09:50.721 17723 17723 I MRBH    : local play error what=1 extra=-2147483648 file=/data/user/0/com.mrabuhaiba.widgets/files/abeer 1.wav
+12-10 23:09:50.721 17723 17723 I MRBH    : local skip from=0 to=1 size=2
+12-10 23:09:50.724 17723 17723 I MRBH    : local play file=/data/user/0/com.mrabuhaiba.widgets/files/abeer 2.wav exists=true len=352844
+12-10 23:09:50.734 17723 17723 I MRBH    : local cover failed: java.lang.RuntimeException: setDataSource failed: status = 0x80000000
+12-10 23:09:50.735 17723 17723 I MRBH    : local push index=1 uris=2 names=2 title=abeer 2.wav playing=false
+12-10 23:09:50.737 17723 17723 I MRBH    : media publish source=local title=abeer 2.wav artist=من ملفاتك playing=false
+12-10 23:09:50.761 17723 17723 I MRBH    : local play error what=1 extra=-2147483648 file=/data/user/0/com.mrabuhaiba.widgets/files/abeer 2.wav
+12-10 23:09:50.761 17723 17723 I MRBH    : local push index=1 uris=2 names=2 title=abeer 2.wav playing=false
+12-10 23:09:50.767 17723 17723 I MRBH    : media publish source=local title=abeer 2.wav artist=من ملفاتك playing=false

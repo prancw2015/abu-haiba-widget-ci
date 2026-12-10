@@ -1,0 +1,52 @@
+12-10 23:02:14.170 15835 15835 I MRBH    : preview slot=0 design=0 size=0 px=362x424 bytes=613952
+12-10 23:02:14.233 15835 15835 I MRBH    : preview slot=1 design=0 size=1 px=512x300 bytes=614400
+12-10 23:02:14.244 15835 15835 I MRBH    : preview slot=2 design=0 size=2 px=362x424 bytes=613952
+12-10 23:02:14.253 15835 15835 I MRBH    : preview slot=3 design=1 size=0 px=362x424 bytes=613952
+12-10 23:02:14.261 15835 15835 I MRBH    : preview slot=4 design=1 size=1 px=512x300 bytes=614400
+12-10 23:02:14.270 15835 15835 I MRBH    : preview slot=10 design=2 size=0 px=362x424 bytes=613952
+12-10 23:02:14.288 15835 15835 I MRBH    : preview slot=11 design=3 size=0 px=362x424 bytes=613952
+12-10 23:02:14.296 15835 15835 I MRBH    : preview slot=16 design=3 size=1 px=512x300 bytes=614400
+12-10 23:02:14.308 15835 15835 I MRBH    : preview slot=12 design=4 size=0 px=362x424 bytes=613952
+12-10 23:02:14.319 15835 15835 I MRBH    : preview slot=13 design=5 size=0 px=362x424 bytes=613952
+12-10 23:02:14.329 15835 15835 I MRBH    : preview slot=17 design=5 size=1 px=512x300 bytes=614400
+12-10 23:02:14.341 15835 15835 I MRBH    : preview slot=14 design=6 size=0 px=362x424 bytes=613952
+12-10 23:02:14.348 15835 15835 I MRBH    : preview slot=18 design=6 size=1 px=512x300 bytes=614400
+12-10 23:02:14.358 15835 15835 I MRBH    : preview slot=5 design=7 size=0 px=362x424 bytes=613952
+12-10 23:02:14.366 15835 15835 I MRBH    : preview slot=6 design=7 size=1 px=512x300 bytes=614400
+12-10 23:02:14.376 15835 15835 I MRBH    : preview slot=7 design=8 size=0 px=362x424 bytes=613952
+12-10 23:02:14.385 15835 15835 I MRBH    : preview slot=8 design=8 size=1 px=512x300 bytes=614400
+12-10 23:02:14.424 15835 15835 I MRBH    : preview slot=9 design=8 size=2 px=296x520 bytes=615680
+12-10 23:02:14.434 15835 15835 I MRBH    : preview slot=15 design=9 size=0 px=512x300 bytes=614400
+12-10 23:02:14.434 15835 15835 I MRBH    : previews ok count=19
+12-10 23:06:38.752 16906 16906 I MRBH    : bigwidget slot=9 ids=[]
+12-10 23:04:26.790  5717  6007 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-10 23:06:57.274 17029 17029 I MRBH    : userfont ok font-1796936817120.ttf src=Amiri-Bold.ttf files=1 renderdiffers=true bytes=42577
+12-10 23:07:02.324 17075 17075 I MRBH    : userfont reject الخط لا يحتوي الحروف العربية src=Poppins-Bold.ttf
+12-10 23:07:07.624 17126 17126 I MRBH    : fontslots ok diff=true a=36376 b=36965
+12-10 23:07:15.598 17181 17181 I MRBH    : extras ok motionlive=true plain=36376 pulse=37326 bob=37077 fade=37398 flip=37320
+12-10 23:07:22.128 17254 17254 I MRBH    : digitslot ok thuluthReal=false guardDiffers=true sizes=36376/39602/36376
+12-10 23:07:48.843 17457 17457 I MRBH    : allexport ok count=10
+12-10 23:07:55.044 17532 17532 I MRBH    : shellshot 0 corner=#ff00ff00 card=#ff111419 w=362 h=424
+12-10 23:07:55.061 17532 17532 I MRBH    : shellshot 1 corner=#ff00ff00 card=#ff35d0ba w=362 h=424
+12-10 23:07:55.061 17532 17532 I MRBH    : shellshot ok
+12-10 23:08:01.217 17587 17587 I MRBH    : digitsheet row=0 face=كايرو width=305
+12-10 23:08:01.222 17587 17587 I MRBH    : digitsheet row=1 face=تجوال width=264
+12-10 23:08:01.230 17587 17587 I MRBH    : digitsheet row=2 face=أميري width=350
+12-10 23:08:01.237 17587 17587 I MRBH    : digitsheet row=3 face=ريم كوفي width=300
+12-10 23:08:01.242 17587 17587 I MRBH    : digitsheet row=4 face=نوتو كوفي width=340
+12-10 23:08:01.245 17587 17587 I MRBH    : digitsheet row=5 face=المصري width=260
+12-10 23:08:01.248 17587 17587 I MRBH    : digitsheet row=6 face=ثلث width=226
+12-10 23:08:01.301 17587 17587 I MRBH    : digitsheet ok rows=7
+12-10 23:07:40.665 17395 17395 I MRBH    : tall ok size=110040 px=610x1073 nonbg=646627
+12-10 23:07:40.666 17395 17395 I MRBH    : tall cat sizes=3 slot=9 cells=4x6 label=طويل
+12-10 23:07:40.666 17395 17395 I MRBH    : tall six الفجر=5:08 الشروق=6:41 الظهر=11:47 العصر=14:35 المغرب=16:54 العشاء=18:17 next=الفجر in=361 bands=weather,flip,day,dates,times,countdown,adhkar
+12-10 23:08:06.541 17642 17642 I MRBH    : adhkarprobe items=34 set0=7/w2 set1=24/w1 set2=7/w2 first=0 fixed=0 rotating=7 fixedText=الْحَمْدُ لِلَّهِ وَحْدَهُ، وَالصَّلاَةُ وَالسَّلاَمُ عَلَى مَنْ لاَ نَبِيَّ بَعْدَهُ half=2
+12-10 23:07:35.378 17315 17315 I MRBH    : faces ok accent_px=21 analog_wide=34425 analog_small=19968 digital_wide=18328
+12-10 22:56:35.170 13541 13541 I MRBH    : studio draft restored preset=-1 layers=day,clock,date,hijri ext=0
+12-10 22:56:35.174 13541 13541 I MRBH    : studio draft layers=day,clock,date,hijri ext=0 sel=clock sz=1.0
+12-10 22:56:44.538 13541 13541 I MRBH    : studio draft layers=day,clock,date,hijri ext=0 sel=clock sz=1.0
+12-10 22:57:54.495 13843 13843 I MRBH    : studio draft restored preset=-1 layers=day,clock,date,hijri,adhkar ext=0
+12-10 22:57:54.499 13843 13843 I MRBH    : studio draft layers=day,clock,date,hijri,adhkar ext=0 sel=clock sz=1.0
+12-10 22:58:01.415 13843 13843 I MRBH    : studio draft layers=day,clock,date,hijri,adhkar ext=0 sel=clock sz=1.0
+12-10 22:58:06.366 13843 13843 I MRBH    : studio draft layers=day,clock,date,hijri,adhkar ext=0 sel=clock sz=1.0
+12-10 23:07:29.394 17315 17315 I MRBH    : studio ok drag=true align=true empty=6631 clock=10542 all=17363
