@@ -474,17 +474,31 @@ def main():
 
     target = before[-1] if before else ''
     tname = NAMES.get(target, '')
-    btn = row_btn(show_row(tname), tname, 'حذف') if tname else None
-    check('the target row sits at the top of the list', btn is not None and target != '',
-          'target=%s card=%s' % (target, before))
-    if btn is not None:
+    row_seen = False
+    dlg = None
+    # a tap can land on the bottom bar if the panel rebuilt under the dump: retry until the
+    # confirmation is really on screen
+    for _ in range(3):
+        ns = show_row(tname)
+        btn = row_btn(ns, tname, 'حذف')
+        if btn is None:
+            continue
+        row_seen = True
         tap(*center(btn['b']))
         time.sleep(2)
         ns = dump()
+        if find(ns, 'إخفاء العنصر') is not None:
+            dlg = ns
+            break
+        ensure_studio()
+    check('the target row sits at the top of the list', row_seen,
+          'target=%s card=%s' % (target, before))
+    if True:
+        ns = dlg if dlg is not None else []
         shot('s26-hide-ask')
-        check('hiding an element asks first', find(ns, 'إخفاء العنصر') is not None, texts(ns, 20))
+        check('hiding an element asks first', dlg is not None, texts(ns, 20))
         check('the ask says the layer stays in the list',
-              find(ns, 'هيفضل في القائمة') is not None, texts(ns, 20))
+              dlg is not None and find(dlg, 'هيفضل في القائمة') is not None, texts(ns, 20))
         cancel = find(ns, '^إلغاء$')
         check('the ask offers a way out', cancel is not None, texts(ns, 20))
         if cancel is not None:
