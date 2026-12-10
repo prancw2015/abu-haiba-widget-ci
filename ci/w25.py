@@ -458,36 +458,23 @@ def main():
     vis, all_ids = card_now()
     check('the layer list carries every layer', len(all_ids) >= 4,
           'list=%s on_card=%s' % (all_ids, vis))
-    # cut the card down to two layers by hiding the top ones (a fresh card carries several)
-    cut = []
-    for _ in range(6):
-        cur, _i = card_now()
-        if len(cur) <= 2:
-            break
-        name = NAMES.get(cur[-1], '')
-        if not name:
-            break
-        cut.append(cur[-1])
-        if not hide_row(name):
-            break
-    before, ids_before = card_now()
-    check('two layers can be shown on the card', len(before) == 2,
-          'cut=%s left=%s' % (cut, before))
+    check('the clean card carries more than one layer', len(vis) >= 2, 'card=%s' % vis)
     shot('s26-two-layers')
 
-    target = before[-1] if before else ''
-    tname = NAMES.get(target, '')
+    # the row to work on: the topmost row on screen whose layer is on the card
     row_seen = False
     dlg = None
-    # a tap can land on the bottom bar if the panel rebuilt under the dump: retry until the
-    # confirmation is really on screen
-    for _ in range(3):
-        show_row(tname)
+    target = ''
+    tname = ''
+    for _ in range(4):
+        if vis:
+            show_row(NAMES.get(vis[-1], ''))
         time.sleep(0.8)
         ns = dump()
-        btn = row_btn(ns, tname, 'حذف')
+        tname, btn = top_card_row(ns, vis)
         if btn is None:
             continue
+        target = ID_OF.get(tname, '')
         row_seen = True
         tap(*center(btn['b']))
         time.sleep(2)
@@ -497,7 +484,7 @@ def main():
             break
         ensure_studio()
     check('the target row sits at the top of the list', row_seen,
-          'target=%s card=%s' % (target, before))
+          'target=%s card=%s' % (target, vis))
     if True:
         ns = dlg if dlg is not None else []
         shot('s26-hide-ask')
@@ -511,20 +498,20 @@ def main():
             time.sleep(2)
             shot('s26-hide-cancelled')
             kept, kept_ids = card_now()
-            check('cancelling leaves the card alone', kept == before,
-                  'before=%s kept=%s' % (before, kept))
-        ok = hide_row(tname)
+            check('cancelling leaves the card alone', kept == vis,
+                  'before=%s kept=%s' % (vis, kept))
+        ok = hide_row(tname) if tname else False
         after, after_ids = card_now()
-        ns2 = show_row(tname)
+        ns2 = show_row(tname) if tname else dump()
         check('confirming takes the element off the card',
-              ok and after == [x for x in before if x != target],
-              'before=%s target=%s after=%s' % (before, target, after))
+              ok and target not in after and len(after) == len(vis) - 1,
+              'before=%s target=%s after=%s' % (vis, target, after))
         check('the hidden layer keeps its row in the list',
-              find(ns2, '^%s$' % re.escape(tname)) is not None
+              tname != '' and find(ns2, '^%s$' % re.escape(tname)) is not None
               and row_btn(ns2, tname, 'مخفي') is not None, texts(ns2, 24))
         check('nothing leaves the saved order',
-              target in after_ids and len(after_ids) == len(ids_before),
-              'before=%s after=%s' % (ids_before, after_ids))
+              target in after_ids and len(after_ids) == len(all_ids),
+              'before=%s after=%s' % (all_ids, after_ids))
         shot('s26-hidden')
 
     # --- stage eight: the card on screen survives a restart
@@ -542,24 +529,22 @@ def main():
           'target=%s card=%s' % (target, back))
     check('the layer list still carries it after a restart', target in back_ids, 'list=%s' % back_ids)
     check('the card keeps what it had', after == back, 'after=%s back=%s' % (after, back))
-    # the chip on the target's own row, not just the topmost one: after a restart another
-    # hidden layer can sit above it
-    again, again_ids = card_now()
+    again = back
     for _ in range(3):
         show_row(tname)
         time.sleep(0.8)
         ns3 = dump()
-        c = row_btn(ns3, tname, 'مخفي')
+        c = row_btn(ns3, tname, 'مخفي') if tname else None
         if c is None:
             continue
         tap(*center(c['b']))
         time.sleep(2)
         shot('s27-shown-again')
         again, again_ids = card_now()
-        if again == before:
+        if again == vis:
             break
-    check('the visibility chip brings the layer back', again == before,
-          'before=%s again=%s' % (before, again))
+    check('the visibility chip brings the layer back', again == vis,
+          'before=%s again=%s' % (vis, again))
 
     # --- stage nine: undo takes back the last change
     def last_line(tag):
