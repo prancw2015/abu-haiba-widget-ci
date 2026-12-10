@@ -30,7 +30,7 @@ jobs:
       - name: Write the explorer
         run: |
           mkdir -p ci out/receipt
-          cat > ci/w20.py <<'PY'
+          cat > ci/w25.py <<'PY'
           # -*- coding: utf-8 -*-
           """Studio stages 1-6: an Add button that opens an element library (text layer first), and full
           per-element control once the layer is on the card. Reads the screen through uiautomator, taps by
