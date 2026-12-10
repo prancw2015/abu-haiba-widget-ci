@@ -235,21 +235,25 @@ def main():
     shot('s21-saved')
     check('the studio has a save button', save is not None, texts(ns, 20))
     if save:
-        tap(*center(save['b']))
-        time.sleep(2)
-        for _ in range(4):
-            sh('adb shell input swipe 540 1500 540 600 220')
-            time.sleep(0.8)
-        ns = dump()
-        if find(ns, '^\u0627\u062d\u0641\u0638$') is None and find(ns, '^\u0627\u0641\u062a\u062d$') is None:
-            st = find(ns, '^\u0627\u0633\u062a\u0648\u062f\u064a\u0648$')
-            if st:
-                tap(*center(st['b']))
-                time.sleep(3)
-                for _ in range(4):
-                    sh('adb shell input swipe 540 1500 540 600 220')
-                    time.sleep(0.8)
-                ns = dump()
+        for _try in range(3):
+            tap(*center(save['b']))
+            time.sleep(2.5)
+            for _ in range(4):
+                sh('adb shell input swipe 540 1500 540 600 220')
+                time.sleep(0.8)
+            ns = dump()
+            if find(ns, '^افتح$') is not None:
+                break
+            sv, ns2 = find_scroll('^احفظ$')
+            if sv is None:
+                st = find(ns, '^استوديو$')
+                if st:
+                    tap(*center(st['b']))
+                    time.sleep(3)
+                sv, ns2 = find_scroll('^احفظ$')
+            if sv is None:
+                break
+            save = sv
         shot('s21-presets')
         check('a saved design offers open, rename, duplicate and delete',
               find(ns, '^افتح$') is not None and find(ns, '^تسمية$') is not None
@@ -354,22 +358,47 @@ def main():
         tabs = [n for n in ns if n['t'] == 'استوديو']
         return max(tabs, key=lambda n: n['b'][1]) if tabs else None
 
-    def top_of(ns, label):
-        cands = [n for n in ns if n['t'] == label]
-        return min(cands, key=lambda n: n['b'][1]) if cands else None
+    def row_view(name):
+        """Scroll the layer list until the row with this title is on screen."""
+        ns = to_top()
+        for _ in range(12):
+            if find(ns, '^%s$' % re.escape(name)) is not None:
+                return ns
+            moved, ns = scroll_step(down=True)
+            if not moved:
+                break
+        return ns
 
-    def hide_top(confirm=True):
-        btn = top_of(dump(), 'حذف')
-        if btn is None:
-            return False
-        tap(*center(btn['b']))
-        time.sleep(2)
-        go = find(dump(), '^إخفاء$' if confirm else '^إلغاء$')
-        if go is None:
-            return False
-        tap(*center(go['b']))
-        time.sleep(2.5)
-        return True
+    def row_btn(ns, name, label):
+        """The button on the row whose title is `name` (rows carry several of each label)."""
+        nm = find(ns, '^%s$' % re.escape(name))
+        if nm is None:
+            return None
+        ny = (nm['b'][1] + nm['b'][3]) // 2
+        cands = [n for n in ns if n['t'] == label]
+        if not cands:
+            return None
+        return min(cands, key=lambda n: abs((n['b'][1] + n['b'][3]) // 2 - ny))
+
+    def hide_row(name, confirm=True):
+        """Hide one layer through its own row, and check the saved card really lost it."""
+        before, _ = card_now()
+        for _ in range(3):
+            ns = row_view(name)
+            btn = row_btn(ns, name, 'حذف')
+            if btn is None:
+                return False
+            tap(*center(btn['b']))
+            time.sleep(2)
+            go = find(dump(), '^إخفاء$' if confirm else '^إلغاء$')
+            if go is None:
+                continue
+            tap(*center(go['b']))
+            time.sleep(2.5)
+            after, _ids = card_now()
+            if after != before:
+                return True
+        return False
 
     def open_studio():
         sh('adb shell monkey -p %s -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1' % PKG)
@@ -395,14 +424,17 @@ def main():
     vis, all_ids = card_now()
     check('the layer list carries every layer', len(all_ids) >= 4,
           'list=%s on_card=%s' % (all_ids, vis))
-    # cut the card down to two layers by hiding the top rows (a fresh card carries several)
+    # cut the card down to two layers by hiding the top ones (a fresh card carries several)
     cut = []
     for _ in range(6):
         cur, _i = card_now()
         if len(cur) <= 2:
             break
+        name = NAMES.get(cur[-1], '')
+        if not name:
+            break
         cut.append(cur[-1])
-        if not hide_top():
+        if not hide_row(name):
             break
     before, ids_before = card_now()
     check('two layers can be shown on the card', len(before) == 2,
@@ -410,7 +442,8 @@ def main():
     shot('s26-two-layers')
 
     target = before[-1] if before else ''
-    btn = top_of(dump(), 'حذف')
+    tname = NAMES.get(target, '')
+    btn = row_btn(row_view(tname), tname, 'حذف') if tname else None
     check('the target row sits at the top of the list', btn is not None and target != '',
           'target=%s card=%s' % (target, before))
     if btn is not None:
@@ -430,15 +463,15 @@ def main():
             kept, kept_ids = card_now()
             check('cancelling leaves the card alone', kept == before,
                   'before=%s kept=%s' % (before, kept))
-        ok = hide_top()
+        ok = hide_row(tname)
         after, after_ids = card_now()
-        ns2 = dump()
+        ns2 = row_view(tname)
         check('confirming takes the element off the card',
               ok and after == [x for x in before if x != target],
               'before=%s target=%s after=%s' % (before, target, after))
         check('the hidden layer keeps its row in the list',
-              find(ns2, '^%s$' % re.escape(NAMES.get(target, target))) is not None
-              and find(ns2, '^مخفي$') is not None, texts(ns2, 24))
+              find(ns2, '^%s$' % re.escape(tname)) is not None
+              and row_btn(ns2, tname, 'مخفي') is not None, texts(ns2, 24))
         check('nothing leaves the saved order',
               target in after_ids and len(after_ids) == len(ids_before),
               'before=%s after=%s' % (ids_before, after_ids))
@@ -461,14 +494,8 @@ def main():
     check('the card keeps what it had', after == back, 'after=%s back=%s' % (after, back))
     # the chip on the target's own row, not just the topmost one: after a restart another
     # hidden layer can sit above it
-    ns3 = dump()
-    nm = find(ns3, '^%s$' % re.escape(NAMES.get(target, target)))
-    c = None
-    if nm is not None:
-        ny = (nm['b'][1] + nm['b'][3]) // 2
-        chips = [n for n in ns3 if n['t'] in ('مخفي', 'ظاهر')]
-        if chips:
-            c = min(chips, key=lambda n: abs((n['b'][1] + n['b'][3]) // 2 - ny))
+    ns3 = row_view(tname)
+    c = row_btn(ns3, tname, 'مخفي')
     if c is not None:
         tap(*center(c['b']))
         time.sleep(2)
