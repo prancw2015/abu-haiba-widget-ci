@@ -360,22 +360,33 @@ def main():
 
     ID_OF = dict((v, k) for k, v in NAMES.items())
 
+    def ensure_studio():
+        ns = dump()
+        if find(ns, '^الطبقات$') is None and find(ns, '^إضافة$') is None:
+            tab = studio_tab(ns)
+            if tab is not None:
+                tap(*center(tab['b']))
+                time.sleep(3)
+                ns = dump()
+        return ns
+
     def show_row(name):
         """Bring a row on screen with panel-only swipes: the wide swipes in scroll_step can land
         on the bottom bar and leave the studio."""
-        ns = dump()
-        for _ in range(4):
-            if find(ns, '^%s$' % re.escape(name)) is not None:
-                return ns
-            sh('adb shell input swipe 360 1400 360 950 400')
-            time.sleep(0.9)
-            ns = dump()
-            if find(ns, '^الطبقات$') is None and find(ns, '^إضافة$') is None:
-                tab = studio_tab(ns)
-                if tab is not None:
-                    tap(*center(tab['b']))
-                    time.sleep(3)
-                    ns = dump()
+        ns = ensure_studio()
+        for step in (950, -950):
+            for _ in range(6):
+                if find(ns, '^%s$' % re.escape(name)) is not None:
+                    return ns
+                sh('adb shell input swipe 360 %d 360 %d 400'
+                   % (1400 if step > 0 else 950, 950 if step > 0 else 1400))
+                time.sleep(0.9)
+                n2 = dump()
+                if _sig(n2) == _sig(ns):
+                    break
+                ns = n2
+                if find(ns, '^الطبقات$') is None and find(ns, '^إضافة$') is None:
+                    ns = ensure_studio()
         return ns
 
     def top_card_row(ns, card):
@@ -406,12 +417,13 @@ def main():
             ns = show_row(name)
             btn = row_btn(ns, name, 'حذف')
             if btn is None:
-                return False
+                continue
             tap(*center(btn['b']))
             time.sleep(2)
-            go = find(dump(), '^إخفاء$' if confirm else '^إلغاء$')
-            if go is None:
+            dlg = dump()
+            if find(dlg, '^إخفاء$') is None:
                 continue
+            go = find(dlg, '^إخفاء$' if confirm else '^إلغاء$')
             tap(*center(go['b']))
             time.sleep(2.5)
             after, _ids = card_now()
@@ -449,10 +461,10 @@ def main():
         cur, _i = card_now()
         if len(cur) <= 2:
             break
-        name, btn = top_card_row(dump(), cur)
-        if btn is None:
+        name = NAMES.get(cur[-1], '')
+        if not name:
             break
-        cut.append(ID_OF.get(name, name))
+        cut.append(cur[-1])
         if not hide_row(name):
             break
     before, ids_before = card_now()
@@ -461,9 +473,8 @@ def main():
     shot('s26-two-layers')
 
     target = before[-1] if before else ''
-    tname, btn = top_card_row(dump(), before) if before else ('', None)
-    if tname:
-        target = ID_OF.get(tname, target)
+    tname = NAMES.get(target, '')
+    btn = row_btn(show_row(tname), tname, 'حذف') if tname else None
     check('the target row sits at the top of the list', btn is not None and target != '',
           'target=%s card=%s' % (target, before))
     if btn is not None:
