@@ -1,0 +1,127 @@
+--------- beginning of main
+12-10 06:59:09.622 15641 15641 I MRBH    : probe start localbusy=true owns=true
+12-10 06:59:09.623 15641 15641 I MRBH    : local send what=toggle
+12-10 06:59:09.624 15641 15641 I MRBH    : local send what=next
+12-10 06:59:09.624 15641 15641 I MRBH    : probe done
+12-10 06:59:09.631 15641 15641 I MRBH    : local start action=com.mrabuhaiba.widgets.LOCAL what=toggle live=true index=0
+12-10 06:59:09.641 15641 15641 I MRBH    : local play file=/data/user/0/com.mrabuhaiba.widgets/files/abeer 1.wav exists=true len=352844
+12-10 06:59:09.652 15641 15641 I MRBH    : local cover failed: java.lang.RuntimeException: setDataSource failed: status = 0x80000000
+12-10 06:59:09.653 15641 15641 I MRBH    : local push index=0 uris=2 names=2 title=abeer 1.wav playing=false
+12-10 06:59:09.654 15641 15641 I MRBH    : media publish source=local title=abeer 1.wav artist=من ملفاتك playing=false
+12-10 06:59:09.659 15641 15641 I MRBH    : options id=2 dp=368x124 cells=6x2
+12-10 06:59:09.659 15641 15641 I MRBH    : resized id=2 declared=4x2 now=6x2
+12-10 06:59:09.661 15641 15641 I MRBH    : glyphcheck slot=الشهر الهجري arabic=true glyphok=true glyphpix=ok
+12-10 06:59:09.661 15641 15641 I MRBH    : glyphcheck slot=الأرقام arabic=true glyphok=true glyphpix=ok
+12-10 06:59:09.664 15641 15641 I MRBH    : datecheck greg=10 دِيسَمْبِر | hijri_umalqura=1 رَجَب 1448 | hijri_tabular=1448-6-29 | at=Thu Dec 10 06:59:09 GMT+02:00 2026
+12-10 06:59:09.672 15641 15641 I MRBH    : widget bytes id=2 design=0 size=1 px=627x245 bytes=614460 inkratio=0.991 palette=0 inkA=100 bg=0/100 ink=#ffffffff ink2=#ff8b93a1 font=0 userFont= szClock=1.0 date=true hijri=true arabic=true ext=[-]
+12-10 06:59:09.675 15641 15641 I MRBH    : options id=3 dp=368x124 cells=6x2
+12-10 06:59:09.675 15641 15641 I MRBH    : resized id=3 declared=4x2 now=6x2
+12-10 06:59:09.677 15641 15641 I MRBH    : glyphcheck slot=اليوم arabic=true glyphok=true glyphpix=ok
+12-10 06:59:09.677 15641 15641 I MRBH    : glyphcheck slot=الساعة arabic=true glyphok=true glyphpix=ok
+12-10 06:59:09.678 15641 15641 I MRBH    : datecheck greg=10 دِيسَمْبِر | hijri_umalqura=1 رَجَب 1448 | hijri_tabular=1448-6-29 | at=Thu Dec 10 06:59:09 GMT+02:00 2026
+12-10 06:59:09.682 15641 15641 I MRBH    : widget bytes id=3 design=1 size=1 px=627x245 bytes=614460 inkratio=0.991 palette=0 inkA=100 bg=0/100 ink=#ffffffff ink2=#ff8b93a1 font=0 userFont= szClock=1.0 date=true hijri=true arabic=true ext=[-]
+12-10 06:59:09.687 15641 15641 I MRBH    : local start action=com.mrabuhaiba.widgets.LOCAL what=next live=true index=0
+12-10 06:59:09.689 15641 15641 I MRBH    : local skip from=0 to=1 size=2
+12-10 06:59:09.692 15641 15641 I MRBH    : local play file=/data/user/0/com.mrabuhaiba.widgets/files/abeer 2.wav exists=true len=352844
+12-10 06:59:09.717 15641 15641 I MRBH    : local cover failed: java.lang.RuntimeException: setDataSource failed: status = 0x80000000
+12-10 06:59:09.717 15641 15641 I MRBH    : local push index=1 uris=2 names=2 title=abeer 2.wav playing=false
+12-10 06:59:09.718 15641 15641 I MRBH    : media publish source=local title=abeer 2.wav artist=من ملفاتك playing=false
+12-10 06:59:09.719 15641 15641 I MRBH    : options id=2 dp=368x124 cells=6x2
+12-10 06:59:09.719 15641 15641 I MRBH    : resized id=2 declared=4x2 now=6x2
+12-10 06:59:09.720 15641 15641 I MRBH    : glyphcheck slot=الشهر الهجري arabic=true glyphok=true glyphpix=ok
+12-10 06:59:09.721 15641 15641 I MRBH    : glyphcheck slot=الأرقام arabic=true glyphok=true glyphpix=ok
+12-10 06:59:09.722 15641 15641 I MRBH    : datecheck greg=10 دِيسَمْبِر | hijri_umalqura=1 رَجَب 1448 | hijri_tabular=1448-6-29 | at=Thu Dec 10 06:59:09 GMT+02:00 2026
+12-10 06:59:09.726 15641 15641 I MRBH    : widget bytes id=2 design=0 size=1 px=627x245 bytes=614460 inkratio=0.991 palette=0 inkA=100 bg=0/100 ink=#ffffffff ink2=#ff8b93a1 font=0 userFont= szClock=1.0 date=true hijri=true arabic=true ext=[-]
+12-10 06:59:09.728 15641 15641 I MRBH    : options id=3 dp=368x124 cells=6x2
+12-10 06:59:09.728 15641 15641 I MRBH    : resized id=3 declared=4x2 now=6x2
+12-10 06:59:09.729 15641 15641 I MRBH    : glyphcheck slot=اليوم arabic=true glyphok=true glyphpix=ok
+12-10 06:59:09.730 15641 15641 I MRBH    : glyphcheck slot=الساعة arabic=true glyphok=true glyphpix=ok
+12-10 06:59:09.731 15641 15641 I MRBH    : datecheck greg=10 دِيسَمْبِر | hijri_umalqura=1 رَجَب 1448 | hijri_tabular=1448-6-29 | at=Thu Dec 10 06:59:09 GMT+02:00 2026
+12-10 06:59:09.734 15641 15641 I MRBH    : widget bytes id=3 design=1 size=1 px=627x245 bytes=614460 inkratio=0.991 palette=0 inkA=100 bg=0/100 ink=#ffffffff ink2=#ff8b93a1 font=0 userFont= szClock=1.0 date=true hijri=true arabic=true ext=[-]
+12-10 06:59:09.743 15641 15641 I MRBH    : options id=2 dp=368x124 cells=6x2
+12-10 06:59:09.743 15641 15641 I MRBH    : resized id=2 declared=4x2 now=6x2
+12-10 06:59:09.745 15641 15641 I MRBH    : glyphcheck slot=الشهر الهجري arabic=true glyphok=true glyphpix=ok
+12-10 06:59:09.748 15641 15641 I MRBH    : glyphcheck slot=الأرقام arabic=true glyphok=true glyphpix=ok
+12-10 06:59:09.750 15641 15641 I MRBH    : datecheck greg=10 دِيسَمْبِر | hijri_umalqura=1 رَجَب 1448 | hijri_tabular=1448-6-29 | at=Thu Dec 10 06:59:09 GMT+02:00 2026
+12-10 06:59:09.753 15641 15641 I MRBH    : widget bytes id=2 design=0 size=1 px=627x245 bytes=614460 inkratio=0.991 palette=0 inkA=100 bg=0/100 ink=#ffffffff ink2=#ff8b93a1 font=0 userFont= szClock=1.0 date=true hijri=true arabic=true ext=[-]
+12-10 06:59:09.755 15641 15641 I MRBH    : options id=3 dp=368x124 cells=6x2
+12-10 06:59:09.755 15641 15641 I MRBH    : resized id=3 declared=4x2 now=6x2
+12-10 06:59:09.757 15641 15641 I MRBH    : glyphcheck slot=اليوم arabic=true glyphok=true glyphpix=ok
+12-10 06:59:09.757 15641 15641 I MRBH    : glyphcheck slot=الساعة arabic=true glyphok=true glyphpix=ok
+12-10 06:59:09.758 15641 15641 I MRBH    : datecheck greg=10 دِيسَمْبِر | hijri_umalqura=1 رَجَب 1448 | hijri_tabular=1448-6-29 | at=Thu Dec 10 06:59:09 GMT+02:00 2026
+12-10 06:59:09.761 15641 15641 I MRBH    : widget bytes id=3 design=1 size=1 px=627x245 bytes=614460 inkratio=0.991 palette=0 inkA=100 bg=0/100 ink=#ffffffff ink2=#ff8b93a1 font=0 userFont= szClock=1.0 date=true hijri=true arabic=true ext=[-]
+12-10 06:59:09.776 15641 15641 I MRBH    : local play error what=1 extra=-2147483648 file=/data/user/0/com.mrabuhaiba.widgets/files/abeer 2.wav
+12-10 06:59:09.776 15641 15641 I MRBH    : local skip from=1 to=0 size=2
+12-10 06:59:09.790 15641 15641 I MRBH    : local play file=/data/user/0/com.mrabuhaiba.widgets/files/abeer 1.wav exists=true len=352844
+12-10 06:59:09.806 15641 15641 I MRBH    : local cover failed: java.lang.RuntimeException: setDataSource failed: status = 0x80000000
+12-10 06:59:09.810 15641 15641 I MRBH    : local push index=0 uris=2 names=2 title=abeer 1.wav playing=false
+12-10 06:59:09.811 15641 15641 I MRBH    : media publish source=local title=abeer 1.wav artist=من ملفاتك playing=false
+12-10 06:59:09.813 15641 15641 I MRBH    : options id=2 dp=368x124 cells=6x2
+12-10 06:59:09.813 15641 15641 I MRBH    : resized id=2 declared=4x2 now=6x2
+12-10 06:59:09.816 15641 15641 I MRBH    : glyphcheck slot=الشهر الهجري arabic=true glyphok=true glyphpix=ok
+12-10 06:59:09.816 15641 15641 I MRBH    : glyphcheck slot=الأرقام arabic=true glyphok=true glyphpix=ok
+12-10 06:59:09.820 15641 15641 I MRBH    : datecheck greg=10 دِيسَمْبِر | hijri_umalqura=1 رَجَب 1448 | hijri_tabular=1448-6-29 | at=Thu Dec 10 06:59:09 GMT+02:00 2026
+12-10 06:59:09.824 15641 15641 I MRBH    : widget bytes id=2 design=0 size=1 px=627x245 bytes=614460 inkratio=0.991 palette=0 inkA=100 bg=0/100 ink=#ffffffff ink2=#ff8b93a1 font=0 userFont= szClock=1.0 date=true hijri=true arabic=true ext=[-]
+12-10 06:59:09.826 15641 15641 I MRBH    : options id=3 dp=368x124 cells=6x2
+12-10 06:59:09.826 15641 15641 I MRBH    : resized id=3 declared=4x2 now=6x2
+12-10 06:59:09.827 15641 15641 I MRBH    : glyphcheck slot=اليوم arabic=true glyphok=true glyphpix=ok
+12-10 06:59:09.827 15641 15641 I MRBH    : glyphcheck slot=الساعة arabic=true glyphok=true glyphpix=ok
+12-10 06:59:09.829 15641 15641 I MRBH    : datecheck greg=10 دِيسَمْبِر | hijri_umalqura=1 رَجَب 1448 | hijri_tabular=1448-6-29 | at=Thu Dec 10 06:59:09 GMT+02:00 2026
+12-10 06:59:09.832 15641 15641 I MRBH    : widget bytes id=3 design=1 size=1 px=627x245 bytes=614460 inkratio=0.991 palette=0 inkA=100 bg=0/100 ink=#ffffffff ink2=#ff8b93a1 font=0 userFont= szClock=1.0 date=true hijri=true arabic=true ext=[-]
+12-10 06:59:09.842 15641 15641 I MRBH    : options id=2 dp=368x124 cells=6x2
+12-10 06:59:09.842 15641 15641 I MRBH    : resized id=2 declared=4x2 now=6x2
+12-10 06:59:09.844 15641 15641 I MRBH    : glyphcheck slot=الشهر الهجري arabic=true glyphok=true glyphpix=ok
+12-10 06:59:09.846 15641 15641 I MRBH    : glyphcheck slot=الأرقام arabic=true glyphok=true glyphpix=ok
+12-10 06:59:09.848 15641 15641 I MRBH    : datecheck greg=10 دِيسَمْبِر | hijri_umalqura=1 رَجَب 1448 | hijri_tabular=1448-6-29 | at=Thu Dec 10 06:59:09 GMT+02:00 2026
+12-10 06:59:09.853 15641 15641 I MRBH    : widget bytes id=2 design=0 size=1 px=627x245 bytes=614460 inkratio=0.991 palette=0 inkA=100 bg=0/100 ink=#ffffffff ink2=#ff8b93a1 font=0 userFont= szClock=1.0 date=true hijri=true arabic=true ext=[-]
+12-10 06:59:09.854 15641 15641 I MRBH    : options id=3 dp=368x124 cells=6x2
+12-10 06:59:09.854 15641 15641 I MRBH    : resized id=3 declared=4x2 now=6x2
+12-10 06:59:09.856 15641 15641 I MRBH    : glyphcheck slot=اليوم arabic=true glyphok=true glyphpix=ok
+12-10 06:59:09.856 15641 15641 I MRBH    : glyphcheck slot=الساعة arabic=true glyphok=true glyphpix=ok
+12-10 06:59:09.857 15641 15641 I MRBH    : datecheck greg=10 دِيسَمْبِر | hijri_umalqura=1 رَجَب 1448 | hijri_tabular=1448-6-29 | at=Thu Dec 10 06:59:09 GMT+02:00 2026
+12-10 06:59:09.873 15641 15641 I MRBH    : widget bytes id=3 design=1 size=1 px=627x245 bytes=614460 inkratio=0.991 palette=0 inkA=100 bg=0/100 ink=#ffffffff ink2=#ff8b93a1 font=0 userFont= szClock=1.0 date=true hijri=true arabic=true ext=[-]
+12-10 06:59:09.890 15641 15641 I MRBH    : local play error what=1 extra=-2147483648 file=/data/user/0/com.mrabuhaiba.widgets/files/abeer 1.wav
+12-10 06:59:09.890 15641 15641 I MRBH    : local skip from=0 to=1 size=2
+12-10 06:59:09.896 15641 15641 I MRBH    : local play file=/data/user/0/com.mrabuhaiba.widgets/files/abeer 2.wav exists=true len=352844
+12-10 06:59:09.903 15641 15641 I MRBH    : local cover failed: java.lang.RuntimeException: setDataSource failed: status = 0x80000000
+12-10 06:59:09.904 15641 15641 I MRBH    : local push index=1 uris=2 names=2 title=abeer 2.wav playing=false
+12-10 06:59:09.905 15641 15641 I MRBH    : media publish source=local title=abeer 2.wav artist=من ملفاتك playing=false
+12-10 06:59:09.906 15641 15641 I MRBH    : options id=2 dp=368x124 cells=6x2
+12-10 06:59:09.906 15641 15641 I MRBH    : resized id=2 declared=4x2 now=6x2
+12-10 06:59:09.907 15641 15641 I MRBH    : glyphcheck slot=الشهر الهجري arabic=true glyphok=true glyphpix=ok
+12-10 06:59:09.907 15641 15641 I MRBH    : glyphcheck slot=الأرقام arabic=true glyphok=true glyphpix=ok
+12-10 06:59:09.915 15641 15641 I MRBH    : datecheck greg=10 دِيسَمْبِر | hijri_umalqura=1 رَجَب 1448 | hijri_tabular=1448-6-29 | at=Thu Dec 10 06:59:09 GMT+02:00 2026
+12-10 06:59:09.922 15641 15641 I MRBH    : widget bytes id=2 design=0 size=1 px=627x245 bytes=614460 inkratio=0.991 palette=0 inkA=100 bg=0/100 ink=#ffffffff ink2=#ff8b93a1 font=0 userFont= szClock=1.0 date=true hijri=true arabic=true ext=[-]
+12-10 06:59:09.925 15641 15641 I MRBH    : options id=3 dp=368x124 cells=6x2
+12-10 06:59:09.925 15641 15641 I MRBH    : resized id=3 declared=4x2 now=6x2
+12-10 06:59:09.927 15641 15641 I MRBH    : glyphcheck slot=اليوم arabic=true glyphok=true glyphpix=ok
+12-10 06:59:09.927 15641 15641 I MRBH    : glyphcheck slot=الساعة arabic=true glyphok=true glyphpix=ok
+12-10 06:59:09.929 15641 15641 I MRBH    : datecheck greg=10 دِيسَمْبِر | hijri_umalqura=1 رَجَب 1448 | hijri_tabular=1448-6-29 | at=Thu Dec 10 06:59:09 GMT+02:00 2026
+12-10 06:59:09.936 15641 15641 I MRBH    : widget bytes id=3 design=1 size=1 px=627x245 bytes=614460 inkratio=0.991 palette=0 inkA=100 bg=0/100 ink=#ffffffff ink2=#ff8b93a1 font=0 userFont= szClock=1.0 date=true hijri=true arabic=true ext=[-]
+12-10 06:59:09.945 15641 15641 I MRBH    : options id=2 dp=368x124 cells=6x2
+12-10 06:59:09.945 15641 15641 I MRBH    : resized id=2 declared=4x2 now=6x2
+12-10 06:59:09.947 15641 15641 I MRBH    : glyphcheck slot=الشهر الهجري arabic=true glyphok=true glyphpix=ok
+12-10 06:59:09.947 15641 15641 I MRBH    : glyphcheck slot=الأرقام arabic=true glyphok=true glyphpix=ok
+12-10 06:59:09.950 15641 15641 I MRBH    : datecheck greg=10 دِيسَمْبِر | hijri_umalqura=1 رَجَب 1448 | hijri_tabular=1448-6-29 | at=Thu Dec 10 06:59:09 GMT+02:00 2026
+12-10 06:59:09.958 15641 15641 I MRBH    : widget bytes id=2 design=0 size=1 px=627x245 bytes=614460 inkratio=0.991 palette=0 inkA=100 bg=0/100 ink=#ffffffff ink2=#ff8b93a1 font=0 userFont= szClock=1.0 date=true hijri=true arabic=true ext=[-]
+12-10 06:59:09.968 15641 15641 I MRBH    : options id=3 dp=368x124 cells=6x2
+12-10 06:59:09.968 15641 15641 I MRBH    : resized id=3 declared=4x2 now=6x2
+12-10 06:59:09.970 15641 15641 I MRBH    : glyphcheck slot=اليوم arabic=true glyphok=true glyphpix=ok
+12-10 06:59:09.970 15641 15641 I MRBH    : glyphcheck slot=الساعة arabic=true glyphok=true glyphpix=ok
+12-10 06:59:09.971 15641 15641 I MRBH    : datecheck greg=10 دِيسَمْبِر | hijri_umalqura=1 رَجَب 1448 | hijri_tabular=1448-6-29 | at=Thu Dec 10 06:59:09 GMT+02:00 2026
+12-10 06:59:09.978 15641 15641 I MRBH    : widget bytes id=3 design=1 size=1 px=627x245 bytes=614460 inkratio=0.991 palette=0 inkA=100 bg=0/100 ink=#ffffffff ink2=#ff8b93a1 font=0 userFont= szClock=1.0 date=true hijri=true arabic=true ext=[-]
+12-10 06:59:10.019 15641 15641 I MRBH    : local play error what=1 extra=-2147483648 file=/data/user/0/com.mrabuhaiba.widgets/files/abeer 2.wav
+12-10 06:59:10.019 15641 15641 I MRBH    : local push index=1 uris=2 names=2 title=abeer 2.wav playing=false
+12-10 06:59:10.021 15641 15641 I MRBH    : media publish source=local title=abeer 2.wav artist=من ملفاتك playing=false
+12-10 06:59:10.035 15641 15641 I MRBH    : options id=2 dp=368x124 cells=6x2
+12-10 06:59:10.035 15641 15641 I MRBH    : resized id=2 declared=4x2 now=6x2
+12-10 06:59:10.037 15641 15641 I MRBH    : glyphcheck slot=الشهر الهجري arabic=true glyphok=true glyphpix=ok
+12-10 06:59:10.037 15641 15641 I MRBH    : glyphcheck slot=الأرقام arabic=true glyphok=true glyphpix=ok
+12-10 06:59:10.047 15641 15641 I MRBH    : datecheck greg=10 دِيسَمْبِر | hijri_umalqura=1 رَجَب 1448 | hijri_tabular=1448-6-29 | at=Thu Dec 10 06:59:10 GMT+02:00 2026
+12-10 06:59:10.054 15641 15641 I MRBH    : widget bytes id=2 design=0 size=1 px=627x245 bytes=614460 inkratio=0.991 palette=0 inkA=100 bg=0/100 ink=#ffffffff ink2=#ff8b93a1 font=0 userFont= szClock=1.0 date=true hijri=true arabic=true ext=[-]
+12-10 06:59:10.060 15641 15641 I MRBH    : options id=3 dp=368x124 cells=6x2
+12-10 06:59:10.060 15641 15641 I MRBH    : resized id=3 declared=4x2 now=6x2
+12-10 06:59:10.062 15641 15641 I MRBH    : glyphcheck slot=اليوم arabic=true glyphok=true glyphpix=ok
+12-10 06:59:10.062 15641 15641 I MRBH    : glyphcheck slot=الساعة arabic=true glyphok=true glyphpix=ok
+12-10 06:59:10.064 15641 15641 I MRBH    : datecheck greg=10 دِيسَمْبِر | hijri_umalqura=1 رَجَب 1448 | hijri_tabular=1448-6-29 | at=Thu Dec 10 06:59:10 GMT+02:00 2026
+12-10 06:59:10.070 15641 15641 I MRBH    : widget bytes id=3 design=1 size=1 px=627x245 bytes=614460 inkratio=0.991 palette=0 inkA=100 bg=0/100 ink=#ffffffff ink2=#ff8b93a1 font=0 userFont= szClock=1.0 date=true hijri=true arabic=true ext=[-]
