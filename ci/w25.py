@@ -17,16 +17,34 @@ def sh(cmd):
     return subprocess.run(['bash', '-lc', cmd], capture_output=True, text=True).stdout
 
 
+_SCREEN = [None]
+
+
+def screen_hw():
+    if _SCREEN[0] is None:
+        m = re.search(r'(\d+)x(\d+)', sh('adb shell wm size'))
+        _SCREEN[0] = (int(m.group(1)), int(m.group(2))) if m else (1080, 2400)
+    return _SCREEN[0]
+
+
 def dump():
+    """Only nodes that are really on the screen. The dump keeps rows scrolled out of view with
+    clipped or inverted bounds, and a tap on one of those does nothing at all."""
     sh('adb shell uiautomator dump /sdcard/w21.xml >/dev/null 2>&1')
     raw = sh('adb shell cat /sdcard/w21.xml')
+    w, h = screen_hw()
     nodes = []
     for tag in re.findall(r'<node[^>]*>', raw):
         tm = re.search(r'text="([^"]*)"', tag)
         bm = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tag)
         if not bm:
             continue
-        nodes.append({'t': (tm.group(1) if tm else ''), 'b': tuple(int(x) for x in bm.groups())})
+        x1, y1, x2, y2 = (int(x) for x in bm.groups())
+        if x2 <= x1 or y2 <= y1:
+            continue
+        if x1 < 0 or y1 < 0 or x2 > w or y2 > h:
+            continue
+        nodes.append({'t': (tm.group(1) if tm else ''), 'b': (x1, y1, x2, y2)})
     return nodes
 
 
