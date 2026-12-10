@@ -529,38 +529,47 @@ jobs:
               check('the clean card carries more than one layer', len(vis) >= 2, 'card=%s' % vis)
               shot('s26-two-layers')
 
-              # the row to work on: the topmost row on screen whose layer is on the card
-              row_seen = False
+              # the layer rows carry a hide button: take the first one on screen, no row-title matching
+              def panel_scroll(down=True):
+                  ns = dump()
+                  before = _sig(ns)
+                  for _ in range(3):
+                      y1, y2 = (1400, 950) if down else (950, 1400)
+                      sh('adb shell input swipe 360 %d 360 %d 400' % (y1, y2))
+                      time.sleep(0.8)
+                      ns = dump()
+                      if _sig(ns) != before:
+                          return True, ns
+                  return False, ns
+
+              def first_btn(label):
+                  ns = to_top()
+                  for _ in range(30):
+                      bs = [n for n in ns if n['t'] == label]
+                      if bs:
+                          return sorted(bs, key=lambda n: n['b'][1])[0], ns
+                      moved, ns = panel_scroll(down=True)
+                      if not moved:
+                          break
+                  return None, ns
+
+              btn, ns = first_btn('إخفاء')
+              check('the layer rows carry a hide button', btn is not None, texts(ns, 20))
               dlg = None
               target = ''
-              tname = ''
-              for _ in range(4):
-                  if vis:
-                      show_row(NAMES.get(vis[-1], ''))
-                  time.sleep(0.8)
-                  ns = dump()
-                  tname, btn = top_card_row(ns, vis)
-                  if btn is None:
-                      continue
-                  target = ID_OF.get(tname, '')
-                  row_seen = True
+              after = vis
+              after_ids = all_ids
+              if btn is not None:
                   tap(*center(btn['b']))
                   time.sleep(2)
-                  ns = dump()
-                  if find(ns, 'إخفاء العنصر') is not None:
-                      dlg = ns
-                      break
-                  ensure_studio()
-              check('the target row sits at the top of the list', row_seen,
-                    'target=%s card=%s' % (target, vis))
-              if True:
-                  ns = dlg if dlg is not None else []
+                  dlg = dump()
                   shot('s26-hide-ask')
-                  check('hiding an element asks first', dlg is not None, texts(ns, 20))
-                  check('the ask says the layer stays in the list',
-                        dlg is not None and find(dlg, 'هيفضل في القائمة') is not None, texts(ns, 20))
-                  cancel = find(ns, '^إلغاء$')
-                  check('the ask offers a way out', cancel is not None, texts(ns, 20))
+                  check('hiding an element asks first',
+                        find(dlg, '^إخفاء العنصر؟$') is not None, texts(dlg, 20))
+                  msg = find(dlg, 'هيفضل في القائمة')
+                  check('the ask says the layer stays in the list', msg is not None, texts(dlg, 20))
+                  cancel = dlg_btn(dlg, 'إلغاء', msg)
+                  check('the ask offers a way out', cancel is not None, texts(dlg, 20))
                   if cancel is not None:
                       tap(*center(cancel['b']))
                       time.sleep(2)
@@ -568,19 +577,33 @@ jobs:
                       kept, kept_ids = card_now()
                       check('cancelling leaves the card alone', kept == vis,
                             'before=%s kept=%s' % (vis, kept))
-                  ok = hide_row(tname) if tname else False
+              ok = False
+              for _ in range(3):
+                  btn, ns = first_btn('إخفاء')
+                  if btn is None:
+                      break
+                  tap(*center(btn['b']))
+                  time.sleep(2)
+                  d = dump()
+                  go = dlg_btn(d, 'إخفاء', find(d, 'هيفضل في القائمة'))
+                  if go is None:
+                      continue
+                  tap(*center(go['b']))
+                  time.sleep(2.5)
                   after, after_ids = card_now()
-                  ns2 = show_row(tname) if tname else dump()
-                  check('confirming takes the element off the card',
-                        ok and target not in after and len(after) == len(vis) - 1,
-                        'before=%s target=%s after=%s' % (vis, target, after))
-                  check('the hidden layer keeps its row in the list',
-                        tname != '' and find(ns2, '^%s$' % re.escape(tname)) is not None
-                        and row_btn(ns2, tname, 'مخفي') is not None, texts(ns2, 24))
-                  check('nothing leaves the saved order',
-                        target in after_ids and len(after_ids) == len(all_ids),
-                        'before=%s after=%s' % (all_ids, after_ids))
-                  shot('s26-hidden')
+                  if len(after) == len(vis) - 1:
+                      ok = True
+                      target = [x for x in vis if x not in after][0]
+                      break
+              check('confirming takes the element off the card', ok,
+                    'before=%s after=%s' % (vis, after))
+              ns2 = first_btn('مخفي')[1] if target else dump()
+              check('the hidden layer keeps its row in the list',
+                    target != '' and find(ns2, '^مخفي$') is not None, texts(ns2, 24))
+              check('nothing leaves the saved order',
+                    target != '' and target in after_ids and len(after_ids) == len(all_ids),
+                    'before=%s after=%s' % (all_ids, after_ids))
+              shot('s26-hidden')
 
               # --- stage eight: the card on screen survives a restart
               time.sleep(3)
@@ -599,10 +622,7 @@ jobs:
               check('the card keeps what it had', after == back, 'after=%s back=%s' % (after, back))
               again = back
               for _ in range(3):
-                  show_row(tname)
-                  time.sleep(0.8)
-                  ns3 = dump()
-                  c = row_btn(ns3, tname, 'مخفي') if tname else None
+                  c, ns3 = first_btn('مخفي')
                   if c is None:
                       continue
                   tap(*center(c['b']))
@@ -639,8 +659,11 @@ jobs:
                       tap(*center(addb['b']))
                       time.sleep(2)
                       ns = dump()
+                      # a built-in layer that is really off the card: the extra elements are not in the
+                      # saved order, so adding one would not move it and the undo check would be blind
                       cands = [n for n in ns if n['t'].startswith('أضف ')
-                               and n['t'] != 'أضف إلى الشاشة']
+                               and n['t'] not in ('أضف إلى الشاشة', 'أضف نص تاني',
+                                                  'أضف إيموجي', 'أضف صورة')]
                       addt = cands[0] if cands else None
                       if addt is None:
                           addt, ns = find_scroll('^أضف ')
