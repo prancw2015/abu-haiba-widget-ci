@@ -436,35 +436,27 @@ def main():
         m = re.search(key + r'=(-?[0-9.]+)', line)
         return float(m.group(1)) if m else -1.0
 
-    ns = dump()
-    ub = None
-    for _ in range(10):
-        ub = find(ns, '^تراجع$')
-        if ub is not None:
-            break
-        sh('adb shell input swipe 540 1900 540 700 200')
-        time.sleep(0.8)
-        ns = dump()
+    NAMES = {'day': 'اسم اليوم', 'clock': 'الساعة', 'date': 'التاريخ الميلادي',
+             'hijri': 'التاريخ الهجري', 'adhkar': 'الأذكار', 'text': 'نص'}
+    ub, ns = find_scroll('^تراجع$')
     if ub is None:
         print('CHECK the studio offers an undo button: SKIP this build predates undo', flush=True)
     else:
         check('the studio offers an undo button', True)
+        order = card_now()[0]
+        top = order[-1] if order else ''
+        label = NAMES.get(top, '')
         row = None
-        for _ in range(12):
-            row = find(ns, '^الساعة$')
-            if row is not None:
-                break
-            sh('adb shell input swipe 540 600 540 2000 200')
-            time.sleep(0.8)
-            ns = dump()
-        if row is None:
-            check('a layer can be selected for its size row', False, texts(ns, 20))
-        else:
+        if label:
+            row, ns = find_scroll('^%s$' % re.escape(label))
+        check('the top layer row can be found', row is not None,
+              'card=%s label=%s | %s' % (order, label, texts(ns, 18)))
+        if row is not None:
             tap(*center(row['b']))
             time.sleep(1.5)
             ns = dump()
-            plus = find(ns, '^\+$')
             before = num(last_line('studio draft layers='), 'sz')
+            plus = find(ns, '^\+$')
             check('a layer can be selected for its size row', plus is not None, texts(ns, 20))
             if plus is not None:
                 tap(*center(plus['b']))
@@ -472,34 +464,21 @@ def main():
                 after = num(last_line('studio draft layers='), 'sz')
                 check('the size button grows that layer', after > before,
                       'before=%s after=%s' % (before, after))
-                ub = None
-                for _ in range(10):
-                    ub = find(dump(), '^تراجع$')
-                    if ub is not None:
-                        break
-                    sh('adb shell input swipe 540 1900 540 700 200')
-                    time.sleep(0.8)
+                ub, ns2 = find_scroll('^تراجع$')
                 if ub is not None:
                     tap(*center(ub['b']))
                     time.sleep(2)
                     shot('s28-undone')
-                    line = last_line('studio undo')
-                    check('undo takes the size back', abs(num(line, 'sz') - before) < 0.001, line)
+                    back = num(last_line('studio draft layers='), 'sz')
+                    check('undo takes the size back', abs(back - before) < 0.001,
+                          'before=%s after=%s back=%s' % (before, after, back))
                 else:
                     check('undo takes the size back', False, 'no undo button after the change')
 
     # --- stage ten: more than one text element, an emoji, and a photo
     line = last_line('studio draft layers=')
     ext0 = num(line, 'ext')
-    ns = dump()
-    addb = find(ns, '^إضافة$')
-    for _ in range(8):
-        if addb is not None:
-            break
-        sh('adb shell input swipe 540 600 540 2000 200')
-        time.sleep(0.8)
-        ns = dump()
-        addb = find(ns, '^إضافة$')
+    addb, ns = find_scroll('^إضافة$')
     if addb is None:
         print('CHECK the element library can be opened: SKIP', flush=True)
     else:
