@@ -436,69 +436,51 @@ def main():
         m = re.search(key + r'=(-?[0-9.]+)', line)
         return float(m.group(1)) if m else -1.0
 
-    NAMES = {'day': 'اسم اليوم', 'clock': 'الساعة', 'date': 'التاريخ الميلادي',
-             'hijri': 'التاريخ الهجري', 'adhkar': 'الأذكار', 'text': 'نص'}
+    def draft_json():
+        raw = sh('adb shell run-as %s cat shared_prefs/app_prefs.xml' % PKG)
+        m = re.search(r'name="studio_draft">([^<]*)<', raw)
+        return html.unescape(m.group(1)) if m else ''
+
+    def ext_count():
+        # extra layers (text, sound, photo) live in the draft's "ex" array, one "ty" each
+        return draft_json().count('"ty"')
+
     ub, ns = find_scroll('^تراجع$')
     if ub is None:
         print('CHECK the studio offers an undo button: SKIP this build predates undo', flush=True)
     else:
         check('the studio offers an undo button', True)
-        order = card_now()[0]
-        top = order[-1] if order else ''
-        label = NAMES.get(top, '')
-        row = None
-        if label:
-            row, ns = find_scroll('^%s$' % re.escape(label))
-        check('the top layer row can be found', row is not None,
-              'card=%s label=%s | %s' % (order, label, texts(ns, 18)))
-        if row is not None:
-            tap(*center(row['b']))
-            time.sleep(1.5)
-            ns = dump()
-            before = num(last_line('studio draft layers='), 'sz')
-            # the panel has more than one plus (background opacity, card size, this layer): take the
-            # one that belongs to the الحجم row, i.e. the first plus below it on the screen
-            hg, ns = find_scroll('^الحجم$')
-            plus = None
-            if hg is not None:
-                hy = hg['b'][1]
-                cands = [n for n in ns if n['t'] == '+' and n['b'][1] >= hy]
-                if cands:
-                    plus = min(cands, key=lambda n: n['b'][1] - hy)
-            check('a layer can be selected for its size row', plus is not None,
-                  'hijm=%s %s' % (hg is not None, texts(ns, 24)))
-            if plus is not None:
-                def pct_near(nodes, pn):
-                    py = (pn['b'][1] + pn['b'][3]) // 2
-                    cs = [n for n in nodes if n['t'] and re.match('^[\u0660-\u06690-9]+\u066a$', n['t'])
-                          and n['b'][2] <= pn['b'][0]]
-                    if not cs:
-                        return ''
-                    return min(cs, key=lambda n: abs((n['b'][1] + n['b'][3]) // 2 - py))['t']
-                lab0 = pct_near(ns, plus)
-                tap(*center(plus['b']))
-                time.sleep(1.5)
-                after = num(last_line('studio draft layers='), 'sz')
-                ns3 = dump()
-                hg3 = find(ns3, '^الحجم$')
-                plus3 = None
-                if hg3 is not None:
-                    cands3 = [n for n in ns3 if n['t'] == '+' and n['b'][1] >= hg3['b'][1]]
-                    if cands3:
-                        plus3 = min(cands3, key=lambda n: n['b'][1] - hg3['b'][1])
-                lab1 = pct_near(ns3, plus3) if plus3 is not None else ''
-                check('the size button grows that layer', after > before and lab1 != lab0,
-                      'before=%s after=%s label %s -> %s' % (before, after, lab0, lab1))
+        e0 = ext_count()
+        addb, ns = find_scroll('^إضافة$')
+        if addb is None:
+            check('a new layer can be added from the library', False, texts(ns, 20))
+            check('undo takes the added layer back off', False, 'no add button')
+        else:
+            tap(*center(addb['b']))
+            time.sleep(2)
+            addt = find(dump(), '^أضف نص$')
+            if addt is None:
+                addt, ns = find_scroll('^أضف نص$')
+            if addt is None:
+                check('a new layer can be added from the library', False, texts(ns, 24))
+                check('undo takes the added layer back off', False, 'no text add button')
+            else:
+                tap(*center(addt['b']))
+                time.sleep(2)
+                e1 = ext_count()
+                check('a new layer can be added from the library', e1 > e0,
+                      'ext before=%d after=%d' % (e0, e1))
                 ub, ns2 = find_scroll('^تراجع$')
-                if ub is not None:
+                if ub is None:
+                    check('undo takes the added layer back off', False,
+                          'no undo button after the change | %s' % texts(ns2, 20))
+                else:
                     tap(*center(ub['b']))
                     time.sleep(2)
                     shot('s28-undone')
-                    back = num(last_line('studio draft layers='), 'sz')
-                    check('undo takes the size back', abs(back - before) < 0.001,
-                          'before=%s after=%s back=%s' % (before, after, back))
-                else:
-                    check('undo takes the size back', False, 'no undo button after the change')
+                    e2 = ext_count()
+                    check('undo takes the added layer back off', e2 == e0,
+                          'ext before=%d added=%d after_undo=%d' % (e0, e1, e2))
 
     # --- stage ten: more than one text element, an emoji, and a photo
     line = last_line('studio draft layers=')
