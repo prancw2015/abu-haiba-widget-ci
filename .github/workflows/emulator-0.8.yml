@@ -106,6 +106,17 @@ jobs:
               return None
 
 
+          def lib_btn(ns, name, labels):
+              """The button on a library row. It reads "أضف <name>" when the layer is off the card and
+              "اختيار" when it is already on it, so accept either."""
+              nm = find(ns, '^%s$' % re.escape(name))
+              if nm is None:
+                  return None
+              ny = (nm['b'][1] + nm['b'][3]) // 2
+              cands = [n for n in ns if n['t'] in labels]
+              return min(cands, key=lambda n: abs((n['b'][1] + n['b'][3]) // 2 - ny)) if cands else None
+
+
           RESULTS = []
 
 
@@ -220,7 +231,7 @@ jobs:
               check('add opens the element library', find(ns, '\u0645\u0643\u062a\u0628\u0629 \u0627\u0644\u0639\u0646\u0627\u0635\u0631') is not None, texts(ns))
               check('the library offers a text layer', find(ns, '^\u0646\u0635$') is not None)
 
-              at = find(ns, '^\u0623\u0636\u0641 \u0646\u0635$')
+              at = lib_btn(ns, '\u0646\u0635', ('\u0623\u0636\u0641 \u0646\u0635', '\u0627\u062e\u062a\u064a\u0627\u0631'))
               check('the text layer has its own add button', at is not None)
               if not at:
                   return
@@ -627,9 +638,12 @@ jobs:
                   else:
                       tap(*center(addb['b']))
                       time.sleep(2)
-                      addt = find(dump(), '^أضف نص$')
+                      ns = dump()
+                      cands = [n for n in ns if n['t'].startswith('أضف ')
+                               and n['t'] != 'أضف إلى الشاشة']
+                      addt = cands[0] if cands else None
                       if addt is None:
-                          addt, ns = find_scroll('^أضف نص$')
+                          addt, ns = find_scroll('^أضف ')
                       if addt is None:
                           check('a new layer can be added from the library', False, texts(ns, 24))
                           check('undo takes the added layer back off', False, 'no text add button')
