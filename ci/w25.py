@@ -395,15 +395,18 @@ def main():
     vis, all_ids = card_now()
     check('the layer list carries every layer', len(all_ids) >= 4,
           'list=%s on_card=%s' % (all_ids, vis))
-    # two layers on the card: tap the top two «مخفي» chips
-    for _ in range(2):
-        c = top_of(dump(), 'مخفي')
-        if c is None:
+    # cut the card down to two layers by hiding the top rows (a fresh card carries several)
+    cut = []
+    for _ in range(6):
+        cur, _i = card_now()
+        if len(cur) <= 2:
             break
-        tap(*center(c['b']))
-        time.sleep(2)
+        cut.append(cur[-1])
+        if not hide_top():
+            break
     before, ids_before = card_now()
-    check('two layers can be shown on the card', len(before) == 2, 'card=%s' % before)
+    check('two layers can be shown on the card', len(before) == 2,
+          'cut=%s left=%s' % (cut, before))
     shot('s26-two-layers')
 
     target = before[-1] if before else ''
@@ -456,7 +459,16 @@ def main():
           'target=%s card=%s' % (target, back))
     check('the layer list still carries it after a restart', target in back_ids, 'list=%s' % back_ids)
     check('the card keeps what it had', after == back, 'after=%s back=%s' % (after, back))
-    c = top_of(dump(), 'مخفي')
+    # the chip on the target's own row, not just the topmost one: after a restart another
+    # hidden layer can sit above it
+    ns3 = dump()
+    nm = find(ns3, '^%s$' % re.escape(NAMES.get(target, target)))
+    c = None
+    if nm is not None:
+        ny = (nm['b'][1] + nm['b'][3]) // 2
+        chips = [n for n in ns3 if n['t'] in ('مخفي', 'ظاهر')]
+        if chips:
+            c = min(chips, key=lambda n: abs((n['b'][1] + n['b'][3]) // 2 - ny))
     if c is not None:
         tap(*center(c['b']))
         time.sleep(2)
