@@ -236,24 +236,25 @@ def main():
     check('the studio has a save button', save is not None, texts(ns, 20))
     if save:
         for _try in range(3):
-            tap(*center(save['b']))
+            ns = dump()
+            if find(ns, '^الطبقات$') is None and find(ns, '^إضافة$') is None:
+                tabs = [n for n in ns if n['t'] == 'استوديو']
+                if tabs:
+                    tap(*center(max(tabs, key=lambda n: n['b'][1])['b']))
+                    time.sleep(3)
+            sv, ns = find_scroll('^احفظ$')
+            if sv is None:
+                break
+            time.sleep(0.6)
+            sv, ns = find_scroll('^احفظ$')
+            tap(*center(sv['b']))
             time.sleep(2.5)
             for _ in range(4):
-                sh('adb shell input swipe 540 1500 540 600 220')
+                sh('adb shell input swipe 540 1500 540 900 300')
                 time.sleep(0.8)
             ns = dump()
             if find(ns, '^افتح$') is not None:
                 break
-            sv, ns2 = find_scroll('^احفظ$')
-            if sv is None:
-                st = find(ns, '^استوديو$')
-                if st:
-                    tap(*center(st['b']))
-                    time.sleep(3)
-                sv, ns2 = find_scroll('^احفظ$')
-            if sv is None:
-                break
-            save = sv
         shot('s21-presets')
         check('a saved design offers open, rename, duplicate and delete',
               find(ns, '^افتح$') is not None and find(ns, '^تسمية$') is not None
@@ -414,7 +415,9 @@ def main():
         """Hide one layer through its own row, and check the saved card really lost it."""
         before, _ = card_now()
         for _ in range(3):
-            ns = show_row(name)
+            show_row(name)
+            time.sleep(0.8)
+            ns = dump()
             btn = row_btn(ns, name, 'حذف')
             if btn is None:
                 continue
@@ -479,7 +482,9 @@ def main():
     # a tap can land on the bottom bar if the panel rebuilt under the dump: retry until the
     # confirmation is really on screen
     for _ in range(3):
-        ns = show_row(tname)
+        show_row(tname)
+        time.sleep(0.8)
+        ns = dump()
         btn = row_btn(ns, tname, 'حذف')
         if btn is None:
             continue
@@ -539,13 +544,20 @@ def main():
     check('the card keeps what it had', after == back, 'after=%s back=%s' % (after, back))
     # the chip on the target's own row, not just the topmost one: after a restart another
     # hidden layer can sit above it
-    ns3 = show_row(tname)
-    c = row_btn(ns3, tname, 'مخفي')
-    if c is not None:
+    again, again_ids = card_now()
+    for _ in range(3):
+        show_row(tname)
+        time.sleep(0.8)
+        ns3 = dump()
+        c = row_btn(ns3, tname, 'مخفي')
+        if c is None:
+            continue
         tap(*center(c['b']))
         time.sleep(2)
         shot('s27-shown-again')
-    again, again_ids = card_now()
+        again, again_ids = card_now()
+        if again == before:
+            break
     check('the visibility chip brings the layer back', again == before,
           'before=%s again=%s' % (before, again))
 
