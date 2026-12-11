@@ -25,7 +25,7 @@ jobs:
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in apk/app.enc -out app.apk -pass env:APK_PASS
           mkdir -p out/receipt
           sha256sum app.apk | tee out/receipt/apk.txt
-          want=cd72c3942c7b4d65b5379bdf36d6e3b49128aa8e62d769debc8282830cbf95fa
+          want=407e643e9aafae16622a52481d76fe9d12c7766abf3486a8c0e187eb5b6eb828
           if grep -q "$want" out/receipt/apk.txt; then echo "APK hash matches"; else echo "APK HASH MISMATCH"; exit 1; fi
       - name: Write the explorer
         run: |
@@ -795,6 +795,43 @@ jobs:
                                   check('a second text element can be added next to the emoji', ext2 > ext1,
                                         'before=%s after=%s' % (ext1, ext2))
 
+              # --- the same restore from the copy the app keeps, with no file picker in the way
+              if snap:
+                  stx = tab_node(dump(), '\u0627\u0633\u062a\u0648\u062f\u064a\u0648')
+                  if stx is not None:
+                      tap(*center(stx['b']))
+                      time.sleep(3)
+                  chip2 = find(dump(), '^\u0662\u00d7\u0662$')
+                  if chip2 is not None:
+                      tap(*center(chip2['b']))
+                      time.sleep(2.5)
+                  moved = draft_raw()
+                  check('the card moves before the kept-copy restore', moved != snap, moved[:60])
+                  sh('adb shell am start -n %s/.MainActivity --ez restoreprobe true' % PKG)
+                  time.sleep(4)
+                  ns = dump()
+                  shot('s32-kept-ask')
+                  ask2 = find(ns, '^\u0627\u0633\u062a\u0631\u062c\u0627\u0639 \u0627\u0644\u0646\u0633\u062e\u0629\u061f$')
+                  check('the kept copy asks before it restores', ask2 is not None, texts(ns, 16))
+                  go2 = dlg_btn(ns, '\u0627\u0633\u062a\u0631\u062c\u0639',
+                                find(ns, '^\u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0627\u0644\u062d\u0627\u0644\u064a\u0629 \u0647\u062a\u062a\u063a\u064a\u0651\u0631 \u0628\u0627\u0644\u0644\u064a \u0641\u064a \u0627\u0644\u0645\u0644\u0641.$'))
+                  if go2 is not None:
+                      tap(*center(go2['b']))
+                      time.sleep(5)
+                      lg2 = sh('adb logcat -d -s MRBH')
+                      m3 = re.search(r'backup restored keys=(\d+)', lg2)
+                      check('the kept copy restores the settings',
+                            m3 is not None and int(m3.group(1)) > 0,
+                            (m3.group(0) if m3 else lg2[-160:]))
+                      back2 = draft_raw()
+                      try:
+                          same2 = json.loads(back2) == json.loads(snap)
+                      except Exception:
+                          same2 = back2 == snap
+                      check('the kept copy brings the card back', same2,
+                            'now=%s file=%s' % (back2[:50], snap[:50]))
+                      shot('s32-kept-restored')
+
               # --- stage eleven: the photos tab, then a real backup round trip
               sh('adb shell input keyevent KEYCODE_BACK')
               time.sleep(1)
@@ -895,6 +932,8 @@ jobs:
                                 (m.group(0) if m else lg[-200:]))
                           ls = sh('adb shell ls /sdcard/Download/ 2>/dev/null')
                           check('the backup file lands in Downloads', 'abu-haiba-widgets' in ls, ls[:200])
+                          m2 = re.search(r'abu-haiba-widgets-\d{4}-\d\d-\d\d-\d{4}\.json', ls)
+                          check('the export file name carries the date and time', m2 is not None, ls[:180])
                           f = ''
                           for cand in ls.split():
                               if 'abu-haiba-widgets' in cand:
