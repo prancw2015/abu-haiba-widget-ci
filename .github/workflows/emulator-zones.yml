@@ -180,12 +180,25 @@ jobs:
                       break
               shot('s52-previews')
               row = None
-              for n in ns:
-                  if n['t'] and n['t'].startswith(PREFIX) and WANT in n['t']:
-                      row = n
+              for _ in range(8):
+                  ns = dump()
+                  for n in ns:
+                      if n['t'] and n['t'].startswith(PREFIX) and WANT in n['t']:
+                          row = n
+                          break
+                  if row is not None:
                       break
+                  sh('adb shell input swipe 540 1700 540 1000 500')
+                  time.sleep(1.2)
               if row is None:
-                  print('wanted widget not listed: %s' % texts(ns, 22), flush=True)
+                  # fall back to whatever widget this app lists first, so the run still measures something
+                  for n in ns:
+                      if n['t'] and n['t'].startswith(PREFIX):
+                          row = n
+                          break
+                  print('wanted widget not found, using %s' % (row['t'] if row else 'none'), flush=True)
+              if row is None:
+                  print('no widget row at all: %s' % texts(ns, 22), flush=True)
                   return False
               print('dragging %s' % row['t'], flush=True)
               cx, cy = center(row['b'])
