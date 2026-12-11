@@ -56,14 +56,14 @@ jobs:
 
           # (design id, size, weather line, tag)
           DESIGNS = [
-              (1, 1, False, 'digital-4x2'),
-              (3, 1, False, 'hijri-4x2'),
-              (0, 1, False, 'analog-4x2'),
-              (4, 0, False, 'calli-2x2'),
-              (2, 0, False, 'flip-2x2'),
-              (5, 1, False, 'month-4x2'),
-              (7, 1, False, 'studio-4x2'),
-              (8, 1, True,  'clock-4x2'),
+              (1, 1, False, 'digital-4x2', "Abu Haiba \u00b7 \u0631\u0642\u0645\u064a\u0629 \u0664\u00d7\u0662"),
+              (3, 1, False, 'hijri-4x2', "Abu Haiba \u00b7 \u0647\u062c\u0631\u064a\u0629 \u0664\u00d7\u0662"),
+              (0, 1, False, 'analog-4x2', "Abu Haiba \u00b7 \u062a\u0646\u0627\u0638\u0631\u064a\u0629 \u0664\u00d7\u0662"),
+              (4, 0, False, 'calli-2x2', "Abu Haiba \u00b7 \u062e\u0637 \u0639\u0631\u0628\u064a \u0662\u00d7\u0662"),
+              (2, 0, False, 'flip-2x2', "Abu Haiba \u00b7 \u0642\u0644\u0651\u0627\u0628\u0629 \u0662\u00d7\u0662"),
+              (5, 1, False, 'month-4x2', "Abu Haiba \u00b7 \u062a\u0642\u0648\u064a\u0645 \u0627\u0644\u0634\u0647\u0631 \u0664\u00d7\u0662"),
+              (7, 1, False, 'studio-4x2', "Abu Haiba \u00b7 \u062a\u0635\u0645\u064a\u0645\u064a \u0664\u00d7\u0662"),
+              (8, 1, True, 'clock-4x2', "Abu Haiba \u00b7 \u0633\u062a\u0627\u064a\u0644 \u0627\u0644\u0643\u0644\u0648\u0643 \u0664\u00d7\u0662"),
           ]
 
           RES = []
@@ -153,19 +153,100 @@ jobs:
               return ok
 
 
-          def place(design, size, wx):
+          def pin(design, size, wx):
+              """Ask the launcher for this exact card, then deal with its confirmation the way a person would."""
               extra = ' --ei pinwx 1' if wx else ''
-              out = sh('adb shell am start -n %s/.MainActivity --ei pindesign %d --ei pinsize %d%s'
-                       % (PKG, design, size, extra))
-              time.sleep(4)
-              ns = dump()
-              add = find(ns, r'^(Add|\u0625\u0636\u0627\u0641\u0629|ADD|Allow|\u0627\u0644\u0633\u0645\u0627\u062d)$')
-              if add is not None:
-                  say('pin: tapping the launcher\'s %r button' % add['t'])
-                  tap(*center(add['b']))
-                  time.sleep(2.5)
+              sh('adb shell am start -n %s/.MainActivity --ei pindesign %d --ei pinsize %d%s'
+                 % (PKG, design, size, extra))
+              time.sleep(3)
+              for k in range(9):
+                  ns = dump()
+                  if k < 2:
+                      say('pin: screen says %s' % ([(n['t'], n['b']) for n in ns if n['t']][:12],))
+                  if [l for l in zone_lines() if 'pinned render ids=' in l]:
+                      say('pin: the launcher fired our pinned callback')
+                      return True
+                  btn = None
+                  for n in ns:
+                      t = n['t'].strip().lower()
+                      if t in ('add', 'add widget', 'add to home screen', 'add automatically',
+                               '\u0625\u0636\u0627\u0641\u0629', '\u0627\u0636\u0627\u0641\u0629'):
+                          btn = n
+                          break
+                  if btn is not None:
+                      say('pin: tapping %r' % btn['t'])
+                      tap(*center(btn['b']))
+                      time.sleep(2.5)
+                      continue
+                  if k == 5:
+                      cards = [n for n in ns
+                               if 500 <= n['b'][2] - n['b'][0] <= 1060 and 300 <= n['b'][3] - n['b'][1] <= 1700
+                               and n['b'][1] > 200]
+                      if cards:
+                          b = max(cards, key=lambda n: (n['b'][2] - n['b'][0]) * (n['b'][3] - n['b'][1]))['b']
+                          say('pin: no labelled button, tapping the bottom right of the dialog %s' % (b,))
+                          tap(b[2] - 110, b[3] - 70)
+                  time.sleep(1.6)
+              say('pin: nothing came of the request (see the log lines above)')
+              return False
+
+
+          def picker(label):
+              """The long way round: the launcher's widget list, scrolled to this card, dragged onto the page."""
               home()
-              time.sleep(1.5)
+              sh('adb shell input swipe 540 1300 540 1300 1200')
+              time.sleep(2.6)
+              ns = dump()
+              w = find(ns, r'^(Widgets|\u0627\u0644\u0648\u062f\u062c\u0627\u062a)$')
+              if w is None:
+                  say('picker: no Widgets entry, screen says %s' % ([(n['t'], n['b']) for n in ns if n['t']][:12],))
+                  return False
+              tap(*center(w['b']))
+              time.sleep(3)
+              app = None
+              for _ in range(10):
+                  ns = dump()
+                  for n in ns:
+                      if n['t'].strip() == 'Abu Haiba Widget':
+                          app = n
+                          break
+                  if app:
+                      break
+                  sh('adb shell input swipe 540 1800 540 900 400')
+                  time.sleep(1.2)
+              if app is None:
+                  say('picker: the app row never showed up')
+                  return False
+              for _ in range(3):
+                  tap(*center(app['b']))
+                  time.sleep(3)
+                  ns = dump()
+                  if not [n for n in ns if n['t'].strip() == 'Abu Haiba Widget']:
+                      break
+              row = None
+              for _ in range(12):
+                  ns = dump()
+                  say('picker rows: %s' % [n['t'] for n in ns if n['t'].startswith(PREFIX)])
+                  for n in ns:
+                      if n['t'].strip() == label:
+                          row = n
+                          break
+                  if row:
+                      break
+                  sh('adb shell input swipe 540 1750 540 950 600')
+                  time.sleep(1.4)
+              if row is None:
+                  say('picker: %r is not in the list' % label)
+                  sh('adb shell input keyevent KEYCODE_BACK')
+                  time.sleep(1.5)
+                  return False
+              cx, cy = center(row['b'])
+              say('picker: dragging %r from (%d,%d) to (540,900)' % (label, cx, cy))
+              sh('adb shell input draganddrop %d %d %d %d 1500' % (cx, cy, 540, 900))
+              time.sleep(4.5)
+              tap(80, 500)
+              time.sleep(2.5)
+              return True
 
 
           def card_box_dump(ns):
@@ -300,15 +381,21 @@ jobs:
               return f
 
 
-          def run_design(design, size, wx, tag):
-              say('=== %s design=%d size=%d weather=%s' % (tag, design, size, wx))
+          def run_design(design, size, wx, tag, label):
+              say('=== %s design=%d size=%d weather=%s label=%s' % (tag, design, size, wx, label))
               if not fresh_install():
                   check('%s installed' % tag, False, 'adb install failed')
                   return None
               home()
               time.sleep(1.5)
               base = shot('s54-%s-base' % tag)
-              place(design, size, wx)
+              if not pin(design, size, wx):
+                  say('%s: falling back to the widget list' % tag)
+                  if not picker(label):
+                      check('%s card placed' % tag, False, 'neither the pin request nor the widget list put it on the screen')
+                      return None
+              home()
+              time.sleep(1.5)
               after = shot('s54-%s-placed' % tag)
               ns = dump()
               say('%s home dump (%d nodes): %s' % (tag, len(ns),
@@ -369,9 +456,9 @@ jobs:
               sh('adb shell pm disable-user --user 0 com.android.vending')
               sh('adb logcat -c')
               done = 0
-              for design, size, wx, tag in DESIGNS:
+              for design, size, wx, tag, label in DESIGNS:
                   try:
-                      if run_design(design, size, wx, tag) is not None:
+                      if run_design(design, size, wx, tag, label) is not None:
                           done += 1
                   except Exception:
                       import traceback
