@@ -326,6 +326,22 @@ jobs:
               return (r[0], y1, r[1], y2)
 
 
+          def set_cfg_weather(wid):
+              """Turn the weather line on for one placed card: the pending config a pin carries is used up by
+              the launcher's preview, so the card gets its own config here and is asked to draw again."""
+              xml = ("<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n"
+                     "    <string name=\"cfg_%d\">{\"wx\":true}</string>\n</map>\n" % wid)
+              with open('/tmp/cfgw.xml', 'w') as f:
+                  f.write(xml)
+              sh('adb push /tmp/cfgw.xml /data/local/tmp/cfgw.xml')
+              sh('adb shell am force-stop %s' % PKG)
+              time.sleep(1)
+              sh('adb shell run-as %s mkdir -p shared_prefs' % PKG)
+              sh('adb shell run-as %s cp /data/local/tmp/cfgw.xml shared_prefs/widget_cfg.xml' % PKG)
+              sh('adb shell am broadcast -a com.mrabuhaiba.widgets.PINNED -n %s/.ClockWide' % PKG)
+              time.sleep(4.5)
+
+
           def zone_lines():
               lg = sh('adb logcat -d -s MRBH')
               return [l for l in lg.splitlines()
@@ -452,6 +468,16 @@ jobs:
               for l in zone_lines():
                   if 'target ' in l or 'pinned render' in l:
                       say('%s log: %s' % (tag, l.strip()[-150:]))
+              if wx and 2 not in rects.get(wid, {}):
+                  say('%s the weather line was not on the card, turning it on for widget %d' % (tag, wid))
+                  set_cfg_weather(wid)
+                  info2, rects2 = zones_for(zone_lines())
+                  if info2 is not None and info2['id'] == wid:
+                      info, rects = info2, rects2
+                      home()
+                      time.sleep(1.5)
+                      shot('s54-%s-weather' % tag)
+                      say('%s after turning the weather on: hotspots=%s' % (tag, sorted(rects.get(wid, {}))))
               z = rects.get(wid, {})
               say('%s rects=%s' % (tag, z))
               check('%s the app placed tap targets' % tag, bool(z), 'hotspots=%s' % sorted(z))
