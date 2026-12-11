@@ -1,0 +1,6 @@
+CHECK the app has settings to export: PASS {"v":2,"ex":[{"id":"sound1","ty":"sound","x":0.5,"y":0.400000005960464
+picker did not open for صدّر كل الإعدادات (focus=com.mrabuhaiba.widgets), asking again
+picker did not open for صدّر كل الإعدادات (focus=com.mrabuhaiba.widgets), asking again
+picker did not open for صدّر كل الإعدادات (focus=com.mrabuhaiba.widgets), asking again
+CHECK the export picker opens: FAIL focus=com.mrabuhaiba.widgets
+BACKUP SUMMARY 1/2 passed
