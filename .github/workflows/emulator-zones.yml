@@ -53,6 +53,7 @@ jobs:
           APK = os.environ.get('APK', 'app.apk')
           CLOCK = ('com.google.android.deskclock', 'com.android.deskclock')
           CAL = ('com.google.android.calendar', 'com.android.calendar', 'com.google.android.apps.calendar')
+          PREFIX = 'Abu Haiba \u00b7 '
 
           # (design id, size, weather line, tag)
           DESIGNS = [
@@ -153,41 +154,40 @@ jobs:
               return ok
 
 
+          def renders():
+              return len([l for l in sh('adb logcat -d -s MRBH').splitlines() if 'widget bytes id=' in l])
+
+
           def pin(design, size, wx):
-              """Ask the launcher for this exact card, then deal with its confirmation the way a person would."""
+              """Ask the launcher for this exact card and confirm its dialog the way a person would."""
               extra = ' --ei pinwx 1' if wx else ''
+              before = renders()
               sh('adb shell am start -n %s/.MainActivity --ei pindesign %d --ei pinsize %d%s'
                  % (PKG, design, size, extra))
               time.sleep(3)
-              for k in range(9):
+              for k in range(10):
+                  if renders() > before:
+                      say('pin: the card rendered after %d checks' % (k + 1))
+                      home()
+                      time.sleep(2)
+                      return True
                   ns = dump()
                   if k < 2:
                       say('pin: screen says %s' % ([(n['t'], n['b']) for n in ns if n['t']][:12],))
-                  if [l for l in zone_lines() if 'pinned render ids=' in l]:
-                      say('pin: the launcher fired our pinned callback')
-                      return True
                   btn = None
                   for n in ns:
                       t = n['t'].strip().lower()
-                      if t in ('add', 'add widget', 'add to home screen', 'add automatically',
+                      if t in ('add to home screen', 'add', 'add widget', 'add automatically',
                                '\u0625\u0636\u0627\u0641\u0629', '\u0627\u0636\u0627\u0641\u0629'):
                           btn = n
                           break
                   if btn is not None:
                       say('pin: tapping %r' % btn['t'])
                       tap(*center(btn['b']))
-                      time.sleep(2.5)
+                      time.sleep(3)
                       continue
-                  if k == 5:
-                      cards = [n for n in ns
-                               if 500 <= n['b'][2] - n['b'][0] <= 1060 and 300 <= n['b'][3] - n['b'][1] <= 1700
-                               and n['b'][1] > 200]
-                      if cards:
-                          b = max(cards, key=lambda n: (n['b'][2] - n['b'][0]) * (n['b'][3] - n['b'][1]))['b']
-                          say('pin: no labelled button, tapping the bottom right of the dialog %s' % (b,))
-                          tap(b[2] - 110, b[3] - 70)
-                  time.sleep(1.6)
-              say('pin: nothing came of the request (see the log lines above)')
+                  time.sleep(1.5)
+              say('pin: no card rendered')
               return False
 
 
@@ -249,16 +249,22 @@ jobs:
               return True
 
 
-          def card_box_dump(ns):
+          def card_box_dump(ns, px=None):
               """The launcher's own view for the card, straight out of the home screen dump."""
               cands = []
               for n in ns:
                   w = n['b'][2] - n['b'][0]
                   h = n['b'][3] - n['b'][1]
-                  if 150 <= w <= 1050 and 120 <= h <= 1200 and (n['b'][3] - n['b'][1]) < 2100:
+                  if 100 <= w < 1070 and 100 <= h < 2150:
                       cands.append(n)
+              if px is not None:
+                  for n in cands:
+                      w = n['b'][2] - n['b'][0]
+                      h = n['b'][3] - n['b'][1]
+                      if abs(w - px[0]) <= max(40, px[0] * 0.15) and abs(h - px[1]) <= max(40, px[1] * 0.15):
+                          return n['b'], 'dump:%s' % n['c'].split('.')[-1]
               for n in cands:
-                  if 'AppWidgetHostView' in n['c'] or 'appwidget' in n['c'].lower():
+                  if 'appwidget' in n['c'].lower():
                       return n['b'], 'dump:%s' % n['c'].split('.')[-1]
               return None, None
 
@@ -398,14 +404,15 @@ jobs:
               time.sleep(1.5)
               after = shot('s54-%s-placed' % tag)
               ns = dump()
-              say('%s home dump (%d nodes): %s' % (tag, len(ns),
-                  [(n['c'].split('.')[-1], n['b']) for n in ns if n['b'][2] - n['b'][0] > 100][:14]))
-              box, how = card_box_dump(ns)
               info, rects = zones_for(zone_lines())
               if info is None:
                   check('%s the app logged its zones' % tag, False, 'no "zones id=" line: the card was never pinned')
+                  say('%s home dump (%d nodes): %s' % (tag, len(ns), [(n['c'].split('.')[-1], n['b']) for n in ns][:20]))
                   return None
               wid = info['id']
+              box, how = card_box_dump(ns, info['px'])
+              if box is None:
+                  say('%s home dump (%d nodes): %s' % (tag, len(ns), [(n['c'].split('.')[-1], n['b']) for n in ns][:24]))
               say('%s widget id=%d design=%d size=%d bitmap=%dx%d clock=%s date=%s weather=%s'
                   % (tag, wid, info['design'], info['size'], info['px'][0], info['px'][1],
                      info['clock'], info['date'], info['weather']))
@@ -418,6 +425,9 @@ jobs:
               check('%s card placed' % tag, True, 'box=%s from %s' % (box, how))
               say('%s bitmap vs box: %dx%d vs %dx%d' % (tag, info['px'][0], info['px'][1],
                                                         box[2] - box[0], box[3] - box[1]))
+              for l in zone_lines():
+                  if 'target ' in l or 'pinned render' in l:
+                      say('%s log: %s' % (tag, l.strip()[-150:]))
               z = rects.get(wid, {})
               say('%s rects=%s' % (tag, z))
               check('%s the app placed tap targets' % tag, bool(z), 'hotspots=%s' % sorted(z))
