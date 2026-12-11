@@ -1,0 +1,21 @@
+install: Success
+CHECK the build installs on a clean device: PASS Performing Streamed Install
+Success
+media store: No result found.
+
+CHECK exporting opens the save dialog: PASS com.google.android.documentsui
+CHECK the save dialog offers a save button: PASS ['الإعدادات', 'حسابي', 'الودجت', 'التصميم الافتراضي', 'تناظرية عريضة', 'تحديث كل دقيقة', 'محاذاة الشبكة', 'تلقائي', 'مواقيت الصلاة', 'المكان', 'غير محدد', 'طريقة الحساب', 'الهيئة المصرية', 'مذهب العصر', 'شافعي', 'الصلاحيات', 'الإشعارات', 'قريباً', 'الموقع', 'قريباً']
+CHECK the export writes a settings file: PASS backup exported bytes=131
+CHECK the file lands in Downloads: PASS abu-haiba-widgets.json
+probe.png
+
+CHECK the exported file carries the studio draft: FAIL {
+  "app": "abu-haiba-widgets",
+  "version": 20,
+  "name": "0.8.13",
+ 
+CHECK the card changed after the export: PASS now={"v":2,"ex":[],"d":7,"s":0,"p":0,"f":0,"uf":"","fd file=
+CHECK the restore picker lists the file: SKIP no picker window, focus=com.mrabuhaiba.widgets
+CHECK the element library offers a photo element: PASS ['صمّم كارت بنفسك', 'استوديو', 'المعاينة', 'طيّ', 'اسحب أي طبقة على الكارت، وكبّرها بإصبعين، ورتّبها بفوق وتحت.', 'الطبقات', 'الأعلى في القائمة هو اللي فوق في الكارت', 'مكتبة العناصر', '✕', 'اختار عنصر، وبعد ما يتحط على الكارت تتحكم في مقاسه ومكانه ولونه وخطه', 'نص', 'نص تكتبه بنفسك', 'أضف نص', 'نص إضافي', 'نص تاني غير نص الكارت الأساسي', 'أضف نص تاني', 'إيموجي', 'رمز تحطه في أي مكان على الكارت', 'أضف إيموجي', 'صورة', 'صورة من جهازك تتحط على الكارت', 'أضف صورة']
+CHECK a photo layer can be added from the device: SKIP no picker window, focus=com.mrabuhaiba.widgets
+TARGETED SUMMARY 7/8 passed
