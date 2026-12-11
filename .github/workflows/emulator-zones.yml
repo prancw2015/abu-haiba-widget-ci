@@ -23,7 +23,7 @@ jobs:
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in apk/app.enc -out app.apk -pass env:APK_PASS
           mkdir -p out/receipt
           sha256sum app.apk | tee out/receipt/apk.txt
-          want=9bd3cf5fae8aee299682d37fa0df7c3c773870f2c57c13b9981c18082cbc1db8
+          want=3fee85e4e286082803605a4a252a4e5dd8ce739b86e0e6dead43c4d279745d22
           if grep -q "$want" out/receipt/apk.txt; then echo "APK hash matches"; else echo "APK HASH MISMATCH"; exit 1; fi
       - name: The picture libraries the harness needs
         run: python3 -m pip install --quiet --disable-pip-version-check pillow numpy
@@ -256,7 +256,7 @@ jobs:
               return True
 
 
-          def card_box_dump(ns, px=None):
+          def card_box_dump(ns, px=None, want=None):
               """The launcher's own view for the card, straight out of the home screen dump."""
               cands = []
               for n in ns:
@@ -264,6 +264,12 @@ jobs:
                   h = n['b'][3] - n['b'][1]
                   if 100 <= w < 1070 and 100 <= h < 2150:
                       cands.append(n)
+              if want is not None:
+                  for n in cands:
+                      w = n['b'][2] - n['b'][0]
+                      h = n['b'][3] - n['b'][1]
+                      if abs(w - want[0]) <= 10 and abs(h - want[1]) <= 10:
+                          return n['b'], 'dump:%s' % n['c'].split('.')[-1]
               if px is not None:
                   for n in cands:
                       w = n['b'][2] - n['b'][0]
@@ -339,17 +345,20 @@ jobs:
                               'date': (m.group(8) == 'true', m.group(9) == 'true'),
                               'weather': (m.group(10) == 'true', m.group(11) == 'true')}
                       continue
-                  m = re.search(r'zone (\d) id=(\d+) rect=([0-9.]+),([0-9.]+),([0-9.]+),([0-9.]+)', l)
+                  m = re.search(r'zone (\d) id=(\d+) rect=[0-9.,]+ px=(-?\d+),(-?\d+),(-?\d+),(-?\d+)', l)
                   if m:
                       rects.setdefault(int(m.group(2)), {})[int(m.group(1))] = tuple(
-                          float(m.group(k)) for k in (3, 4, 5, 6))
+                          int(m.group(k)) for k in (3, 4, 5, 6))
+              for l in lines:
+                  m = re.search(r'zonespace id=(\d+) view=(\d+)x(\d+)', l)
+                  if m and info is not None and int(m.group(1)) == info['id']:
+                      info['view'] = (int(m.group(2)), int(m.group(3)))
               return info, rects
 
 
           def zone_px(box, z):
-              x1, y1, x2, y2 = box
-              w, h = x2 - x1, y2 - y1
-              return (x1 + z[0] * w, y1 + z[1] * h, x1 + z[2] * w, y1 + z[3] * h)
+              """The logged target is already in the launcher view's own pixels, so only the box moves it."""
+              return (box[0] + z[0], box[1] + z[1], box[0] + z[2], box[1] + z[3])
 
 
           def empty_point(box, rects):
@@ -424,7 +433,7 @@ jobs:
                   say('%s home dump (%d nodes): %s' % (tag, len(ns), [(n['c'].split('.')[-1], n['b']) for n in ns][:20]))
                   return None
               wid = info['id']
-              box, how = card_box_dump(ns, info['px'])
+              box, how = card_box_dump(ns, info['px'], info.get('view'))
               if box is None:
                   say('%s home dump (%d nodes): %s' % (tag, len(ns), [(n['c'].split('.')[-1], n['b']) for n in ns][:24]))
               say('%s widget id=%d design=%d size=%d bitmap=%dx%d clock=%s date=%s weather=%s'
@@ -438,7 +447,7 @@ jobs:
                   check('%s card box found' % tag, False, 'box=%s from %s' % (box, how))
                   return None
               check('%s card placed' % tag, True, 'box=%s from %s' % (box, how))
-              say('%s bitmap vs box: %dx%d vs %dx%d' % (tag, info['px'][0], info['px'][1],
+              say('%s bitmap=%dx%d view=%s box=%dx%d' % (tag, info['px'][0], info['px'][1], info.get('view'),
                                                         box[2] - box[0], box[3] - box[1]))
               for l in zone_lines():
                   if 'target ' in l or 'pinned render' in l:
