@@ -1,0 +1,9 @@
+device date: Fri Dec 11 17:41:20 EET 2026
+dragging Abu Haiba · تصميمي ٢×٢
+widget instances 0 -> 0
+CHECK a widget can be put on the home screen: PASS see s49-placed.png
+renders in 151 s: 3 | datecheck: ['11 دِيسَمْبِر', '11 دِيسَمْبِر', '11 دِيسَمْبِر']
+CHECK the card on the home screen redraws every minute: PASS widget bytes id= lines: 3 in 150 s | datecheck ['11 دِيسَمْبِر', '11 دِيسَمْبِر', '11 دِيسَمْبِر']
+tapping (561, 323) (from the dump)
+CHECK the widget answers a tap: PASS focus=com.mrabuhaiba.widgets
+WIDGET3 SUMMARY 3/3 passed
