@@ -176,6 +176,22 @@ jobs:
               return None, ns
 
 
+          def studio_tab(ns):
+              tabs = [n for n in ns if n['t'] == 'استوديو']
+              return max(tabs, key=lambda n: n['b'][1]) if tabs else None
+
+
+          def ensure_studio():
+              ns = dump()
+              if find(ns, '^الطبقات$') is None and find(ns, '^إضافة$') is None:
+                  tab = studio_tab(ns)
+                  if tab is not None:
+                      tap(*center(tab['b']))
+                      time.sleep(3)
+                      ns = dump()
+              return ns
+
+
           def main():
               sh('adb shell am force-stop ' + PKG)
               time.sleep(2)
@@ -436,16 +452,6 @@ jobs:
                   return max(tabs, key=lambda n: n['b'][1]) if tabs else None
 
               ID_OF = dict((v, k) for k, v in NAMES.items())
-
-              def ensure_studio():
-                  ns = dump()
-                  if find(ns, '^الطبقات$') is None and find(ns, '^إضافة$') is None:
-                      tab = studio_tab(ns)
-                      if tab is not None:
-                          tap(*center(tab['b']))
-                          time.sleep(3)
-                          ns = dump()
-                  return ns
 
               def show_row(name):
                   """Bring a row on screen with panel-only swipes: the wide swipes in scroll_step can land
