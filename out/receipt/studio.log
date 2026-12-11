@@ -1,0 +1,8 @@
+install: Success
+CHECK the build installs on a clean device: PASS Performing Streamed Install
+Success
+draft before export: 
+CHECK exporting opens the save dialog: SKIP no picker window, focus=com.mrabuhaiba.widgets
+CHECK the element library offers a photo element: PASS ['صمّم كارت بنفسك', 'استوديو', 'المعاينة', 'طيّ', 'اسحب أي طبقة على الكارت، وكبّرها بإصبعين، ورتّبها بفوق وتحت.', 'الطبقات', 'الأعلى في القائمة هو اللي فوق في الكارت', 'مكتبة العناصر', '✕', 'اختار عنصر، وبعد ما يتحط على الكارت تتحكم في مقاسه ومكانه ولونه وخطه', 'نص', 'نص تكتبه بنفسك', 'أضف نص', 'نص إضافي', 'نص تاني غير نص الكارت الأساسي', 'أضف نص تاني', 'إيموجي', 'رمز تحطه في أي مكان على الكارت', 'أضف إيموجي', 'صورة', 'صورة من جهازك تتحط على الكارت', 'أضف صورة']
+CHECK a photo layer can be added from the device: FAIL picked=False layers 0 -> 1
+TARGETED SUMMARY 2/3 passed
