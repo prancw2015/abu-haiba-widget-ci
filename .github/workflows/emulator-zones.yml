@@ -23,7 +23,7 @@ jobs:
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in apk/app.enc -out app.apk -pass env:APK_PASS
           mkdir -p out/receipt
           sha256sum app.apk | tee out/receipt/apk.txt
-          want=3fee85e4e286082803605a4a252a4e5dd8ce739b86e0e6dead43c4d279745d22
+          want=b14c6c9f8006b248ea3295b7c47bcc3cb2abb110fa4d6cb1229db58cdc8dd2fb
           if grep -q "$want" out/receipt/apk.txt; then echo "APK hash matches"; else echo "APK HASH MISMATCH"; exit 1; fi
       - name: The picture libraries the harness needs
         run: python3 -m pip install --quiet --disable-pip-version-check pillow numpy
@@ -327,19 +327,16 @@ jobs:
 
 
           def set_cfg_weather(wid):
-              """Turn the weather line on for one placed card: the pending config a pin carries is used up by
-              the launcher's preview, so the card gets its own config here and is asked to draw again."""
-              xml = ("<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n"
-                     "    <string name=\"cfg_%d\">{\"wx\":true}</string>\n</map>\n" % wid)
-              with open('/tmp/cfgw.xml', 'w') as f:
-                  f.write(xml)
-              sh('adb push /tmp/cfgw.xml /data/local/tmp/cfgw.xml')
-              sh('adb shell am force-stop %s' % PKG)
-              time.sleep(1)
-              sh('adb shell run-as %s mkdir -p shared_prefs' % PKG)
-              sh('adb shell run-as %s cp /data/local/tmp/cfgw.xml shared_prefs/widget_cfg.xml' % PKG)
-              sh('adb shell am broadcast -a com.mrabuhaiba.widgets.PINNED -n %s/.ClockWide' % PKG)
-              time.sleep(4.5)
+              """Turn the weather line on for one placed card and wait for it to draw itself again."""
+              sh('adb shell am start -n %s/.MainActivity --ei setwx 1 --ei pinid %d' % (PKG, wid))
+              for k in range(18):
+                  time.sleep(5)
+                  info2, rects2 = zones_for(zone_lines())
+                  if info2 is not None and info2['id'] == wid and info2['weather'][0]:
+                      say('setwx: the weather line is on after %d waits' % (k + 1))
+                      return info2, rects2
+              say('setwx: the weather line never turned on')
+              return None, None
 
 
           def zone_lines():
@@ -470,9 +467,8 @@ jobs:
                       say('%s log: %s' % (tag, l.strip()[-150:]))
               if wx and 2 not in rects.get(wid, {}):
                   say('%s the weather line was not on the card, turning it on for widget %d' % (tag, wid))
-                  set_cfg_weather(wid)
-                  info2, rects2 = zones_for(zone_lines())
-                  if info2 is not None and info2['id'] == wid:
+                  info2, rects2 = set_cfg_weather(wid)
+                  if info2 is not None:
                       info, rects = info2, rects2
                       home()
                       time.sleep(1.5)
