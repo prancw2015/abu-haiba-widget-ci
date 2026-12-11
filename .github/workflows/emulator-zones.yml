@@ -191,6 +191,11 @@ jobs:
               return False
 
 
+          def bound_widgets():
+              out = sh("adb shell dumpsys appwidget | grep -E 'mrabuhaiba|appWidgetId=[0-9]+' | head -20")
+              return out.strip()
+
+
           def picker(label):
               """The long way round: the launcher's widget list, scrolled to this card, dragged onto the page."""
               home()
@@ -233,8 +238,10 @@ jobs:
                           break
                   if row:
                       break
-                  sh('adb shell input swipe 540 1750 540 950 600')
-                  time.sleep(1.4)
+                  for _ in range(2):
+                      sh('adb shell input swipe 540 1800 540 800 400')
+                      time.sleep(0.9)
+                  time.sleep(1.2)
               if row is None:
                   say('picker: %r is not in the list' % label)
                   sh('adb shell input keyevent KEYCODE_BACK')
@@ -276,7 +283,7 @@ jobs:
                   return None
               d = np.abs(a - b).max(axis=2) > 8
               d[:150, :] = False
-              d[2150:, :] = False
+              d[1850:, :] = False
               rows = d.sum(axis=1)
               thr = max(10, d.shape[1] // 60)
               best = None
@@ -400,9 +407,16 @@ jobs:
                   if not picker(label):
                       check('%s card placed' % tag, False, 'neither the pin request nor the widget list put it on the screen')
                       return None
+              say('%s launcher bindings: %s' % (tag, bound_widgets().replace(chr(10), ' | ')))
               home()
               time.sleep(1.5)
               after = shot('s54-%s-placed' % tag)
+              if card_box_diff(base, after) is None:
+                  say('%s: nothing landed on the page, trying the widget list' % tag)
+                  if picker(label):
+                      home()
+                      time.sleep(1.5)
+                      after = shot('s54-%s-placed' % tag)
               ns = dump()
               info, rects = zones_for(zone_lines())
               if info is None:
@@ -419,8 +433,9 @@ jobs:
               if box is None:
                   box = card_box_diff(base, after)
                   how = 'screenshot difference'
-              if box is None:
-                  check('%s card box found' % tag, False, 'no card node and no change between the pictures')
+              if box is None or (box[3] - box[1]) < 140 or (box[2] - box[0]) < 200:
+                  say('%s home dump (%d nodes): %s' % (tag, len(ns), [(n['c'].split('.')[-1], n['b']) for n in ns]))
+                  check('%s card box found' % tag, False, 'box=%s from %s' % (box, how))
                   return None
               check('%s card placed' % tag, True, 'box=%s from %s' % (box, how))
               say('%s bitmap vs box: %dx%d vs %dx%d' % (tag, info['px'][0], info['px'][1],
