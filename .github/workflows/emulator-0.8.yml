@@ -82,12 +82,13 @@ jobs:
                       continue
                   if x1 < 0 or y1 < 0 or x2 > w or y2 > h:
                       continue
-                  label = (tm.group(1) if tm else '')
-                  # the floating bottom bar sits on top of the content: a node under it cannot be tapped,
-                  # and a tap there lands on a tab and walks the whole run into another screen
-                  if y2 > h - 190 and label not in NAV:
-                      continue
-                  nodes.append({'t': label, 'b': (x1, y1, x2, y2)})
+                  nodes.append({'t': (tm.group(1) if tm else ''), 'b': (x1, y1, x2, y2)})
+              # our own floating bottom bar sits on top of the content: a node whose middle is under it
+              # cannot be tapped, and a tap there lands on a tab and walks the run into another screen.
+              # Only our own screens have that bar, so another app's bottom button stays reachable.
+              if any(n['t'] in NAV for n in nodes):
+                  nodes = [n for n in nodes
+                           if n['t'] in NAV or (n['b'][1] + n['b'][3]) // 2 <= h - 190]
               return nodes
 
 
