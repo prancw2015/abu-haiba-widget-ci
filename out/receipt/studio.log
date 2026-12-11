@@ -1,0 +1,9 @@
+wanted widget not found, using Abu Haiba · خط عربي ٢×٢
+dragging Abu Haiba · خط عربي ٢×٢
+CHECK a widget can be put on the home screen: PASS see s52-placed.png
+home dump (35 nodes): [('FrameLayout', (0, 0, 1080, 2400)), ('LinearLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('View', (0, 0, 1080, 2400)), ('ScrollView', (0, 0, 1080, 2400)), ('ViewGroup', (29, 195, 1051, 1779)), ('ViewGroup', (57, 223, 1023, 1751)), ('FrameLayout', (57, 223, 1023, 495)), ('FrameLayout', (99, 224, 1023, 495)), ('ViewPager', (99, 224, 1023, 495))]
+card box from the dump: (0, 0, 1080, 2400)
+zones logged: {}
+TAP empty at (86,2208) -> com.google.android.googlequicksearchbox
+CHECK the empty part of the card opens nothing: FAIL focus=com.google.android.googlequicksearchbox
+ZONES SUMMARY 1/2 passed
