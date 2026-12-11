@@ -1,0 +1,10 @@
+--- Africa/Cairo: device says Fri Dec 11 16:22:15 EET 2026 | tz prop Africa/Cairo
+CHECK the card was captured in Africa/Cairo: PASS see s47-clock-cairo.png
+--- Europe/London: device says Fri Dec 11 14:22:40 GMT 2026 | tz prop Europe/London
+CHECK the card was captured in Europe/London: PASS see s47-clock-london.png
+preview: Abu Haiba Widget
+widget instances 0 -> 0
+CHECK a widget can be put on the home screen: PASS see s47-placed.png
+tapping the card at (918, 1970) (from the dump)
+CHECK the widget answers a tap: FAIL focus=com.google.android.apps.nexuslauncher
+WIDGET2 SUMMARY 3/4 passed
