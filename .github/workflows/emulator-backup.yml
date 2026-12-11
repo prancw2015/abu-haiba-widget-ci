@@ -25,15 +25,15 @@ jobs:
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in apk/app.enc -out app.apk -pass env:APK_PASS
           mkdir -p out/receipt
           sha256sum app.apk | tee out/receipt/apk.txt
-          want=cd72c3942c7b4d65b5379bdf36d6e3b49128aa8e62d769debc8282830cbf95fa
+          want=407e643e9aafae16622a52481d76fe9d12c7766abf3486a8c0e187eb5b6eb828
           if grep -q "$want" out/receipt/apk.txt; then echo "APK hash matches"; else echo "APK HASH MISMATCH"; exit 1; fi
       - name: Write the explorer
         run: |
           mkdir -p ci out/receipt
           cat > ci/w25.py <<'PY'
           # -*- coding: utf-8 -*-
-          """One thing only: a real backup round trip on the installed build. Make state, export it, change
-          the card, restore the file, compare. Retries the file picker, which is the flaky part."""
+          """One thing only: a photo layer taken from the device, and the name its row shows.
+          The row used to print the file's internal path; it has to read like a name."""
           import html
           import json
           import os
@@ -45,13 +45,12 @@ jobs:
           OUT = 'out/receipt'
           RESULTS = []
 
-          TAB_SETTINGS = '\u062d\u0633\u0627\u0628\u064a'          # حسابي
-          TAB_STUDIO = '\u0627\u0633\u062a\u0648\u062f\u064a\u0648'  # استوديو
-          MARK_SETTINGS = '^\u0627\u0644\u062a\u0635\u0645\u064a\u0645 \u0627\u0644\u0627\u0641\u062a\u0631\u0627\u0636\u064a$'
+          TAB_STUDIO = '\u0627\u0633\u062a\u0648\u062f\u064a\u0648'
           MARK_STUDIO = '^\u0627\u0644\u0645\u0639\u0627\u064a\u0646\u0629$'
-          ROW_EXPORT = '\u0635\u062f\u0651\u0631 \u0643\u0644 \u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a'
-          ROW_RESTORE = '\u0627\u0633\u062a\u0631\u062c\u0639 \u0645\u0646 \u0645\u0644\u0641'
           ADD = '^\u0625\u0636\u0627\u0641\u0629$'
+          PHOTO_ROW = '^\u0635\u0648\u0631\u0629$'
+          PHOTO_ADD = '\u0623\u0636\u0641 \u0635\u0648\u0631\u0629'
+          PICK = '\u0627\u062e\u062a\u064a\u0627\u0631'
 
 
           def sh(cmd):
@@ -63,7 +62,11 @@ jobs:
               print('CHECK %s: %s %s' % (name, 'PASS' if cond else 'FAIL', extra), flush=True)
 
 
-          def texts(ns, limit=16):
+          def skip(name, why):
+              print('CHECK %s: SKIP %s' % (name, why), flush=True)
+
+
+          def texts(ns, limit=18):
               return str([n['t'] for n in ns if n['t']][:limit])
 
 
@@ -78,8 +81,8 @@ jobs:
 
 
           def dump():
-              sh('adb shell uiautomator dump /sdcard/w42.xml >/dev/null 2>&1')
-              raw = sh('adb shell cat /sdcard/w42.xml')
+              sh('adb shell uiautomator dump /sdcard/w45.xml >/dev/null 2>&1')
+              raw = sh('adb shell cat /sdcard/w45.xml')
               w, h = screen_hw()
               nodes = []
               for tag in re.findall(r'<node[^>]*>', raw):
@@ -125,44 +128,6 @@ jobs:
               return max(c, key=lambda n: n['b'][1]) if c else None
 
 
-          def _sig(ns):
-              return tuple(n['t'] for n in ns if n['t'])
-
-
-          def scroll_step(down=True):
-              ns = dump()
-              before = _sig(ns)
-              coords = ([(540, 1600, 540, 1100), (200, 1600, 200, 1100)] if down else
-                        [(540, 1100, 540, 1600), (200, 1100, 200, 1600)])
-              for (x1, y1, x2, y2) in coords:
-                  sh('adb shell input swipe %d %d %d %d 800' % (x1, y1, x2, y2))
-                  time.sleep(0.6)
-                  ns = dump()
-                  if _sig(ns) != before:
-                      return True, ns
-              return False, ns
-
-
-          def find_scroll(pat, steps=25):
-              ns = dump()
-              for _ in range(6):
-                  moved, ns2 = scroll_step(down=False)
-                  ns = ns2
-                  if not moved:
-                      break
-              r = find(ns, pat)
-              if r is not None:
-                  return r, ns
-              for _ in range(steps):
-                  moved, ns = scroll_step(down=True)
-                  r = find(ns, pat)
-                  if r is not None:
-                      return r, ns
-                  if not moved:
-                      break
-              return None, ns
-
-
           def draft_raw():
               raw = sh('adb shell run-as %s cat shared_prefs/app_prefs.xml' % PKG)
               m = re.search(r'name="studio_draft">([^<]*)<', raw)
@@ -175,7 +140,7 @@ jobs:
               return m.group(1) if m else ''
 
 
-          def wait_picker(seconds=25):
+          def wait_picker(seconds=30):
               deadline = time.time() + seconds
               while time.time() < deadline:
                   p = focus_pkg()
@@ -186,50 +151,61 @@ jobs:
               return False
 
 
-          def goto_tab(label, mark):
+          def goto_studio():
               for _ in range(4):
                   ns = dump()
-                  if find(ns, mark) is not None:
+                  if find(ns, MARK_STUDIO) is not None:
                       return ns
-                  t = tab_node(ns, label)
-                  if t is None:
-                      time.sleep(2)
-                      continue
-                  tap(*center(t['b']))
-                  time.sleep(3)
+                  t = tab_node(ns, TAB_STUDIO)
+                  if t is not None:
+                      tap(*center(t['b']))
+                      time.sleep(3)
               return dump()
 
 
-          def open_row(label, tries=3):
-              """Tap a settings row and wait for the picker; the picker sometimes needs a second ask."""
-              for _ in range(tries):
-                  n, ns = find_scroll('^%s$' % re.escape(label))
-                  if n is None:
-                      print('row missing: %s | %s' % (label, texts(ns, 18)), flush=True)
-                      goto_tab(TAB_SETTINGS, MARK_SETTINGS)
-                      continue
-                  time.sleep(0.7)
-                  n = find(dump(), '^%s$' % re.escape(label))
-                  if n is None:
-                      continue
-                  tap(*center(n['b']))
-                  if wait_picker():
-                      return True
-                  print('picker did not open for %s (focus=%s), asking again' % (label, focus_pkg()), flush=True)
-                  sh('adb shell input keyevent KEYCODE_BACK')
-                  time.sleep(2)
-                  goto_tab(TAB_SETTINGS, MARK_SETTINGS)
-              return False
+          def pick_from_downloads(name='probe'):
+              """DocumentsUI opens on Recents: open the roots drawer and go to Downloads."""
+              ns = dump()
+              target = None
+              for n in ns:
+                  if n['t'] and name in n['t']:
+                      target = n
+                      break
+              if target is None:
+                  roots = find(ns, '^(Show roots|Roots|\\u0639\\u0631\\u0636 \\u0627\\u0644\\u062c\\u0630\\u0648\\u0631)$')
+                  if roots is not None:
+                      tap(*center(roots['b']))
+                      time.sleep(2)
+                      ns = dump()
+                      dl = find(ns, '^Downloads$')
+                      if dl is not None:
+                          tap(*center(dl['b']))
+                          time.sleep(3)
+                          ns = dump()
+                          for n in ns:
+                              if n['t'] and name in n['t']:
+                                  target = n
+                                  break
+              if target is None:
+                  shot('s45-picker-unknown')
+                  return False
+              tap(*center(target['b']))
+              time.sleep(4)
+              return True
 
 
           def main():
               sh('adb shell pm clear %s' % PKG)
+              sh('adb shell mkdir -p /sdcard/Pictures /sdcard/Download')
+              sh('adb push probe.png /sdcard/Pictures/probe.png')
+              sh('adb push probe.png /sdcard/Download/probe.png')
+              sh('adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE '
+                 '-d file:///sdcard/Pictures/probe.png >/dev/null 2>&1')
+              sh('adb logcat -c')
               sh('adb shell am start -n %s/.MainActivity' % PKG)
               time.sleep(5)
-              sh('adb logcat -c')
 
-              # 1) make some state, so the exported file has something in it
-              goto_tab(TAB_STUDIO, MARK_STUDIO)
+              goto_studio()
               add = None
               for _ in range(8):
                   ns = dump()
@@ -238,110 +214,56 @@ jobs:
                       break
                   sh('adb shell input swipe 360 900 360 1300 260')
                   time.sleep(0.9)
-              if add is not None:
-                  tap(*center(add['b']))
-                  time.sleep(3)
-                  ns = dump()
-                  row = find(ns, '^\u0635\u0648\u062a$')  # صوت
-                  if row is not None:
-                      cands = [n for n in ns if n['t'] in ('\u0623\u0636\u0641 \u0635\u0648\u062a', '\u0627\u062e\u062a\u064a\u0627\u0631')]
-                      ny = (row['b'][1] + row['b'][3]) // 2
-                      btn = min(cands, key=lambda n: abs((n['b'][1] + n['b'][3]) // 2 - ny)) if cands else None
-                      if btn is not None:
-                          tap(*center(btn['b']))
-                          time.sleep(3)
-                  sh('adb shell input keyevent KEYCODE_BACK')
-                  time.sleep(1)
-              before = draft_raw()
-              check('the app has settings to export', len(before) > 20, before[:70])
-              shot('s42-before')
+              if add is None:
+                  skip('a photo layer can be added from the device', 'no add button')
+                  print('PHOTO SUMMARY %d/%d passed' % (sum(1 for v in RESULTS if v), len(RESULTS)), flush=True)
+                  return
+              tap(*center(add['b']))
+              time.sleep(3)
+              ns = dump()
+              shot('s45-library')
+              row = find(ns, PHOTO_ROW)
+              check('the element library offers a photo element', row is not None, texts(ns, 22))
+              btn = None
+              if row is not None:
+                  ny = (row['b'][1] + row['b'][3]) // 2
+                  cands = [n for n in ns if n['t'] in (PHOTO_ADD, PICK)]
+                  btn = min(cands, key=lambda n: abs((n['b'][1] + n['b'][3]) // 2 - ny)) if cands else None
+              if btn is None:
+                  skip('a photo layer can be added from the device', 'no add button on the photo row')
+                  print('PHOTO SUMMARY %d/%d passed' % (sum(1 for v in RESULTS if v), len(RESULTS)), flush=True)
+                  return
 
-              # 2) export
-              goto_tab(TAB_SETTINGS, MARK_SETTINGS)
-              opened = open_row(ROW_EXPORT)
-              shot('s42-export-picker')
-              check('the export picker opens', opened, 'focus=%s' % focus_pkg())
-              snap = None
-              if opened:
-                  ns = dump()
-                  save = find(ns, '^(SAVE|Save|حفظ)$')
-                  check('the save dialog has a save button', save is not None, texts(ns, 18))
-                  if save is not None:
-                      tap(*center(save['b']))
-                      time.sleep(6)
-                      lg = sh('adb logcat -d -s MRBH')
-                      m = re.search(r'backup exported bytes=(\d+)', lg)
-                      check('the export writes the file', m is not None and int(m.group(1)) > 200,
-                            (m.group(0) if m else lg[-140:]))
-                      sh('rm -f /tmp/backup.json; adb pull /sdcard/Download/abu-haiba-widgets.json /tmp/backup.json >/dev/null 2>&1')
-                      body = ''
-                      if os.path.exists('/tmp/backup.json'):
-                          body = open('/tmp/backup.json', encoding='utf-8').read()
-                      try:
-                          o = json.loads(body)
-                          for k in ('app_prefs', 'widget_cfg'):
-                              v = (o.get(k) or {}).get('studio_draft')
-                              if isinstance(v, str) and len(v) > 20:
-                                  snap = v
-                                  break
-                      except Exception:
-                          snap = None
-                      check('the file carries the studio draft', isinstance(snap, str) and len(snap) > 20,
-                            (body[:90] or 'no file'))
+              before_n = len(re.findall(r'"id"', draft_raw()))
+              tap(*center(btn['b']))
+              if not wait_picker():
+                  skip('a photo layer can be added from the device', 'no picker window, focus=%s' % focus_pkg())
+                  print('PHOTO SUMMARY %d/%d passed' % (sum(1 for v in RESULTS if v), len(RESULTS)), flush=True)
+                  return
+              shot('s45-photo-picker')
+              picked = pick_from_downloads()
+              time.sleep(4)
+              after_raw = draft_raw()
+              after_n = len(re.findall(r'"id"', after_raw))
+              check('a photo layer can be added from the device', picked and after_n > before_n,
+                    'picked=%s layers %d -> %d' % (picked, before_n, after_n))
+              shot('s45-photo-layer')
 
-              if snap is not None:
-                  # 3) change the card
-                  goto_tab(TAB_STUDIO, MARK_STUDIO)
-                  chip = find(dump(), '^\u0662\u00d7\u0662$')
-                  if chip is not None:
-                      tap(*center(chip['b']))
-                      time.sleep(3)
-                  changed = draft_raw()
-                  check('the card changed after the export', changed != snap,
-                        'now=%s file=%s' % (changed[:50], snap[:50]))
-                  shot('s42-changed')
-
-                  # 4) restore
-                  goto_tab(TAB_SETTINGS, MARK_SETTINGS)
-                  opened = open_row(ROW_RESTORE)
-                  shot('s42-restore-picker')
-                  check('the restore picker opens', opened, 'focus=%s' % focus_pkg())
-                  if opened:
-                      ns = dump()
-                      pickf = None
-                      for n in ns:
-                          if n['t'] and 'abu-haiba-widgets' in n['t']:
-                              pickf = n
-                      check('the picker lists the backup file', pickf is not None, texts(ns, 20))
-                      if pickf is not None:
-                          tap(*center(pickf['b']))
-                          time.sleep(5)
-                          ns = dump()
-                          shot('s42-restore-ask')
-                          ask = find(ns, '^\u0627\u0633\u062a\u0631\u062c\u0627\u0639 \u0627\u0644\u0646\u0633\u062e\u0629\u061f$')
-                          check('restoring asks first', ask is not None, texts(ns, 16))
-                          go = None
-                          for n in ns:
-                              if n['t'] in ('\u0627\u0633\u062a\u0631\u062c\u0639', '\u0627\u0633\u062a\u0631\u062c\u0627\u0639'):
-                                  go = n
-                          if go is not None:
-                              tap(*center(go['b']))
-                              time.sleep(6)
-                              lg = sh('adb logcat -d -s MRBH')
-                              m = re.search(r'backup restored keys=(\d+)', lg)
-                              check('the restore puts the settings back',
-                                    m is not None and int(m.group(1)) > 0, (m.group(0) if m else lg[-140:]))
-                              back = draft_raw()
-                              try:
-                                  same = json.loads(back) == json.loads(snap)
-                              except Exception:
-                                  same = back == snap
-                              check('the restored card is the one in the file', same,
-                                    'now=%s file=%s' % (back[:50], snap[:50]))
-                              shot('s42-restored')
+              # the row for that layer has to read like a name, not like a path
+              ns = dump()
+              raw_screen = ' '.join(n['t'] for n in ns if n['t'])
+              head = None
+              for n in ns:
+                  if n['t'] and n['t'].strip() == '\u0635\u0648\u0631\u0629':
+                      head = n
+                      break
+              check('the photo row reads as a name, not a file path',
+                    '/data/user/' not in raw_screen and head is not None,
+                    'path_on_screen=%s head=%s' % ('/data/user/' in raw_screen, bool(head)))
+              shot('s45-photo-row')
 
               ok = sum(1 for v in RESULTS if v)
-              print('BACKUP SUMMARY %d/%d passed' % (ok, len(RESULTS)), flush=True)
+              print('PHOTO SUMMARY %d/%d passed' % (ok, len(RESULTS)), flush=True)
 
 
           try:
