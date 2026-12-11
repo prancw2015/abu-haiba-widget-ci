@@ -41,6 +41,7 @@ jobs:
           import time
 
           PKG = 'com.mrabuhaiba.widgets'
+          LAUNCHER = 'com.google.android.apps.nexuslauncher'
           OUT = 'out/receipt'
           RESULTS = []
 
@@ -164,10 +165,21 @@ jobs:
 
           def main():
               sh('adb shell pm clear %s' % PKG)
+              # a fresh emulator boots into Gmail's welcome screen, which covers the launcher entirely
+              for junk in ('com.google.android.gm', 'com.android.vending'):
+                  print('disable %s: %s' % (junk, sh('adb shell pm disable-user --user 0 %s' % junk).strip()[:60]), flush=True)
               home()
+              for _ in range(4):
+                  if focus_pkg() == LAUNCHER:
+                      break
+                  sh('adb shell input keyevent KEYCODE_BACK')
+                  time.sleep(1)
+                  home()
+                  time.sleep(2)
               clear_dialogs()
               home()
               time.sleep(2)
+              print('focus after home: %s' % focus_pkg(), flush=True)
               shot('s44-home-clean')
               sh('adb logcat -c')
               before = widget_count()
