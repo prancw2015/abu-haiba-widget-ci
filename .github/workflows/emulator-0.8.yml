@@ -1009,7 +1009,7 @@ jobs:
                       time.sleep(2.5)
                   moved = draft_raw()
                   check('the card moves before the kept-copy restore', moved != snap, moved[:60])
-                  sh('adb shell am start -n %s/.MainActivity --ez restoreprobe true' % PKG)
+                  sh('adb shell am start -n %s/.MainActivity --ei restoreprobe 1' % PKG)
                   time.sleep(4)
                   ns = dump()
                   shot('s32-kept-ask')
