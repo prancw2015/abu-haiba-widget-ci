@@ -1,0 +1,92 @@
+=== digital-4x2 design=1 size=1 weather=False label=Abu Haiba · رقمية ٤×٢
+pin: screen says [('Abu Haiba Widget', (42, 1105, 1038, 1190)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1190, 1038, 1262)), ('Abu Haiba · رقمية ٤×٢', (57, 1346, 1023, 1932)), ('Abu Haiba · رقمية ٤×٢', (84, 1953, 996, 2004)), ('4 × 2', (84, 2004, 996, 2055)), ('وقت رقمي بسيط مع اليوم والتاريخ', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: the card rendered after 2 checks
+digital-4x2 home dump (32 nodes): [('FrameLayout', (0, 0, 1080, 2400)), ('LinearLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('View', (0, 0, 1080, 2400)), ('ScrollView', (0, 0, 1080, 2400)), ('ViewGroup', (29, 195, 1051, 1779)), ('ViewGroup', (57, 223, 1023, 1751)), ('FrameLayout', (57, 223, 1023, 495)), ('FrameLayout', (99, 224, 1023, 495)), ('ViewPager', (99, 224, 1023, 495)), ('ViewGroup', (99, 224, 1023, 495)), ('RelativeLayout', (99, 292, 1023, 427)), ('TextView', (99, 292, 1023, 354)), ('ViewGroup', (99, 378, 120, 427)), ('TextView', (561, 1479, 771, 1751)), ('TextView', (813, 1479, 1023, 1751)), ('View', (0, 128, 1080, 2337)), ('View', (0, 1810, 1080, 1873)), ('ViewGroup', (0, 1873, 1080, 2400)), ('ViewGroup', (76, 1873, 1004, 2068)), ('TextView', (76, 1873, 249, 2068)), ('TextView', (328, 1873, 501, 2068))]
+digital-4x2 widget id=2 design=1 size=1 bitmap=627x245 clock=(True, True) date=(True, True) weather=(False, True)
+CHECK digital-4x2 card placed: PASS box=(839, 1891, 997, 2049) from screenshot difference
+digital-4x2 bitmap vs box: 627x245 vs 158x158
+digital-4x2 log: 12-11 22:05:08.079  4269  4269 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+digital-4x2 log: 12-11 22:05:08.079  4269  4269 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+digital-4x2 log: 12-11 22:05:08.080  4269  4269 I MRBH    : target weather try0 -> none
+digital-4x2 log: 12-11 22:05:08.080  4269  4269 I MRBH    : target weather try1 -> none
+digital-4x2 log: 12-11 22:05:08.080  4269  4269 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+digital-4x2 log: 12-11 22:05:08.372  4269  4269 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+digital-4x2 log: 12-11 22:05:08.373  4269  4269 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+digital-4x2 log: 12-11 22:05:08.373  4269  4269 I MRBH    : target weather try0 -> none
+digital-4x2 log: 12-11 22:05:08.373  4269  4269 I MRBH    : target weather try1 -> none
+digital-4x2 log: 12-11 22:05:08.373  4269  4269 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+digital-4x2 rects={0: (0.0, 0.1, 1.0, 0.5), 1: (0.0, 0.51, 1.0, 0.9)}
+CHECK digital-4x2 the app placed tap targets: PASS hotspots=[0, 1]
+TAP digital-4x2 clock at (918,1938) -> com.mrabuhaiba.widgets
+CHECK digital-4x2 clock opens the clock app: FAIL focus=com.mrabuhaiba.widgets
+TAP digital-4x2 date at (918,2002) -> com.mrabuhaiba.widgets
+CHECK digital-4x2 date opens the calendar app: FAIL focus=com.mrabuhaiba.widgets
+TAP digital-4x2 empty at (845,2045) -> com.mrabuhaiba.widgets
+CHECK digital-4x2 empty area opens nothing: FAIL focus=com.mrabuhaiba.widgets dist=13px
+CHECK digital-4x2 no tap opened our own app: FAIL taps={'clock': 'com.mrabuhaiba.widgets', 'date': 'com.mrabuhaiba.widgets', 'empty': 'com.mrabuhaiba.widgets'}
+=== hijri-4x2 design=3 size=1 weather=False label=Abu Haiba · هجرية ٤×٢
+pin: screen says [('Abu Haiba Widget', (42, 1105, 1038, 1190)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1190, 1038, 1262)), ('Abu Haiba · هجرية ٤×٢', (57, 1346, 1023, 1932)), ('Abu Haiba · هجرية ٤×٢', (84, 1953, 996, 2004)), ('4 × 2', (84, 2004, 996, 2055)), ('التاريخ الهجري في كارت عريض', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: the card rendered after 2 checks
+hijri-4x2 home dump (32 nodes): [('FrameLayout', (0, 0, 1080, 2400)), ('LinearLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('View', (0, 0, 1080, 2400)), ('ScrollView', (0, 0, 1080, 2400)), ('ViewGroup', (29, 195, 1051, 1779)), ('ViewGroup', (57, 223, 1023, 1751)), ('FrameLayout', (57, 223, 1023, 495)), ('FrameLayout', (99, 224, 1023, 495)), ('ViewPager', (99, 224, 1023, 495)), ('ViewGroup', (99, 224, 1023, 495)), ('RelativeLayout', (99, 292, 1023, 427)), ('TextView', (99, 292, 1023, 354)), ('ViewGroup', (99, 378, 120, 427)), ('TextView', (561, 1479, 771, 1751)), ('TextView', (813, 1479, 1023, 1751)), ('View', (0, 128, 1080, 2337)), ('View', (0, 1810, 1080, 1873)), ('ViewGroup', (0, 1873, 1080, 2400)), ('ViewGroup', (76, 1873, 1004, 2068)), ('TextView', (76, 1873, 249, 2068)), ('TextView', (328, 1873, 501, 2068))]
+hijri-4x2 widget id=3 design=3 size=1 bitmap=627x245 clock=(False, True) date=(True, True) weather=(False, True)
+CHECK hijri-4x2 card box found: FAIL no card node and no change between the pictures
+=== analog-4x2 design=0 size=1 weather=False label=Abu Haiba · تناظرية ٤×٢
+pin: screen says [('Abu Haiba Widget', (42, 1105, 1038, 1190)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1190, 1038, 1262)), ('Abu Haiba · تناظرية ٤×٢', (57, 1346, 1023, 1932)), ('Abu Haiba · تناظرية ٤×٢', (84, 1953, 996, 2004)), ('4 × 2', (84, 2004, 996, 2055)), ('قرص تناظري عريض مع اليوم والتاريخ', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: the card rendered after 2 checks
+analog-4x2 home dump (32 nodes): [('FrameLayout', (0, 0, 1080, 2400)), ('LinearLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('View', (0, 0, 1080, 2400)), ('ScrollView', (0, 0, 1080, 2400)), ('ViewGroup', (29, 195, 1051, 1779)), ('ViewGroup', (57, 223, 1023, 1751)), ('FrameLayout', (57, 223, 1023, 495)), ('FrameLayout', (99, 224, 1023, 495)), ('ViewPager', (99, 224, 1023, 495)), ('ViewGroup', (99, 224, 1023, 495)), ('RelativeLayout', (99, 292, 1023, 427)), ('TextView', (99, 292, 1023, 354)), ('ViewGroup', (99, 378, 120, 427)), ('TextView', (561, 1479, 771, 1751)), ('TextView', (813, 1479, 1023, 1751)), ('View', (0, 128, 1080, 2337)), ('View', (0, 1810, 1080, 1873)), ('ViewGroup', (0, 1873, 1080, 2400)), ('ViewGroup', (76, 1873, 1004, 2068)), ('TextView', (76, 1873, 249, 2068)), ('TextView', (328, 1873, 501, 2068))]
+analog-4x2 widget id=4 design=0 size=1 bitmap=627x245 clock=(True, True) date=(True, True) weather=(False, True)
+CHECK analog-4x2 card box found: FAIL no card node and no change between the pictures
+=== calli-2x2 design=4 size=0 weather=False label=Abu Haiba · خط عربي ٢×٢
+pin: screen says [('Abu Haiba Widget', (42, 1105, 1038, 1190)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1190, 1038, 1262)), ('Abu Haiba · خط عربي ٢×٢', (309, 1346, 771, 1932)), ('Abu Haiba · خط عربي ٢×٢', (84, 1953, 996, 2004)), ('2 × 2', (84, 2004, 996, 2055)), ('الوقت بخط عربي', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: the card rendered after 2 checks
+calli-2x2 home dump (32 nodes): [('FrameLayout', (0, 0, 1080, 2400)), ('LinearLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('View', (0, 0, 1080, 2400)), ('ScrollView', (0, 0, 1080, 2400)), ('ViewGroup', (29, 195, 1051, 1779)), ('ViewGroup', (57, 223, 1023, 1751)), ('FrameLayout', (57, 223, 1023, 495)), ('FrameLayout', (99, 224, 1023, 495)), ('ViewPager', (99, 224, 1023, 495)), ('ViewGroup', (99, 224, 1023, 495)), ('RelativeLayout', (99, 292, 1023, 427)), ('TextView', (99, 292, 1023, 354)), ('ViewGroup', (99, 378, 120, 427)), ('TextView', (561, 1479, 771, 1751)), ('TextView', (813, 1479, 1023, 1751)), ('View', (0, 128, 1080, 2337)), ('View', (0, 1810, 1080, 1873)), ('ViewGroup', (0, 1873, 1080, 2400)), ('ViewGroup', (76, 1873, 1004, 2068)), ('TextView', (76, 1873, 249, 2068)), ('TextView', (328, 1873, 501, 2068))]
+calli-2x2 widget id=5 design=4 size=0 bitmap=443x346 clock=(True, True) date=(True, True) weather=(False, True)
+CHECK calli-2x2 card box found: FAIL no card node and no change between the pictures
+=== flip-2x2 design=2 size=0 weather=False label=Abu Haiba · قلّابة ٢×٢
+pin: screen says [('Abu Haiba Widget', (42, 1105, 1038, 1190)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1190, 1038, 1262)), ('Abu Haiba · قلّابة ٢×٢', (309, 1346, 771, 1932)), ('Abu Haiba · قلّابة ٢×٢', (84, 1953, 996, 2004)), ('2 × 2', (84, 2004, 996, 2055)), ('أرقام تتقلّب كل دقيقة', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: the card rendered after 2 checks
+flip-2x2 home dump (32 nodes): [('FrameLayout', (0, 0, 1080, 2400)), ('LinearLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('View', (0, 0, 1080, 2400)), ('ScrollView', (0, 0, 1080, 2400)), ('ViewGroup', (29, 195, 1051, 1779)), ('ViewGroup', (57, 223, 1023, 1751)), ('FrameLayout', (57, 223, 1023, 495)), ('FrameLayout', (99, 224, 1023, 495)), ('ViewPager', (99, 224, 1023, 495)), ('ViewGroup', (99, 224, 1023, 495)), ('RelativeLayout', (99, 292, 1023, 427)), ('TextView', (99, 292, 1023, 354)), ('ViewGroup', (99, 378, 120, 427)), ('TextView', (561, 1479, 771, 1751)), ('TextView', (813, 1479, 1023, 1751)), ('View', (0, 128, 1080, 2337)), ('View', (0, 1810, 1080, 1873)), ('ViewGroup', (0, 1873, 1080, 2400)), ('ViewGroup', (76, 1873, 1004, 2068)), ('TextView', (76, 1873, 249, 2068)), ('TextView', (328, 1873, 501, 2068))]
+flip-2x2 widget id=6 design=2 size=0 bitmap=443x346 clock=(True, True) date=(True, True) weather=(False, True)
+CHECK flip-2x2 card box found: FAIL no card node and no change between the pictures
+=== month-4x2 design=5 size=1 weather=False label=Abu Haiba · تقويم الشهر ٤×٢
+pin: screen says [('Abu Haiba Widget', (42, 1105, 1038, 1190)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1190, 1038, 1262)), ('Abu Haiba · تقويم الشهر ٤×٢', (57, 1346, 1023, 1932)), ('Abu Haiba · تقويم الشهر ٤×٢', (84, 1953, 996, 2004)), ('4 × 2', (84, 2004, 996, 2055)), ('الشهر كامل والتاريخ النهاردة في كارت عريض', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: the card rendered after 2 checks
+month-4x2 home dump (32 nodes): [('FrameLayout', (0, 0, 1080, 2400)), ('LinearLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('View', (0, 0, 1080, 2400)), ('ScrollView', (0, 0, 1080, 2400)), ('ViewGroup', (29, 195, 1051, 1779)), ('ViewGroup', (57, 223, 1023, 1751)), ('FrameLayout', (57, 223, 1023, 495)), ('FrameLayout', (99, 224, 1023, 495)), ('ViewPager', (99, 224, 1023, 495)), ('ViewGroup', (99, 224, 1023, 495)), ('RelativeLayout', (99, 292, 1023, 427)), ('TextView', (99, 292, 1023, 354)), ('ViewGroup', (99, 378, 120, 427)), ('TextView', (561, 1479, 771, 1751)), ('TextView', (813, 1479, 1023, 1751)), ('View', (0, 128, 1080, 2337)), ('View', (0, 1810, 1080, 1873)), ('ViewGroup', (0, 1873, 1080, 2400)), ('ViewGroup', (76, 1873, 1004, 2068)), ('TextView', (76, 1873, 249, 2068)), ('TextView', (328, 1873, 501, 2068))]
+month-4x2 widget id=7 design=5 size=1 bitmap=627x245 clock=(False, True) date=(True, True) weather=(False, True)
+CHECK month-4x2 card box found: FAIL no card node and no change between the pictures
+=== studio-4x2 design=7 size=1 weather=False label=Abu Haiba · تصميمي ٤×٢
+pin: screen says [('Abu Haiba Widget', (42, 1105, 1038, 1190)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1190, 1038, 1262)), ('Abu Haiba · تصميمي ٤×٢', (57, 1346, 1023, 1932)), ('Abu Haiba · تصميمي ٤×٢', (84, 1953, 996, 2004)), ('4 × 2', (84, 2004, 996, 2055)), ('كارت صممته بنفسك في الاستوديو، بعرض أربع خلايا', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: the card rendered after 2 checks
+studio-4x2 home dump (32 nodes): [('FrameLayout', (0, 0, 1080, 2400)), ('LinearLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('View', (0, 0, 1080, 2400)), ('ScrollView', (0, 0, 1080, 2400)), ('ViewGroup', (29, 195, 1051, 1779)), ('ViewGroup', (57, 223, 1023, 1751)), ('FrameLayout', (57, 223, 1023, 495)), ('FrameLayout', (99, 224, 1023, 495)), ('ViewPager', (99, 224, 1023, 495)), ('ViewGroup', (99, 224, 1023, 495)), ('RelativeLayout', (99, 292, 1023, 427)), ('TextView', (99, 292, 1023, 354)), ('ViewGroup', (99, 378, 120, 427)), ('TextView', (561, 1479, 771, 1751)), ('TextView', (813, 1479, 1023, 1751)), ('View', (0, 128, 1080, 2337)), ('View', (0, 1810, 1080, 1873)), ('ViewGroup', (0, 1873, 1080, 2400)), ('ViewGroup', (76, 1873, 1004, 2068)), ('TextView', (76, 1873, 249, 2068)), ('TextView', (328, 1873, 501, 2068))]
+studio-4x2 widget id=8 design=7 size=1 bitmap=627x245 clock=(True, True) date=(True, True) weather=(False, True)
+CHECK studio-4x2 card box found: FAIL no card node and no change between the pictures
+=== clock-4x2 design=8 size=1 weather=True label=Abu Haiba · ستايل الكلوك ٤×٢
+pin: screen says [('Abu Haiba Widget', (42, 1105, 1038, 1190)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1190, 1038, 1262)), ('Abu Haiba · ستايل الكلوك ٤×٢', (57, 1346, 1023, 1932)), ('Abu Haiba · ستايل الكلوك ٤×٢', (84, 1953, 996, 2004)), ('4 × 2', (84, 2004, 996, 2055)), ('قلّابة واسم اليوم وتاريخين، بعرض أربع خلايا', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: the card rendered after 2 checks
+clock-4x2 home dump (32 nodes): [('FrameLayout', (0, 0, 1080, 2400)), ('LinearLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('View', (0, 0, 1080, 2400)), ('ScrollView', (0, 0, 1080, 2400)), ('ViewGroup', (29, 195, 1051, 1779)), ('ViewGroup', (57, 223, 1023, 1751)), ('FrameLayout', (57, 223, 1023, 495)), ('FrameLayout', (99, 224, 1023, 495)), ('ViewPager', (99, 224, 1023, 495)), ('ViewGroup', (99, 224, 1023, 495)), ('RelativeLayout', (99, 292, 1023, 427)), ('TextView', (99, 292, 1023, 354)), ('ViewGroup', (99, 378, 120, 427)), ('TextView', (561, 1479, 771, 1751)), ('TextView', (813, 1479, 1023, 1751)), ('View', (0, 128, 1080, 2337)), ('View', (0, 1810, 1080, 1873)), ('ViewGroup', (0, 1873, 1080, 2400)), ('ViewGroup', (76, 1873, 1004, 2068)), ('TextView', (76, 1873, 249, 2068)), ('TextView', (328, 1873, 501, 2068))]
+clock-4x2 widget id=9 design=8 size=1 bitmap=627x245 clock=(True, True) date=(True, True) weather=(True, True)
+CHECK clock-4x2 card box found: FAIL no card node and no change between the pictures
+designs measured: 1/8
+renders so far: 18, waiting 80s to see the card redraw itself
+renders after 80s: 20 (+2)
+CHECK the card still redraws itself every minute: PASS renders +2 in 80s
+ZONES SUMMARY 3/14 passed
+ZONES FAILED: digital-4x2 clock opens the clock app
+ZONES FAILED: digital-4x2 date opens the calendar app
+ZONES FAILED: digital-4x2 empty area opens nothing
+ZONES FAILED: digital-4x2 no tap opened our own app
+ZONES FAILED: hijri-4x2 card box found
+ZONES FAILED: analog-4x2 card box found
+ZONES FAILED: calli-2x2 card box found
+ZONES FAILED: flip-2x2 card box found
+ZONES FAILED: month-4x2 card box found
+ZONES FAILED: studio-4x2 card box found
+ZONES FAILED: clock-4x2 card box found
