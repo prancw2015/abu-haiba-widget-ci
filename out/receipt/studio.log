@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/runner/work/abu-haiba-widget-ci/abu-haiba-widget-ci/ci/w25.py", line 363, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/abu-haiba-widget-ci/abu-haiba-widget-ci/ci/w25.py", line 339, in main
+    for design, size, wx, tag in DESIGNS:
+        ^^^^^^^^^^^^^^^^^^^^^
+TypeError: cannot unpack non-iterable int object
+
