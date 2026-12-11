@@ -1,0 +1,17 @@
+--- Africa/Cairo: date=Fri Dec 11 16:50:54 EET 2026 | time_12_24=null | status bar=
+--- Europe/London: date=Fri Dec 11 14:52:16 GMT 2026 | time_12_24=null | status bar=
+dragging Abu Haiba · تصميمي ٢×٢
+widget instances 0 -> 0
+CHECK a widget can be put on the home screen: PASS see s49-placed.png
+renders in 151 s: 0
+CHECK the card on the home screen redraws every minute: FAIL update ids= lines: 0 in 150 s
+tapping (561, 323) (from the dump)
+CHECK the widget answers a tap: FAIL focus=com.google.android.calendar
+files/: total 8
+-rw-rw-rw- 1 u0_a192 u0_a192 324 2026-12-11 16:56 last-backup.json
+CHECK a snapshot can be put in the app storage: PASS total 8
+-rw-rw-rw- 1 u0_a192 u0_a192 324 2026-12-11 16:56 last-backup.json
+CHECK the kept copy asks before it restores: PASS ['استرجاع النسخة؟', 'الإعدادات الحالية هتتغيّر باللي في الملف.', 'بعدين', 'استرجع']
+CHECK the kept copy restores the settings: PASS backup restored keys=1
+CHECK the restored card is the one in the snapshot: PASS now={"v": 2, "d": 1, "s": 0, "p": 0, "f": 0, "uf": "", file={"v": 2, "d": 1, "s": 0, "p": 0, "f": 0, "uf": "",
+WIDGET3 SUMMARY 5/7 passed
