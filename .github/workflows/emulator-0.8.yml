@@ -829,7 +829,13 @@ jobs:
                               body = open('/tmp/backup.json', encoding='utf-8').read()
                           snap = None
                           try:
-                              snap = json.loads(body)['widget_cfg'].get('studio_draft')
+                              o = json.loads(body)
+                              # the studio draft lives in the app prefs, the card config in the widget prefs
+                              for k in ('app_prefs', 'widget_cfg'):
+                                  v = (o.get(k) or {}).get('studio_draft')
+                                  if isinstance(v, str) and len(v) > 20:
+                                      snap = v
+                                      break
                           except Exception:
                               snap = None
                           check('the exported file is a real settings snapshot',
