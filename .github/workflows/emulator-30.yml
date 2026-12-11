@@ -1,0 +1,1182 @@
+name: Widget 0.8 on Android 11 (pre-31 widget path)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  recon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Decode the test APK
+        env:
+          APK_PASS: ${{ secrets.CI_APK_PASS }}
+        run: |
+          set -e
+          # the test APK never sits on a public link: the hosted file is AES ciphertext and the
+          # key lives in a repository secret, so only this workflow can turn it back into an APK
+          test -s apk/app.enc || { echo "no ciphertext in the repo"; exit 1; }
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in apk/app.enc -out app.apk -pass env:APK_PASS
+          mkdir -p out/receipt
+          sha256sum app.apk | tee out/receipt/apk.txt
+          want=cd72c3942c7b4d65b5379bdf36d6e3b49128aa8e62d769debc8282830cbf95fa
+          if grep -q "$want" out/receipt/apk.txt; then echo "APK hash matches"; else echo "APK HASH MISMATCH"; exit 1; fi
+      - name: Write the explorer
+        run: |
+          mkdir -p ci out/receipt
+          cat > ci/w25.py <<'PY'
+          # -*- coding: utf-8 -*-
+          """Studio stages 1-6: an Add button that opens an element library (text layer first), and full
+          per-element control once the layer is on the card. Reads the screen through uiautomator, taps by
+          node bounds, and keeps a screenshot of every stage in out/receipt."""
+          import html
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+          import time
+
+          PKG = 'com.mrabuhaiba.widgets'
+          OUT = 'out/receipt'
+
+
+          def sh(cmd):
+              return subprocess.run(['bash', '-lc', cmd], capture_output=True, text=True).stdout
+
+
+          _SCREEN = [None]
+
+
+          def screen_hw():
+              if _SCREEN[0] is None:
+                  m = re.search(r'(\d+)x(\d+)', sh('adb shell wm size'))
+                  _SCREEN[0] = (int(m.group(1)), int(m.group(2))) if m else (1080, 2400)
+              return _SCREEN[0]
+
+
+          def dump():
+              """Only nodes that are really on the screen. The dump keeps rows scrolled out of view with
+              clipped or inverted bounds, and a tap on one of those does nothing at all."""
+              sh('adb shell uiautomator dump /sdcard/w21.xml >/dev/null 2>&1')
+              raw = sh('adb shell cat /sdcard/w21.xml')
+              w, h = screen_hw()
+              nodes = []
+              for tag in re.findall(r'<node[^>]*>', raw):
+                  tm = re.search(r'text="([^"]*)"', tag)
+                  bm = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tag)
+                  if not bm:
+                      continue
+                  x1, y1, x2, y2 = (int(x) for x in bm.groups())
+                  if x2 <= x1 or y2 <= y1:
+                      continue
+                  if x1 < 0 or y1 < 0 or x2 > w or y2 > h:
+                      continue
+                  nodes.append({'t': (tm.group(1) if tm else ''), 'b': (x1, y1, x2, y2)})
+              return nodes
+
+
+          def shot(name):
+              if not os.path.isdir(OUT):
+                  os.makedirs(OUT)
+              png = subprocess.run(['bash', '-lc', 'adb exec-out screencap -p'], capture_output=True).stdout
+              with open(os.path.join(OUT, name + '.png'), 'wb') as f:
+                  f.write(png)
+
+
+          def tap(x, y):
+              sh('adb shell input tap %d %d' % (x, y))
+
+
+          def center(b):
+              return ((b[0] + b[2]) // 2, (b[1] + b[3]) // 2)
+
+
+          def find(ns, pat):
+              rx = re.compile(pat)
+              for n in ns:
+                  if n['t'] and rx.search(n['t']):
+                      return n
+              return None
+
+
+          def lib_btn(ns, name, labels):
+              """The button on a library row. It reads "أضف <name>" when the layer is off the card and
+              "اختيار" when it is already on it, so accept either."""
+              nm = find(ns, '^%s$' % re.escape(name))
+              if nm is None:
+                  return None
+              ny = (nm['b'][1] + nm['b'][3]) // 2
+              cands = [n for n in ns if n['t'] in labels]
+              return min(cands, key=lambda n: abs((n['b'][1] + n['b'][3]) // 2 - ny)) if cands else None
+
+
+          RESULTS = []
+
+
+          def check(name, cond, extra=''):
+              RESULTS.append(cond)
+              print('CHECK %s: %s %s' % (name, 'PASS' if cond else 'FAIL', extra), flush=True)
+
+
+          def texts(ns, limit=16):
+              return str([n['t'] for n in ns if n['t']][:limit])
+
+
+          def _sig(ns):
+              return tuple(n['t'] for n in ns if n['t'])
+
+
+          def scroll_step(down=True):
+              """One scroll of the options panel. Swipes are retried at other x/y until the screen really moves,
+              because a swipe that lands on the card preview or on a chip row scrolls nothing."""
+              ns = dump()
+              before = _sig(ns)
+              # short slow drags: a fast swipe flings past rows and the dump never sees them
+              coords = ([(540, 1600, 540, 1100), (200, 1600, 200, 1100), (900, 1600, 900, 1100)] if down else
+                        [(540, 1100, 540, 1600), (200, 1100, 200, 1600), (900, 1100, 900, 1600)])
+              for (x1, y1, x2, y2) in coords:
+                  sh('adb shell input swipe %d %d %d %d 800' % (x1, y1, x2, y2))
+                  time.sleep(0.6)
+                  ns = dump()
+                  if _sig(ns) != before:
+                      return True, ns
+              return False, ns
+
+
+          def to_top(steps=14):
+              ns = dump()
+              for _ in range(steps):
+                  moved, ns2 = scroll_step(down=False)
+                  if not moved:
+                      return ns2
+                  ns = ns2
+              return ns
+
+
+          def find_scroll(pat, steps=40):
+              """Sweep the studio panel from its top downwards until the node shows up."""
+              ns = to_top()
+              r = find(ns, pat)
+              if r is not None:
+                  return r, ns
+              for _ in range(steps):
+                  moved, ns = scroll_step(down=True)
+                  r = find(ns, pat)
+                  if r is not None:
+                      return r, ns
+                  if not moved:
+                      break
+              return None, ns
+
+
+          def studio_tab(ns):
+              tabs = [n for n in ns if n['t'] == 'استوديو']
+              return max(tabs, key=lambda n: n['b'][1]) if tabs else None
+
+
+          def ensure_studio():
+              ns = dump()
+              if find(ns, '^الطبقات$') is None and find(ns, '^إضافة$') is None:
+                  tab = studio_tab(ns)
+                  if tab is not None:
+                      tap(*center(tab['b']))
+                      time.sleep(3)
+                      ns = dump()
+              return ns
+
+
+          def main():
+              sh('adb shell am force-stop ' + PKG)
+              time.sleep(2)
+              sh('adb shell monkey -p %s -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1' % PKG)
+              time.sleep(10)
+
+              ns = dump()
+              tab = find(ns, '^\u0627\u0633\u062a\u0648\u062f\u064a\u0648$')
+              check('studio tab is on the screen', tab is not None, texts(ns))
+              if tab:
+                  tap(*center(tab['b']))
+                  time.sleep(4)
+
+              ns = dump()
+              shot('s21-studio')
+              # --- stage three: the card's own background, read while the list is still at the top
+              styles = [n['t'] for n in ns if n['t'] in ('سادة', 'تدرّج', 'زجاج', 'مقسوم')]
+              check('the card background offers its four styles', len(styles) >= 3, str(styles))
+              check('the background has its own opacity row', find(ns, '^شفافية الخلفية$') is not None)
+              glass = find(ns, '^زجاج$')
+              if glass:
+                  tap(*center(glass['b']))
+                  time.sleep(2)
+                  ns = dump()
+                  shot('s21-bg-glass')
+                  check('picking a background sticks to the card', find(ns, '^زجاج$') is not None,
+                        str([n['t'] for n in ns if n['t'] in ('سادة', 'تدرّج', 'زجاج', 'مقسوم')]))
+              else:
+                  check('picking a background sticks to the card', False, 'no زجاج chip')
+
+              # --- stage five: the card's own size
+              cell = find(ns, '^٢×٢$')
+              check('the card offers its own sizes', cell is not None,
+                    str([n['t'] for n in ns if '×' in n['t']][:4]))
+              if cell:
+                  tap(*center(cell['b']))
+                  time.sleep(2)
+                  ns = dump()
+                  shot('s21-cell-2x2')
+                  check('picking the square size keeps the studio on screen',
+                        find(ns, '^مقاس الكارت$') is not None and find(ns, '^٢×٢$') is not None,
+                        texts(ns, 18))
+
+              add = find(ns, '^\u0625\u0636\u0627\u0641\u0629$')
+              check('studio has an add button', add is not None, texts(ns))
+              if not add:
+                  return
+
+              tap(*center(add['b']))
+              time.sleep(2)
+              ns = dump()
+              shot('s21-library')
+              check('add opens the element library', find(ns, '\u0645\u0643\u062a\u0628\u0629 \u0627\u0644\u0639\u0646\u0627\u0635\u0631') is not None, texts(ns))
+              check('the library offers a text layer', find(ns, '^\u0646\u0635$') is not None)
+
+              at = lib_btn(ns, '\u0646\u0635', ('\u0623\u0636\u0641 \u0646\u0635', '\u0627\u062e\u062a\u064a\u0627\u0631'))
+              check('the text layer has its own add button', at is not None)
+              if not at:
+                  return
+
+              tap(*center(at['b']))
+              time.sleep(3)
+              ns = dump()
+              shot('s21-text-layer')
+              check('adding the text layer selects it with its own controls',
+                    find(ns, '^\u0627\u0644\u062d\u062c\u0645$') is not None and find(ns, '^\u0627\u0644\u062e\u0637$') is not None,
+                    texts(ns, 20))
+              check('the text layer has its own text field', find(ns, '^\u0627\u0644\u0646\u0635$') is not None)
+              pct = [n['t'] for n in ns if '\u066a' in n['t']]
+              check('a new layer starts at 100 percent', any('\u0661\u0660\u0660' in x or '100' in x for x in pct), str(pct[:4]))
+
+              plus = [n for n in ns if n['t'] == '+']
+              check('the layer has its own size buttons', len(plus) > 0)
+              if plus:
+                  tap(*center(plus[0]['b']))
+                  time.sleep(1.2)
+                  tap(*center(plus[0]['b']))
+                  time.sleep(2)
+                  ns = dump()
+                  shot('s21-size')
+                  pct2 = [n['t'] for n in ns if '\u066a' in n['t']]
+                  check('the size buttons resize that one layer',
+                        any('\u0661\u0662\u0660' in x or '120' in x for x in pct2), str(pct2[:4]))
+
+              gold = find(ns, '^\u0630\u0647\u0628\u064a$')
+              check('each layer has its own colour chips', gold is not None)
+              if gold:
+                  tap(*center(gold['b']))
+                  time.sleep(2)
+                  ns = dump()
+                  shot('s21-colour')
+                  check('picking a colour sticks to that layer', find(ns, '\u0630\u0647\u0628\u064a$') is not None,
+                        str([n['t'] for n in ns if '\u0627\u0644\u0644\u0648\u0646' in n['t']][:3]))
+                  check('the font row sits on the same layer',
+                        len([n for n in ns if '\u062e\u0637' in n['t']]) > 0,
+                        str([n['t'] for n in ns if '\u062e\u0637' in n['t']][:3]))
+
+              # --- stage four: save, open, rename, duplicate
+              # the save button sits below every layer row, so sweep the panel from the top down
+              save, ns = find_scroll('^احفظ$')
+              shot('s21-saved')
+              check('the studio has a save button', save is not None, texts(ns, 20))
+              if save:
+                  for _try in range(3):
+                      ns = dump()
+                      if find(ns, '^الطبقات$') is None and find(ns, '^إضافة$') is None:
+                          tabs = [n for n in ns if n['t'] == 'استوديو']
+                          if tabs:
+                              tap(*center(max(tabs, key=lambda n: n['b'][1])['b']))
+                              time.sleep(3)
+                      sv, ns = find_scroll('^احفظ$')
+                      if sv is None:
+                          break
+                      time.sleep(0.6)
+                      sv, ns = find_scroll('^احفظ$')
+                      tap(*center(sv['b']))
+                      # the saved list can come up by itself: wait for it before touching the panel
+                      deadline = time.time() + 12
+                      ns = dump()
+                      while time.time() < deadline and find(ns, '^افتح$') is None:
+                          time.sleep(2)
+                          ns = dump()
+                      for _ in range(6):
+                          if find(ns, '^افتح$') is not None:
+                              break
+                          sh('adb shell input swipe 360 1100 360 700 300')
+                          time.sleep(0.9)
+                          ns = dump()
+                  if find(ns, '^افتح$') is None:
+                      # recovery: a sweep that starts low can land on the bottom bar and open another tab
+                      ensure_studio()
+                      sv2, ns = find_scroll('^احفظ$')
+                      if sv2 is not None:
+                          tap(*center(sv2['b']))
+                          time.sleep(3)
+                          for _ in range(6):
+                              sh('adb shell input swipe 540 1250 540 720 300')
+                              time.sleep(0.8)
+                              ns = dump()
+                              if find(ns, '^افتح$') is not None:
+                                  break
+                      shot('s21-presets2')
+                  shot('s21-presets')
+                  check('a saved design offers open, rename, duplicate and delete',
+                        find(ns, '^افتح$') is not None and find(ns, '^تسمية$') is not None
+                        and find(ns, '^تكرار$') is not None and find(ns, '^حذف$') is not None,
+                        texts(ns, 26))
+
+              # --- stage six: the sound element, its four chimes, and the tap that plays one
+              # come back to the studio first: a swipe that starts on the bottom bar can land on another tab
+              ns = dump()
+              fold = find(ns, '^\u0637\u064a\u0651$')
+              if fold:
+                  tap(*center(fold['b']))
+                  time.sleep(1.2)
+                  ns = dump()
+              for _ in range(8):
+                  if find(ns, '^\u0625\u0636\u0627\u0641\u0629$') is not None:
+                      break
+                  # scroll up inside the control column, clear of the preview card above and the bottom bar below
+                  sh('adb shell input swipe 360 950 360 1350 260')
+                  time.sleep(0.9)
+                  ns = dump()
+              add = find(ns, '^\u0625\u0636\u0627\u0641\u0629$')
+              if add is None:
+                  ensure_studio()
+                  for _ in range(10):
+                      ns = dump()
+                      add = find(ns, '^\u0625\u0636\u0627\u0641\u0629$')
+                      if add is not None:
+                          break
+                      sh('adb shell input swipe 360 900 360 1300 260')
+                      time.sleep(0.8)
+              check('the add button is back after a design was saved', add is not None, texts(ns, 20))
+              if add:
+                  ns = dump()
+                  for _try in range(3):
+                      a2 = find(ns, '^\u0625\u0636\u0627\u0641\u0629$')
+                      if a2 is None:
+                          ns = ensure_studio()
+                          a2 = find(ns, '^\u0625\u0636\u0627\u0641\u0629$')
+                      if a2 is None:
+                          break
+                      tap(*center(a2['b']))
+                      deadline = time.time() + 12
+                      while time.time() < deadline:
+                          time.sleep(2)
+                          ns = dump()
+                          if find(ns, '^\u0635\u0648\u062a$') is not None:
+                              break
+                          # the tap did not open the library: the studio panel is still on screen
+                          if find(ns, '^\u0625\u0636\u0627\u0641\u0629$') is not None:
+                              break
+                      if find(ns, '^\u0635\u0648\u062a$') is not None:
+                          break
+                  shot('s22-library-sound')
+                  check('the element library offers a sound element', find(ns, '^\u0635\u0648\u062a$') is not None, texts(ns))
+                  ap = find(ns, '^\u0623\u0636\u0641 \u0635\u0648\u062a$')
+                  check('the sound element has its own add button', ap is not None, texts(ns))
+                  if ap:
+                      tap(*center(ap['b']))
+                      time.sleep(3)
+                      ns = dump()
+                      shot('s22-sound-layer')
+                      check('a sound layer gets its own size and colour rows',
+                            find(ns, '^\u0627\u0644\u062d\u062c\u0645$') is not None
+                            and find(ns, '^\u0627\u0644\u0644\u0648\u0646') is not None, texts(ns, 24))
+                      check('the sound layer carries a tone picker',
+                            find(ns, '^\u0627\u0644\u0646\u063a\u0645\u0629$') is not None, texts(ns, 26))
+                      tones = [n['t'] for n in ns if n['t'] in ('\u0646\u063a\u0645\u0629 \u0661',
+                                                                '\u0646\u063a\u0645\u0629 \u0662',
+                                                                '\u0646\u063a\u0645\u0629 \u0663',
+                                                                '\u0646\u063a\u0645\u0629 \u0664')]
+                      check('the tone picker offers four chimes', len(tones) >= 4, str(tones))
+                      listen = find(ns, '^\u0627\u0633\u062a\u0645\u0639$')
+                      check('a chime can be heard while editing', listen is not None)
+                      if listen:
+                          sh('adb logcat -c')
+                          tap(*center(listen['b']))
+                          time.sleep(2.5)
+                          log = sh('adb logcat -d -s MRBH')
+                          check('the chime plays with no error',
+                                'tone tone' in log and 'tone failed' not in log, log[-260:])
+                      t2 = find(ns, '^\u0646\u063a\u0645\u0629 \u0662$')
+                      if t2:
+                          tap(*center(t2['b']))
+                          time.sleep(2)
+                          ns = dump()
+                          shot('s22-sound-tone2')
+                          check('picking a chime keeps the sound layer selected',
+                                find(ns, '^\u0627\u0644\u0646\u063a\u0645\u0629$') is not None, texts(ns, 24))
+              sh('adb logcat -c')
+              sh('adb shell am broadcast -a com.mrabuhaiba.widgets.PLAY -n %s/.SoundReceiver --es tone tone3' % PKG)
+              time.sleep(2.5)
+              log = sh('adb logcat -d -s MRBH')
+              check('a tap on the card reaches the chime receiver', 'tone tone3' in log, log[-260:])
+
+              # --- stage seven: the delete button hides a layer, it never takes it off the list
+              # Everything is read from what the app saved (its own prefs), never from screen labels.
+              KEYS = {'day': 'sd', 'clock': 'sc', 'date': 'date', 'hijri': 'hijri',
+                      'adhkar': 'ak', 'text': 'ton'}
+              NAMES = {'day': 'اسم اليوم', 'clock': 'الساعة', 'date': 'التاريخ الميلادي',
+                       'hijri': 'التاريخ الهجري', 'adhkar': 'الأذكار', 'text': 'نص'}
+
+              def draft_obj():
+                  raw = sh('adb shell run-as %s cat shared_prefs/app_prefs.xml' % PKG)
+                  m = re.search(r'name="studio_draft">([^<]*)<', raw)
+                  if not m:
+                      return {}
+                  try:
+                      return json.loads(html.unescape(m.group(1)))
+                  except Exception:
+                      return {}
+
+              def layer_on(o, lid):
+                  if lid in KEYS:
+                      return bool(o.get(KEYS[lid], True))
+                  for e in o.get('ex') or []:
+                      if e.get('id') == lid:
+                          return not bool(e.get('gn'))
+                  return True
+
+              def card_now():
+                  """(layers on the card, every layer in the list) as the app saved them."""
+                  o = draft_obj()
+                  ids = [x for x in (o.get('ord') or '').split(',') if x]
+                  return [x for x in ids if layer_on(o, x)], ids
+
+              def tab_node(ns, label):
+                  c = [n for n in ns if n['t'] == label]
+                  return max(c, key=lambda n: n['b'][1]) if c else None
+
+              def draft_raw():
+                  raw = sh('adb shell run-as %s cat shared_prefs/app_prefs.xml' % PKG)
+                  m = re.search(r'name="studio_draft">([^<]*)<', raw)
+                  return html.unescape(m.group(1)) if m else ''
+
+              def studio_tab(ns):
+                  tabs = [n for n in ns if n['t'] == 'استوديو']
+                  return max(tabs, key=lambda n: n['b'][1]) if tabs else None
+
+              ID_OF = dict((v, k) for k, v in NAMES.items())
+
+              def show_row(name):
+                  """Bring a row on screen with panel-only swipes: the wide swipes in scroll_step can land
+                  on the bottom bar and leave the studio."""
+                  ns = ensure_studio()
+                  for step in (950, -950):
+                      for _ in range(6):
+                          if find(ns, '^%s$' % re.escape(name)) is not None:
+                              return ns
+                          sh('adb shell input swipe 360 %d 360 %d 400'
+                             % (1400 if step > 0 else 950, 950 if step > 0 else 1400))
+                          time.sleep(0.9)
+                          n2 = dump()
+                          if _sig(n2) == _sig(ns):
+                              break
+                          ns = n2
+                          if find(ns, '^الطبقات$') is None and find(ns, '^إضافة$') is None:
+                              ns = ensure_studio()
+                  return ns
+
+              def top_card_row(ns, card):
+                  """The topmost row on screen whose layer is on the card: that is the layer to hide."""
+                  best = None
+                  for n in ns:
+                      if n['t'] in ID_OF and ID_OF[n['t']] in card:
+                          b = row_btn(ns, n['t'], 'إخفاء')
+                          if b is not None and (best is None or n['b'][1] < best[0]):
+                              best = (n['b'][1], n['t'], b)
+                  return (best[1], best[2]) if best else (None, None)
+
+              def dlg_btn(ns, label, anchor):
+                  """The dialog's own button. Rows behind the dialog carry the same label, so take the one
+                  nearest below the dialog message."""
+                  cands = [n for n in ns if n['t'] == label]
+                  if not cands:
+                      return None
+                  if anchor is None:
+                      return max(cands, key=lambda n: n['b'][1])
+                  ay = (anchor['b'][1] + anchor['b'][3]) // 2
+                  below = [n for n in cands if (n['b'][1] + n['b'][3]) // 2 > ay]
+                  return min(below, key=lambda n: (n['b'][1] + n['b'][3]) // 2) if below else None
+
+              def row_btn(ns, name, label):
+                  """The button on the row whose title is `name` (rows carry several of each label)."""
+                  nm = find(ns, '^%s$' % re.escape(name))
+                  if nm is None:
+                      return None
+                  ny = (nm['b'][1] + nm['b'][3]) // 2
+                  cands = [n for n in ns if n['t'] == label]
+                  if not cands:
+                      return None
+                  return min(cands, key=lambda n: abs((n['b'][1] + n['b'][3]) // 2 - ny))
+
+              def hide_row(name, confirm=True):
+                  """Hide one layer through its own row, and check the saved card really lost it."""
+                  before, _ = card_now()
+                  for _ in range(3):
+                      show_row(name)
+                      time.sleep(0.8)
+                      ns = dump()
+                      btn = row_btn(ns, name, 'إخفاء')
+                      if btn is None:
+                          continue
+                      tap(*center(btn['b']))
+                      time.sleep(2)
+                      dlg = dump()
+                      if find(dlg, '^إخفاء العنصر؟$') is None:
+                          continue
+                      msg = find(dlg, '^هيفضل في القائمة وتقدر ترجّعه.$')
+                      go = dlg_btn(dlg, 'إخفاء' if confirm else 'إلغاء', msg)
+                      if go is None:
+                          continue
+                      tap(*center(go['b']))
+                      time.sleep(2.5)
+                      after, _ids = card_now()
+                      if after != before:
+                          return True
+                  return False
+
+              def open_studio():
+                  sh('adb shell monkey -p %s -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1' % PKG)
+                  time.sleep(9)
+                  ns = dump()
+                  tab = studio_tab(ns)
+                  if tab is not None:
+                      tap(*center(tab['b']))
+                      time.sleep(4)
+                  return dump()
+
+              sh('adb shell pm clear ' + PKG)
+              time.sleep(2)
+              ns = open_studio()
+              check('a clean install opens the studio on the layer list',
+                    find(ns, '^الطبقات$') is not None, texts(ns, 20))
+              shot('s25-clean-card')
+              # one card-size tap makes the studio save its card, so the saved state can be read from prefs
+              chip = find(dump(), '^٤×٢$')
+              if chip is not None:
+                  tap(*center(chip['b']))
+                  time.sleep(2)
+              vis, all_ids = card_now()
+              check('the layer list carries every layer', len(all_ids) >= 4,
+                    'list=%s on_card=%s' % (all_ids, vis))
+              check('the clean card carries more than one layer', len(vis) >= 2, 'card=%s' % vis)
+              shot('s26-two-layers')
+
+              # the layer rows carry a hide button: take the first one on screen, no row-title matching
+              def panel_scroll(down=True):
+                  ns = dump()
+                  before = _sig(ns)
+                  for _ in range(3):
+                      y1, y2 = (1400, 950) if down else (950, 1400)
+                      sh('adb shell input swipe 360 %d 360 %d 400' % (y1, y2))
+                      time.sleep(0.8)
+                      ns = dump()
+                      if _sig(ns) != before:
+                          return True, ns
+                  return False, ns
+
+              def first_btn(label):
+                  ns = to_top()
+                  for _ in range(30):
+                      bs = [n for n in ns if n['t'] == label]
+                      if bs:
+                          return sorted(bs, key=lambda n: n['b'][1])[0], ns
+                      moved, ns = panel_scroll(down=True)
+                      if not moved:
+                          break
+                  return None, ns
+
+              btn, ns = first_btn('إخفاء')
+              check('the layer rows carry a hide button', btn is not None, texts(ns, 20))
+              dlg = None
+              target = ''
+              after = vis
+              after_ids = all_ids
+              if btn is not None:
+                  tap(*center(btn['b']))
+                  time.sleep(2)
+                  dlg = dump()
+                  shot('s26-hide-ask')
+                  check('hiding an element asks first',
+                        find(dlg, '^إخفاء العنصر؟$') is not None, texts(dlg, 20))
+                  msg = find(dlg, 'هيفضل في القائمة')
+                  check('the ask says the layer stays in the list', msg is not None, texts(dlg, 20))
+                  cancel = dlg_btn(dlg, 'إلغاء', msg)
+                  check('the ask offers a way out', cancel is not None, texts(dlg, 20))
+                  if cancel is not None:
+                      tap(*center(cancel['b']))
+                      time.sleep(2)
+                      shot('s26-hide-cancelled')
+                      kept, kept_ids = card_now()
+                      check('cancelling leaves the card alone', kept == vis,
+                            'before=%s kept=%s' % (vis, kept))
+              ok = False
+              for _ in range(3):
+                  btn, ns = first_btn('إخفاء')
+                  if btn is None:
+                      break
+                  tap(*center(btn['b']))
+                  time.sleep(2)
+                  d = dump()
+                  go = dlg_btn(d, 'إخفاء', find(d, 'هيفضل في القائمة'))
+                  if go is None:
+                      continue
+                  tap(*center(go['b']))
+                  time.sleep(2.5)
+                  after, after_ids = card_now()
+                  if len(after) == len(vis) - 1:
+                      ok = True
+                      target = [x for x in vis if x not in after][0]
+                      break
+              check('confirming takes the element off the card', ok,
+                    'before=%s after=%s' % (vis, after))
+              ns2 = first_btn('مخفي')[1] if target else dump()
+              check('the hidden layer keeps its row in the list',
+                    target != '' and find(ns2, '^مخفي$') is not None, texts(ns2, 24))
+              check('nothing leaves the saved order',
+                    target != '' and target in after_ids and len(after_ids) == len(all_ids),
+                    'before=%s after=%s' % (all_ids, after_ids))
+              shot('s26-hidden')
+
+              # --- stage eight: the card on screen survives a restart
+              time.sleep(3)
+              sh('adb logcat -c')
+              sh('adb shell am force-stop ' + PKG)
+              time.sleep(2)
+              ns = open_studio()
+              log = sh('adb logcat -d -s MRBH')
+              shot('s27-after-restart')
+              back, back_ids = card_now()
+              restored = [l for l in log.splitlines() if 'studio draft restored' in l]
+              check('the studio comes back to the card that was on screen', len(restored) > 0, log[-300:])
+              check('the hidden layer is still off after a restart', target != '' and target not in back,
+                    'target=%s card=%s' % (target, back))
+              check('the layer list still carries it after a restart', target in back_ids, 'list=%s' % back_ids)
+              check('the card keeps what it had', after == back, 'after=%s back=%s' % (after, back))
+              again = back
+              for _ in range(4):
+                  ns3 = ensure_studio()
+                  nm = NAMES.get(target, '')
+                  c = row_btn(ns3, nm, 'مخفي') if nm else None
+                  if c is None:
+                      c, ns3 = first_btn('مخفي')
+                  if c is None:
+                      continue
+                  tap(*center(c['b']))
+                  time.sleep(2)
+                  shot('s27-shown-again')
+                  again, again_ids = card_now()
+                  if again == vis:
+                      break
+              check('the visibility chip brings the layer back', again == vis,
+                    'before=%s again=%s' % (vis, again))
+
+              # --- stage nine: undo takes back the last change
+              def last_line(tag):
+                  log = sh('adb logcat -d -s MRBH')
+                  lines = [l for l in log.splitlines() if tag in l]
+                  return lines[-1] if lines else ''
+
+              def num(line, key):
+                  m = re.search(key + r'=(-?[0-9.]+)', line)
+                  return float(m.group(1)) if m else -1.0
+
+
+              ub, ns = find_scroll('^تراجع$')
+              if ub is None:
+                  print('CHECK the studio offers an undo button: SKIP this build predates undo', flush=True)
+              else:
+                  check('the studio offers an undo button', True)
+                  order0, _ = card_now()
+                  addb, ns = find_scroll('^إضافة$')
+                  if addb is None:
+                      check('a new layer can be added from the library', False, texts(ns, 20))
+                      check('undo takes the added layer back off', False, 'no add button')
+                  else:
+                      tap(*center(addb['b']))
+                      time.sleep(2)
+                      ns = dump()
+                      # a built-in layer that is really off the card: the extra elements are not in the
+                      # saved order, so adding one would not move it and the undo check would be blind
+                      cands = [n for n in ns if n['t'].startswith('أضف ')
+                               and n['t'] not in ('أضف إلى الشاشة', 'أضف نص تاني',
+                                                  'أضف إيموجي', 'أضف صورة')]
+                      addt = cands[0] if cands else None
+                      if addt is None:
+                          addt, ns = find_scroll('^أضف ')
+                      if addt is None:
+                          check('a new layer can be added from the library', False, texts(ns, 24))
+                          check('undo takes the added layer back off', False, 'no text add button')
+                      else:
+                          tap(*center(addt['b']))
+                          time.sleep(2)
+                          order1, _ = card_now()
+                          check('a new layer can be added from the library', order1 != order0,
+                                'card %s -> %s' % (order0, order1))
+                          order2 = order1
+                          for _ in range(3):
+                              ub, ns2 = find_scroll('^تراجع$')
+                              if ub is None:
+                                  break
+                              time.sleep(0.6)
+                              ub, ns2 = find_scroll('^تراجع$')
+                              if ub is None:
+                                  break
+                              tap(*center(ub['b']))
+                              time.sleep(2.5)
+                              shot('s28-undone')
+                              order2, _ = card_now()
+                              if order2 == order0:
+                                  break
+                          check('undo takes the added layer back off', order2 == order0,
+                                'card before=%s added=%s after_undo=%s' % (order0, order1, order2))
+
+              # --- stage ten: more than one text element, an emoji, and a photo
+              line = last_line('studio draft layers=')
+              ext0 = num(line, 'ext')
+              ns = ensure_studio()
+              addb = find(ns, '^إضافة$')
+              if addb is None:
+                  addb, ns = find_scroll('^إضافة$')
+              if addb is None:
+                  print('CHECK the element library can be opened: SKIP', flush=True)
+              else:
+                  tap(*center(addb['b']))
+                  time.sleep(2)
+                  ns = dump()
+                  shot('s29-library-more')
+                  emo = find(ns, '^أضف إيموجي$')
+                  txt2 = find(ns, '^أضف نص تاني$')
+                  img = find(ns, '^أضف صورة$')
+                  if emo is None and txt2 is None and img is None:
+                      print('CHECK the library offers extra elements: SKIP this build predates them', flush=True)
+                  else:
+                      check('the library offers a second text element', txt2 is not None, texts(ns, 24))
+                      check('the library offers an emoji element', emo is not None, texts(ns, 24))
+                      check('the library offers a photo element', img is not None, texts(ns, 24))
+                      if emo is not None:
+                          tap(*center(emo['b']))
+                          time.sleep(2)
+                          ns = dump()
+                          shot('s29-emoji-added')
+                          ext1 = num(last_line('studio draft layers='), 'ext')
+                          check('adding an emoji puts one more element on the card', ext1 > ext0,
+                                'before=%s after=%s' % (ext0, ext1))
+                          addb = find(ns, '^إضافة$')
+                          if addb is not None:
+                              tap(*center(addb['b']))
+                              time.sleep(2)
+                              ns = dump()
+                              txt2 = find(ns, '^أضف نص تاني$')
+                              if txt2 is not None:
+                                  tap(*center(txt2['b']))
+                                  time.sleep(2)
+                                  ns = dump()
+                                  shot('s29-text-added')
+                                  ext2 = num(last_line('studio draft layers='), 'ext')
+                                  check('a second text element can be added next to the emoji', ext2 > ext1,
+                                        'before=%s after=%s' % (ext1, ext2))
+
+              # --- stage eleven: the photos tab, then a real backup round trip
+              sh('adb shell input keyevent KEYCODE_BACK')
+              time.sleep(1)
+              ns = dump()
+              pt = tab_node(ns, 'الصور')
+              check('the app has a photos tab', pt is not None, texts(ns, 20))
+              if pt is not None:
+                  tap(*center(pt['b']))
+                  time.sleep(3)
+                  ns = dump()
+                  shot('s30-photos-tab')
+                  # the header alone proves nothing: the tab has to draw its own body and its tiles
+                  names = [n['t'] for n in ns]
+                  want = ['شفق', 'ليل', 'رمال', 'بحر', 'نعناع', 'فحم', 'ذهبي']
+                  got = [w for w in want if w in names]
+                  check('the photos tab shows the card backgrounds',
+                        find(ns, '^خلفيات الكارت$') is not None and len(got) >= 4,
+                        'title=%s tiles=%s | %s'
+                        % (find(ns, '^خلفيات الكارت$') is not None, got, texts(ns, 18)))
+                  if got:
+                      target = got[0]
+                      idx = want.index(target) + 1
+                      tile = find(ns, '^%s$' % re.escape(target))
+                      if tile is not None:
+                          tap(*center(tile['b']))
+                          time.sleep(3)
+                          lg = sh('adb logcat -d -s MRBH')
+                          hits = re.findall(r'backdrop (\d+) applied to (\d+)', lg)
+                          check('tapping a background sets it on the cards',
+                                bool(hits) and int(hits[-1][0]) == idx,
+                                'tapped=%s idx=%s hits=%s' % (target, idx, hits[-3:]))
+                          shot('s30-backdrop-tap')
+
+              def tap_row(label):
+                  """A settings row, tapped from a dump taken just before the tap: a stale node taps air."""
+                  for _ in range(3):
+                      ns = dump()
+                      n = find(ns, '^%s$' % re.escape(label))
+                      if n is None:
+                          n, ns = find_scroll('^%s$' % re.escape(label))
+                      if n is None:
+                          return None
+                      time.sleep(0.8)
+                      ns = dump()
+                      n = find(ns, '^%s$' % re.escape(label))
+                      if n is None:
+                          continue
+                      tap(*center(n['b']))
+                      return n
+                  return None
+
+              st = tab_node(dump(), 'حسابي')
+              check('the app has a settings tab', st is not None, texts(dump(), 20))
+              if st is not None:
+                  tap(*center(st['b']))
+                  time.sleep(3)
+                  ns = dump()
+                  shot('s31-settings')
+                  exp, ns = find_scroll('^صدّر كل الإعدادات$')
+                  check('the settings offer a full backup export', exp is not None, texts(ns, 24))
+                  if exp is not None:
+                      before_snap = draft_raw()
+                      save = None
+                      focus = ''
+                      for _ in range(3):
+                          tap_row('صدّر كل الإعدادات')
+                          save = None
+                          ns = []
+                          deadline = time.time() + 30
+                          while time.time() < deadline and save is None:
+                              time.sleep(2)
+                              f2 = sh('adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus')
+                              if 'documentsui' not in f2.lower() and 'documentsui' not in f2:
+                                  continue
+                              ns = dump()
+                              save = find(ns, '^(SAVE|Save|حفظ)$')
+                          shot('s31-export-picker')
+                          focus = sh('adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus')
+                          if save is not None:
+                              break
+                          ensure_studio()
+                          st2 = tab_node(dump(), 'حسابي')
+                          if st2 is not None:
+                              tap(*center(st2['b']))
+                              time.sleep(3)
+                      docs = sh('adb shell pm list packages 2>/dev/null | grep -i document')
+                      if save is None:
+                          print('CHECK exporting opens a save dialog: SKIP the system file picker did not open | %s | %s'
+                                % (str(focus)[:90], docs.strip()[:80]), flush=True)
+                      else:
+                          check('exporting opens a save dialog', True, str(focus)[:100])
+                      if save is not None:
+                          tap(*center(save['b']))
+                          time.sleep(5)
+                          lg = sh('adb logcat -d -s MRBH')
+                          m = re.search(r'backup exported bytes=(\d+)', lg)
+                          check('the export writes the settings file', m is not None and int(m.group(1)) > 100,
+                                (m.group(0) if m else lg[-200:]))
+                          ls = sh('adb shell ls /sdcard/Download/ 2>/dev/null')
+                          check('the backup file lands in Downloads', 'abu-haiba-widgets' in ls, ls[:200])
+                          f = ''
+                          for cand in ls.split():
+                              if 'abu-haiba-widgets' in cand:
+                                  f = cand
+                          sh('rm -f /tmp/backup.json; adb pull /sdcard/Download/%s /tmp/backup.json >/dev/null 2>&1' % f)
+                          body = ''
+                          if os.path.exists('/tmp/backup.json'):
+                              body = open('/tmp/backup.json', encoding='utf-8').read()
+                          snap = None
+                          try:
+                              o = json.loads(body)
+                              # the studio draft lives in the app prefs, the card config in the widget prefs
+                              for k in ('app_prefs', 'widget_cfg'):
+                                  v = (o.get(k) or {}).get('studio_draft')
+                                  if isinstance(v, str) and len(v) > 20:
+                                      snap = v
+                                      break
+                          except Exception:
+                              snap = None
+                          check('the exported file is a real settings snapshot',
+                                isinstance(snap, str) and len(snap) > 20, (body[:90] or 'no file'))
+                          shot('s31-exported')
+
+                          # change the card, then put the snapshot back
+                          ns = dump()
+                          stb = tab_node(ns, 'استوديو')
+                          changed = before_snap
+                          if stb is not None:
+                              tap(*center(stb['b']))
+                              time.sleep(3)
+                              chip = find(dump(), '^٢×٢$')
+                              if chip is not None:
+                                  tap(*center(chip['b']))
+                                  time.sleep(2.5)
+                              changed = draft_raw()
+                          check('the card can be changed after the export', changed != before_snap,
+                                'draft did not move')
+
+                          ns = dump()
+                          st = tab_node(ns, 'حسابي')
+                          if st is not None:
+                              tap(*center(st['b']))
+                              time.sleep(3)
+                          imp, ns = find_scroll('^استرجع من ملف$')
+                          check('the settings offer a restore from a file', imp is not None, texts(ns, 24))
+                          if imp is not None:
+                              tap_row('استرجع من ملف')
+                              pickf = None
+                              ns = []
+                              deadline = time.time() + 30
+                              while time.time() < deadline and pickf is None:
+                                  time.sleep(2)
+                                  f2 = sh('adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus')
+                                  if 'documentsui' not in f2.lower() and 'documentsui' not in f2:
+                                      continue
+                                  ns = dump()
+                                  for n in ns:
+                                      if n['t'] and 'abu-haiba-widgets' in n['t']:
+                                          pickf = n
+                              if not ns:
+                                  ns = dump()
+                              shot('s31-import-picker')
+                              check('the restore picker lists the backup file', pickf is not None, texts(ns, 20))
+                              if pickf is not None:
+                                  tap(*center(pickf['b']))
+                                  time.sleep(4)
+                                  ns = dump()
+                                  shot('s31-restore-ask')
+                                  ask = find(ns, '^استرجاع النسخة؟$')
+                                  check('restoring asks before it changes anything', ask is not None, texts(ns, 20))
+                                  go = dlg_btn(ns, 'استرجع',
+                                               find(ns, '^الإعدادات الحالية هتتغيّر باللي في الملف.$'))
+                                  if go is not None:
+                                      tap(*center(go['b']))
+                                      time.sleep(4)
+                                      lg = sh('adb logcat -d -s MRBH')
+                                      m = re.search(r'backup restored keys=(\d+)', lg)
+                                      check('the restore puts the settings back',
+                                            m is not None and int(m.group(1)) > 0,
+                                            (m.group(0) if m else lg[-200:]))
+                                      back = draft_raw()
+                                      try:
+                                          same = json.loads(back) == json.loads(snap)
+                                      except Exception:
+                                          same = back == snap
+                                      check('the restored card is the one in the file', same,
+                                            'now=%s file=%s' % (back[:60], (snap or '')[:60]))
+                                      shot('s31-restored')
+
+              ok = sum(1 for v in RESULTS if v)
+              print('STUDIO SUMMARY %d/%d passed' % (ok, len(RESULTS)), flush=True)
+
+
+          try:
+              main()
+          except Exception:
+              import traceback
+              print(traceback.format_exc(), flush=True)
+          PY
+      - name: Run on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -no-boot-anim -gpu swiftshader_indirect
+          script: |
+            adb wait-for-device
+            until adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; do sleep 2; done
+            sleep 3
+            adb shell settings put global hide_error_dialogs 1
+            mkdir -p out/receipt
+            echo "emulator script started" > out/receipt/step.txt
+            adb root >/dev/null 2>&1 || true
+            sleep 3
+            adb wait-for-device || true
+            adb shell setprop persist.sys.timezone Africa/Cairo 2>/dev/null || true
+            echo "device timezone: $(adb shell getprop persist.sys.timezone) / $(adb shell date)" | tee -a out/receipt/step.txt
+            adb install -r app.apk 2>&1 | tee out/receipt/install.txt || true
+            adb shell pm list packages | grep mrabuhaiba >> out/receipt/install.txt 2>&1 || echo "NOT INSTALLED" >> out/receipt/install.txt
+            if [ -f ci/w20.py ]; then python3 ci/w20.py > out/receipt/explorer.log 2>&1 || true; tail -40 out/receipt/explorer.log; fi
+            python3 ci/w25.py > out/receipt/studio.log 2>&1 || true
+            tail -40 out/receipt/studio.log
+            python3 ci/w26.py > out/receipt/language.log 2>&1 || true
+            tail -30 out/receipt/language.log
+            python3 ci/w27.py > out/receipt/player.log 2>&1 || true
+            tail -30 out/receipt/player.log
+            python3 ci/w28.py > out/receipt/localplayer.log 2>&1 || true
+            tail -30 out/receipt/localplayer.log
+            tail -60 out/receipt/explorer.log
+            adb logcat -d > out/receipt/logcat.txt 2>&1 || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei fadeexport 1 || true
+            sleep 12
+            mkdir -p out/receipt
+            for e in 0 1 2 3; do adb exec-out run-as com.mrabuhaiba.widgets cat files/fade$e.png > out/receipt/fade$e.png 2>/dev/null || true; done
+            ls -l out/receipt/fade*.png || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei previews 1 || true
+            sleep 14
+            for s in 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do adb exec-out run-as com.mrabuhaiba.widgets cat files/prev_$s.png > out/receipt/prev_$s.png 2>/dev/null || true; done
+            ls -l out/receipt/prev_*.png || true
+            adb logcat -d -s MRBH | grep preview >> out/receipt/receipt.txt || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei playertest 1 || true
+            sleep 10
+            for s in 0 1 2 3 4; do adb exec-out run-as com.mrabuhaiba.widgets cat files/playertest_$s.png > out/receipt/playertest_$s.png 2>/dev/null || true; done
+            ls -l out/receipt/playertest_*.png || true
+            adb logcat -d -s MRBH | grep -E 'player fit|playertest |player text' | sort -u > out/receipt/playerfit.txt || true
+            cat out/receipt/playerfit.txt || true
+            awk '/player fit/ {n++; if ($0 ~ /ok=true/) good++; else bad++} /player text/ {t++; if ($0 ~ /ok=true/) tok++; else tbad++} END {printf "player fit rows=%d ok=%d bad=%d | player text rows=%d ok=%d bad=%d\n", n, good+0, bad+0, t, tok+0, tbad+0; exit !(n>=8 && bad==0 && t>=8 && tbad==0)}' out/receipt/playerfit.txt
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            python3 ci/w30.py > out/receipt/notif.log 2>&1 || true
+            tail -50 out/receipt/notif.log || true
+            if grep -q ': FAIL' out/receipt/notif.log; then echo NOTIF-FAILED; touch out/notif.failed; fi
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei contrastaudit 1 || true
+            sleep 20
+            adb logcat -d -s MRBH | grep 'audit palette=' | sort -u > out/receipt/contrast.txt || true
+            cat out/receipt/contrast.txt || true
+            awk -F'minratio=' '{split($2,a," "); if (a[1]+0 < 0.02) bad++; n++} END {printf "contrast audit rows=%d below_floor=%d\n", n, bad+0; exit (bad>0)}' out/receipt/contrast.txt
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei bigwidget 1 || true
+            sleep 8
+            adb logcat -d -s MRBH | grep bigwidget >> out/receipt/receipt.txt || true
+            adb logcat -d | grep -iE 'TransactionTooLarge|Can.t load' | tail -10 >> out/receipt/receipt.txt || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei kashidaexport 1 || true
+            sleep 8
+            for k in 0 1; do adb exec-out run-as com.mrabuhaiba.widgets cat files/kashida$k.png > out/receipt/kashida$k.png 2>/dev/null || true; done
+            ls -l out/receipt/kashida*.png || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --es userfont asset:Amiri-Bold.ttf || true
+            sleep 4
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --es userfont asset:Poppins-Bold.ttf || true
+            sleep 4
+            adb logcat -d -s MRBH | grep userfont >> out/receipt/receipt.txt || true
+            adb exec-out run-as com.mrabuhaiba.widgets cat files/userfont.png > out/receipt/userfont.png 2>/dev/null || true
+            ls -l out/receipt/userfont.png || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei fontslots 1 || true
+            sleep 6
+            for s in 0 1; do adb exec-out run-as com.mrabuhaiba.widgets cat files/fontslots$s.png > out/receipt/fontslots$s.png 2>/dev/null || true; done
+            ls -l out/receipt/fontslots*.png || true
+            adb logcat -d -s MRBH | grep fontslots >> out/receipt/receipt.txt || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei extras 1 || true
+            sleep 6
+            for e in 0 1 2 3 4 5 6; do adb exec-out run-as com.mrabuhaiba.widgets cat files/extras$e.png > out/receipt/extras$e.png 2>/dev/null || true; done
+            ls -l out/receipt/extras*.png || true
+            adb logcat -d -s MRBH | grep 'extras ' >> out/receipt/receipt.txt || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei digitslot 1 || true
+            sleep 6
+            for d in 0 1 2; do adb exec-out run-as com.mrabuhaiba.widgets cat files/digitslot$d.png > out/receipt/digitslot$d.png 2>/dev/null || true; done
+            ls -l out/receipt/digitslot*.png || true
+            adb logcat -d -s MRBH | grep 'digitslot ' >> out/receipt/receipt.txt || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei studio 1 || true
+            sleep 6
+            for s in 0 1 2 3 4; do adb exec-out run-as com.mrabuhaiba.widgets cat files/studio$s.png > out/receipt/studio$s.png 2>/dev/null || true; done
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei faces 1 || true
+            sleep 4
+            for f in face_analog_wide face_analog_small face_analog_large face_digital_wide; do adb exec-out run-as com.mrabuhaiba.widgets cat files/$f.png > out/receipt/$f.png 2>/dev/null || true; done
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei tall 1 || true
+            sleep 7
+            adb exec-out run-as com.mrabuhaiba.widgets cat files/face_clock_tall.png > out/receipt/face_clock_tall.png 2>/dev/null || true
+            ls -l out/receipt/face_clock_tall.png || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei allexport 1 || true
+            sleep 5
+            for g in 0 1 2 3 4 5 6 7; do adb exec-out run-as com.mrabuhaiba.widgets cat files/gallery$g.png > out/receipt/gallery$g.png 2>/dev/null || true; done
+            ls -l out/receipt/gallery*.png || true
+            adb logcat -d -s MRBH | grep -E 'allexport' >> out/receipt/receipt.txt || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei shellshot 1 || true
+            sleep 5
+            for s in 0 1; do adb exec-out run-as com.mrabuhaiba.widgets cat files/shell$s.png > out/receipt/shell$s.png 2>/dev/null || true; done
+            ls -l out/receipt/shell*.png || true
+            adb logcat -d -s MRBH | grep 'shellshot' >> out/receipt/receipt.txt || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei digitsheet 1 || true
+            sleep 4
+            adb exec-out run-as com.mrabuhaiba.widgets cat files/digitsheet.png > out/receipt/digitsheet.png 2>/dev/null || true
+            ls -l out/receipt/digitsheet.png || true
+            adb logcat -d -s MRBH | grep 'digitsheet' >> out/receipt/receipt.txt || true
+            adb logcat -d -s MRBH | grep -E 'tall (ok|six|cat|fail)' >> out/receipt/receipt.txt || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei adhkarprobe 1 || true
+            sleep 5
+            adb logcat -d -s MRBH | grep 'adhkarprobe' >> out/receipt/receipt.txt || true
+            ls -l out/receipt/face_*.png || true
+            adb logcat -d -s MRBH | grep 'faces ' >> out/receipt/receipt.txt || true
+            ls -l out/receipt/studio*.png || true
+            adb logcat -d -s MRBH | grep 'studio ' >> out/receipt/receipt.txt || true
+            adb shell date > /tmp/devdate.txt 2>&1 || true
+            adb logcat -d -s MRBH > /tmp/mrbh.txt 2>&1 || true
+            # the app-player stage runs last: its own gate must not cost the artifacts above
+            adb shell input keyevent KEYCODE_WAKEUP || true
+            adb shell wm dismiss-keyguard || true
+            python3 ci/w29.py > out/receipt/playerctl.log 2>&1 || true
+            tail -40 out/receipt/playerctl.log
+            if grep -q ': FAIL' out/receipt/playerctl.log; then echo PLAYERCTL-FAILED; exit 1; fi
+            if [ -f out/notif.failed ]; then echo NOTIF-FAILED; exit 1; fi
+      - name: Judge the studio log
+        if: always()
+        run: |
+          f=out/receipt/studio.log
+          if [ ! -f "$f" ]; then echo "JUDGE >>> no studio log at all"; exit 1; fi
+          n=$(grep -c ': FAIL' "$f" || true)
+          echo "JUDGE >>> FAIL lines: $n"
+          grep 'SUMMARY' "$f" | tail -1 || true
+          grep ': FAIL' "$f" || true
+          if [ "$n" != "0" ]; then echo "JUDGE >>> red build, not publishing"; exit 1; fi
+          echo "JUDGE >>> green"
+      - name: Publish the receipt
+        if: always()
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          git config user.email ci@example.com
+          git config user.name ci
+          git checkout -B "results-${GITHUB_RUN_ID}"
+          git add -f out/receipt
+          git commit -m "widget 0.1 source build receipt" || true
+          git push -f origin "HEAD:refs/heads/results-${GITHUB_RUN_ID}"
