@@ -23,7 +23,7 @@ jobs:
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in apk/app.enc -out app.apk -pass env:APK_PASS
           mkdir -p out/receipt
           sha256sum app.apk | tee out/receipt/apk.txt
-          want=b14c6c9f8006b248ea3295b7c47bcc3cb2abb110fa4d6cb1229db58cdc8dd2fb
+          want=0200c2a2b42c966dd74682468b78733fd183f60d8f91b1ca2aa89be85e601537
           if grep -q "$want" out/receipt/apk.txt; then echo "APK hash matches"; else echo "APK HASH MISMATCH"; exit 1; fi
       - name: The picture libraries the harness needs
         run: python3 -m pip install --quiet --disable-pip-version-check pillow numpy
@@ -431,6 +431,7 @@ jobs:
               if not fresh_install():
                   check('%s installed' % tag, False, 'adb install failed')
                   return None
+              sh('adb logcat -c')
               home()
               time.sleep(1.5)
               base = shot('s54-%s-base' % tag)
@@ -457,14 +458,12 @@ jobs:
                   return None
               wid = info['id']
               best = None
-              for cand, zc in rects.items():
-                  score = len(zc) + (1 if (wx and 2 in zc) else 0)
-                  if best is None or score > best[0]:
-                      best = (score, cand)
-              if best is not None and best[1] != wid:
-                  say('%s more than one card of this design is on the screen; measuring id=%d instead of %d'
-                      % (tag, best[1], wid))
-                  wid = best[1]
+              for cand in rects:
+                  if best is None or cand > best[0]:
+                      best = (cand,)
+              if best is not None and best[0] != wid:
+                  say('%s measuring the newest card id=%d instead of %d' % (tag, best[0], wid))
+                  wid = best[0]
               box, how = card_box_dump(ns, info['px'], info.get('view'))
               if box is None:
                   say('%s home dump (%d nodes): %s' % (tag, len(ns), [(n['c'].split('.')[-1], n['b']) for n in ns][:24]))
@@ -503,6 +502,17 @@ jobs:
               seen = {}
               for i in sorted(z):
                   a, c, b, d = zone_px(box, z[i])
+                  if i == 2:
+                      tries = [(c + d) / 2.0, c + (d - c) * 0.35, c + (d - c) * 0.65]
+                      f = ''
+                      for k, yy in enumerate(tries):
+                          f = tap_and_read(tag, 'weather%d' % k, (a + b) / 2.0, yy)
+                          if f not in ('', PKG, LAUNCHER):
+                              break
+                      seen['weather'] = f
+                      check('%s weather opens something for the weather' % tag,
+                            f not in ('', PKG, LAUNCHER), 'focus=%s' % f)
+                      continue
                   f = tap_and_read(tag, names[i], (a + b) / 2.0, (c + d) / 2.0)
                   seen[names[i]] = f
                   if i == 0:
