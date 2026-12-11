@@ -165,7 +165,8 @@ jobs:
               sh('adb shell am start -n %s/.MainActivity --ei pindesign %d --ei pinsize %d%s'
                  % (PKG, design, size, extra))
               time.sleep(3)
-              for k in range(10):
+              tapped = False
+              for k in range(12):
                   if renders() > before:
                       say('pin: the card rendered after %d checks' % (k + 1))
                       home()
@@ -182,9 +183,18 @@ jobs:
                           btn = n
                           break
                   if btn is not None:
-                      say('pin: tapping %r' % btn['t'])
-                      tap(*center(btn['b']))
-                      time.sleep(3)
+                      if not tapped:
+                          say('pin: tapping %r' % btn['t'])
+                          tap(*center(btn['b']))
+                          tapped = True
+                          time.sleep(3.5)
+                          continue
+                      # a second dialog would add a second card: close it instead
+                      no = find(ns, r'(?i)^(cancel|\u0625\u0644\u063a\u0627\u0621)$')
+                      if no is not None:
+                          say('pin: a second dialog appeared, closing it')
+                          tap(*center(no['b']))
+                          time.sleep(2)
                       continue
                   time.sleep(1.5)
               say('pin: no card rendered')
@@ -446,6 +456,15 @@ jobs:
                   say('%s home dump (%d nodes): %s' % (tag, len(ns), [(n['c'].split('.')[-1], n['b']) for n in ns][:20]))
                   return None
               wid = info['id']
+              best = None
+              for cand, zc in rects.items():
+                  score = len(zc) + (1 if (wx and 2 in zc) else 0)
+                  if best is None or score > best[0]:
+                      best = (score, cand)
+              if best is not None and best[1] != wid:
+                  say('%s more than one card of this design is on the screen; measuring id=%d instead of %d'
+                      % (tag, best[1], wid))
+                  wid = best[1]
               box, how = card_box_dump(ns, info['px'], info.get('view'))
               if box is None:
                   say('%s home dump (%d nodes): %s' % (tag, len(ns), [(n['c'].split('.')[-1], n['b']) for n in ns][:24]))
