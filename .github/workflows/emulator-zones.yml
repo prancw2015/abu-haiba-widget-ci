@@ -23,7 +23,7 @@ jobs:
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in apk/app.enc -out app.apk -pass env:APK_PASS
           mkdir -p out/receipt
           sha256sum app.apk | tee out/receipt/apk.txt
-          want=0200c2a2b42c966dd74682468b78733fd183f60d8f91b1ca2aa89be85e601537
+          want=e50663074ca8fea25c8fdcba5f9952371fc61d882c33b524005d3b881af9d003
           if grep -q "$want" out/receipt/apk.txt; then echo "APK hash matches"; else echo "APK HASH MISMATCH"; exit 1; fi
       - name: The picture libraries the harness needs
         run: python3 -m pip install --quiet --disable-pip-version-check pillow numpy
@@ -457,18 +457,13 @@ jobs:
                   say('%s home dump (%d nodes): %s' % (tag, len(ns), [(n['c'].split('.')[-1], n['b']) for n in ns][:20]))
                   return None
               wid = info['id']
-              # the launcher can end up with two cards from one pin: measure the one that carries the
-              # targets this design is about (the weather line, when the weather line is the point)
-              if wx:
-                  cands = [i for i, zc in rects.items() if 2 in zc] or list(rects)
-              else:
-                  cands = list(rects)
-              if cands:
-                  pick = max(cands)
-                  if pick != wid:
-                      say('%s measuring card id=%d instead of %d (cards on screen: %s)'
-                          % (tag, pick, wid, sorted(rects)))
-                      wid = pick
+              best = None
+              for cand in rects:
+                  if best is None or cand > best[0]:
+                      best = (cand,)
+              if best is not None and best[0] != wid:
+                  say('%s measuring the newest card id=%d instead of %d' % (tag, best[0], wid))
+                  wid = best[0]
               box, how = card_box_dump(ns, info['px'], info.get('view'))
               if box is None:
                   say('%s home dump (%d nodes): %s' % (tag, len(ns), [(n['c'].split('.')[-1], n['b']) for n in ns][:24]))
@@ -488,8 +483,15 @@ jobs:
               for l in zone_lines():
                   if 'target ' in l or 'pinned render' in l:
                       say('%s log: %s' % (tag, l.strip()[-150:]))
-              if wx:
-                  say('%s cards and their targets: %s' % (tag, {k: sorted(v) for k, v in rects.items()}))
+              if wx and 2 not in rects.get(wid, {}):
+                  say('%s the weather line was not on the card, turning it on for widget %d' % (tag, wid))
+                  info2, rects2 = set_cfg_weather(wid)
+                  if info2 is not None:
+                      info, rects = info2, rects2
+                      home()
+                      time.sleep(1.5)
+                      shot('s54-%s-weather' % tag)
+                      say('%s after turning the weather on: hotspots=%s' % (tag, sorted(rects.get(wid, {}))))
               z = rects.get(wid, {})
               say('%s rects=%s' % (tag, z))
               check('%s the app placed tap targets' % tag, bool(z), 'hotspots=%s' % sorted(z))
@@ -498,6 +500,16 @@ jobs:
 
               names = {0: 'clock', 1: 'date', 2: 'weather'}
               seen = {}
+              hosts = [n['b'] for n in ns if 'appwidget' in n['c'].lower()]
+              if 0 in z and len(hosts) > 1:
+                  say('%s %d card views on the screen, checking which box belongs to id=%d' % (tag, len(hosts), wid))
+                  for hb in hosts[:3]:
+                      a, c, b, d = zone_px(hb, z[0])
+                      f = tap_and_read(tag, 'probe', (a + b) / 2.0, (c + d) / 2.0)
+                      if f in CLOCK:
+                          box = hb
+                          say('%s box %s is the card (its clock tap opened %s)' % (tag, box, f))
+                          break
               for i in sorted(z):
                   a, c, b, d = zone_px(box, z[i])
                   if i == 2:
