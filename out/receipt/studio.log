@@ -1,0 +1,1070 @@
+=== digital-4x2 design=1 size=1 weather=False label=Abu Haiba · رقمية ٤×٢
+pin: screen says [('Abu Haiba Widget', (42, 1103, 1038, 1188)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1188, 1038, 1260)), ('Abu Haiba · رقمية ٤×٢', (57, 1344, 1023, 1932)), ('Abu Haiba · رقمية ٤×٢', (84, 1953, 996, 2004)), ('4 × 2', (84, 2004, 996, 2055)), ('وقت رقمي بسيط مع اليوم والتاريخ', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: the card rendered after 2 checks
+digital-4x2 launcher bindings: [27] provider ProviderId{user:0, app:10193, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogSmall}} |   [28] provider ProviderId{user:0, app:10193, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogWide}} |   [29] provider ProviderId{user:0, app:10193, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogLarge}} |   [30] provider ProviderId{user:0, app:10193, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalSmall}} |   [31] provider ProviderId{user:0, app:10193, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalWide}} |   [32] provider ProviderId{user:0, app:10193, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioSmall}} |   [33] provider ProviderId{user:0, app:10193, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioWide}} |   [34] provider ProviderId{user:0, app:10193, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockSmall}} |   [35] provider ProviderId{user:0, app:10193, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockWide}} |   [36] provider ProviderId{user:0, app:10193, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockTall}} |   [37] provider ProviderId{user:0, app:10193, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.FlipWidget}} |   [38] provider ProviderId{user:0, app:10193, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWidget}} |   [39] provider ProviderId{user:0, app:10193, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.CalliWidget}} |   [40] provider ProviderId{user:0, app:10193, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWidget}} |   [41] provider ProviderId{user:0, app:10193, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWidget}} |   [42] provider ProviderId{user:0, app:10193, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWideWidget}} |   [43] provider ProviderId{user:0, app:10193, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWideWidget}} |   [44] provider ProviderId{user:0, app:10193, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWideWidget}} |   [45] provider ProviderId{user:0, app:10193, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PlayerWidget}} |     provider=ProviderId{user:0, app:10193, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalWide}}
+digital-4x2: nothing landed on the page, trying the widget list
+picker rows: ['Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢']
+picker rows: ['Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تقويم الشهر ٢×٢', 'Abu Haiba · تقويم الشهر ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · تناظرية ٢×٢']
+picker rows: ['Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · خط عربي ٢×٢', 'Abu Haiba · خط عربي ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · رقمية ٢×٢']
+picker rows: ['Abu Haiba · رقمية ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · قلّابة ٢×٢']
+picker rows: ['Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢', 'Abu Haiba · هجرية ٢×٢', 'Abu Haiba · هجرية ٢×٢', 'Abu Haiba · المشغّل ٤×٢']
+picker rows: ['Abu Haiba · هجرية ٢×٢', 'Abu Haiba · هجرية ٢×٢', 'Abu Haiba · المشغّل ٤×٢', 'Abu Haiba · المشغّل ٤×٢', 'Abu Haiba · تصميمي ٤×٢', 'Abu Haiba · تصميمي ٤×٢', 'Abu Haiba · تقويم الشهر ٤×٢']
+picker rows: ['Abu Haiba · تصميمي ٤×٢', 'Abu Haiba · تصميمي ٤×٢', 'Abu Haiba · تقويم الشهر ٤×٢', 'Abu Haiba · تقويم الشهر ٤×٢', 'Abu Haiba · تناظرية ٤×٢', 'Abu Haiba · تناظرية ٤×٢']
+picker rows: ['Abu Haiba · تناظرية ٤×٢', 'Abu Haiba · تناظرية ٤×٢', 'Abu Haiba · رقمية ٤×٢', 'Abu Haiba · رقمية ٤×٢', 'Abu Haiba · ستايل الكلوك ٤×٢', 'Abu Haiba · ستايل الكلوك ٤×٢']
+picker: dragging 'Abu Haiba · رقمية ٤×٢' from (540,1052) to (540,900)
+digital-4x2 widget id=3 design=1 size=1 bitmap=627x245 clock=(True, True) date=(True, True) weather=(False, True)
+CHECK digital-4x2 card placed: PASS box=(57, 473, 1023, 1061) from dump:LauncherAppWidgetHostView
+digital-4x2 bitmap vs box: 627x245 vs 966x588
+digital-4x2 log: 12-11 22:25:28.898  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+digital-4x2 log: 12-11 22:25:28.898  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+digital-4x2 log: 12-11 22:25:28.903  4180  4180 I MRBH    : target weather try0 -> none
+digital-4x2 log: 12-11 22:25:28.903  4180  4180 I MRBH    : target weather try1 -> none
+digital-4x2 log: 12-11 22:25:28.905  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+digital-4x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+digital-4x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+digital-4x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target weather try0 -> none
+digital-4x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target weather try1 -> none
+digital-4x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+digital-4x2 log: 12-11 22:26:00.560  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+digital-4x2 log: 12-11 22:26:00.561  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+digital-4x2 log: 12-11 22:26:00.562  4180  4180 I MRBH    : target weather try0 -> none
+digital-4x2 log: 12-11 22:26:00.562  4180  4180 I MRBH    : target weather try1 -> none
+digital-4x2 log: 12-11 22:26:00.562  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+digital-4x2 log: 12-11 22:27:00.550  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+digital-4x2 log: 12-11 22:27:00.550  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+digital-4x2 log: 12-11 22:27:00.550  4180  4180 I MRBH    : target weather try0 -> none
+digital-4x2 log: 12-11 22:27:00.550  4180  4180 I MRBH    : target weather try1 -> none
+digital-4x2 log: 12-11 22:27:00.551  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+digital-4x2 log: 12-11 22:27:11.798  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+digital-4x2 log: 12-11 22:27:11.799  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+digital-4x2 log: 12-11 22:27:11.803  4180  4180 I MRBH    : target weather try0 -> none
+digital-4x2 log: 12-11 22:27:11.803  4180  4180 I MRBH    : target weather try1 -> none
+digital-4x2 log: 12-11 22:27:11.803  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+digital-4x2 rects={0: (0.0, 0.1, 1.0, 0.5), 1: (0.0, 0.51, 1.0, 0.9)}
+CHECK digital-4x2 the app placed tap targets: PASS hotspots=[0, 1]
+TAP digital-4x2 clock at (540,649) -> com.google.android.calendar
+CHECK digital-4x2 clock opens the clock app: FAIL focus=com.google.android.calendar
+TAP digital-4x2 date at (540,887) -> com.google.android.apps.nexuslauncher
+CHECK digital-4x2 date opens the calendar app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP digital-4x2 empty at (95,1049) -> com.google.android.apps.nexuslauncher
+CHECK digital-4x2 empty area opens nothing: PASS focus=com.google.android.apps.nexuslauncher dist=47px
+CHECK digital-4x2 no tap opened our own app: PASS taps={'clock': 'com.google.android.calendar', 'date': 'com.google.android.apps.nexuslauncher', 'empty': 'com.google.android.apps.nexuslauncher'}
+=== hijri-4x2 design=3 size=1 weather=False label=Abu Haiba · هجرية ٤×٢
+pin: screen says [('Abu Haiba Widget', (42, 1103, 1038, 1188)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1188, 1038, 1260)), ('Abu Haiba · هجرية ٤×٢', (57, 1344, 1023, 1932)), ('Abu Haiba · هجرية ٤×٢', (84, 1953, 996, 2004)), ('4 × 2', (84, 2004, 996, 2055)), ('التاريخ الهجري في كارت عريض', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: the card rendered after 2 checks
+hijri-4x2 launcher bindings: [27] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogSmall}} |   [28] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogWide}} |   [29] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogLarge}} |   [30] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalSmall}} |   [31] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalWide}} |   [32] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioSmall}} |   [33] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioWide}} |   [34] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockSmall}} |   [35] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockWide}} |   [36] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockTall}} |   [37] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.FlipWidget}} |   [38] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWidget}} |   [39] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.CalliWidget}} |   [40] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWidget}} |   [41] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWidget}} |   [42] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWideWidget}} |   [43] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWideWidget}} |   [44] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWideWidget}} |   [45] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PlayerWidget}} |     provider=ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWideWidget}}
+hijri-4x2: nothing landed on the page, trying the widget list
+picker rows: ['Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢']
+picker rows: ['Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تقويم الشهر ٢×٢', 'Abu Haiba · تقويم الشهر ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · تناظرية ٢×٢']
+picker rows: ['Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · خط عربي ٢×٢', 'Abu Haiba · خط عربي ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · رقمية ٢×٢']
+picker rows: ['Abu Haiba · رقمية ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · قلّابة ٢×٢']
+picker rows: ['Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢', 'Abu Haiba · هجرية ٢×٢']
+picker rows: ['Abu Haiba · مواقيت الصلاة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢', 'Abu Haiba · هجرية ٢×٢', 'Abu Haiba · هجرية ٢×٢', 'Abu Haiba · المشغّل ٤×٢', 'Abu Haiba · المشغّل ٤×٢', 'Abu Haiba · تصميمي ٤×٢']
+picker rows: ['Abu Haiba · المشغّل ٤×٢', 'Abu Haiba · المشغّل ٤×٢', 'Abu Haiba · تصميمي ٤×٢', 'Abu Haiba · تصميمي ٤×٢', 'Abu Haiba · تقويم الشهر ٤×٢', 'Abu Haiba · تقويم الشهر ٤×٢', 'Abu Haiba · تناظرية ٤×٢']
+picker rows: ['Abu Haiba · تقويم الشهر ٤×٢', 'Abu Haiba · تقويم الشهر ٤×٢', 'Abu Haiba · تناظرية ٤×٢', 'Abu Haiba · تناظرية ٤×٢', 'Abu Haiba · رقمية ٤×٢', 'Abu Haiba · رقمية ٤×٢', 'Abu Haiba · ستايل الكلوك ٤×٢']
+picker rows: ['Abu Haiba · رقمية ٤×٢', 'Abu Haiba · رقمية ٤×٢', 'Abu Haiba · ستايل الكلوك ٤×٢', 'Abu Haiba · ستايل الكلوك ٤×٢', 'Abu Haiba · مواقيت الصلاة ٤×٢', 'Abu Haiba · مواقيت الصلاة ٤×٢', 'Abu Haiba · هجرية ٤×٢']
+picker: dragging 'Abu Haiba · هجرية ٤×٢' from (540,2335) to (540,900)
+hijri-4x2 widget id=5 design=3 size=1 bitmap=627x245 clock=(False, True) date=(True, True) weather=(False, True)
+CHECK hijri-4x2 card placed: PASS box=(57, 788, 684, 1033) from dump:FrameLayout
+hijri-4x2 bitmap vs box: 627x245 vs 627x245
+hijri-4x2 log: 12-11 22:25:28.898  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+hijri-4x2 log: 12-11 22:25:28.898  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+hijri-4x2 log: 12-11 22:25:28.903  4180  4180 I MRBH    : target weather try0 -> none
+hijri-4x2 log: 12-11 22:25:28.903  4180  4180 I MRBH    : target weather try1 -> none
+hijri-4x2 log: 12-11 22:25:28.905  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+hijri-4x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+hijri-4x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+hijri-4x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target weather try0 -> none
+hijri-4x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target weather try1 -> none
+hijri-4x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+hijri-4x2 log: 12-11 22:26:00.560  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+hijri-4x2 log: 12-11 22:26:00.561  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+hijri-4x2 log: 12-11 22:26:00.562  4180  4180 I MRBH    : target weather try0 -> none
+hijri-4x2 log: 12-11 22:26:00.562  4180  4180 I MRBH    : target weather try1 -> none
+hijri-4x2 log: 12-11 22:26:00.562  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+hijri-4x2 log: 12-11 22:27:00.550  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+hijri-4x2 log: 12-11 22:27:00.550  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+hijri-4x2 log: 12-11 22:27:00.550  4180  4180 I MRBH    : target weather try0 -> none
+hijri-4x2 log: 12-11 22:27:00.550  4180  4180 I MRBH    : target weather try1 -> none
+hijri-4x2 log: 12-11 22:27:00.551  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+hijri-4x2 log: 12-11 22:27:11.798  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+hijri-4x2 log: 12-11 22:27:11.799  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+hijri-4x2 log: 12-11 22:27:11.803  4180  4180 I MRBH    : target weather try0 -> none
+hijri-4x2 log: 12-11 22:27:11.803  4180  4180 I MRBH    : target weather try1 -> none
+hijri-4x2 log: 12-11 22:27:11.803  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+hijri-4x2 log: 12-11 22:27:59.456  7037  7037 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+hijri-4x2 log: 12-11 22:27:59.458  7037  7037 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+hijri-4x2 log: 12-11 22:27:59.458  7037  7037 I MRBH    : target weather try0 -> none
+hijri-4x2 log: 12-11 22:27:59.459  7037  7037 I MRBH    : target weather try1 -> none
+hijri-4x2 log: 12-11 22:27:59.460  7037  7037 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+hijri-4x2 log: 12-11 22:27:59.547  7037  7037 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+hijri-4x2 log: 12-11 22:27:59.554  7037  7037 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+hijri-4x2 log: 12-11 22:27:59.554  7037  7037 I MRBH    : target weather try0 -> none
+hijri-4x2 log: 12-11 22:27:59.554  7037  7037 I MRBH    : target weather try1 -> none
+hijri-4x2 log: 12-11 22:27:59.555  7037  7037 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+hijri-4x2 log: 12-11 22:28:04.581  7037  7037 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+hijri-4x2 log: 12-11 22:28:04.581  7037  7037 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+hijri-4x2 log: 12-11 22:28:04.582  7037  7037 I MRBH    : target weather try0 -> none
+hijri-4x2 log: 12-11 22:28:04.582  7037  7037 I MRBH    : target weather try1 -> none
+hijri-4x2 log: 12-11 22:28:04.582  7037  7037 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+hijri-4x2 log: 12-11 22:29:00.512  7037  7037 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+hijri-4x2 log: 12-11 22:29:00.512  7037  7037 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+hijri-4x2 log: 12-11 22:29:00.513  7037  7037 I MRBH    : target weather try0 -> none
+hijri-4x2 log: 12-11 22:29:00.513  7037  7037 I MRBH    : target weather try1 -> none
+hijri-4x2 log: 12-11 22:29:00.513  7037  7037 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+hijri-4x2 log: 12-11 22:29:39.192  7037  7037 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+hijri-4x2 log: 12-11 22:29:39.196  7037  7037 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+hijri-4x2 log: 12-11 22:29:39.197  7037  7037 I MRBH    : target weather try0 -> none
+hijri-4x2 log: 12-11 22:29:39.197  7037  7037 I MRBH    : target weather try1 -> none
+hijri-4x2 log: 12-11 22:29:39.197  7037  7037 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+hijri-4x2 rects={1: (0.0, 0.0, 1.0, 1.0)}
+CHECK hijri-4x2 the app placed tap targets: PASS hotspots=[1]
+TAP hijri-4x2 date at (370,910) -> com.google.android.calendar
+CHECK hijri-4x2 date opens the calendar app: PASS focus=com.google.android.calendar
+hijri-4x2 no empty area: the hotspots cover the whole card
+CHECK hijri-4x2 no tap opened our own app: PASS taps={'date': 'com.google.android.calendar'}
+=== analog-4x2 design=0 size=1 weather=False label=Abu Haiba · تناظرية ٤×٢
+pin: screen says [('Abu Haiba Widget', (42, 1103, 1038, 1188)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1188, 1038, 1260)), ('Abu Haiba · تناظرية ٤×٢', (57, 1344, 1023, 1932)), ('Abu Haiba · تناظرية ٤×٢', (84, 1953, 996, 2004)), ('4 × 2', (84, 2004, 996, 2055)), ('قرص تناظري عريض مع اليوم والتاريخ', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: the card rendered after 2 checks
+analog-4x2 launcher bindings: [27] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogSmall}} |   [28] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogWide}} |   [29] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogLarge}} |   [30] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalSmall}} |   [31] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalWide}} |   [32] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioSmall}} |   [33] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioWide}} |   [34] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockSmall}} |   [35] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockWide}} |   [36] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockTall}} |   [37] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.FlipWidget}} |   [38] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWidget}} |   [39] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.CalliWidget}} |   [40] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWidget}} |   [41] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWidget}} |   [42] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWideWidget}} |   [43] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWideWidget}} |   [44] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWideWidget}} |   [45] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PlayerWidget}} |     provider=ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogWide}}
+analog-4x2: nothing landed on the page, trying the widget list
+picker rows: ['Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢']
+picker rows: ['Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تقويم الشهر ٢×٢', 'Abu Haiba · تقويم الشهر ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · تناظرية ٢×٢']
+picker rows: ['Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · خط عربي ٢×٢', 'Abu Haiba · خط عربي ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢']
+picker rows: ['Abu Haiba · رقمية ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · قلّابة ٢×٢']
+picker rows: ['Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢', 'Abu Haiba · هجرية ٢×٢', 'Abu Haiba · هجرية ٢×٢']
+picker rows: ['Abu Haiba · هجرية ٢×٢', 'Abu Haiba · هجرية ٢×٢', 'Abu Haiba · المشغّل ٤×٢', 'Abu Haiba · المشغّل ٤×٢', 'Abu Haiba · تصميمي ٤×٢', 'Abu Haiba · تصميمي ٤×٢']
+picker rows: ['Abu Haiba · تصميمي ٤×٢', 'Abu Haiba · تصميمي ٤×٢', 'Abu Haiba · تقويم الشهر ٤×٢', 'Abu Haiba · تقويم الشهر ٤×٢', 'Abu Haiba · تناظرية ٤×٢']
+picker: dragging 'Abu Haiba · تناظرية ٤×٢' from (540,2113) to (540,900)
+analog-4x2 widget id=7 design=0 size=1 bitmap=627x245 clock=(True, True) date=(True, True) weather=(False, True)
+CHECK analog-4x2 card placed: PASS box=(57, 473, 1023, 1061) from dump:LauncherAppWidgetHostView
+analog-4x2 bitmap vs box: 627x245 vs 966x588
+analog-4x2 log: 12-11 22:25:28.898  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+analog-4x2 log: 12-11 22:25:28.898  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+analog-4x2 log: 12-11 22:25:28.903  4180  4180 I MRBH    : target weather try0 -> none
+analog-4x2 log: 12-11 22:25:28.903  4180  4180 I MRBH    : target weather try1 -> none
+analog-4x2 log: 12-11 22:25:28.905  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+analog-4x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+analog-4x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+analog-4x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target weather try0 -> none
+analog-4x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target weather try1 -> none
+analog-4x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+analog-4x2 log: 12-11 22:26:00.560  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+analog-4x2 log: 12-11 22:26:00.561  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+analog-4x2 log: 12-11 22:26:00.562  4180  4180 I MRBH    : target weather try0 -> none
+analog-4x2 log: 12-11 22:26:00.562  4180  4180 I MRBH    : target weather try1 -> none
+analog-4x2 log: 12-11 22:26:00.562  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+analog-4x2 log: 12-11 22:27:00.550  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+analog-4x2 log: 12-11 22:27:00.550  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+analog-4x2 log: 12-11 22:27:00.550  4180  4180 I MRBH    : target weather try0 -> none
+analog-4x2 log: 12-11 22:27:00.550  4180  4180 I MRBH    : target weather try1 -> none
+analog-4x2 log: 12-11 22:27:00.551  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+analog-4x2 log: 12-11 22:27:11.798  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+analog-4x2 log: 12-11 22:27:11.799  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+analog-4x2 log: 12-11 22:27:11.803  4180  4180 I MRBH    : target weather try0 -> none
+analog-4x2 log: 12-11 22:27:11.803  4180  4180 I MRBH    : target weather try1 -> none
+analog-4x2 log: 12-11 22:27:11.803  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+analog-4x2 log: 12-11 22:27:59.456  7037  7037 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+analog-4x2 log: 12-11 22:27:59.458  7037  7037 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+analog-4x2 log: 12-11 22:27:59.458  7037  7037 I MRBH    : target weather try0 -> none
+analog-4x2 log: 12-11 22:27:59.459  7037  7037 I MRBH    : target weather try1 -> none
+analog-4x2 log: 12-11 22:27:59.460  7037  7037 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+analog-4x2 log: 12-11 22:27:59.547  7037  7037 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+analog-4x2 log: 12-11 22:27:59.554  7037  7037 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+analog-4x2 log: 12-11 22:27:59.554  7037  7037 I MRBH    : target weather try0 -> none
+analog-4x2 log: 12-11 22:27:59.554  7037  7037 I MRBH    : target weather try1 -> none
+analog-4x2 log: 12-11 22:27:59.555  7037  7037 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+analog-4x2 log: 12-11 22:28:04.581  7037  7037 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+analog-4x2 log: 12-11 22:28:04.581  7037  7037 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+analog-4x2 log: 12-11 22:28:04.582  7037  7037 I MRBH    : target weather try0 -> none
+analog-4x2 log: 12-11 22:28:04.582  7037  7037 I MRBH    : target weather try1 -> none
+analog-4x2 log: 12-11 22:28:04.582  7037  7037 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+analog-4x2 log: 12-11 22:29:00.512  7037  7037 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+analog-4x2 log: 12-11 22:29:00.512  7037  7037 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+analog-4x2 log: 12-11 22:29:00.513  7037  7037 I MRBH    : target weather try0 -> none
+analog-4x2 log: 12-11 22:29:00.513  7037  7037 I MRBH    : target weather try1 -> none
+analog-4x2 log: 12-11 22:29:00.513  7037  7037 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+analog-4x2 log: 12-11 22:29:39.192  7037  7037 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+analog-4x2 log: 12-11 22:29:39.196  7037  7037 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+analog-4x2 log: 12-11 22:29:39.197  7037  7037 I MRBH    : target weather try0 -> none
+analog-4x2 log: 12-11 22:29:39.197  7037  7037 I MRBH    : target weather try1 -> none
+analog-4x2 log: 12-11 22:29:39.197  7037  7037 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+analog-4x2 log: 12-11 22:30:13.247  7766  7766 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+analog-4x2 log: 12-11 22:30:13.287  7766  7766 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+analog-4x2 log: 12-11 22:30:13.341  7766  7766 I MRBH    : target weather try0 -> none
+analog-4x2 log: 12-11 22:30:13.345  7766  7766 I MRBH    : target weather try1 -> none
+analog-4x2 log: 12-11 22:30:13.346  7766  7766 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+analog-4x2 log: 12-11 22:30:13.531  7766  7766 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+analog-4x2 log: 12-11 22:30:13.532  7766  7766 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+analog-4x2 log: 12-11 22:30:13.532  7766  7766 I MRBH    : target weather try0 -> none
+analog-4x2 log: 12-11 22:30:13.532  7766  7766 I MRBH    : target weather try1 -> none
+analog-4x2 log: 12-11 22:30:13.532  7766  7766 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+analog-4x2 log: 12-11 22:31:00.579  7766  7766 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+analog-4x2 log: 12-11 22:31:00.580  7766  7766 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+analog-4x2 log: 12-11 22:31:00.583  7766  7766 I MRBH    : target weather try0 -> none
+analog-4x2 log: 12-11 22:31:00.583  7766  7766 I MRBH    : target weather try1 -> none
+analog-4x2 log: 12-11 22:31:00.584  7766  7766 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+analog-4x2 log: 12-11 22:31:39.810  7766  7766 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+analog-4x2 log: 12-11 22:31:39.811  7766  7766 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+analog-4x2 log: 12-11 22:31:39.811  7766  7766 I MRBH    : target weather try0 -> none
+analog-4x2 log: 12-11 22:31:39.811  7766  7766 I MRBH    : target weather try1 -> none
+analog-4x2 log: 12-11 22:31:39.811  7766  7766 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+analog-4x2 rects={0: (0.64051044, 0.08, 0.96874005, 0.92), 1: (0.03125997, 0.1, 0.62488043, 0.9)}
+CHECK analog-4x2 the app placed tap targets: PASS hotspots=[0, 1]
+TAP analog-4x2 clock at (834,767) -> com.google.android.apps.nexuslauncher
+CHECK analog-4x2 clock opens the clock app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP analog-4x2 date at (373,767) -> com.google.android.apps.nexuslauncher
+CHECK analog-4x2 date opens the calendar app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP analog-4x2 empty at (95,1049) -> com.google.android.apps.nexuslauncher
+CHECK analog-4x2 empty area opens nothing: PASS focus=com.google.android.apps.nexuslauncher dist=47px
+CHECK analog-4x2 no tap opened our own app: PASS taps={'clock': 'com.google.android.apps.nexuslauncher', 'date': 'com.google.android.apps.nexuslauncher', 'empty': 'com.google.android.apps.nexuslauncher'}
+=== calli-2x2 design=4 size=0 weather=False label=Abu Haiba · خط عربي ٢×٢
+pin: screen says [('Abu Haiba Widget', (42, 1103, 1038, 1188)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1188, 1038, 1260)), ('Abu Haiba · خط عربي ٢×٢', (309, 1344, 771, 1932)), ('Abu Haiba · خط عربي ٢×٢', (84, 1953, 996, 2004)), ('2 × 2', (84, 2004, 996, 2055)), ('الوقت بخط عربي', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: the card rendered after 2 checks
+calli-2x2 launcher bindings: [27] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogSmall}} |   [28] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogWide}} |   [29] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogLarge}} |   [30] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalSmall}} |   [31] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalWide}} |   [32] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioSmall}} |   [33] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioWide}} |   [34] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockSmall}} |   [35] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockWide}} |   [36] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockTall}} |   [37] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.FlipWidget}} |   [38] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWidget}} |   [39] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.CalliWidget}} |   [40] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWidget}} |   [41] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWidget}} |   [42] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWideWidget}} |   [43] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWideWidget}} |   [44] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWideWidget}} |   [45] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PlayerWidget}} |     provider=ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.CalliWidget}}
+calli-2x2: nothing landed on the page, trying the widget list
+picker rows: ['Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢']
+picker rows: ['Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تقويم الشهر ٢×٢', 'Abu Haiba · تقويم الشهر ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · تناظرية ٢×٢']
+picker rows: ['Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · خط عربي ٢×٢', 'Abu Haiba · خط عربي ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · رقمية ٢×٢']
+picker: dragging 'Abu Haiba · خط عربي ٢×٢' from (540,1096) to (540,900)
+calli-2x2 widget id=9 design=4 size=0 bitmap=443x346 clock=(True, True) date=(True, True) weather=(False, True)
+CHECK calli-2x2 card placed: PASS box=(309, 473, 771, 1061) from dump:LauncherAppWidgetHostView
+calli-2x2 bitmap vs box: 443x346 vs 462x588
+calli-2x2 log: 12-11 22:25:28.898  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+calli-2x2 log: 12-11 22:25:28.898  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+calli-2x2 log: 12-11 22:25:28.903  4180  4180 I MRBH    : target weather try0 -> none
+calli-2x2 log: 12-11 22:25:28.903  4180  4180 I MRBH    : target weather try1 -> none
+calli-2x2 log: 12-11 22:25:28.905  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+calli-2x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+calli-2x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+calli-2x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target weather try0 -> none
+calli-2x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target weather try1 -> none
+calli-2x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+calli-2x2 log: 12-11 22:26:00.560  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+calli-2x2 log: 12-11 22:26:00.561  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+calli-2x2 log: 12-11 22:26:00.562  4180  4180 I MRBH    : target weather try0 -> none
+calli-2x2 log: 12-11 22:26:00.562  4180  4180 I MRBH    : target weather try1 -> none
+calli-2x2 log: 12-11 22:26:00.562  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+calli-2x2 log: 12-11 22:27:00.550  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+calli-2x2 log: 12-11 22:27:00.550  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+calli-2x2 log: 12-11 22:27:00.550  4180  4180 I MRBH    : target weather try0 -> none
+calli-2x2 log: 12-11 22:27:00.550  4180  4180 I MRBH    : target weather try1 -> none
+calli-2x2 log: 12-11 22:27:00.551  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+calli-2x2 log: 12-11 22:27:11.798  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+calli-2x2 log: 12-11 22:27:11.799  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+calli-2x2 log: 12-11 22:27:11.803  4180  4180 I MRBH    : target weather try0 -> none
+calli-2x2 log: 12-11 22:27:11.803  4180  4180 I MRBH    : target weather try1 -> none
+calli-2x2 log: 12-11 22:27:11.803  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+calli-2x2 log: 12-11 22:27:59.456  7037  7037 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+calli-2x2 log: 12-11 22:27:59.458  7037  7037 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+calli-2x2 log: 12-11 22:27:59.458  7037  7037 I MRBH    : target weather try0 -> none
+calli-2x2 log: 12-11 22:27:59.459  7037  7037 I MRBH    : target weather try1 -> none
+calli-2x2 log: 12-11 22:27:59.460  7037  7037 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+calli-2x2 log: 12-11 22:27:59.547  7037  7037 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+calli-2x2 log: 12-11 22:27:59.554  7037  7037 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+calli-2x2 log: 12-11 22:27:59.554  7037  7037 I MRBH    : target weather try0 -> none
+calli-2x2 log: 12-11 22:27:59.554  7037  7037 I MRBH    : target weather try1 -> none
+calli-2x2 log: 12-11 22:27:59.555  7037  7037 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+calli-2x2 log: 12-11 22:28:04.581  7037  7037 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+calli-2x2 log: 12-11 22:28:04.581  7037  7037 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+calli-2x2 log: 12-11 22:28:04.582  7037  7037 I MRBH    : target weather try0 -> none
+calli-2x2 log: 12-11 22:28:04.582  7037  7037 I MRBH    : target weather try1 -> none
+calli-2x2 log: 12-11 22:28:04.582  7037  7037 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+calli-2x2 log: 12-11 22:29:00.512  7037  7037 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+calli-2x2 log: 12-11 22:29:00.512  7037  7037 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+calli-2x2 log: 12-11 22:29:00.513  7037  7037 I MRBH    : target weather try0 -> none
+calli-2x2 log: 12-11 22:29:00.513  7037  7037 I MRBH    : target weather try1 -> none
+calli-2x2 log: 12-11 22:29:00.513  7037  7037 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+calli-2x2 log: 12-11 22:29:39.192  7037  7037 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+calli-2x2 log: 12-11 22:29:39.196  7037  7037 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+calli-2x2 log: 12-11 22:29:39.197  7037  7037 I MRBH    : target weather try0 -> none
+calli-2x2 log: 12-11 22:29:39.197  7037  7037 I MRBH    : target weather try1 -> none
+calli-2x2 log: 12-11 22:29:39.197  7037  7037 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+calli-2x2 log: 12-11 22:30:13.247  7766  7766 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+calli-2x2 log: 12-11 22:30:13.287  7766  7766 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+calli-2x2 log: 12-11 22:30:13.341  7766  7766 I MRBH    : target weather try0 -> none
+calli-2x2 log: 12-11 22:30:13.345  7766  7766 I MRBH    : target weather try1 -> none
+calli-2x2 log: 12-11 22:30:13.346  7766  7766 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+calli-2x2 log: 12-11 22:30:13.531  7766  7766 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+calli-2x2 log: 12-11 22:30:13.532  7766  7766 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+calli-2x2 log: 12-11 22:30:13.532  7766  7766 I MRBH    : target weather try0 -> none
+calli-2x2 log: 12-11 22:30:13.532  7766  7766 I MRBH    : target weather try1 -> none
+calli-2x2 log: 12-11 22:30:13.532  7766  7766 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+calli-2x2 log: 12-11 22:31:00.579  7766  7766 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+calli-2x2 log: 12-11 22:31:00.580  7766  7766 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+calli-2x2 log: 12-11 22:31:00.583  7766  7766 I MRBH    : target weather try0 -> none
+calli-2x2 log: 12-11 22:31:00.583  7766  7766 I MRBH    : target weather try1 -> none
+calli-2x2 log: 12-11 22:31:00.584  7766  7766 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+calli-2x2 log: 12-11 22:31:39.810  7766  7766 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+calli-2x2 log: 12-11 22:31:39.811  7766  7766 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+calli-2x2 log: 12-11 22:31:39.811  7766  7766 I MRBH    : target weather try0 -> none
+calli-2x2 log: 12-11 22:31:39.811  7766  7766 I MRBH    : target weather try1 -> none
+calli-2x2 log: 12-11 22:31:39.811  7766  7766 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+calli-2x2 log: 12-11 22:32:00.553  7766  7766 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+calli-2x2 log: 12-11 22:32:00.553  7766  7766 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+calli-2x2 log: 12-11 22:32:00.553  7766  7766 I MRBH    : target weather try0 -> none
+calli-2x2 log: 12-11 22:32:00.553  7766  7766 I MRBH    : target weather try1 -> none
+calli-2x2 log: 12-11 22:32:00.554  7766  7766 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+calli-2x2 log: 12-11 22:32:00.588  7766  7766 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+calli-2x2 log: 12-11 22:32:00.588  7766  7766 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+calli-2x2 log: 12-11 22:32:00.588  7766  7766 I MRBH    : target weather try0 -> none
+calli-2x2 log: 12-11 22:32:00.588  7766  7766 I MRBH    : target weather try1 -> none
+calli-2x2 log: 12-11 22:32:00.589  7766  7766 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+calli-2x2 log: 12-11 22:32:24.323  8431  8431 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+calli-2x2 log: 12-11 22:32:24.324  8431  8431 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+calli-2x2 log: 12-11 22:32:24.324  8431  8431 I MRBH    : target weather try0 -> none
+calli-2x2 log: 12-11 22:32:24.324  8431  8431 I MRBH    : target weather try1 -> none
+calli-2x2 log: 12-11 22:32:24.324  8431  8431 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+calli-2x2 log: 12-11 22:32:24.387  8431  8431 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+calli-2x2 log: 12-11 22:32:24.388  8431  8431 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+calli-2x2 log: 12-11 22:32:24.388  8431  8431 I MRBH    : target weather try0 -> none
+calli-2x2 log: 12-11 22:32:24.388  8431  8431 I MRBH    : target weather try1 -> none
+calli-2x2 log: 12-11 22:32:24.388  8431  8431 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+calli-2x2 log: 12-11 22:33:00.512  8431  8431 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+calli-2x2 log: 12-11 22:33:00.513  8431  8431 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+calli-2x2 log: 12-11 22:33:00.513  8431  8431 I MRBH    : target weather try0 -> none
+calli-2x2 log: 12-11 22:33:00.513  8431  8431 I MRBH    : target weather try1 -> none
+calli-2x2 log: 12-11 22:33:00.513  8431  8431 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+calli-2x2 log: 12-11 22:33:23.606  8431  8431 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+calli-2x2 log: 12-11 22:33:23.607  8431  8431 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+calli-2x2 log: 12-11 22:33:23.607  8431  8431 I MRBH    : target weather try0 -> none
+calli-2x2 log: 12-11 22:33:23.607  8431  8431 I MRBH    : target weather try1 -> none
+calli-2x2 log: 12-11 22:33:23.609  8431  8431 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+calli-2x2 rects={0: (0.0, 0.10000001, 1.0, 0.58), 1: (0.0, 0.6, 1.0, 0.9800001)}
+CHECK calli-2x2 the app placed tap targets: PASS hotspots=[0, 1]
+TAP calli-2x2 clock at (540,672) -> com.google.android.deskclock
+CHECK calli-2x2 clock opens the clock app: PASS focus=com.google.android.deskclock
+TAP calli-2x2 date at (540,937) -> com.google.android.apps.nexuslauncher
+CHECK calli-2x2 date opens the calendar app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP calli-2x2 empty at (327,496) -> com.google.android.apps.nexuslauncher
+CHECK calli-2x2 empty area opens nothing: PASS focus=com.google.android.apps.nexuslauncher dist=35px
+CHECK calli-2x2 no tap opened our own app: PASS taps={'clock': 'com.google.android.deskclock', 'date': 'com.google.android.apps.nexuslauncher', 'empty': 'com.google.android.apps.nexuslauncher'}
+=== flip-2x2 design=2 size=0 weather=False label=Abu Haiba · قلّابة ٢×٢
+pin: screen says [('Abu Haiba Widget', (42, 1103, 1038, 1188)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1188, 1038, 1260)), ('Abu Haiba · قلّابة ٢×٢', (309, 1344, 771, 1932)), ('Abu Haiba · قلّابة ٢×٢', (84, 1953, 996, 2004)), ('2 × 2', (84, 2004, 996, 2055)), ('أرقام تتقلّب كل دقيقة', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: the card rendered after 2 checks
+flip-2x2 launcher bindings: [27] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogSmall}} |   [28] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogWide}} |   [29] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogLarge}} |   [30] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalSmall}} |   [31] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalWide}} |   [32] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioSmall}} |   [33] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioWide}} |   [34] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockSmall}} |   [35] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockWide}} |   [36] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockTall}} |   [37] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.FlipWidget}} |   [38] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWidget}} |   [39] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.CalliWidget}} |   [40] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWidget}} |   [41] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWidget}} |   [42] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWideWidget}} |   [43] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWideWidget}} |   [44] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWideWidget}} |   [45] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PlayerWidget}} |     provider=ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.FlipWidget}}
+flip-2x2: nothing landed on the page, trying the widget list
+picker rows: ['Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢']
+picker rows: ['Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تقويم الشهر ٢×٢', 'Abu Haiba · تقويم الشهر ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · تناظرية ٢×٢']
+picker rows: ['Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · خط عربي ٢×٢', 'Abu Haiba · خط عربي ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢']
+picker rows: ['Abu Haiba · رقمية ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · قلّابة ٢×٢']
+picker: dragging 'Abu Haiba · قلّابة ٢×٢' from (540,1932) to (540,900)
+flip-2x2 widget id=11 design=2 size=0 bitmap=443x346 clock=(True, True) date=(True, True) weather=(False, True)
+CHECK flip-2x2 card placed: PASS box=(309, 473, 771, 1061) from dump:LauncherAppWidgetHostView
+flip-2x2 bitmap vs box: 443x346 vs 462x588
+flip-2x2 log: 12-11 22:25:28.898  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+flip-2x2 log: 12-11 22:25:28.898  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+flip-2x2 log: 12-11 22:25:28.903  4180  4180 I MRBH    : target weather try0 -> none
+flip-2x2 log: 12-11 22:25:28.903  4180  4180 I MRBH    : target weather try1 -> none
+flip-2x2 log: 12-11 22:25:28.905  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+flip-2x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+flip-2x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+flip-2x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target weather try0 -> none
+flip-2x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target weather try1 -> none
+flip-2x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+flip-2x2 log: 12-11 22:26:00.560  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+flip-2x2 log: 12-11 22:26:00.561  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+flip-2x2 log: 12-11 22:26:00.562  4180  4180 I MRBH    : target weather try0 -> none
+flip-2x2 log: 12-11 22:26:00.562  4180  4180 I MRBH    : target weather try1 -> none
+flip-2x2 log: 12-11 22:26:00.562  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+flip-2x2 log: 12-11 22:27:00.550  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+flip-2x2 log: 12-11 22:27:00.550  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+flip-2x2 log: 12-11 22:27:00.550  4180  4180 I MRBH    : target weather try0 -> none
+flip-2x2 log: 12-11 22:27:00.550  4180  4180 I MRBH    : target weather try1 -> none
+flip-2x2 log: 12-11 22:27:00.551  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+flip-2x2 log: 12-11 22:27:11.798  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+flip-2x2 log: 12-11 22:27:11.799  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+flip-2x2 log: 12-11 22:27:11.803  4180  4180 I MRBH    : target weather try0 -> none
+flip-2x2 log: 12-11 22:27:11.803  4180  4180 I MRBH    : target weather try1 -> none
+flip-2x2 log: 12-11 22:27:11.803  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+flip-2x2 log: 12-11 22:27:59.456  7037  7037 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+flip-2x2 log: 12-11 22:27:59.458  7037  7037 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+flip-2x2 log: 12-11 22:27:59.458  7037  7037 I MRBH    : target weather try0 -> none
+flip-2x2 log: 12-11 22:27:59.459  7037  7037 I MRBH    : target weather try1 -> none
+flip-2x2 log: 12-11 22:27:59.460  7037  7037 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+flip-2x2 log: 12-11 22:27:59.547  7037  7037 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+flip-2x2 log: 12-11 22:27:59.554  7037  7037 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+flip-2x2 log: 12-11 22:27:59.554  7037  7037 I MRBH    : target weather try0 -> none
+flip-2x2 log: 12-11 22:27:59.554  7037  7037 I MRBH    : target weather try1 -> none
+flip-2x2 log: 12-11 22:27:59.555  7037  7037 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+flip-2x2 log: 12-11 22:28:04.581  7037  7037 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+flip-2x2 log: 12-11 22:28:04.581  7037  7037 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+flip-2x2 log: 12-11 22:28:04.582  7037  7037 I MRBH    : target weather try0 -> none
+flip-2x2 log: 12-11 22:28:04.582  7037  7037 I MRBH    : target weather try1 -> none
+flip-2x2 log: 12-11 22:28:04.582  7037  7037 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+flip-2x2 log: 12-11 22:29:00.512  7037  7037 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+flip-2x2 log: 12-11 22:29:00.512  7037  7037 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+flip-2x2 log: 12-11 22:29:00.513  7037  7037 I MRBH    : target weather try0 -> none
+flip-2x2 log: 12-11 22:29:00.513  7037  7037 I MRBH    : target weather try1 -> none
+flip-2x2 log: 12-11 22:29:00.513  7037  7037 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+flip-2x2 log: 12-11 22:29:39.192  7037  7037 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+flip-2x2 log: 12-11 22:29:39.196  7037  7037 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+flip-2x2 log: 12-11 22:29:39.197  7037  7037 I MRBH    : target weather try0 -> none
+flip-2x2 log: 12-11 22:29:39.197  7037  7037 I MRBH    : target weather try1 -> none
+flip-2x2 log: 12-11 22:29:39.197  7037  7037 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+flip-2x2 log: 12-11 22:30:13.247  7766  7766 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+flip-2x2 log: 12-11 22:30:13.287  7766  7766 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+flip-2x2 log: 12-11 22:30:13.341  7766  7766 I MRBH    : target weather try0 -> none
+flip-2x2 log: 12-11 22:30:13.345  7766  7766 I MRBH    : target weather try1 -> none
+flip-2x2 log: 12-11 22:30:13.346  7766  7766 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+flip-2x2 log: 12-11 22:30:13.531  7766  7766 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+flip-2x2 log: 12-11 22:30:13.532  7766  7766 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+flip-2x2 log: 12-11 22:30:13.532  7766  7766 I MRBH    : target weather try0 -> none
+flip-2x2 log: 12-11 22:30:13.532  7766  7766 I MRBH    : target weather try1 -> none
+flip-2x2 log: 12-11 22:30:13.532  7766  7766 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+flip-2x2 log: 12-11 22:31:00.579  7766  7766 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+flip-2x2 log: 12-11 22:31:00.580  7766  7766 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+flip-2x2 log: 12-11 22:31:00.583  7766  7766 I MRBH    : target weather try0 -> none
+flip-2x2 log: 12-11 22:31:00.583  7766  7766 I MRBH    : target weather try1 -> none
+flip-2x2 log: 12-11 22:31:00.584  7766  7766 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+flip-2x2 log: 12-11 22:31:39.810  7766  7766 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+flip-2x2 log: 12-11 22:31:39.811  7766  7766 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+flip-2x2 log: 12-11 22:31:39.811  7766  7766 I MRBH    : target weather try0 -> none
+flip-2x2 log: 12-11 22:31:39.811  7766  7766 I MRBH    : target weather try1 -> none
+flip-2x2 log: 12-11 22:31:39.811  7766  7766 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+flip-2x2 log: 12-11 22:32:00.553  7766  7766 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+flip-2x2 log: 12-11 22:32:00.553  7766  7766 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+flip-2x2 log: 12-11 22:32:00.553  7766  7766 I MRBH    : target weather try0 -> none
+flip-2x2 log: 12-11 22:32:00.553  7766  7766 I MRBH    : target weather try1 -> none
+flip-2x2 log: 12-11 22:32:00.554  7766  7766 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+flip-2x2 log: 12-11 22:32:00.588  7766  7766 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+flip-2x2 log: 12-11 22:32:00.588  7766  7766 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+flip-2x2 log: 12-11 22:32:00.588  7766  7766 I MRBH    : target weather try0 -> none
+flip-2x2 log: 12-11 22:32:00.588  7766  7766 I MRBH    : target weather try1 -> none
+flip-2x2 log: 12-11 22:32:00.589  7766  7766 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+flip-2x2 log: 12-11 22:32:24.323  8431  8431 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+flip-2x2 log: 12-11 22:32:24.324  8431  8431 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+flip-2x2 log: 12-11 22:32:24.324  8431  8431 I MRBH    : target weather try0 -> none
+flip-2x2 log: 12-11 22:32:24.324  8431  8431 I MRBH    : target weather try1 -> none
+flip-2x2 log: 12-11 22:32:24.324  8431  8431 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+flip-2x2 log: 12-11 22:32:24.387  8431  8431 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+flip-2x2 log: 12-11 22:32:24.388  8431  8431 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+flip-2x2 log: 12-11 22:32:24.388  8431  8431 I MRBH    : target weather try0 -> none
+flip-2x2 log: 12-11 22:32:24.388  8431  8431 I MRBH    : target weather try1 -> none
+flip-2x2 log: 12-11 22:32:24.388  8431  8431 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+flip-2x2 log: 12-11 22:33:00.512  8431  8431 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+flip-2x2 log: 12-11 22:33:00.513  8431  8431 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+flip-2x2 log: 12-11 22:33:00.513  8431  8431 I MRBH    : target weather try0 -> none
+flip-2x2 log: 12-11 22:33:00.513  8431  8431 I MRBH    : target weather try1 -> none
+flip-2x2 log: 12-11 22:33:00.513  8431  8431 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+flip-2x2 log: 12-11 22:33:23.606  8431  8431 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+flip-2x2 log: 12-11 22:33:23.607  8431  8431 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+flip-2x2 log: 12-11 22:33:23.607  8431  8431 I MRBH    : target weather try0 -> none
+flip-2x2 log: 12-11 22:33:23.607  8431  8431 I MRBH    : target weather try1 -> none
+flip-2x2 log: 12-11 22:33:23.609  8431  8431 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+flip-2x2 log: 12-11 22:34:10.213  9011  9011 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+flip-2x2 log: 12-11 22:34:10.214  9011  9011 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+flip-2x2 log: 12-11 22:34:10.215  9011  9011 I MRBH    : target weather try0 -> none
+flip-2x2 log: 12-11 22:34:10.215  9011  9011 I MRBH    : target weather try1 -> none
+flip-2x2 log: 12-11 22:34:10.215  9011  9011 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+flip-2x2 log: 12-11 22:34:10.266  9011  9011 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+flip-2x2 log: 12-11 22:34:10.319  9011  9011 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+flip-2x2 log: 12-11 22:34:10.319  9011  9011 I MRBH    : target weather try0 -> none
+flip-2x2 log: 12-11 22:34:10.319  9011  9011 I MRBH    : target weather try1 -> none
+flip-2x2 log: 12-11 22:34:10.320  9011  9011 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+flip-2x2 log: 12-11 22:35:00.512  9011  9011 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+flip-2x2 log: 12-11 22:35:00.512  9011  9011 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+flip-2x2 log: 12-11 22:35:00.513  9011  9011 I MRBH    : target weather try0 -> none
+flip-2x2 log: 12-11 22:35:00.513  9011  9011 I MRBH    : target weather try1 -> none
+flip-2x2 log: 12-11 22:35:00.513  9011  9011 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+flip-2x2 log: 12-11 22:35:15.913  9011  9011 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+flip-2x2 log: 12-11 22:35:15.937  9011  9011 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+flip-2x2 log: 12-11 22:35:15.945  9011  9011 I MRBH    : target weather try0 -> none
+flip-2x2 log: 12-11 22:35:15.946  9011  9011 I MRBH    : target weather try1 -> none
+flip-2x2 log: 12-11 22:35:15.951  9011  9011 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+flip-2x2 rects={0: (0.0, 0.10000001, 1.0, 0.49999997), 1: (0.0, 0.51, 1.0, 0.9)}
+CHECK flip-2x2 the app placed tap targets: PASS hotspots=[0, 1]
+TAP flip-2x2 clock at (540,649) -> com.google.android.calendar
+CHECK flip-2x2 clock opens the clock app: FAIL focus=com.google.android.calendar
+TAP flip-2x2 date at (540,887) -> com.google.android.apps.nexuslauncher
+CHECK flip-2x2 date opens the calendar app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP flip-2x2 empty at (327,1049) -> com.google.android.apps.nexuslauncher
+CHECK flip-2x2 empty area opens nothing: PASS focus=com.google.android.apps.nexuslauncher dist=47px
+CHECK flip-2x2 no tap opened our own app: PASS taps={'clock': 'com.google.android.calendar', 'date': 'com.google.android.apps.nexuslauncher', 'empty': 'com.google.android.apps.nexuslauncher'}
+=== month-4x2 design=5 size=1 weather=False label=Abu Haiba · تقويم الشهر ٤×٢
+pin: screen says [('Abu Haiba Widget', (42, 1103, 1038, 1188)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1188, 1038, 1260)), ('Abu Haiba · تقويم الشهر ٤×٢', (57, 1344, 1023, 1932)), ('Abu Haiba · تقويم الشهر ٤×٢', (84, 1953, 996, 2004)), ('4 × 2', (84, 2004, 996, 2055)), ('الشهر كامل والتاريخ النهاردة في كارت عريض', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: the card rendered after 2 checks
+month-4x2 launcher bindings: [27] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogSmall}} |   [28] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogWide}} |   [29] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogLarge}} |   [30] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalSmall}} |   [31] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalWide}} |   [32] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioSmall}} |   [33] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioWide}} |   [34] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockSmall}} |   [35] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockWide}} |   [36] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockTall}} |   [37] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.FlipWidget}} |   [38] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWidget}} |   [39] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.CalliWidget}} |   [40] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWidget}} |   [41] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWidget}} |   [42] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWideWidget}} |   [43] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWideWidget}} |   [44] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWideWidget}} |   [45] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PlayerWidget}} |     provider=ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWideWidget}}
+month-4x2: nothing landed on the page, trying the widget list
+picker rows: ['Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢']
+picker rows: ['Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تقويم الشهر ٢×٢', 'Abu Haiba · تقويم الشهر ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · تناظرية ٢×٢']
+picker rows: ['Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · خط عربي ٢×٢', 'Abu Haiba · خط عربي ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢']
+picker rows: ['Abu Haiba · رقمية ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · قلّابة ٢×٢']
+picker rows: ['Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢', 'Abu Haiba · هجرية ٢×٢', 'Abu Haiba · هجرية ٢×٢', 'Abu Haiba · المشغّل ٤×٢']
+picker rows: ['Abu Haiba · هجرية ٢×٢', 'Abu Haiba · هجرية ٢×٢', 'Abu Haiba · المشغّل ٤×٢', 'Abu Haiba · المشغّل ٤×٢', 'Abu Haiba · تصميمي ٤×٢', 'Abu Haiba · تصميمي ٤×٢', 'Abu Haiba · تقويم الشهر ٤×٢']
+picker: dragging 'Abu Haiba · تقويم الشهر ٤×٢' from (540,2393) to (540,900)
+month-4x2 widget id=13 design=5 size=1 bitmap=627x245 clock=(False, True) date=(True, True) weather=(False, True)
+CHECK month-4x2 card placed: PASS box=(57, 788, 684, 1033) from dump:FrameLayout
+month-4x2 bitmap vs box: 627x245 vs 627x245
+month-4x2 log: 12-11 22:25:28.898  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+month-4x2 log: 12-11 22:25:28.898  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+month-4x2 log: 12-11 22:25:28.903  4180  4180 I MRBH    : target weather try0 -> none
+month-4x2 log: 12-11 22:25:28.903  4180  4180 I MRBH    : target weather try1 -> none
+month-4x2 log: 12-11 22:25:28.905  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+month-4x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+month-4x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+month-4x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target weather try0 -> none
+month-4x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target weather try1 -> none
+month-4x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+month-4x2 log: 12-11 22:26:00.560  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+month-4x2 log: 12-11 22:26:00.561  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+month-4x2 log: 12-11 22:26:00.562  4180  4180 I MRBH    : target weather try0 -> none
+month-4x2 log: 12-11 22:26:00.562  4180  4180 I MRBH    : target weather try1 -> none
+month-4x2 log: 12-11 22:26:00.562  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+month-4x2 log: 12-11 22:27:00.550  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+month-4x2 log: 12-11 22:27:00.550  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+month-4x2 log: 12-11 22:27:00.550  4180  4180 I MRBH    : target weather try0 -> none
+month-4x2 log: 12-11 22:27:00.550  4180  4180 I MRBH    : target weather try1 -> none
+month-4x2 log: 12-11 22:27:00.551  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+month-4x2 log: 12-11 22:27:11.798  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+month-4x2 log: 12-11 22:27:11.799  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+month-4x2 log: 12-11 22:27:11.803  4180  4180 I MRBH    : target weather try0 -> none
+month-4x2 log: 12-11 22:27:11.803  4180  4180 I MRBH    : target weather try1 -> none
+month-4x2 log: 12-11 22:27:11.803  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+month-4x2 log: 12-11 22:27:59.456  7037  7037 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+month-4x2 log: 12-11 22:27:59.458  7037  7037 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+month-4x2 log: 12-11 22:27:59.458  7037  7037 I MRBH    : target weather try0 -> none
+month-4x2 log: 12-11 22:27:59.459  7037  7037 I MRBH    : target weather try1 -> none
+month-4x2 log: 12-11 22:27:59.460  7037  7037 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+month-4x2 log: 12-11 22:27:59.547  7037  7037 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+month-4x2 log: 12-11 22:27:59.554  7037  7037 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+month-4x2 log: 12-11 22:27:59.554  7037  7037 I MRBH    : target weather try0 -> none
+month-4x2 log: 12-11 22:27:59.554  7037  7037 I MRBH    : target weather try1 -> none
+month-4x2 log: 12-11 22:27:59.555  7037  7037 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+month-4x2 log: 12-11 22:28:04.581  7037  7037 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+month-4x2 log: 12-11 22:28:04.581  7037  7037 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+month-4x2 log: 12-11 22:28:04.582  7037  7037 I MRBH    : target weather try0 -> none
+month-4x2 log: 12-11 22:28:04.582  7037  7037 I MRBH    : target weather try1 -> none
+month-4x2 log: 12-11 22:28:04.582  7037  7037 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+month-4x2 log: 12-11 22:29:00.512  7037  7037 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+month-4x2 log: 12-11 22:29:00.512  7037  7037 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+month-4x2 log: 12-11 22:29:00.513  7037  7037 I MRBH    : target weather try0 -> none
+month-4x2 log: 12-11 22:29:00.513  7037  7037 I MRBH    : target weather try1 -> none
+month-4x2 log: 12-11 22:29:00.513  7037  7037 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+month-4x2 log: 12-11 22:29:39.192  7037  7037 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+month-4x2 log: 12-11 22:29:39.196  7037  7037 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+month-4x2 log: 12-11 22:29:39.197  7037  7037 I MRBH    : target weather try0 -> none
+month-4x2 log: 12-11 22:29:39.197  7037  7037 I MRBH    : target weather try1 -> none
+month-4x2 log: 12-11 22:29:39.197  7037  7037 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+month-4x2 log: 12-11 22:30:13.247  7766  7766 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+month-4x2 log: 12-11 22:30:13.287  7766  7766 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+month-4x2 log: 12-11 22:30:13.341  7766  7766 I MRBH    : target weather try0 -> none
+month-4x2 log: 12-11 22:30:13.345  7766  7766 I MRBH    : target weather try1 -> none
+month-4x2 log: 12-11 22:30:13.346  7766  7766 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+month-4x2 log: 12-11 22:30:13.531  7766  7766 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+month-4x2 log: 12-11 22:30:13.532  7766  7766 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+month-4x2 log: 12-11 22:30:13.532  7766  7766 I MRBH    : target weather try0 -> none
+month-4x2 log: 12-11 22:30:13.532  7766  7766 I MRBH    : target weather try1 -> none
+month-4x2 log: 12-11 22:30:13.532  7766  7766 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+month-4x2 log: 12-11 22:31:00.579  7766  7766 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+month-4x2 log: 12-11 22:31:00.580  7766  7766 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+month-4x2 log: 12-11 22:31:00.583  7766  7766 I MRBH    : target weather try0 -> none
+month-4x2 log: 12-11 22:31:00.583  7766  7766 I MRBH    : target weather try1 -> none
+month-4x2 log: 12-11 22:31:00.584  7766  7766 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+month-4x2 log: 12-11 22:31:39.810  7766  7766 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+month-4x2 log: 12-11 22:31:39.811  7766  7766 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+month-4x2 log: 12-11 22:31:39.811  7766  7766 I MRBH    : target weather try0 -> none
+month-4x2 log: 12-11 22:31:39.811  7766  7766 I MRBH    : target weather try1 -> none
+month-4x2 log: 12-11 22:31:39.811  7766  7766 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+month-4x2 log: 12-11 22:32:00.553  7766  7766 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+month-4x2 log: 12-11 22:32:00.553  7766  7766 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+month-4x2 log: 12-11 22:32:00.553  7766  7766 I MRBH    : target weather try0 -> none
+month-4x2 log: 12-11 22:32:00.553  7766  7766 I MRBH    : target weather try1 -> none
+month-4x2 log: 12-11 22:32:00.554  7766  7766 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+month-4x2 log: 12-11 22:32:00.588  7766  7766 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+month-4x2 log: 12-11 22:32:00.588  7766  7766 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+month-4x2 log: 12-11 22:32:00.588  7766  7766 I MRBH    : target weather try0 -> none
+month-4x2 log: 12-11 22:32:00.588  7766  7766 I MRBH    : target weather try1 -> none
+month-4x2 log: 12-11 22:32:00.589  7766  7766 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+month-4x2 log: 12-11 22:32:24.323  8431  8431 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+month-4x2 log: 12-11 22:32:24.324  8431  8431 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+month-4x2 log: 12-11 22:32:24.324  8431  8431 I MRBH    : target weather try0 -> none
+month-4x2 log: 12-11 22:32:24.324  8431  8431 I MRBH    : target weather try1 -> none
+month-4x2 log: 12-11 22:32:24.324  8431  8431 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+month-4x2 log: 12-11 22:32:24.387  8431  8431 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+month-4x2 log: 12-11 22:32:24.388  8431  8431 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+month-4x2 log: 12-11 22:32:24.388  8431  8431 I MRBH    : target weather try0 -> none
+month-4x2 log: 12-11 22:32:24.388  8431  8431 I MRBH    : target weather try1 -> none
+month-4x2 log: 12-11 22:32:24.388  8431  8431 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+month-4x2 log: 12-11 22:33:00.512  8431  8431 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+month-4x2 log: 12-11 22:33:00.513  8431  8431 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+month-4x2 log: 12-11 22:33:00.513  8431  8431 I MRBH    : target weather try0 -> none
+month-4x2 log: 12-11 22:33:00.513  8431  8431 I MRBH    : target weather try1 -> none
+month-4x2 log: 12-11 22:33:00.513  8431  8431 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+month-4x2 log: 12-11 22:33:23.606  8431  8431 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+month-4x2 log: 12-11 22:33:23.607  8431  8431 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+month-4x2 log: 12-11 22:33:23.607  8431  8431 I MRBH    : target weather try0 -> none
+month-4x2 log: 12-11 22:33:23.607  8431  8431 I MRBH    : target weather try1 -> none
+month-4x2 log: 12-11 22:33:23.609  8431  8431 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+month-4x2 log: 12-11 22:34:10.213  9011  9011 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+month-4x2 log: 12-11 22:34:10.214  9011  9011 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+month-4x2 log: 12-11 22:34:10.215  9011  9011 I MRBH    : target weather try0 -> none
+month-4x2 log: 12-11 22:34:10.215  9011  9011 I MRBH    : target weather try1 -> none
+month-4x2 log: 12-11 22:34:10.215  9011  9011 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+month-4x2 log: 12-11 22:34:10.266  9011  9011 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+month-4x2 log: 12-11 22:34:10.319  9011  9011 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+month-4x2 log: 12-11 22:34:10.319  9011  9011 I MRBH    : target weather try0 -> none
+month-4x2 log: 12-11 22:34:10.319  9011  9011 I MRBH    : target weather try1 -> none
+month-4x2 log: 12-11 22:34:10.320  9011  9011 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+month-4x2 log: 12-11 22:35:00.512  9011  9011 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+month-4x2 log: 12-11 22:35:00.512  9011  9011 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+month-4x2 log: 12-11 22:35:00.513  9011  9011 I MRBH    : target weather try0 -> none
+month-4x2 log: 12-11 22:35:00.513  9011  9011 I MRBH    : target weather try1 -> none
+month-4x2 log: 12-11 22:35:00.513  9011  9011 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+month-4x2 log: 12-11 22:35:15.913  9011  9011 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+month-4x2 log: 12-11 22:35:15.937  9011  9011 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+month-4x2 log: 12-11 22:35:15.945  9011  9011 I MRBH    : target weather try0 -> none
+month-4x2 log: 12-11 22:35:15.946  9011  9011 I MRBH    : target weather try1 -> none
+month-4x2 log: 12-11 22:35:15.951  9011  9011 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+month-4x2 log: 12-11 22:36:02.059  9554  9554 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+month-4x2 log: 12-11 22:36:02.060  9554  9554 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+month-4x2 log: 12-11 22:36:02.060  9554  9554 I MRBH    : target weather try0 -> none
+month-4x2 log: 12-11 22:36:02.061  9554  9554 I MRBH    : target weather try1 -> none
+month-4x2 log: 12-11 22:36:02.064  9554  9554 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+month-4x2 log: 12-11 22:36:02.180  9554  9554 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+month-4x2 log: 12-11 22:36:02.181  9554  9554 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+month-4x2 log: 12-11 22:36:02.188  9554  9554 I MRBH    : target weather try0 -> none
+month-4x2 log: 12-11 22:36:02.189  9554  9554 I MRBH    : target weather try1 -> none
+month-4x2 log: 12-11 22:36:02.194  9554  9554 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+month-4x2 log: 12-11 22:37:00.515  9554  9554 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+month-4x2 log: 12-11 22:37:00.516  9554  9554 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+month-4x2 log: 12-11 22:37:00.517  9554  9554 I MRBH    : target weather try0 -> none
+month-4x2 log: 12-11 22:37:00.517  9554  9554 I MRBH    : target weather try1 -> none
+month-4x2 log: 12-11 22:37:00.517  9554  9554 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+month-4x2 log: 12-11 22:37:21.332  9554  9554 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+month-4x2 log: 12-11 22:37:21.333  9554  9554 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+month-4x2 log: 12-11 22:37:21.333  9554  9554 I MRBH    : target weather try0 -> none
+month-4x2 log: 12-11 22:37:21.333  9554  9554 I MRBH    : target weather try1 -> none
+month-4x2 log: 12-11 22:37:21.334  9554  9554 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+month-4x2 rects={1: (0.0, 0.0, 1.0, 1.0)}
+CHECK month-4x2 the app placed tap targets: PASS hotspots=[1]
+TAP month-4x2 date at (370,910) -> com.google.android.calendar
+CHECK month-4x2 date opens the calendar app: PASS focus=com.google.android.calendar
+month-4x2 no empty area: the hotspots cover the whole card
+CHECK month-4x2 no tap opened our own app: PASS taps={'date': 'com.google.android.calendar'}
+=== studio-4x2 design=7 size=1 weather=False label=Abu Haiba · تصميمي ٤×٢
+pin: screen says [('Abu Haiba Widget', (42, 1103, 1038, 1188)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1188, 1038, 1260)), ('Abu Haiba · تصميمي ٤×٢', (57, 1344, 1023, 1932)), ('Abu Haiba · تصميمي ٤×٢', (84, 1953, 996, 2004)), ('4 × 2', (84, 2004, 996, 2055)), ('كارت صممته بنفسك في الاستوديو، بعرض أربع خلايا', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: the card rendered after 2 checks
+studio-4x2 launcher bindings: [27] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogSmall}} |   [28] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogWide}} |   [29] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogLarge}} |   [30] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalSmall}} |   [31] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalWide}} |   [32] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioSmall}} |   [33] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioWide}} |   [34] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockSmall}} |   [35] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockWide}} |   [36] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockTall}} |   [37] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.FlipWidget}} |   [38] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWidget}} |   [39] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.CalliWidget}} |   [40] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWidget}} |   [41] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWidget}} |   [42] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWideWidget}} |   [43] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWideWidget}} |   [44] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWideWidget}} |   [45] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PlayerWidget}} |     provider=ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioWide}}
+studio-4x2: nothing landed on the page, trying the widget list
+picker rows: ['Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢']
+picker rows: ['Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تقويم الشهر ٢×٢', 'Abu Haiba · تقويم الشهر ٢×٢', 'Abu Haiba · تناظرية ٢×٢']
+picker rows: ['Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · خط عربي ٢×٢', 'Abu Haiba · خط عربي ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · رقمية ٢×٢']
+picker rows: ['Abu Haiba · رقمية ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · قلّابة ٢×٢']
+picker rows: ['Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢', 'Abu Haiba · هجرية ٢×٢', 'Abu Haiba · هجرية ٢×٢']
+picker rows: ['Abu Haiba · هجرية ٢×٢', 'Abu Haiba · هجرية ٢×٢', 'Abu Haiba · المشغّل ٤×٢', 'Abu Haiba · المشغّل ٤×٢', 'Abu Haiba · تصميمي ٤×٢', 'Abu Haiba · تصميمي ٤×٢']
+picker: dragging 'Abu Haiba · تصميمي ٤×٢' from (540,1925) to (540,900)
+studio-4x2 widget id=15 design=7 size=1 bitmap=627x245 clock=(True, True) date=(True, True) weather=(False, True)
+CHECK studio-4x2 card placed: PASS box=(57, 473, 1023, 1061) from dump:LauncherAppWidgetHostView
+studio-4x2 bitmap vs box: 627x245 vs 966x588
+studio-4x2 log: 12-11 22:25:28.898  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-11 22:25:28.898  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-11 22:25:28.903  4180  4180 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-11 22:25:28.903  4180  4180 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-11 22:25:28.905  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-11 22:26:00.560  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-11 22:26:00.561  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-11 22:26:00.562  4180  4180 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-11 22:26:00.562  4180  4180 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-11 22:26:00.562  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-11 22:27:00.550  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-11 22:27:00.550  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-11 22:27:00.550  4180  4180 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-11 22:27:00.550  4180  4180 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-11 22:27:00.551  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-11 22:27:11.798  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-11 22:27:11.799  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-11 22:27:11.803  4180  4180 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-11 22:27:11.803  4180  4180 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-11 22:27:11.803  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-11 22:27:59.456  7037  7037 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-11 22:27:59.458  7037  7037 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-11 22:27:59.458  7037  7037 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-11 22:27:59.459  7037  7037 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-11 22:27:59.460  7037  7037 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-11 22:27:59.547  7037  7037 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-11 22:27:59.554  7037  7037 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-11 22:27:59.554  7037  7037 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-11 22:27:59.554  7037  7037 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-11 22:27:59.555  7037  7037 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-11 22:28:04.581  7037  7037 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-11 22:28:04.581  7037  7037 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-11 22:28:04.582  7037  7037 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-11 22:28:04.582  7037  7037 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-11 22:28:04.582  7037  7037 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-11 22:29:00.512  7037  7037 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-11 22:29:00.512  7037  7037 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-11 22:29:00.513  7037  7037 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-11 22:29:00.513  7037  7037 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-11 22:29:00.513  7037  7037 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-11 22:29:39.192  7037  7037 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-11 22:29:39.196  7037  7037 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-11 22:29:39.197  7037  7037 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-11 22:29:39.197  7037  7037 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-11 22:29:39.197  7037  7037 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-11 22:30:13.247  7766  7766 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-11 22:30:13.287  7766  7766 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-11 22:30:13.341  7766  7766 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-11 22:30:13.345  7766  7766 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-11 22:30:13.346  7766  7766 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-11 22:30:13.531  7766  7766 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-11 22:30:13.532  7766  7766 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-11 22:30:13.532  7766  7766 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-11 22:30:13.532  7766  7766 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-11 22:30:13.532  7766  7766 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-11 22:31:00.579  7766  7766 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-11 22:31:00.580  7766  7766 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-11 22:31:00.583  7766  7766 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-11 22:31:00.583  7766  7766 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-11 22:31:00.584  7766  7766 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-11 22:31:39.810  7766  7766 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-11 22:31:39.811  7766  7766 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-11 22:31:39.811  7766  7766 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-11 22:31:39.811  7766  7766 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-11 22:31:39.811  7766  7766 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-11 22:32:00.553  7766  7766 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-11 22:32:00.553  7766  7766 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-11 22:32:00.553  7766  7766 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-11 22:32:00.553  7766  7766 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-11 22:32:00.554  7766  7766 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-11 22:32:00.588  7766  7766 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-11 22:32:00.588  7766  7766 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-11 22:32:00.588  7766  7766 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-11 22:32:00.588  7766  7766 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-11 22:32:00.589  7766  7766 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-11 22:32:24.323  8431  8431 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-11 22:32:24.324  8431  8431 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-11 22:32:24.324  8431  8431 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-11 22:32:24.324  8431  8431 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-11 22:32:24.324  8431  8431 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-11 22:32:24.387  8431  8431 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-11 22:32:24.388  8431  8431 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-11 22:32:24.388  8431  8431 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-11 22:32:24.388  8431  8431 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-11 22:32:24.388  8431  8431 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-11 22:33:00.512  8431  8431 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-11 22:33:00.513  8431  8431 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-11 22:33:00.513  8431  8431 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-11 22:33:00.513  8431  8431 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-11 22:33:00.513  8431  8431 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-11 22:33:23.606  8431  8431 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-11 22:33:23.607  8431  8431 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-11 22:33:23.607  8431  8431 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-11 22:33:23.607  8431  8431 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-11 22:33:23.609  8431  8431 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-11 22:34:10.213  9011  9011 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-11 22:34:10.214  9011  9011 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-11 22:34:10.215  9011  9011 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-11 22:34:10.215  9011  9011 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-11 22:34:10.215  9011  9011 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-11 22:34:10.266  9011  9011 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-11 22:34:10.319  9011  9011 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-11 22:34:10.319  9011  9011 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-11 22:34:10.319  9011  9011 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-11 22:34:10.320  9011  9011 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-11 22:35:00.512  9011  9011 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-11 22:35:00.512  9011  9011 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-11 22:35:00.513  9011  9011 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-11 22:35:00.513  9011  9011 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-11 22:35:00.513  9011  9011 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-11 22:35:15.913  9011  9011 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-11 22:35:15.937  9011  9011 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-11 22:35:15.945  9011  9011 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-11 22:35:15.946  9011  9011 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-11 22:35:15.951  9011  9011 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-11 22:36:02.059  9554  9554 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-11 22:36:02.060  9554  9554 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-11 22:36:02.060  9554  9554 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-11 22:36:02.061  9554  9554 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-11 22:36:02.064  9554  9554 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-11 22:36:02.180  9554  9554 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-11 22:36:02.181  9554  9554 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-11 22:36:02.188  9554  9554 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-11 22:36:02.189  9554  9554 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-11 22:36:02.194  9554  9554 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-11 22:37:00.515  9554  9554 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-11 22:37:00.516  9554  9554 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-11 22:37:00.517  9554  9554 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-11 22:37:00.517  9554  9554 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-11 22:37:00.517  9554  9554 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-11 22:37:21.332  9554  9554 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-11 22:37:21.333  9554  9554 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-11 22:37:21.333  9554  9554 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-11 22:37:21.333  9554  9554 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-11 22:37:21.334  9554  9554 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-11 22:37:54.429 10194 10194 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-11 22:37:54.440 10194 10194 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-11 22:37:54.441 10194 10194 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-11 22:37:54.441 10194 10194 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-11 22:37:54.444 10194 10194 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-11 22:37:54.754 10194 10194 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-11 22:37:54.755 10194 10194 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-11 22:37:54.755 10194 10194 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-11 22:37:54.756 10194 10194 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-11 22:37:54.756 10194 10194 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-11 22:38:00.512 10194 10194 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-11 22:38:00.513 10194 10194 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-11 22:38:00.513 10194 10194 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-11 22:38:00.513 10194 10194 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-11 22:38:00.513 10194 10194 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-11 22:39:00.515 10194 10194 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-11 22:39:00.516 10194 10194 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-11 22:39:00.516 10194 10194 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-11 22:39:00.516 10194 10194 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-11 22:39:00.516 10194 10194 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-11 22:39:13.949 10194 10194 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-11 22:39:13.949 10194 10194 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-11 22:39:13.949 10194 10194 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-11 22:39:13.949 10194 10194 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-11 22:39:13.950 10194 10194 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 rects={1: (0.41020975, 0.521445, 0.5897903, 0.73947495)}
+CHECK studio-4x2 the app placed tap targets: PASS hotspots=[1]
+TAP studio-4x2 date at (540,843) -> com.google.android.apps.nexuslauncher
+CHECK studio-4x2 date opens the calendar app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP studio-4x2 empty at (1003,496) -> com.google.android.apps.nexuslauncher
+CHECK studio-4x2 empty area opens nothing: PASS focus=com.google.android.apps.nexuslauncher dist=471px
+CHECK studio-4x2 no tap opened our own app: PASS taps={'date': 'com.google.android.apps.nexuslauncher', 'empty': 'com.google.android.apps.nexuslauncher'}
+=== clock-4x2 design=8 size=1 weather=True label=Abu Haiba · ستايل الكلوك ٤×٢
+pin: screen says [('Abu Haiba Widget', (42, 1103, 1038, 1188)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1188, 1038, 1260)), ('Abu Haiba · ستايل الكلوك ٤×٢', (57, 1344, 1023, 1932)), ('Abu Haiba · ستايل الكلوك ٤×٢', (84, 1953, 996, 2004)), ('4 × 2', (84, 2004, 996, 2055)), ('قلّابة واسم اليوم وتاريخين، بعرض أربع خلايا', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: the card rendered after 2 checks
+clock-4x2 launcher bindings: [27] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogSmall}} |   [28] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogWide}} |   [29] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogLarge}} |   [30] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalSmall}} |   [31] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalWide}} |   [32] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioSmall}} |   [33] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioWide}} |   [34] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockSmall}} |   [35] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockWide}} |   [36] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockTall}} |   [37] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.FlipWidget}} |   [38] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWidget}} |   [39] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.CalliWidget}} |   [40] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWidget}} |   [41] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWidget}} |   [42] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWideWidget}} |   [43] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWideWidget}} |   [44] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWideWidget}} |   [45] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PlayerWidget}} |     provider=ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockWide}}
+clock-4x2: nothing landed on the page, trying the widget list
+picker rows: ['Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢']
+picker rows: ['Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تقويم الشهر ٢×٢', 'Abu Haiba · تقويم الشهر ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · تناظرية ٢×٢']
+picker rows: ['Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · خط عربي ٢×٢', 'Abu Haiba · خط عربي ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · رقمية ٢×٢']
+picker rows: ['Abu Haiba · رقمية ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · قلّابة ٢×٢']
+picker rows: ['Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢', 'Abu Haiba · هجرية ٢×٢']
+picker rows: ['Abu Haiba · هجرية ٢×٢', 'Abu Haiba · هجرية ٢×٢', 'Abu Haiba · المشغّل ٤×٢', 'Abu Haiba · المشغّل ٤×٢', 'Abu Haiba · تصميمي ٤×٢']
+picker rows: ['Abu Haiba · تصميمي ٤×٢', 'Abu Haiba · تصميمي ٤×٢', 'Abu Haiba · تقويم الشهر ٤×٢', 'Abu Haiba · تقويم الشهر ٤×٢', 'Abu Haiba · تناظرية ٤×٢']
+picker rows: ['Abu Haiba · تناظرية ٤×٢', 'Abu Haiba · تناظرية ٤×٢', 'Abu Haiba · رقمية ٤×٢', 'Abu Haiba · رقمية ٤×٢', 'Abu Haiba · ستايل الكلوك ٤×٢']
+picker: dragging 'Abu Haiba · ستايل الكلوك ٤×٢' from (540,2134) to (540,900)
+clock-4x2 widget id=17 design=8 size=1 bitmap=627x245 clock=(True, True) date=(True, True) weather=(False, True)
+CHECK clock-4x2 card placed: PASS box=(57, 473, 1023, 1061) from dump:LauncherAppWidgetHostView
+clock-4x2 bitmap vs box: 627x245 vs 966x588
+clock-4x2 log: 12-11 22:25:28.898  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:25:28.898  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:25:28.903  4180  4180 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:25:28.903  4180  4180 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:25:28.905  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:25:28.948  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:26:00.560  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:26:00.561  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:26:00.562  4180  4180 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:26:00.562  4180  4180 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:26:00.562  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:27:00.550  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:27:00.550  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:27:00.550  4180  4180 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:27:00.550  4180  4180 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:27:00.551  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:27:11.798  4180  4180 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:27:11.799  4180  4180 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:27:11.803  4180  4180 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:27:11.803  4180  4180 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:27:11.803  4180  4180 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:27:59.456  7037  7037 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:27:59.458  7037  7037 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:27:59.458  7037  7037 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:27:59.459  7037  7037 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:27:59.460  7037  7037 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:27:59.547  7037  7037 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:27:59.554  7037  7037 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:27:59.554  7037  7037 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:27:59.554  7037  7037 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:27:59.555  7037  7037 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:28:04.581  7037  7037 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:28:04.581  7037  7037 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:28:04.582  7037  7037 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:28:04.582  7037  7037 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:28:04.582  7037  7037 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:29:00.512  7037  7037 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:29:00.512  7037  7037 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:29:00.513  7037  7037 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:29:00.513  7037  7037 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:29:00.513  7037  7037 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:29:39.192  7037  7037 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:29:39.196  7037  7037 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:29:39.197  7037  7037 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:29:39.197  7037  7037 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:29:39.197  7037  7037 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:30:13.247  7766  7766 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:30:13.287  7766  7766 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:30:13.341  7766  7766 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:30:13.345  7766  7766 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:30:13.346  7766  7766 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:30:13.531  7766  7766 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:30:13.532  7766  7766 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:30:13.532  7766  7766 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:30:13.532  7766  7766 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:30:13.532  7766  7766 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:31:00.579  7766  7766 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:31:00.580  7766  7766 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:31:00.583  7766  7766 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:31:00.583  7766  7766 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:31:00.584  7766  7766 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:31:39.810  7766  7766 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:31:39.811  7766  7766 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:31:39.811  7766  7766 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:31:39.811  7766  7766 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:31:39.811  7766  7766 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:32:00.553  7766  7766 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:32:00.553  7766  7766 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:32:00.553  7766  7766 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:32:00.553  7766  7766 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:32:00.554  7766  7766 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:32:00.588  7766  7766 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:32:00.588  7766  7766 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:32:00.588  7766  7766 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:32:00.588  7766  7766 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:32:00.589  7766  7766 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:32:24.323  8431  8431 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:32:24.324  8431  8431 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:32:24.324  8431  8431 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:32:24.324  8431  8431 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:32:24.324  8431  8431 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:32:24.387  8431  8431 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:32:24.388  8431  8431 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:32:24.388  8431  8431 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:32:24.388  8431  8431 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:32:24.388  8431  8431 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:33:00.512  8431  8431 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:33:00.513  8431  8431 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:33:00.513  8431  8431 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:33:00.513  8431  8431 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:33:00.513  8431  8431 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:33:23.606  8431  8431 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:33:23.607  8431  8431 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:33:23.607  8431  8431 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:33:23.607  8431  8431 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:33:23.609  8431  8431 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:34:10.213  9011  9011 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:34:10.214  9011  9011 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:34:10.215  9011  9011 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:34:10.215  9011  9011 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:34:10.215  9011  9011 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:34:10.266  9011  9011 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:34:10.319  9011  9011 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:34:10.319  9011  9011 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:34:10.319  9011  9011 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:34:10.320  9011  9011 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:35:00.512  9011  9011 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:35:00.512  9011  9011 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:35:00.513  9011  9011 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:35:00.513  9011  9011 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:35:00.513  9011  9011 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:35:15.913  9011  9011 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:35:15.937  9011  9011 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:35:15.945  9011  9011 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:35:15.946  9011  9011 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:35:15.951  9011  9011 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:36:02.059  9554  9554 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:36:02.060  9554  9554 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:36:02.060  9554  9554 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:36:02.061  9554  9554 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:36:02.064  9554  9554 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:36:02.180  9554  9554 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:36:02.181  9554  9554 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:36:02.188  9554  9554 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:36:02.189  9554  9554 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:36:02.194  9554  9554 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:37:00.515  9554  9554 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:37:00.516  9554  9554 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:37:00.517  9554  9554 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:37:00.517  9554  9554 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:37:00.517  9554  9554 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:37:21.332  9554  9554 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:37:21.333  9554  9554 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:37:21.333  9554  9554 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:37:21.333  9554  9554 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:37:21.334  9554  9554 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:37:54.429 10194 10194 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:37:54.440 10194 10194 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:37:54.441 10194 10194 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:37:54.441 10194 10194 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:37:54.444 10194 10194 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:37:54.754 10194 10194 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:37:54.755 10194 10194 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:37:54.755 10194 10194 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:37:54.756 10194 10194 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:37:54.756 10194 10194 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:38:00.512 10194 10194 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:38:00.513 10194 10194 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:38:00.513 10194 10194 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:38:00.513 10194 10194 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:38:00.513 10194 10194 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:39:00.515 10194 10194 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:39:00.516 10194 10194 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:39:00.516 10194 10194 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:39:00.516 10194 10194 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:39:00.516 10194 10194 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:39:13.949 10194 10194 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:39:13.949 10194 10194 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:39:13.949 10194 10194 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:39:13.949 10194 10194 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:39:13.950 10194 10194 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:39:53.361 10743 10743 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:39:53.361 10743 10743 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:39:53.362 10743 10743 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:39:53.362 10743 10743 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:39:53.362 10743 10743 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:39:53.493 10743 10743 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:39:53.494 10743 10743 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:39:53.495 10743 10743 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:39:53.495 10743 10743 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:39:53.495 10743 10743 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:40:00.540 10743 10743 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:40:00.541 10743 10743 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:40:00.541 10743 10743 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:40:00.541 10743 10743 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:40:00.541 10743 10743 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:41:00.697 10743 10743 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:41:00.699 10743 10743 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:41:00.702 10743 10743 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:41:00.703 10743 10743 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:41:00.706 10743 10743 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-11 22:41:26.240 10743 10743 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-11 22:41:26.240 10743 10743 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-11 22:41:26.240 10743 10743 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-11 22:41:26.240 10743 10743 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-11 22:41:26.241 10743 10743 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 rects={0: (0.0, 0.0, 1.0, 0.58), 1: (0.0, 0.6, 1.0, 0.92)}
+CHECK clock-4x2 the app placed tap targets: PASS hotspots=[0, 1]
+TAP clock-4x2 clock at (540,643) -> com.google.android.calendar
+CHECK clock-4x2 clock opens the clock app: FAIL focus=com.google.android.calendar
+TAP clock-4x2 date at (540,919) -> com.google.android.apps.nexuslauncher
+CHECK clock-4x2 date opens the calendar app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP clock-4x2 empty at (95,1049) -> com.google.android.apps.nexuslauncher
+CHECK clock-4x2 empty area opens nothing: PASS focus=com.google.android.apps.nexuslauncher dist=35px
+CHECK clock-4x2 no tap opened our own app: PASS taps={'clock': 'com.google.android.calendar', 'date': 'com.google.android.apps.nexuslauncher', 'empty': 'com.google.android.apps.nexuslauncher'}
+designs measured: 8/8
+renders so far: 38, waiting 80s to see the card redraw itself
+renders after 80s: 42 (+4)
+CHECK the card still redraws itself every minute: PASS renders +4 in 80s
+ZONES SUMMARY 34/44 passed
+ZONES FAILED: digital-4x2 clock opens the clock app
+ZONES FAILED: digital-4x2 date opens the calendar app
+ZONES FAILED: analog-4x2 clock opens the clock app
+ZONES FAILED: analog-4x2 date opens the calendar app
+ZONES FAILED: calli-2x2 date opens the calendar app
+ZONES FAILED: flip-2x2 clock opens the clock app
+ZONES FAILED: flip-2x2 date opens the calendar app
+ZONES FAILED: studio-4x2 date opens the calendar app
+ZONES FAILED: clock-4x2 clock opens the clock app
+ZONES FAILED: clock-4x2 date opens the calendar app
