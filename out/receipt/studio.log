@@ -1,0 +1,173 @@
+=== digital-4x2 design=1 size=1 weather=False label=Abu Haiba · رقمية ٤×٢
+pin: screen says [('Abu Haiba Widget', (42, 1105, 1038, 1190)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1190, 1038, 1262)), ('Abu Haiba · رقمية ٤×٢', (57, 1346, 1023, 1932)), ('Abu Haiba · رقمية ٤×٢', (84, 1953, 996, 2004)), ('4 × 2', (84, 2004, 996, 2055)), ('وقت رقمي بسيط مع اليوم والتاريخ', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: screen says [('كل ودجت أبو هيبة في مكان واحد', (190, 160, 1027, 201)), ('الرئيسية', (190, 201, 1027, 319)), ('تناظرية عريضة', (361, 949, 985, 1028)), ('٤×٢ · ٦ ألوان · ٦ خطوط', (361, 1028, 985, 1069)), ('أضف إلى الشاشة', (95, 963, 361, 1054)), ('الساعة', (162, 1174, 1027, 1257)), ('المعرض', (53, 1183, 162, 1248)), ('تناظرية', (677, 1734, 1001, 1797)), ('٢×٢', (638, 1746, 677, 1784)), ('تناظرية', (236, 1628, 560, 1691)), ('٤×٢', (197, 1640, 236, 1678)), ('تناظرية', (53, 1734, 119, 1797))]
+pin: no labelled button, tapping the bottom right of the dialog (53, 351, 1027, 1106)
+pin: nothing came of the request (see the log lines above)
+digital-4x2: falling back to the widget list
+Traceback (most recent call last):
+  File "/home/runner/work/abu-haiba-widget-ci/abu-haiba-widget-ci/ci/w25.py", line 428, in main
+    if run_design(design, size, wx, tag, label) is not None:
+       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/abu-haiba-widget-ci/abu-haiba-widget-ci/ci/w25.py", line 361, in run_design
+    if not picker(label):
+           ~~~~~~^^^^^^^
+  File "/home/runner/work/abu-haiba-widget-ci/abu-haiba-widget-ci/ci/w25.py", line 196, in picker
+    say('picker rows: %s' % [n['t'] for n in ns if n['t'].startswith(PREFIX)])
+                                                                     ^^^^^^
+NameError: name 'PREFIX' is not defined
+
+CHECK digital-4x2 finished without an exception: FAIL see the log
+=== hijri-4x2 design=3 size=1 weather=False label=Abu Haiba · هجرية ٤×٢
+pin: screen says [('Abu Haiba Widget', (42, 1105, 1038, 1190)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1190, 1038, 1262)), ('Abu Haiba · هجرية ٤×٢', (57, 1346, 1023, 1932)), ('Abu Haiba · هجرية ٤×٢', (84, 1953, 996, 2004)), ('4 × 2', (84, 2004, 996, 2055)), ('التاريخ الهجري في كارت عريض', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: screen says [('كل ودجت أبو هيبة في مكان واحد', (190, 160, 1027, 201)), ('الرئيسية', (190, 201, 1027, 319)), ('تناظرية عريضة', (361, 949, 985, 1028)), ('٤×٢ · ٦ ألوان · ٦ خطوط', (361, 1028, 985, 1069)), ('أضف إلى الشاشة', (95, 963, 361, 1054)), ('الساعة', (162, 1174, 1027, 1257)), ('المعرض', (53, 1183, 162, 1248)), ('تناظرية', (677, 1734, 1001, 1797)), ('٢×٢', (638, 1746, 677, 1784)), ('تناظرية', (236, 1628, 560, 1691)), ('٤×٢', (197, 1640, 236, 1678)), ('تناظرية', (53, 1734, 119, 1797))]
+pin: no labelled button, tapping the bottom right of the dialog (53, 351, 1027, 1106)
+pin: nothing came of the request (see the log lines above)
+hijri-4x2: falling back to the widget list
+Traceback (most recent call last):
+  File "/home/runner/work/abu-haiba-widget-ci/abu-haiba-widget-ci/ci/w25.py", line 428, in main
+    if run_design(design, size, wx, tag, label) is not None:
+       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/abu-haiba-widget-ci/abu-haiba-widget-ci/ci/w25.py", line 361, in run_design
+    if not picker(label):
+           ~~~~~~^^^^^^^
+  File "/home/runner/work/abu-haiba-widget-ci/abu-haiba-widget-ci/ci/w25.py", line 196, in picker
+    say('picker rows: %s' % [n['t'] for n in ns if n['t'].startswith(PREFIX)])
+                                                                     ^^^^^^
+NameError: name 'PREFIX' is not defined
+
+CHECK hijri-4x2 finished without an exception: FAIL see the log
+=== analog-4x2 design=0 size=1 weather=False label=Abu Haiba · تناظرية ٤×٢
+pin: screen says [('Abu Haiba Widget', (42, 1105, 1038, 1190)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1190, 1038, 1262)), ('Abu Haiba · تناظرية ٤×٢', (57, 1346, 1023, 1932)), ('Abu Haiba · تناظرية ٤×٢', (84, 1953, 996, 2004)), ('4 × 2', (84, 2004, 996, 2055)), ('قرص تناظري عريض مع اليوم والتاريخ', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: screen says [('كل ودجت أبو هيبة في مكان واحد', (190, 160, 1027, 201)), ('الرئيسية', (190, 201, 1027, 319)), ('تناظرية عريضة', (361, 949, 985, 1028)), ('٤×٢ · ٦ ألوان · ٦ خطوط', (361, 1028, 985, 1069)), ('أضف إلى الشاشة', (95, 963, 361, 1054)), ('الساعة', (162, 1174, 1027, 1257)), ('المعرض', (53, 1183, 162, 1248)), ('تناظرية', (677, 1734, 1001, 1797)), ('٢×٢', (638, 1746, 677, 1784)), ('تناظرية', (236, 1628, 560, 1691)), ('٤×٢', (197, 1640, 236, 1678)), ('تناظرية', (53, 1734, 119, 1797))]
+pin: no labelled button, tapping the bottom right of the dialog (53, 351, 1027, 1106)
+pin: nothing came of the request (see the log lines above)
+analog-4x2: falling back to the widget list
+Traceback (most recent call last):
+  File "/home/runner/work/abu-haiba-widget-ci/abu-haiba-widget-ci/ci/w25.py", line 428, in main
+    if run_design(design, size, wx, tag, label) is not None:
+       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/abu-haiba-widget-ci/abu-haiba-widget-ci/ci/w25.py", line 361, in run_design
+    if not picker(label):
+           ~~~~~~^^^^^^^
+  File "/home/runner/work/abu-haiba-widget-ci/abu-haiba-widget-ci/ci/w25.py", line 196, in picker
+    say('picker rows: %s' % [n['t'] for n in ns if n['t'].startswith(PREFIX)])
+                                                                     ^^^^^^
+NameError: name 'PREFIX' is not defined
+
+CHECK analog-4x2 finished without an exception: FAIL see the log
+=== calli-2x2 design=4 size=0 weather=False label=Abu Haiba · خط عربي ٢×٢
+pin: screen says [('Abu Haiba Widget', (42, 1105, 1038, 1190)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1190, 1038, 1262)), ('Abu Haiba · خط عربي ٢×٢', (309, 1346, 771, 1932)), ('Abu Haiba · خط عربي ٢×٢', (84, 1953, 996, 2004)), ('2 × 2', (84, 2004, 996, 2055)), ('الوقت بخط عربي', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: screen says [('كل ودجت أبو هيبة في مكان واحد', (190, 160, 1027, 201)), ('الرئيسية', (190, 201, 1027, 319)), ('تناظرية عريضة', (361, 949, 985, 1028)), ('٤×٢ · ٦ ألوان · ٦ خطوط', (361, 1028, 985, 1069)), ('أضف إلى الشاشة', (95, 963, 361, 1054)), ('الساعة', (162, 1174, 1027, 1257)), ('المعرض', (53, 1183, 162, 1248)), ('تناظرية', (677, 1734, 1001, 1797)), ('٢×٢', (638, 1746, 677, 1784)), ('تناظرية', (236, 1628, 560, 1691)), ('٤×٢', (197, 1640, 236, 1678)), ('تناظرية', (53, 1734, 119, 1797))]
+pin: no labelled button, tapping the bottom right of the dialog (53, 351, 1027, 1106)
+pin: nothing came of the request (see the log lines above)
+calli-2x2: falling back to the widget list
+Traceback (most recent call last):
+  File "/home/runner/work/abu-haiba-widget-ci/abu-haiba-widget-ci/ci/w25.py", line 428, in main
+    if run_design(design, size, wx, tag, label) is not None:
+       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/abu-haiba-widget-ci/abu-haiba-widget-ci/ci/w25.py", line 361, in run_design
+    if not picker(label):
+           ~~~~~~^^^^^^^
+  File "/home/runner/work/abu-haiba-widget-ci/abu-haiba-widget-ci/ci/w25.py", line 196, in picker
+    say('picker rows: %s' % [n['t'] for n in ns if n['t'].startswith(PREFIX)])
+                                                                     ^^^^^^
+NameError: name 'PREFIX' is not defined
+
+CHECK calli-2x2 finished without an exception: FAIL see the log
+=== flip-2x2 design=2 size=0 weather=False label=Abu Haiba · قلّابة ٢×٢
+pin: screen says [('Abu Haiba Widget', (42, 1105, 1038, 1190)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1190, 1038, 1262)), ('Abu Haiba · قلّابة ٢×٢', (309, 1346, 771, 1932)), ('Abu Haiba · قلّابة ٢×٢', (84, 1953, 996, 2004)), ('2 × 2', (84, 2004, 996, 2055)), ('أرقام تتقلّب كل دقيقة', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: screen says [('كل ودجت أبو هيبة في مكان واحد', (190, 160, 1027, 201)), ('الرئيسية', (190, 201, 1027, 319)), ('تناظرية عريضة', (361, 949, 985, 1028)), ('٤×٢ · ٦ ألوان · ٦ خطوط', (361, 1028, 985, 1069)), ('أضف إلى الشاشة', (95, 963, 361, 1054)), ('الساعة', (162, 1174, 1027, 1257)), ('المعرض', (53, 1183, 162, 1248)), ('تناظرية', (677, 1734, 1001, 1797)), ('٢×٢', (638, 1746, 677, 1784)), ('تناظرية', (236, 1628, 560, 1691)), ('٤×٢', (197, 1640, 236, 1678)), ('تناظرية', (53, 1734, 119, 1797))]
+pin: no labelled button, tapping the bottom right of the dialog (53, 351, 1027, 1106)
+pin: nothing came of the request (see the log lines above)
+flip-2x2: falling back to the widget list
+Traceback (most recent call last):
+  File "/home/runner/work/abu-haiba-widget-ci/abu-haiba-widget-ci/ci/w25.py", line 428, in main
+    if run_design(design, size, wx, tag, label) is not None:
+       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/abu-haiba-widget-ci/abu-haiba-widget-ci/ci/w25.py", line 361, in run_design
+    if not picker(label):
+           ~~~~~~^^^^^^^
+  File "/home/runner/work/abu-haiba-widget-ci/abu-haiba-widget-ci/ci/w25.py", line 196, in picker
+    say('picker rows: %s' % [n['t'] for n in ns if n['t'].startswith(PREFIX)])
+                                                                     ^^^^^^
+NameError: name 'PREFIX' is not defined
+
+CHECK flip-2x2 finished without an exception: FAIL see the log
+=== month-4x2 design=5 size=1 weather=False label=Abu Haiba · تقويم الشهر ٤×٢
+pin: screen says [('Abu Haiba Widget', (42, 1105, 1038, 1190)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1190, 1038, 1262)), ('Abu Haiba · تقويم الشهر ٤×٢', (57, 1346, 1023, 1932)), ('Abu Haiba · تقويم الشهر ٤×٢', (84, 1953, 996, 2004)), ('4 × 2', (84, 2004, 996, 2055)), ('الشهر كامل والتاريخ النهاردة في كارت عريض', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: screen says [('كل ودجت أبو هيبة في مكان واحد', (190, 160, 1027, 201)), ('الرئيسية', (190, 201, 1027, 319)), ('تناظرية عريضة', (361, 949, 985, 1028)), ('٤×٢ · ٦ ألوان · ٦ خطوط', (361, 1028, 985, 1069)), ('أضف إلى الشاشة', (95, 963, 361, 1054)), ('الساعة', (162, 1174, 1027, 1257)), ('المعرض', (53, 1183, 162, 1248)), ('تناظرية', (677, 1734, 1001, 1797)), ('٢×٢', (638, 1746, 677, 1784)), ('تناظرية', (236, 1628, 560, 1691)), ('٤×٢', (197, 1640, 236, 1678)), ('تناظرية', (53, 1734, 119, 1797))]
+pin: no labelled button, tapping the bottom right of the dialog (53, 351, 1027, 1106)
+pin: nothing came of the request (see the log lines above)
+month-4x2: falling back to the widget list
+Traceback (most recent call last):
+  File "/home/runner/work/abu-haiba-widget-ci/abu-haiba-widget-ci/ci/w25.py", line 428, in main
+    if run_design(design, size, wx, tag, label) is not None:
+       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/abu-haiba-widget-ci/abu-haiba-widget-ci/ci/w25.py", line 361, in run_design
+    if not picker(label):
+           ~~~~~~^^^^^^^
+  File "/home/runner/work/abu-haiba-widget-ci/abu-haiba-widget-ci/ci/w25.py", line 196, in picker
+    say('picker rows: %s' % [n['t'] for n in ns if n['t'].startswith(PREFIX)])
+                                                                     ^^^^^^
+NameError: name 'PREFIX' is not defined
+
+CHECK month-4x2 finished without an exception: FAIL see the log
+=== studio-4x2 design=7 size=1 weather=False label=Abu Haiba · تصميمي ٤×٢
+pin: screen says [('Abu Haiba Widget', (42, 1105, 1038, 1190)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1190, 1038, 1262)), ('Abu Haiba · تصميمي ٤×٢', (57, 1346, 1023, 1932)), ('Abu Haiba · تصميمي ٤×٢', (84, 1953, 996, 2004)), ('4 × 2', (84, 2004, 996, 2055)), ('كارت صممته بنفسك في الاستوديو، بعرض أربع خلايا', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: screen says [('كل ودجت أبو هيبة في مكان واحد', (190, 160, 1027, 201)), ('الرئيسية', (190, 201, 1027, 319)), ('تناظرية عريضة', (361, 949, 985, 1028)), ('٤×٢ · ٦ ألوان · ٦ خطوط', (361, 1028, 985, 1069)), ('أضف إلى الشاشة', (95, 963, 361, 1054)), ('الساعة', (162, 1174, 1027, 1257)), ('المعرض', (53, 1183, 162, 1248)), ('تناظرية', (677, 1734, 1001, 1797)), ('٢×٢', (638, 1746, 677, 1784)), ('تناظرية', (236, 1628, 560, 1691)), ('٤×٢', (197, 1640, 236, 1678)), ('تناظرية', (53, 1734, 119, 1797))]
+pin: no labelled button, tapping the bottom right of the dialog (53, 351, 1027, 1106)
+pin: nothing came of the request (see the log lines above)
+studio-4x2: falling back to the widget list
+Traceback (most recent call last):
+  File "/home/runner/work/abu-haiba-widget-ci/abu-haiba-widget-ci/ci/w25.py", line 428, in main
+    if run_design(design, size, wx, tag, label) is not None:
+       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/abu-haiba-widget-ci/abu-haiba-widget-ci/ci/w25.py", line 361, in run_design
+    if not picker(label):
+           ~~~~~~^^^^^^^
+  File "/home/runner/work/abu-haiba-widget-ci/abu-haiba-widget-ci/ci/w25.py", line 196, in picker
+    say('picker rows: %s' % [n['t'] for n in ns if n['t'].startswith(PREFIX)])
+                                                                     ^^^^^^
+NameError: name 'PREFIX' is not defined
+
+CHECK studio-4x2 finished without an exception: FAIL see the log
+=== clock-4x2 design=8 size=1 weather=True label=Abu Haiba · ستايل الكلوك ٤×٢
+pin: screen says [('Abu Haiba Widget', (42, 1105, 1038, 1190)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1190, 1038, 1262)), ('Abu Haiba · ستايل الكلوك ٤×٢', (57, 1346, 1023, 1932)), ('Abu Haiba · ستايل الكلوك ٤×٢', (84, 1953, 996, 2004)), ('4 × 2', (84, 2004, 996, 2055)), ('قلّابة واسم اليوم وتاريخين، بعرض أربع خلايا', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: screen says [('كل ودجت أبو هيبة في مكان واحد', (190, 160, 1027, 201)), ('الرئيسية', (190, 201, 1027, 319)), ('تناظرية عريضة', (361, 949, 985, 1028)), ('٤×٢ · ٦ ألوان · ٦ خطوط', (361, 1028, 985, 1069)), ('أضف إلى الشاشة', (95, 963, 361, 1054)), ('الساعة', (162, 1174, 1027, 1257)), ('المعرض', (53, 1183, 162, 1248)), ('تناظرية', (677, 1734, 1001, 1797)), ('٢×٢', (638, 1746, 677, 1784)), ('تناظرية', (236, 1628, 560, 1691)), ('٤×٢', (197, 1640, 236, 1678)), ('تناظرية', (53, 1734, 119, 1797))]
+pin: no labelled button, tapping the bottom right of the dialog (53, 351, 1027, 1106)
+pin: nothing came of the request (see the log lines above)
+clock-4x2: falling back to the widget list
+Traceback (most recent call last):
+  File "/home/runner/work/abu-haiba-widget-ci/abu-haiba-widget-ci/ci/w25.py", line 428, in main
+    if run_design(design, size, wx, tag, label) is not None:
+       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/abu-haiba-widget-ci/abu-haiba-widget-ci/ci/w25.py", line 361, in run_design
+    if not picker(label):
+           ~~~~~~^^^^^^^
+  File "/home/runner/work/abu-haiba-widget-ci/abu-haiba-widget-ci/ci/w25.py", line 196, in picker
+    say('picker rows: %s' % [n['t'] for n in ns if n['t'].startswith(PREFIX)])
+                                                                     ^^^^^^
+NameError: name 'PREFIX' is not defined
+
+CHECK clock-4x2 finished without an exception: FAIL see the log
+designs measured: 0/8
+renders so far: 24, waiting 80s to see the card redraw itself
+renders after 80s: 26 (+2)
+CHECK the card still redraws itself every minute: PASS renders +2 in 80s
+ZONES SUMMARY 1/9 passed
+ZONES FAILED: digital-4x2 finished without an exception
+ZONES FAILED: hijri-4x2 finished without an exception
+ZONES FAILED: analog-4x2 finished without an exception
+ZONES FAILED: calli-2x2 finished without an exception
+ZONES FAILED: flip-2x2 finished without an exception
+ZONES FAILED: month-4x2 finished without an exception
+ZONES FAILED: studio-4x2 finished without an exception
+ZONES FAILED: clock-4x2 finished without an exception
