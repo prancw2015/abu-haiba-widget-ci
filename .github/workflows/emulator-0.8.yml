@@ -308,13 +308,18 @@ jobs:
                       time.sleep(0.6)
                       sv, ns = find_scroll('^احفظ$')
                       tap(*center(sv['b']))
-                      time.sleep(2.5)
-                      for _ in range(6):
-                          sh('adb shell input swipe 540 1250 540 720 300')
-                          time.sleep(0.8)
+                      # the saved list can come up by itself: wait for it before touching the panel
+                      deadline = time.time() + 12
+                      ns = dump()
+                      while time.time() < deadline and find(ns, '^افتح$') is None:
+                          time.sleep(2)
                           ns = dump()
+                      for _ in range(6):
                           if find(ns, '^افتح$') is not None:
                               break
+                          sh('adb shell input swipe 360 1100 360 700 300')
+                          time.sleep(0.9)
+                          ns = dump()
                   if find(ns, '^افتح$') is None:
                       # recovery: a sweep that starts low can land on the bottom bar and open another tab
                       ensure_studio()
@@ -362,9 +367,26 @@ jobs:
                       time.sleep(0.8)
               check('the add button is back after a design was saved', add is not None, texts(ns, 20))
               if add:
-                  tap(*center(add['b']))
-                  time.sleep(2)
                   ns = dump()
+                  for _try in range(3):
+                      a2 = find(ns, '^\u0625\u0636\u0627\u0641\u0629$')
+                      if a2 is None:
+                          ns = ensure_studio()
+                          a2 = find(ns, '^\u0625\u0636\u0627\u0641\u0629$')
+                      if a2 is None:
+                          break
+                      tap(*center(a2['b']))
+                      deadline = time.time() + 12
+                      while time.time() < deadline:
+                          time.sleep(2)
+                          ns = dump()
+                          if find(ns, '^\u0635\u0648\u062a$') is not None:
+                              break
+                          # the tap did not open the library: the studio panel is still on screen
+                          if find(ns, '^\u0625\u0636\u0627\u0641\u0629$') is not None:
+                              break
+                      if find(ns, '^\u0635\u0648\u062a$') is not None:
+                          break
                   shot('s22-library-sound')
                   check('the element library offers a sound element', find(ns, '^\u0635\u0648\u062a$') is not None, texts(ns))
                   ap = find(ns, '^\u0623\u0636\u0641 \u0635\u0648\u062a$')
@@ -837,16 +859,19 @@ jobs:
                       before_snap = draft_raw()
                       save = None
                       focus = ''
-                      for _ in range(5):
+                      for _ in range(3):
                           tap_row('صدّر كل الإعدادات')
-                          time.sleep(5)
-                          ns = dump()
-                          shot('s31-export-picker')
-                          save = find(ns, '^(SAVE|Save|حفظ)$')
-                          if save is None:
-                              time.sleep(3)
+                          save = None
+                          ns = []
+                          deadline = time.time() + 30
+                          while time.time() < deadline and save is None:
+                              time.sleep(2)
+                              f2 = sh('adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus')
+                              if 'documentsui' not in f2.lower() and 'documentsui' not in f2:
+                                  continue
                               ns = dump()
                               save = find(ns, '^(SAVE|Save|حفظ)$')
+                          shot('s31-export-picker')
                           focus = sh('adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus')
                           if save is not None:
                               break
@@ -917,13 +942,21 @@ jobs:
                           check('the settings offer a restore from a file', imp is not None, texts(ns, 24))
                           if imp is not None:
                               tap_row('استرجع من ملف')
-                              time.sleep(4)
-                              ns = dump()
-                              shot('s31-import-picker')
                               pickf = None
-                              for n in ns:
-                                  if n['t'] and 'abu-haiba-widgets' in n['t']:
-                                      pickf = n
+                              ns = []
+                              deadline = time.time() + 30
+                              while time.time() < deadline and pickf is None:
+                                  time.sleep(2)
+                                  f2 = sh('adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus')
+                                  if 'documentsui' not in f2.lower() and 'documentsui' not in f2:
+                                      continue
+                                  ns = dump()
+                                  for n in ns:
+                                      if n['t'] and 'abu-haiba-widgets' in n['t']:
+                                          pickf = n
+                              if not ns:
+                                  ns = dump()
+                              shot('s31-import-picker')
                               check('the restore picker lists the backup file', pickf is not None, texts(ns, 20))
                               if pickf is not None:
                                   tap(*center(pickf['b']))
