@@ -1,0 +1,2 @@
+listeners now: com.google.android.as/com.google.android.apps.miphone.aiai.common.notification.service.AiAiNotificationListenerService:com.google.android.apps.nexuslauncher/com.android.launcher3.notification.NotificationListener
+CHECK the settings tab is reachable: FAIL ['Files in Downloads', 'List view', 'Show roots', 'Downloads', 'New folder', 'More options', 'No items', 'abu-haiba-widgets-2026-12-11-1223.json', 'SAVE']
