@@ -457,13 +457,18 @@ jobs:
                   say('%s home dump (%d nodes): %s' % (tag, len(ns), [(n['c'].split('.')[-1], n['b']) for n in ns][:20]))
                   return None
               wid = info['id']
-              best = None
-              for cand in rects:
-                  if best is None or cand > best[0]:
-                      best = (cand,)
-              if best is not None and best[0] != wid:
-                  say('%s measuring the newest card id=%d instead of %d' % (tag, best[0], wid))
-                  wid = best[0]
+              # the launcher can end up with two cards from one pin: measure the one that carries the
+              # targets this design is about (the weather line, when the weather line is the point)
+              if wx:
+                  cands = [i for i, zc in rects.items() if 2 in zc] or list(rects)
+              else:
+                  cands = list(rects)
+              if cands:
+                  pick = max(cands)
+                  if pick != wid:
+                      say('%s measuring card id=%d instead of %d (cards on screen: %s)'
+                          % (tag, pick, wid, sorted(rects)))
+                      wid = pick
               box, how = card_box_dump(ns, info['px'], info.get('view'))
               if box is None:
                   say('%s home dump (%d nodes): %s' % (tag, len(ns), [(n['c'].split('.')[-1], n['b']) for n in ns][:24]))
@@ -483,15 +488,8 @@ jobs:
               for l in zone_lines():
                   if 'target ' in l or 'pinned render' in l:
                       say('%s log: %s' % (tag, l.strip()[-150:]))
-              if wx and 2 not in rects.get(wid, {}):
-                  say('%s the weather line was not on the card, turning it on for widget %d' % (tag, wid))
-                  info2, rects2 = set_cfg_weather(wid)
-                  if info2 is not None:
-                      info, rects = info2, rects2
-                      home()
-                      time.sleep(1.5)
-                      shot('s54-%s-weather' % tag)
-                      say('%s after turning the weather on: hotspots=%s' % (tag, sorted(rects.get(wid, {}))))
+              if wx:
+                  say('%s cards and their targets: %s' % (tag, {k: sorted(v) for k, v in rects.items()}))
               z = rects.get(wid, {})
               say('%s rects=%s' % (tag, z))
               check('%s the app placed tap targets' % tag, bool(z), 'hotspots=%s' % sorted(z))
