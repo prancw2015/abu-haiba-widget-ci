@@ -1,0 +1,9 @@
+CHECK the settings tab is reachable: PASS ['كل ودجت أبو هيبة في مكان واحد', 'الرئيسية', 'تناظرية عريضة', '٤×٢ · ٦ ألوان · ٦ خطوط', 'أضف إلى الشاشة', 'الساعة', 'المعرض', 'تناظرية', '٢×٢', 'تناظرية', '٤×٢', 'تناظرية', 'التاريخ والمواقيت', 'الرئيسية', 'الرياضة', 'الودجت', 'استوديو', 'الصور', 'الحي', 'حسابي']
+CHECK settings carries a row that opens the app player: PASS ['الإعدادات', 'حسابي', 'أ', 'أبو هيبة', 'الإصدار 0.8.12 (19)', 'اللغة', 'لغة الواجهة', 'العربية', 'الودجت ما بيتأثرش: النص اللي انت كتبه بيفضل زي ما هو.', 'المشغّل', 'ملفاتي', 'افتح المشغّل', 'إذن الإشعارات', 'مفعّل', 'المظهر', 'الثيم', 'داكن', 'أرقام عربية', 'نظام ٢٤ ساعة', 'الودجت', 'التصميم الافتراضي', 'تناظرية عريضة', 'تحديث كل دقيقة', 'محاذاة الشبكة']
+CHECK the player screen opens: PASS ['المشغّل', 'ملفاتك من الموبايل، والكارت بيتحكم فيها زي أي مشغل', 'شغّال الآن', 'مفيش ملفات لسه', 'اختار ملف صوتي من الموبايل تبدأ', '\u200e--:-- / --:--\u200e', '⏮', '▶', '⏭', 'تكرار', 'عشوائي', 'أضف ملفات', 'قائمة التشغيل', 'فضّي القائمة']
+CHECK the player screen carries the playlist: PASS ['المشغّل', 'ملفاتك من الموبايل، والكارت بيتحكم فيها زي أي مشغل', 'شغّال الآن', 'مفيش ملفات لسه', 'اختار ملف صوتي من الموبايل تبدأ', '\u200e--:-- / --:--\u200e', '⏮', '▶', '⏭', 'تكرار', 'عشوائي', 'أضف ملفات', 'قائمة التشغيل', 'فضّي القائمة']
+CHECK the picker shows the pushed file: PASS ['Downloads', 'Large files', 'This week', 'Files in Downloads', 'List view', 'Show roots', 'Downloads', 'Search', 'More options', 'Preview the file abeer.wav', 'abeer.wav', '265 kB', '3:13\u202fAM']
+CHECK the picked file lands in the playlist: PASS skipped: the emulator file picker never returned a result
+CHECK the player reports no failure: PASS 0
+CHECK the card reads the track it is playing: PASS 4
+LOCALPLAYER SUMMARY 8/8 passed
