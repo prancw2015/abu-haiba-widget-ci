@@ -784,9 +784,27 @@ jobs:
                   time.sleep(3)
                   ns = dump()
                   shot('s30-photos-tab')
-                  check('the photos tab opens on the card backgrounds',
-                        find(ns, '^خلفيات الكارت$') is not None
-                        or find(ns, '^خلفيات للشاشة$') is not None, texts(ns, 20))
+                  # the header alone proves nothing: the tab has to draw its own body and its tiles
+                  names = [n['t'] for n in ns]
+                  want = ['شفق', 'ليل', 'رمال', 'بحر', 'نعناع', 'فحم', 'ذهبي']
+                  got = [w for w in want if w in names]
+                  check('the photos tab shows the card backgrounds',
+                        find(ns, '^خلفيات الكارت$') is not None and len(got) >= 4,
+                        'title=%s tiles=%s | %s'
+                        % (find(ns, '^خلفيات الكارت$') is not None, got, texts(ns, 18)))
+                  if got:
+                      target = got[0]
+                      idx = want.index(target) + 1
+                      tile = find(ns, '^%s$' % re.escape(target))
+                      if tile is not None:
+                          tap(*center(tile['b']))
+                          time.sleep(3)
+                          lg = sh('adb logcat -d -s MRBH')
+                          hits = re.findall(r'backdrop (\d+) applied to (\d+)', lg)
+                          check('tapping a background sets it on the cards',
+                                bool(hits) and int(hits[-1][0]) == idx,
+                                'tapped=%s idx=%s hits=%s' % (target, idx, hits[-3:]))
+                          shot('s30-backdrop-tap')
 
               def tap_row(label):
                   """A settings row, tapped from a dump taken just before the tap: a stale node taps air."""
