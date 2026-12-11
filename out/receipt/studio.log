@@ -1,0 +1,4 @@
+CHECK the element library offers a photo element: PASS ['صمّم كارت بنفسك', 'استوديو', 'المعاينة', 'طيّ', 'اسحب أي طبقة على الكارت، وكبّرها بإصبعين، ورتّبها بفوق وتحت.', 'الطبقات', 'الأعلى في القائمة هو اللي فوق في الكارت', 'مكتبة العناصر', '✕', 'اختار عنصر، وبعد ما يتحط على الكارت تتحكم في مقاسه ومكانه ولونه وخطه', 'نص', 'نص تكتبه بنفسك', 'أضف نص', 'نص إضافي', 'نص تاني غير نص الكارت الأساسي', 'أضف نص تاني', 'إيموجي', 'رمز تحطه في أي مكان على الكارت', 'أضف إيموجي', 'صورة', 'صورة من جهازك تتحط على الكارت', 'أضف صورة']
+CHECK a photo layer can be added from the device: PASS picked=True layers 0 -> 1
+CHECK the photo row reads as a name, not a file path: PASS path_on_screen=False head=True
+PHOTO SUMMARY 3/3 passed
