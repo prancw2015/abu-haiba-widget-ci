@@ -1,0 +1,6 @@
+disable com.google.android.gm: Package com.google.android.gm new state: disabled-user
+disable com.android.vending: Package com.android.vending new state: disabled-user
+focus after home: com.google.android.apps.nexuslauncher
+widget bindings before: 0
+CHECK a widget can be put on the home screen: FAIL bindings 0 -> 0 | []
+WIDGET SUMMARY 0/1 passed
