@@ -56,14 +56,14 @@ jobs:
 
           # (design id, size, weather line, tag)
           DESIGNS = [
-              1, 1, False, 'digital-4x2',
-              3, 1, False, 'hijri-4x2',
-              0, 1, False, 'analog-4x2',
-              4, 0, False, 'calli-2x2',
-              2, 0, False, 'flip-2x2',
-              5, 1, False, 'month-4x2',
-              7, 1, False, 'studio-4x2',
-              8, 1, True,  'clock-4x2',
+              (1, 1, False, 'digital-4x2'),
+              (3, 1, False, 'hijri-4x2'),
+              (0, 1, False, 'analog-4x2'),
+              (4, 0, False, 'calli-2x2'),
+              (2, 0, False, 'flip-2x2'),
+              (5, 1, False, 'month-4x2'),
+              (7, 1, False, 'studio-4x2'),
+              (8, 1, True,  'clock-4x2'),
           ]
 
           RES = []
@@ -435,6 +435,7 @@ jobs:
         run: |
           f=out/receipt/studio.log
           if [ ! -f "$f" ]; then echo "JUDGE >>> no studio log at all"; exit 1; fi
+          if ! grep -q 'ZONES SUMMARY' "$f"; then echo "JUDGE >>> the harness died before a summary"; tail -5 "$f"; exit 1; fi
           n=$(grep -c ': FAIL' "$f" || true)
           echo "JUDGE >>> FAIL lines: $n"
           grep 'ZONES SUMMARY' "$f" | tail -1 || true
