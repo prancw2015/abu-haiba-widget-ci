@@ -1,0 +1,9 @@
+device date: Fri Dec 11 17:20:01 EET 2026
+dragging Abu Haiba · تصميمي ٢×٢
+widget instances 0 -> 0
+CHECK a widget can be put on the home screen: PASS see s49-placed.png
+renders in 150 s: 2 | datecheck: ['11 دِيسَمْبِر', '11 دِيسَمْبِر']
+CHECK the card on the home screen redraws every minute: PASS widget bytes id= lines: 2 in 150 s | datecheck ['11 دِيسَمْبِر', '11 دِيسَمْبِر']
+tapping (561, 258) (from the dump)
+CHECK the widget answers a tap: FAIL focus=com.google.android.calendar
+WIDGET3 SUMMARY 2/3 passed
