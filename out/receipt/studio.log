@@ -1,0 +1,3 @@
+widget bindings before: 38
+CHECK a widget can be put on the home screen: FAIL bindings 38 -> 38 | ['Welcome to Gmail', 'One app for all of your email', 'SKIP', 'Next']
+WIDGET SUMMARY 0/1 passed
