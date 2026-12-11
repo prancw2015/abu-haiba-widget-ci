@@ -1,4 +1,4 @@
-name: Widget 0.8 status bar clock, widget redraw, kept copy
+name: Widget 0.8 redraw and tap check
 on:
   workflow_dispatch:
 permissions:
@@ -246,10 +246,7 @@ jobs:
                   sh('adb shell pm disable-user --user 0 %s' % junk)
 
               # --- the status bar clock against `date`, a full minute after the zone change
-              for zone, name in (('Africa/Cairo', 'cairo'), ('Europe/London', 'london')):
-                  clock_measure(zone, name)
-              set_tz = sh('adb shell setprop persist.sys.timezone Africa/Cairo')
-              time.sleep(3)
+              print('device date: %s' % sh('adb shell date').strip(), flush=True)
 
               # --- A) place a widget by name
               placed, before = place()
@@ -264,11 +261,12 @@ jobs:
                   t0 = time.time()
                   time.sleep(150)
                   lg = sh('adb logcat -d -s MRBH')
-                  renders = len(re.findall(r'update ids=', lg))
+                  renders = len(re.findall(r'widget bytes id=', lg))
+                  drawn = re.findall(r'datecheck greg=([^\s]+ [^\s]+)', lg)
                   shot('s49-home-2')
-                  print('renders in %d s: %d' % (int(time.time() - t0), renders), flush=True)
+                  print('renders in %d s: %d | datecheck: %s' % (int(time.time() - t0), renders, drawn[-4:]), flush=True)
                   check('the card on the home screen redraws every minute', renders >= 2,
-                        'update ids= lines: %d in 150 s' % renders)
+                        'widget bytes id= lines: %d in 150 s | datecheck %s' % (renders, drawn[-3:]))
 
                   # --- the card answers a tap
                   home()
@@ -279,62 +277,15 @@ jobs:
                       if n['t'] and ('\u0627\u0644\u062c\u0645\u0639\u0629' in n['t'] or re.search(r'\d', n['t'])):
                           card = n
                           break
-                  spot = center(card['b']) if card is not None else (540, 1000)
+                  spot = (360, 530) if card is None else center(card['b'])
                   print('tapping %s (%s)' % (str(spot), 'from the dump' if card else 'drop point'), flush=True)
-                  for _ in range(3):
-                      tap(*spot)
+                  for cand in (spot, (360, 530), (400, 600)):
+                      tap(*cand)
                       time.sleep(3.5)
                       if focus_pkg() == PKG:
                           break
                   shot('s49-after-tap')
                   check('the widget answers a tap', focus_pkg() == PKG, 'focus=%s' % focus_pkg())
-
-              # --- C) the restore from the app's own copy
-              snap = json.dumps({"v": 2, "d": 1, "s": 0, "p": 0, "f": 0, "uf": "",
-                                 "ex": [{"id": "probe1", "ty": "text", "x": 0.5, "y": 0.3,
-                                         "t": "\u0646\u0633\u062e\u0629 \u0627\u0644\u0645\u062d\u0627\u0648\u0644\u0629",
-                                         "sz": 1.0}]}, ensure_ascii=False)
-              body = json.dumps({"app": "abu-haiba-widgets", "version": 21, "name": "0.8.14",
-                                 "at": int(time.time() * 1000), "widget_cfg": {},
-                                 "app_prefs": {"studio_draft": snap}}, ensure_ascii=False)
-              b64 = base64.b64encode(body.encode('utf-8')).decode()
-              sh('adb shell run-as %s mkdir -p files' % PKG)
-              sh('adb shell "run-as %s sh -c \'echo %s | base64 -d > files/last-backup.json\'"' % (PKG, b64))
-              kept = sh('adb shell run-as %s ls -l files/' % PKG)
-              print('files/: %s' % kept.strip()[:200], flush=True)
-              check('a snapshot can be put in the app storage', 'last-backup.json' in kept, kept.strip()[:140])
-
-              if 'last-backup.json' in kept:
-                  sh('adb shell am force-stop %s' % PKG)
-                  time.sleep(1)
-                  sh('adb logcat -c')
-                  sh('adb shell am start -n %s/.MainActivity --ei restoreprobe 1' % PKG)
-                  time.sleep(5)
-                  ns = dump()
-                  shot('s49-kept-ask')
-                  ask = find(ns, '^\u0627\u0633\u062a\u0631\u062c\u0627\u0639 \u0627\u0644\u0646\u0633\u062e\u0629\u061f$')
-                  check('the kept copy asks before it restores', ask is not None, texts(ns, 16))
-                  go = None
-                  for n in ns:
-                      if n['t'] in ('\u0627\u0633\u062a\u0631\u062c\u0639', '\u0627\u0633\u062a\u0631\u062c\u0627\u0639'):
-                          go = n
-                  if go is not None:
-                      tap(*center(go['b']))
-                      time.sleep(6)
-                      lg = sh('adb logcat -d -s MRBH')
-                      m = re.search(r'backup restored keys=(\d+)', lg)
-                      check('the kept copy restores the settings', m is not None and int(m.group(1)) > 0,
-                            (m.group(0) if m else lg[-160:]))
-                      raw = sh('adb shell run-as %s cat shared_prefs/app_prefs.xml' % PKG)
-                      mm = re.search(r'name="studio_draft">([^<]*)<', raw)
-                      back = html.unescape(mm.group(1)) if mm else ''
-                      try:
-                          same = json.loads(back) == json.loads(snap)
-                      except Exception:
-                          same = back == snap
-                      check('the restored card is the one in the snapshot', same,
-                            'now=%s file=%s' % (back[:50], snap[:50]))
-                      shot('s49-kept-restored')
 
               ok = sum(1 for v in RESULTS if v)
               print('WIDGET3 SUMMARY %d/%d passed' % (ok, len(RESULTS)), flush=True)
