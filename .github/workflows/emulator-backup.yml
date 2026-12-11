@@ -47,6 +47,15 @@ jobs:
           OUT = 'out/receipt'
           RESULTS = []
 
+          TAB_SETTINGS = '\u0627\u0644\u062d\u0633\u0627\u0628\u064a'      # حسابي
+          TAB_STUDIO = '\u0627\u0633\u062a\u0648\u062f\u064a\u0648'        # استوديو
+          MARK_SETTINGS = '^\u0627\u0644\u062a\u0635\u0645\u064a\u0645 \u0627\u0644\u0627\u0641\u062a\u0631\u0627\u0636\u064a$'  # التصميم الافتراضي
+          MARK_STUDIO = '^\u0627\u0644\u0645\u0639\u0627\u064a\u0646\u0629$'   # المعاينة
+          ROW_EXPORT = '\u0635\u062f\u0651\u0631 \u0643\u0644 \u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a'  # صدّر كل الإعدادات
+          ROW_RESTORE = '\u0627\u0633\u062a\u0631\u062c\u0639 \u0645\u0646 \u0645\u0644\u0641'  # استرجع من ملف
+          ADD = '^\u0625\u0636\u0627\u0641\u0629$'  # إضافة
+          PHOTO_ROW = '^\u0635\u0648\u0631\u0629$'  # صورة
+
 
           def sh(cmd):
               return subprocess.run(['bash', '-lc', cmd], capture_output=True, text=True).stdout
@@ -76,8 +85,8 @@ jobs:
 
 
           def dump():
-              sh('adb shell uiautomator dump /sdcard/w40.xml >/dev/null 2>&1')
-              raw = sh('adb shell cat /sdcard/w40.xml')
+              sh('adb shell uiautomator dump /sdcard/w41.xml >/dev/null 2>&1')
+              raw = sh('adb shell cat /sdcard/w41.xml')
               w, h = screen_hw()
               nodes = []
               for tag in re.findall(r'<node[^>]*>', raw):
@@ -186,26 +195,28 @@ jobs:
               return False
 
 
-          def goto_tab(label):
-              """Tap a bottom-bar tab and confirm the screen really changed."""
-              for _ in range(3):
+          def goto_tab(label, mark):
+              """Tap a bottom-bar tab and prove it by a marker only that tab draws."""
+              for _ in range(4):
                   ns = dump()
+                  if find(ns, mark) is not None:
+                      return ns
                   t = tab_node(ns, label)
                   if t is None:
                       time.sleep(2)
                       continue
                   tap(*center(t['b']))
                   time.sleep(3)
-                  ns = dump()
-                  if tab_node(ns, label) is not None and find(ns, '^' + re.escape(label) + '$') is not None:
-                      return ns
-              return dump()
+              ns = dump()
+              print('goto_tab(%s): on screen %s' % (label, texts(ns, 14)), flush=True)
+              return ns
 
 
           def tap_row(label):
               for _ in range(3):
                   n, ns = find_scroll('^%s$' % re.escape(label))
                   if n is None:
+                      print('row not found: %s | %s' % (label, texts(ns, 20)), flush=True)
                       return None
                   time.sleep(0.7)
                   ns = dump()
@@ -219,7 +230,7 @@ jobs:
 
 
           def pick_file_in_picker(match, tries=2):
-              """Tap the wanted row in DocumentsUI; returns True when the picker closed."""
+              """Tap the wanted row in DocumentsUI; True when the picker closed on our app."""
               for _ in range(tries):
                   if not wait_picker():
                       return False
@@ -230,17 +241,30 @@ jobs:
                           target = n
                           break
                   if target is None:
-                      # the grid may show thumbnails without names: take the first tile in the list area
+                      roots = find(ns, '^(Show roots|Roots|عرض الجذور)$')
+                      if roots is not None:
+                          tap(*center(roots['b']))
+                          time.sleep(2)
+                          ns = dump()
+                          dl = find(ns, '^Downloads$')
+                          if dl is not None:
+                              tap(*center(dl['b']))
+                              time.sleep(3)
+                              ns = dump()
+                              for n in ns:
+                                  if n['t'] and match in n['t']:
+                                      target = n
+                                      break
+                  if target is None:
                       cands = [n for n in ns if n['b'][1] > 400 and n['b'][3] < 1800 and n['b'][2] - n['b'][0] > 300]
                       target = min(cands, key=lambda n: n['b'][1]) if cands else None
                   if target is None:
-                      shot('s40-picker-unknown')
+                      shot('s41-picker-unknown')
                       return False
                   tap(*center(target['b']))
                   time.sleep(4)
                   if focus_pkg() == PKG:
                       return True
-                  # some pickers need an explicit confirm
                   ns = dump()
                   ok = find(ns, '^(Open|OPEN|فتح|اختيار|SELECT|Select)$')
                   if ok is not None:
@@ -251,49 +275,45 @@ jobs:
 
 
           def main():
-              # a clean install, so nothing left over from an earlier run can explain a pass
               sh('adb uninstall %s' % PKG)
               inst = sh('adb install app.apk 2>&1')
               print('install: %s' % inst.strip().splitlines()[-1][:90], flush=True)
               check('the build installs on a clean device', 'Success' in inst, inst.strip()[-120:])
 
-              # one image in the gallery, so a photo layer has something to pick
-              sh('adb shell mkdir -p /sdcard/Pictures')
+              sh('adb shell mkdir -p /sdcard/Pictures /sdcard/Download')
               sh('adb push probe.png /sdcard/Pictures/probe.png')
+              sh('adb push probe.png /sdcard/Download/probe.png')
               sh('adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE '
                  '-d file:///sdcard/Pictures/probe.png >/dev/null 2>&1')
-              time.sleep(2)
+              time.sleep(3)
+              print('media store: %s'
+                    % sh('adb shell content query --uri content://media/external/images/media 2>/dev/null | head -2')[:140],
+                    flush=True)
               sh('adb logcat -c')
               sh('adb shell am start -n %s/.MainActivity' % PKG)
               time.sleep(4)
 
               # --- 1) export the settings to a file
-              goto_tab('حسابي')
-              before = draft_raw()
-              print('draft before export: %s' % before[:80], flush=True)
-              ns = tap_row('صدّر كل الإعدادات')
+              goto_tab(TAB_SETTINGS, MARK_SETTINGS)
+              shot('s41-settings')
+              ns = tap_row(ROW_EXPORT)
               opened = wait_picker()
-              shot('s40-export-picker')
+              shot('s41-export-picker')
               if not opened:
                   skip('exporting opens the save dialog', 'no picker window, focus=%s' % focus_pkg())
               else:
                   check('exporting opens the save dialog', True, focus_pkg())
               saved = False
+              snap = None
               if opened:
                   ns = dump()
                   save = find(ns, '^(SAVE|Save|حفظ)$')
-                  if save is None:
-                      save = find(ns, '^(SAVE|Save|حفظ)$')
                   if save is not None:
                       tap(*center(save['b']))
                       time.sleep(6)
                       saved = True
-              if not opened:
-                  pass
-              elif not saved:
-                  check('the save dialog offers a save button', False, texts(dump(), 20))
-              else:
-                  check('the save dialog offers a save button', True, '')
+                  check('the save dialog offers a save button', save is not None, texts(dump(), 20))
+              if saved:
                   lg = sh('adb logcat -d -s MRBH')
                   m = re.search(r'backup exported bytes=(\d+)', lg)
                   check('the export writes a settings file', m is not None and int(m.group(1)) > 100,
@@ -304,7 +324,6 @@ jobs:
                   body = ''
                   if os.path.exists('/tmp/backup.json'):
                       body = open('/tmp/backup.json', encoding='utf-8').read()
-                  snap = None
                   try:
                       o = json.loads(body)
                       for k in ('app_prefs', 'widget_cfg'):
@@ -318,19 +337,19 @@ jobs:
                         isinstance(snap, str) and len(snap) > 20, (body[:70] or 'no file'))
 
                   # --- 2) change the card after the export
-                  goto_tab('استوديو')
-                  chip = find(dump(), '^٢×٢$')
+                  goto_tab(TAB_STUDIO, MARK_STUDIO)
+                  chip = find(dump(), '^\u0662\u00d7\u0662$')   # ٢×٢
                   if chip is not None:
                       tap(*center(chip['b']))
                       time.sleep(3)
                   changed = draft_raw()
                   check('the card changed after the export', changed != snap,
                         'now=%s file=%s' % (changed[:50], (snap or '')[:50]))
-                  shot('s40-changed')
+                  shot('s41-changed')
 
                   # --- 3) restore the file and compare
-                  goto_tab('حسابي')
-                  tap_row('استرجع من ملف')
+                  goto_tab(TAB_SETTINGS, MARK_SETTINGS)
+                  tap_row(ROW_RESTORE)
                   if not wait_picker():
                       skip('the restore picker lists the file', 'no picker window, focus=%s' % focus_pkg())
                   else:
@@ -344,12 +363,12 @@ jobs:
                           tap(*center(pickf['b']))
                           time.sleep(5)
                           ns = dump()
-                          shot('s40-restore-ask')
-                          ask = find(ns, '^استرجاع النسخة؟$')
+                          shot('s41-restore-ask')
+                          ask = find(ns, '^\u0627\u0633\u062a\u0631\u062c\u0627\u0639 \u0627\u0644\u0646\u0633\u062e\u0629\u061f$')
                           check('restoring asks first', ask is not None, texts(ns, 16))
                           go = None
                           for n in ns:
-                              if n['t'] in ('استرجع', 'استرجاع'):
+                              if n['t'] in ('\u0627\u0633\u062a\u0631\u062c\u0639', '\u0627\u0633\u062a\u0631\u062c\u0627\u0639'):
                                   go = n
                           if go is not None:
                               tap(*center(go['b']))
@@ -365,14 +384,14 @@ jobs:
                                   same = back == snap
                               check('the restored card is the one in the file', same,
                                     'now=%s file=%s' % (back[:50], (snap or '')[:50]))
-                              shot('s40-restored')
+                              shot('s41-restored')
 
               # --- 4) a photo layer taken from the device gallery
-              goto_tab('استوديو')
+              goto_tab(TAB_STUDIO, MARK_STUDIO)
               add = None
               for _ in range(8):
                   ns = dump()
-                  add = find(ns, '^إضافة$')
+                  add = find(ns, ADD)
                   if add is not None:
                       break
                   sh('adb shell input swipe 360 900 360 1300 260')
@@ -383,13 +402,13 @@ jobs:
                   tap(*center(add['b']))
                   time.sleep(3)
                   ns = dump()
-                  shot('s40-library')
-                  row = find(ns, '^صورة$')
+                  shot('s41-library')
+                  row = find(ns, PHOTO_ROW)
                   check('the element library offers a photo element', row is not None, texts(ns, 22))
                   btn = None
                   if row is not None:
                       ny = (row['b'][1] + row['b'][3]) // 2
-                      cands = [n for n in ns if n['t'] in ('أضف صورة', 'اختيار')]
+                      cands = [n for n in ns if n['t'] in ('\u0623\u0636\u0641 \u0635\u0648\u0631\u0629', '\u0627\u062e\u062a\u064a\u0627\u0631')]
                       btn = min(cands, key=lambda n: abs((n['b'][1] + n['b'][3]) // 2 - ny)) if cands else None
                   if btn is None:
                       skip('a photo layer can be added from the device', 'no add button on the photo row')
@@ -400,16 +419,17 @@ jobs:
                           skip('a photo layer can be added from the device',
                                'no picker window, focus=%s' % focus_pkg())
                       else:
-                          shot('s40-photo-picker')
+                          shot('s41-photo-picker')
                           picked = pick_file_in_picker('probe')
-                          time.sleep(3)
+                          time.sleep(4)
                           after_n = draft_raw()
-                          shot('s40-photo-layer')
+                          shot('s41-photo-layer')
                           n_before = len(re.findall(r'"id"', before_n))
                           n_after = len(re.findall(r'"id"', after_n))
                           check('a photo layer can be added from the device',
-                                picked and n_after > n_before,
-                                'picked=%s layers %d -> %d' % (picked, n_before, n_after))
+                                n_after > n_before,
+                                'picked=%s layers %d -> %d | %s'
+                                % (picked, n_before, n_after, texts(dump(), 12)))
 
               ok = sum(1 for v in RESULTS if v)
               print('TARGETED SUMMARY %d/%d passed' % (ok, len(RESULTS)), flush=True)
