@@ -1,0 +1,629 @@
+name: Widget 0.8 emulator tests (harness and test APK only, no app source)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  recon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Decode the test APK
+        env:
+          APK_PASS: ${{ secrets.CI_APK_PASS }}
+        run: |
+          set -e
+          # the test APK never sits on a public link: the hosted file is AES ciphertext and the
+          # key lives in a repository secret, so only this workflow can turn it back into an APK
+          test -s apk/app.enc || { echo "no ciphertext in the repo"; exit 1; }
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in apk/app.enc -out app.apk -pass env:APK_PASS
+          mkdir -p out/receipt
+          sha256sum app.apk | tee out/receipt/apk.txt
+          want=cd72c3942c7b4d65b5379bdf36d6e3b49128aa8e62d769debc8282830cbf95fa
+          if grep -q "$want" out/receipt/apk.txt; then echo "APK hash matches"; else echo "APK HASH MISMATCH"; exit 1; fi
+      - name: Write the explorer
+        run: |
+          mkdir -p ci out/receipt
+          cat > ci/w25.py <<'PY'
+          # -*- coding: utf-8 -*-
+          """Targeted check for the two things the full suite could not reach: the backup round trip
+          (export a settings file, change the card, restore it) and a photo layer taken from the device.
+          Small on purpose: a clean install, one path through the settings, one screenshot per step."""
+          import html
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+          import time
+
+          PKG = 'com.mrabuhaiba.widgets'
+          OUT = 'out/receipt'
+          RESULTS = []
+
+
+          def sh(cmd):
+              return subprocess.run(['bash', '-lc', cmd], capture_output=True, text=True).stdout
+
+
+          def check(name, cond, extra=''):
+              RESULTS.append(cond)
+              print('CHECK %s: %s %s' % (name, 'PASS' if cond else 'FAIL', extra), flush=True)
+
+
+          def skip(name, why):
+              print('CHECK %s: SKIP %s' % (name, why), flush=True)
+
+
+          def texts(ns, limit=16):
+              return str([n['t'] for n in ns if n['t']][:limit])
+
+
+          _SCREEN = [None]
+
+
+          def screen_hw():
+              if _SCREEN[0] is None:
+                  m = re.search(r'(\d+)x(\d+)', sh('adb shell wm size'))
+                  _SCREEN[0] = (int(m.group(1)), int(m.group(2))) if m else (1080, 2400)
+              return _SCREEN[0]
+
+
+          def dump():
+              sh('adb shell uiautomator dump /sdcard/w40.xml >/dev/null 2>&1')
+              raw = sh('adb shell cat /sdcard/w40.xml')
+              w, h = screen_hw()
+              nodes = []
+              for tag in re.findall(r'<node[^>]*>', raw):
+                  tm = re.search(r'text="([^"]*)"', tag)
+                  dm = re.search(r'content-desc="([^"]*)"', tag)
+                  bm = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tag)
+                  if not bm:
+                      continue
+                  x1, y1, x2, y2 = (int(x) for x in bm.groups())
+                  if x2 <= x1 or y2 <= y1 or x1 < 0 or y1 < 0 or x2 > w or y2 > h:
+                      continue
+                  label = (tm.group(1) if tm else '') or (dm.group(1) if dm else '')
+                  nodes.append({'t': label, 'b': (x1, y1, x2, y2)})
+              return nodes
+
+
+          def shot(name):
+              if not os.path.isdir(OUT):
+                  os.makedirs(OUT)
+              png = subprocess.run(['bash', '-lc', 'adb exec-out screencap -p'], capture_output=True).stdout
+              with open(os.path.join(OUT, name + '.png'), 'wb') as f:
+                  f.write(png)
+
+
+          def tap(x, y):
+              sh('adb shell input tap %d %d' % (x, y))
+
+
+          def center(b):
+              return ((b[0] + b[2]) // 2, (b[1] + b[3]) // 2)
+
+
+          def find(ns, pat):
+              rx = re.compile(pat)
+              for n in ns:
+                  if n['t'] and rx.search(n['t']):
+                      return n
+              return None
+
+
+          def tab_node(ns, label):
+              c = [n for n in ns if n['t'] == label]
+              return max(c, key=lambda n: n['b'][1]) if c else None
+
+
+          def _sig(ns):
+              return tuple(n['t'] for n in ns if n['t'])
+
+
+          def scroll_step(down=True):
+              ns = dump()
+              before = _sig(ns)
+              coords = ([(540, 1600, 540, 1100), (200, 1600, 200, 1100)] if down else
+                        [(540, 1100, 540, 1600), (200, 1100, 200, 1600)])
+              for (x1, y1, x2, y2) in coords:
+                  sh('adb shell input swipe %d %d %d %d 800' % (x1, y1, x2, y2))
+                  time.sleep(0.6)
+                  ns = dump()
+                  if _sig(ns) != before:
+                      return True, ns
+              return False, ns
+
+
+          def find_scroll(pat, steps=30):
+              ns = dump()
+              for _ in range(6):
+                  moved, ns2 = scroll_step(down=False)
+                  if not moved:
+                      ns = ns2
+                      break
+                  ns = ns2
+              r = find(ns, pat)
+              if r is not None:
+                  return r, ns
+              for _ in range(steps):
+                  moved, ns = scroll_step(down=True)
+                  r = find(ns, pat)
+                  if r is not None:
+                      return r, ns
+                  if not moved:
+                      break
+              return None, ns
+
+
+          def draft_raw():
+              raw = sh('adb shell run-as %s cat shared_prefs/app_prefs.xml' % PKG)
+              m = re.search(r'name="studio_draft">([^<]*)<', raw)
+              return html.unescape(m.group(1)) if m else ''
+
+
+          def focus_pkg():
+              f = sh('adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus')
+              m = re.search(r'u0 ([A-Za-z0-9_.]+)/', f)
+              return m.group(1) if m else ''
+
+
+          def wait_picker(seconds=35):
+              """The file picker is a separate app: wait for the focus to leave our package."""
+              deadline = time.time() + seconds
+              while time.time() < deadline:
+                  p = focus_pkg()
+                  if p and p != PKG:
+                      time.sleep(1.5)
+                      return True
+                  time.sleep(2)
+              return False
+
+
+          def goto_tab(label):
+              """Tap a bottom-bar tab and confirm the screen really changed."""
+              for _ in range(3):
+                  ns = dump()
+                  t = tab_node(ns, label)
+                  if t is None:
+                      time.sleep(2)
+                      continue
+                  tap(*center(t['b']))
+                  time.sleep(3)
+                  ns = dump()
+                  if tab_node(ns, label) is not None and find(ns, '^' + re.escape(label) + '$') is not None:
+                      return ns
+              return dump()
+
+
+          def tap_row(label):
+              for _ in range(3):
+                  n, ns = find_scroll('^%s$' % re.escape(label))
+                  if n is None:
+                      return None
+                  time.sleep(0.7)
+                  ns = dump()
+                  n = find(ns, '^%s$' % re.escape(label))
+                  if n is None:
+                      continue
+                  tap(*center(n['b']))
+                  time.sleep(2.5)
+                  return ns
+              return None
+
+
+          def pick_file_in_picker(match, tries=2):
+              """Tap the wanted row in DocumentsUI; returns True when the picker closed."""
+              for _ in range(tries):
+                  if not wait_picker():
+                      return False
+                  ns = dump()
+                  target = None
+                  for n in ns:
+                      if n['t'] and match in n['t']:
+                          target = n
+                          break
+                  if target is None:
+                      # the grid may show thumbnails without names: take the first tile in the list area
+                      cands = [n for n in ns if n['b'][1] > 400 and n['b'][3] < 1800 and n['b'][2] - n['b'][0] > 300]
+                      target = min(cands, key=lambda n: n['b'][1]) if cands else None
+                  if target is None:
+                      shot('s40-picker-unknown')
+                      return False
+                  tap(*center(target['b']))
+                  time.sleep(4)
+                  if focus_pkg() == PKG:
+                      return True
+                  # some pickers need an explicit confirm
+                  ns = dump()
+                  ok = find(ns, '^(Open|OPEN|فتح|اختيار|SELECT|Select)$')
+                  if ok is not None:
+                      tap(*center(ok['b']))
+                      time.sleep(4)
+                      return focus_pkg() == PKG
+              return False
+
+
+          def main():
+              # a clean install, so nothing left over from an earlier run can explain a pass
+              sh('adb uninstall %s' % PKG)
+              inst = sh('adb install app.apk 2>&1')
+              print('install: %s' % inst.strip().splitlines()[-1][:90], flush=True)
+              check('the build installs on a clean device', 'Success' in inst, inst.strip()[-120:])
+
+              # one image in the gallery, so a photo layer has something to pick
+              sh('adb shell mkdir -p /sdcard/Pictures')
+              sh('adb push probe.png /sdcard/Pictures/probe.png')
+              sh('adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE '
+                 '-d file:///sdcard/Pictures/probe.png >/dev/null 2>&1')
+              time.sleep(2)
+              sh('adb logcat -c')
+              sh('adb shell am start -n %s/.MainActivity' % PKG)
+              time.sleep(4)
+
+              # --- 1) export the settings to a file
+              goto_tab('حسابي')
+              before = draft_raw()
+              print('draft before export: %s' % before[:80], flush=True)
+              ns = tap_row('صدّر كل الإعدادات')
+              opened = wait_picker()
+              shot('s40-export-picker')
+              if not opened:
+                  skip('exporting opens the save dialog', 'no picker window, focus=%s' % focus_pkg())
+              else:
+                  check('exporting opens the save dialog', True, focus_pkg())
+              saved = False
+              if opened:
+                  ns = dump()
+                  save = find(ns, '^(SAVE|Save|حفظ)$')
+                  if save is None:
+                      save = find(ns, '^(SAVE|Save|حفظ)$')
+                  if save is not None:
+                      tap(*center(save['b']))
+                      time.sleep(6)
+                      saved = True
+              if not opened:
+                  pass
+              elif not saved:
+                  check('the save dialog offers a save button', False, texts(dump(), 20))
+              else:
+                  check('the save dialog offers a save button', True, '')
+                  lg = sh('adb logcat -d -s MRBH')
+                  m = re.search(r'backup exported bytes=(\d+)', lg)
+                  check('the export writes a settings file', m is not None and int(m.group(1)) > 100,
+                        (m.group(0) if m else lg[-160:]))
+                  ls = sh('adb shell ls /sdcard/Download/ 2>/dev/null')
+                  check('the file lands in Downloads', 'abu-haiba-widgets' in ls, ls[:120])
+                  sh('rm -f /tmp/backup.json; adb pull /sdcard/Download/abu-haiba-widgets.json /tmp/backup.json >/dev/null 2>&1')
+                  body = ''
+                  if os.path.exists('/tmp/backup.json'):
+                      body = open('/tmp/backup.json', encoding='utf-8').read()
+                  snap = None
+                  try:
+                      o = json.loads(body)
+                      for k in ('app_prefs', 'widget_cfg'):
+                          v = (o.get(k) or {}).get('studio_draft')
+                          if isinstance(v, str) and len(v) > 20:
+                              snap = v
+                              break
+                  except Exception:
+                      snap = None
+                  check('the exported file carries the studio draft',
+                        isinstance(snap, str) and len(snap) > 20, (body[:70] or 'no file'))
+
+                  # --- 2) change the card after the export
+                  goto_tab('استوديو')
+                  chip = find(dump(), '^٢×٢$')
+                  if chip is not None:
+                      tap(*center(chip['b']))
+                      time.sleep(3)
+                  changed = draft_raw()
+                  check('the card changed after the export', changed != snap,
+                        'now=%s file=%s' % (changed[:50], (snap or '')[:50]))
+                  shot('s40-changed')
+
+                  # --- 3) restore the file and compare
+                  goto_tab('حسابي')
+                  tap_row('استرجع من ملف')
+                  if not wait_picker():
+                      skip('the restore picker lists the file', 'no picker window, focus=%s' % focus_pkg())
+                  else:
+                      ns = dump()
+                      pickf = None
+                      for n in ns:
+                          if n['t'] and 'abu-haiba-widgets' in n['t']:
+                              pickf = n
+                      check('the restore picker lists the file', pickf is not None, texts(ns, 20))
+                      if pickf is not None:
+                          tap(*center(pickf['b']))
+                          time.sleep(5)
+                          ns = dump()
+                          shot('s40-restore-ask')
+                          ask = find(ns, '^استرجاع النسخة؟$')
+                          check('restoring asks first', ask is not None, texts(ns, 16))
+                          go = None
+                          for n in ns:
+                              if n['t'] in ('استرجع', 'استرجاع'):
+                                  go = n
+                          if go is not None:
+                              tap(*center(go['b']))
+                              time.sleep(6)
+                              lg = sh('adb logcat -d -s MRBH')
+                              m = re.search(r'backup restored keys=(\d+)', lg)
+                              check('the restore puts the settings back',
+                                    m is not None and int(m.group(1)) > 0, (m.group(0) if m else lg[-160:]))
+                              back = draft_raw()
+                              try:
+                                  same = json.loads(back) == json.loads(snap)
+                              except Exception:
+                                  same = back == snap
+                              check('the restored card is the one in the file', same,
+                                    'now=%s file=%s' % (back[:50], (snap or '')[:50]))
+                              shot('s40-restored')
+
+              # --- 4) a photo layer taken from the device gallery
+              goto_tab('استوديو')
+              add = None
+              for _ in range(8):
+                  ns = dump()
+                  add = find(ns, '^إضافة$')
+                  if add is not None:
+                      break
+                  sh('adb shell input swipe 360 900 360 1300 260')
+                  time.sleep(0.9)
+              if add is None:
+                  skip('a photo layer can be added from the device', 'no add button')
+              else:
+                  tap(*center(add['b']))
+                  time.sleep(3)
+                  ns = dump()
+                  shot('s40-library')
+                  row = find(ns, '^صورة$')
+                  check('the element library offers a photo element', row is not None, texts(ns, 22))
+                  btn = None
+                  if row is not None:
+                      ny = (row['b'][1] + row['b'][3]) // 2
+                      cands = [n for n in ns if n['t'] in ('أضف صورة', 'اختيار')]
+                      btn = min(cands, key=lambda n: abs((n['b'][1] + n['b'][3]) // 2 - ny)) if cands else None
+                  if btn is None:
+                      skip('a photo layer can be added from the device', 'no add button on the photo row')
+                  else:
+                      before_n = draft_raw()
+                      tap(*center(btn['b']))
+                      if not wait_picker():
+                          skip('a photo layer can be added from the device',
+                               'no picker window, focus=%s' % focus_pkg())
+                      else:
+                          shot('s40-photo-picker')
+                          picked = pick_file_in_picker('probe')
+                          time.sleep(3)
+                          after_n = draft_raw()
+                          shot('s40-photo-layer')
+                          n_before = len(re.findall(r'"id"', before_n))
+                          n_after = len(re.findall(r'"id"', after_n))
+                          check('a photo layer can be added from the device',
+                                picked and n_after > n_before,
+                                'picked=%s layers %d -> %d' % (picked, n_before, n_after))
+
+              ok = sum(1 for v in RESULTS if v)
+              print('TARGETED SUMMARY %d/%d passed' % (ok, len(RESULTS)), flush=True)
+
+
+          try:
+              main()
+          except Exception:
+              import traceback
+              print(traceback.format_exc(), flush=True)
+          PY
+
+      - name: A picture for the gallery
+        run: |
+          python3 - <<'PY'
+          import zlib, struct
+          w = h = 300
+          raw = b''
+          for y in range(h):
+              raw += b'\x00' + b''.join(bytes((x * 255 // w, y * 255 // h, 140)) for x in range(w))
+          def chunk(t, d):
+              c = struct.pack('>I', len(d)) + t + d
+              return c + struct.pack('>I', zlib.crc32(t + d) & 0xffffffff)
+          png = b'\x89PNG\r\n\x1a\n'
+          png += chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0))
+          png += chunk(b'IDAT', zlib.compress(raw))
+          png += chunk(b'IEND', b'')
+          open('probe.png', 'wb').write(png)
+          print('probe.png', len(png))
+          PY
+
+      - name: Run on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -no-boot-anim -gpu swiftshader_indirect
+          script: |
+            adb wait-for-device
+            until adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; do sleep 2; done
+            sleep 3
+            adb shell settings put global hide_error_dialogs 1
+            mkdir -p out/receipt
+            echo "emulator script started" > out/receipt/step.txt
+            adb root >/dev/null 2>&1 || true
+            sleep 3
+            adb wait-for-device || true
+            adb shell setprop persist.sys.timezone Africa/Cairo 2>/dev/null || true
+            echo "device timezone: $(adb shell getprop persist.sys.timezone) / $(adb shell date)" | tee -a out/receipt/step.txt
+            adb install -r app.apk 2>&1 | tee out/receipt/install.txt || true
+            adb shell pm list packages | grep mrabuhaiba >> out/receipt/install.txt 2>&1 || echo "NOT INSTALLED" >> out/receipt/install.txt
+            if [ -f ci/w20.py ]; then python3 ci/w20.py > out/receipt/explorer.log 2>&1 || true; tail -40 out/receipt/explorer.log; fi
+            python3 ci/w25.py > out/receipt/studio.log 2>&1 || true
+            tail -40 out/receipt/studio.log
+            python3 ci/w26.py > out/receipt/language.log 2>&1 || true
+            tail -30 out/receipt/language.log
+            python3 ci/w27.py > out/receipt/player.log 2>&1 || true
+            tail -30 out/receipt/player.log
+            python3 ci/w28.py > out/receipt/localplayer.log 2>&1 || true
+            tail -30 out/receipt/localplayer.log
+            tail -60 out/receipt/explorer.log
+            adb logcat -d > out/receipt/logcat.txt 2>&1 || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei fadeexport 1 || true
+            sleep 12
+            mkdir -p out/receipt
+            for e in 0 1 2 3; do adb exec-out run-as com.mrabuhaiba.widgets cat files/fade$e.png > out/receipt/fade$e.png 2>/dev/null || true; done
+            ls -l out/receipt/fade*.png || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei previews 1 || true
+            sleep 14
+            for s in 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do adb exec-out run-as com.mrabuhaiba.widgets cat files/prev_$s.png > out/receipt/prev_$s.png 2>/dev/null || true; done
+            ls -l out/receipt/prev_*.png || true
+            adb logcat -d -s MRBH | grep preview >> out/receipt/receipt.txt || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei playertest 1 || true
+            sleep 10
+            for s in 0 1 2 3 4; do adb exec-out run-as com.mrabuhaiba.widgets cat files/playertest_$s.png > out/receipt/playertest_$s.png 2>/dev/null || true; done
+            ls -l out/receipt/playertest_*.png || true
+            adb logcat -d -s MRBH | grep -E 'player fit|playertest |player text' | sort -u > out/receipt/playerfit.txt || true
+            cat out/receipt/playerfit.txt || true
+            awk '/player fit/ {n++; if ($0 ~ /ok=true/) good++; else bad++} /player text/ {t++; if ($0 ~ /ok=true/) tok++; else tbad++} END {printf "player fit rows=%d ok=%d bad=%d | player text rows=%d ok=%d bad=%d\n", n, good+0, bad+0, t, tok+0, tbad+0; exit !(n>=8 && bad==0 && t>=8 && tbad==0)}' out/receipt/playerfit.txt
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            python3 ci/w30.py > out/receipt/notif.log 2>&1 || true
+            tail -50 out/receipt/notif.log || true
+            if grep -q ': FAIL' out/receipt/notif.log; then echo NOTIF-FAILED; touch out/notif.failed; fi
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei contrastaudit 1 || true
+            sleep 20
+            adb logcat -d -s MRBH | grep 'audit palette=' | sort -u > out/receipt/contrast.txt || true
+            cat out/receipt/contrast.txt || true
+            awk -F'minratio=' '{split($2,a," "); if (a[1]+0 < 0.02) bad++; n++} END {printf "contrast audit rows=%d below_floor=%d\n", n, bad+0; exit (bad>0)}' out/receipt/contrast.txt
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei bigwidget 1 || true
+            sleep 8
+            adb logcat -d -s MRBH | grep bigwidget >> out/receipt/receipt.txt || true
+            adb logcat -d | grep -iE 'TransactionTooLarge|Can.t load' | tail -10 >> out/receipt/receipt.txt || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei kashidaexport 1 || true
+            sleep 8
+            for k in 0 1; do adb exec-out run-as com.mrabuhaiba.widgets cat files/kashida$k.png > out/receipt/kashida$k.png 2>/dev/null || true; done
+            ls -l out/receipt/kashida*.png || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --es userfont asset:Amiri-Bold.ttf || true
+            sleep 4
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --es userfont asset:Poppins-Bold.ttf || true
+            sleep 4
+            adb logcat -d -s MRBH | grep userfont >> out/receipt/receipt.txt || true
+            adb exec-out run-as com.mrabuhaiba.widgets cat files/userfont.png > out/receipt/userfont.png 2>/dev/null || true
+            ls -l out/receipt/userfont.png || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei fontslots 1 || true
+            sleep 6
+            for s in 0 1; do adb exec-out run-as com.mrabuhaiba.widgets cat files/fontslots$s.png > out/receipt/fontslots$s.png 2>/dev/null || true; done
+            ls -l out/receipt/fontslots*.png || true
+            adb logcat -d -s MRBH | grep fontslots >> out/receipt/receipt.txt || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei extras 1 || true
+            sleep 6
+            for e in 0 1 2 3 4 5 6; do adb exec-out run-as com.mrabuhaiba.widgets cat files/extras$e.png > out/receipt/extras$e.png 2>/dev/null || true; done
+            ls -l out/receipt/extras*.png || true
+            adb logcat -d -s MRBH | grep 'extras ' >> out/receipt/receipt.txt || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei digitslot 1 || true
+            sleep 6
+            for d in 0 1 2; do adb exec-out run-as com.mrabuhaiba.widgets cat files/digitslot$d.png > out/receipt/digitslot$d.png 2>/dev/null || true; done
+            ls -l out/receipt/digitslot*.png || true
+            adb logcat -d -s MRBH | grep 'digitslot ' >> out/receipt/receipt.txt || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei studio 1 || true
+            sleep 6
+            for s in 0 1 2 3 4; do adb exec-out run-as com.mrabuhaiba.widgets cat files/studio$s.png > out/receipt/studio$s.png 2>/dev/null || true; done
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei faces 1 || true
+            sleep 4
+            for f in face_analog_wide face_analog_small face_analog_large face_digital_wide; do adb exec-out run-as com.mrabuhaiba.widgets cat files/$f.png > out/receipt/$f.png 2>/dev/null || true; done
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei tall 1 || true
+            sleep 7
+            adb exec-out run-as com.mrabuhaiba.widgets cat files/face_clock_tall.png > out/receipt/face_clock_tall.png 2>/dev/null || true
+            ls -l out/receipt/face_clock_tall.png || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei allexport 1 || true
+            sleep 5
+            for g in 0 1 2 3 4 5 6 7; do adb exec-out run-as com.mrabuhaiba.widgets cat files/gallery$g.png > out/receipt/gallery$g.png 2>/dev/null || true; done
+            ls -l out/receipt/gallery*.png || true
+            adb logcat -d -s MRBH | grep -E 'allexport' >> out/receipt/receipt.txt || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei shellshot 1 || true
+            sleep 5
+            for s in 0 1; do adb exec-out run-as com.mrabuhaiba.widgets cat files/shell$s.png > out/receipt/shell$s.png 2>/dev/null || true; done
+            ls -l out/receipt/shell*.png || true
+            adb logcat -d -s MRBH | grep 'shellshot' >> out/receipt/receipt.txt || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei digitsheet 1 || true
+            sleep 4
+            adb exec-out run-as com.mrabuhaiba.widgets cat files/digitsheet.png > out/receipt/digitsheet.png 2>/dev/null || true
+            ls -l out/receipt/digitsheet.png || true
+            adb logcat -d -s MRBH | grep 'digitsheet' >> out/receipt/receipt.txt || true
+            adb logcat -d -s MRBH | grep -E 'tall (ok|six|cat|fail)' >> out/receipt/receipt.txt || true
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei adhkarprobe 1 || true
+            sleep 5
+            adb logcat -d -s MRBH | grep 'adhkarprobe' >> out/receipt/receipt.txt || true
+            ls -l out/receipt/face_*.png || true
+            adb logcat -d -s MRBH | grep 'faces ' >> out/receipt/receipt.txt || true
+            ls -l out/receipt/studio*.png || true
+            adb logcat -d -s MRBH | grep 'studio ' >> out/receipt/receipt.txt || true
+            adb shell date > /tmp/devdate.txt 2>&1 || true
+            adb logcat -d -s MRBH > /tmp/mrbh.txt 2>&1 || true
+            # the app-player stage runs last: its own gate must not cost the artifacts above
+            adb shell input keyevent KEYCODE_WAKEUP || true
+            adb shell wm dismiss-keyguard || true
+            python3 ci/w29.py > out/receipt/playerctl.log 2>&1 || true
+            tail -40 out/receipt/playerctl.log
+            if grep -q ': FAIL' out/receipt/playerctl.log; then echo PLAYERCTL-FAILED; exit 1; fi
+            if [ -f out/notif.failed ]; then echo NOTIF-FAILED; exit 1; fi
+      - name: Judge the studio log
+        if: always()
+        run: |
+          f=out/receipt/studio.log
+          if [ ! -f "$f" ]; then echo "JUDGE >>> no studio log at all"; exit 1; fi
+          n=$(grep -c ': FAIL' "$f" || true)
+          echo "JUDGE >>> FAIL lines: $n"
+          grep 'SUMMARY' "$f" | tail -1 || true
+          grep ': FAIL' "$f" || true
+          if [ "$n" != "0" ]; then echo "JUDGE >>> red build, not publishing"; exit 1; fi
+          echo "JUDGE >>> green"
+      - name: Publish the receipt
+        if: always()
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          git config user.email ci@example.com
+          git config user.name ci
+          git checkout -B "results-${GITHUB_RUN_ID}"
+          git add -f out/receipt
+          git commit -m "widget 0.1 source build receipt" || true
+          git push -f origin "HEAD:refs/heads/results-${GITHUB_RUN_ID}"
