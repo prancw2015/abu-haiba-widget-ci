@@ -122,8 +122,25 @@ jobs:
 
 
           def widget_count():
+              """Bound widget instances, not provider entries: one appWidgetId per card on a screen."""
               d = sh('adb shell dumpsys appwidget 2>/dev/null')
-              return len(re.findall(r'mrabuhaiba', d))
+              return len(re.findall(r'appWidgetId=\d+', d))
+
+
+          def clear_dialogs(rounds=6):
+              """A fresh emulator boots into first-run screens (Gmail, Play) that cover the launcher."""
+              for _ in range(rounds):
+                  ns = dump()
+                  hit = None
+                  for pat in ('^(SKIP|Skip|NEXT|Next|GOT IT|Got it|CLOSE|Close|OK|Not now|NO THANKS)$',):
+                      hit = find(ns, pat)
+                      if hit is not None:
+                          break
+                  if hit is None:
+                      return
+                  print('dismissing: %s' % hit['t'], flush=True)
+                  tap(*center(hit['b']))
+                  time.sleep(2)
 
 
           def home():
@@ -148,6 +165,10 @@ jobs:
           def main():
               sh('adb shell pm clear %s' % PKG)
               home()
+              clear_dialogs()
+              home()
+              time.sleep(2)
+              shot('s44-home-clean')
               sh('adb logcat -c')
               before = widget_count()
               print('widget bindings before: %d' % before, flush=True)
