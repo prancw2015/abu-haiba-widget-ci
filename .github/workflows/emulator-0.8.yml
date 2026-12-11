@@ -293,12 +293,26 @@ jobs:
                       sv, ns = find_scroll('^احفظ$')
                       tap(*center(sv['b']))
                       time.sleep(2.5)
-                      for _ in range(4):
-                          sh('adb shell input swipe 540 1500 540 900 300')
+                      for _ in range(6):
+                          sh('adb shell input swipe 540 1250 540 720 300')
                           time.sleep(0.8)
-                      ns = dump()
-                      if find(ns, '^افتح$') is not None:
-                          break
+                          ns = dump()
+                          if find(ns, '^افتح$') is not None:
+                              break
+                  if find(ns, '^افتح$') is None:
+                      # recovery: a sweep that starts low can land on the bottom bar and open another tab
+                      ensure_studio()
+                      sv2, ns = find_scroll('^احفظ$')
+                      if sv2 is not None:
+                          tap(*center(sv2['b']))
+                          time.sleep(3)
+                          for _ in range(6):
+                              sh('adb shell input swipe 540 1250 540 720 300')
+                              time.sleep(0.8)
+                              ns = dump()
+                              if find(ns, '^افتح$') is not None:
+                                  break
+                      shot('s21-presets2')
                   shot('s21-presets')
                   check('a saved design offers open, rename, duplicate and delete',
                         find(ns, '^افتح$') is not None and find(ns, '^تسمية$') is not None
@@ -321,6 +335,15 @@ jobs:
                   time.sleep(0.9)
                   ns = dump()
               add = find(ns, '^\u0625\u0636\u0627\u0641\u0629$')
+              if add is None:
+                  ensure_studio()
+                  for _ in range(10):
+                      ns = dump()
+                      add = find(ns, '^\u0625\u0636\u0627\u0641\u0629$')
+                      if add is not None:
+                          break
+                      sh('adb shell input swipe 360 900 360 1300 260')
+                      time.sleep(0.8)
               check('the add button is back after a design was saved', add is not None, texts(ns, 20))
               if add:
                   tap(*center(add['b']))
@@ -790,12 +813,16 @@ jobs:
                       before_snap = draft_raw()
                       save = None
                       focus = ''
-                      for _ in range(3):
+                      for _ in range(5):
                           tap_row('صدّر كل الإعدادات')
-                          time.sleep(4)
+                          time.sleep(5)
                           ns = dump()
                           shot('s31-export-picker')
                           save = find(ns, '^(SAVE|Save|حفظ)$')
+                          if save is None:
+                              time.sleep(3)
+                              ns = dump()
+                              save = find(ns, '^(SAVE|Save|حفظ)$')
                           focus = sh('adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus')
                           if save is not None:
                               break
