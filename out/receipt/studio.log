@@ -1,0 +1,59 @@
+=== digital-4x2 (Abu Haiba · رقمية ٤×٢)
+place: 'Abu Haiba · رقمية ٤×٢' is not in the list; the list holds ['Abu Haiba · رقمية ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢']
+CHECK digital-4x2 card placed: FAIL the picker never gave us this card
+=== hijri-4x2 (Abu Haiba · هجرية ٤×٢)
+place: 'Abu Haiba · هجرية ٤×٢' is not in the list; the list holds ['Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢']
+CHECK hijri-4x2 card placed: FAIL the picker never gave us this card
+=== analog-4x2 (Abu Haiba · تناظرية ٤×٢)
+place: 'Abu Haiba · تناظرية ٤×٢' is not in the list; the list holds ['Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢']
+CHECK analog-4x2 card placed: FAIL the picker never gave us this card
+=== calli-2x2 (Abu Haiba · خط عربي ٢×٢)
+place: dragging 'Abu Haiba · خط عربي ٢×٢' from (540,2152) to (540,900)
+CHECK calli-2x2 card placed: PASS s53-calli-2x2-placed.png
+CHECK calli-2x2 card box found: PASS box=(309, 650, 770, 845) size=461x195
+calli-2x2 widget id=2 design=4 size=0 bitmap=443x346 clock=(True, False) date=(True, False) weather=(False, True)
+calli-2x2 bitmap vs box: 443x346 vs 461x195
+calli-2x2 rects={}
+CHECK calli-2x2 the app placed tap targets: FAIL hotspots=[]
+TAP calli-2x2 empty at (327,657) -> com.google.android.apps.nexuslauncher
+CHECK calli-2x2 empty area opens nothing: PASS focus=com.google.android.apps.nexuslauncher dist=1000000000px
+CHECK calli-2x2 no tap opened our own app: PASS taps={'empty': 'com.google.android.apps.nexuslauncher'}
+remove: no Remove entry, screen says ['Change widget settings']
+CHECK calli-2x2 the card was removed again: FAIL no Remove entry in the launcher menu
+=== flip-2x2 (Abu Haiba · قلّابة ٢×٢)
+place: dragging 'Abu Haiba · قلّابة ٢×٢' from (540,2397) to (540,900)
+CHECK flip-2x2 card placed: PASS s53-flip-2x2-placed.png
+CHECK flip-2x2 card box found: PASS box=(35, 1278, 540, 1479) size=505x201
+flip-2x2 widget id=3 design=2 size=0 bitmap=443x346 clock=(True, False) date=(True, False) weather=(False, True)
+flip-2x2 bitmap vs box: 443x346 vs 505x201
+flip-2x2 rects={}
+CHECK flip-2x2 the app placed tap targets: FAIL hotspots=[]
+TAP flip-2x2 empty at (55,1286) -> com.google.android.apps.nexuslauncher
+CHECK flip-2x2 empty area opens nothing: PASS focus=com.google.android.apps.nexuslauncher dist=1000000000px
+CHECK flip-2x2 no tap opened our own app: PASS taps={'empty': 'com.google.android.apps.nexuslauncher'}
+remove: no Remove entry, screen says ['Change widget settings']
+CHECK flip-2x2 the card was removed again: FAIL no Remove entry in the launcher menu
+=== month-4x2 (Abu Haiba · تقويم الشهر ٤×٢)
+place: 'Abu Haiba · تقويم الشهر ٤×٢' is not in the list; the list holds ['Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢']
+CHECK month-4x2 card placed: FAIL the picker never gave us this card
+=== studio-4x2 (Abu Haiba · تصميمي ٤×٢)
+place: 'Abu Haiba · تصميمي ٤×٢' is not in the list; the list holds ['Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢']
+CHECK studio-4x2 card placed: FAIL the picker never gave us this card
+=== clock-4x2 (Abu Haiba · ستايل الكلوك ٤×٢)
+place: 'Abu Haiba · ستايل الكلوك ٤×٢' is not in the list; the list holds ['Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢']
+CHECK clock-4x2 card placed: FAIL the picker never gave us this card
+designs measured: 2/8
+renders so far: 13, waiting 80s to see the cards redraw themselves
+renders after 80s: 15 (+2)
+CHECK the cards still redraw themselves every minute: PASS renders +2 in 80s
+ZONES SUMMARY 9/19 passed
+ZONES FAILED: digital-4x2 card placed
+ZONES FAILED: hijri-4x2 card placed
+ZONES FAILED: analog-4x2 card placed
+ZONES FAILED: calli-2x2 the app placed tap targets
+ZONES FAILED: calli-2x2 the card was removed again
+ZONES FAILED: flip-2x2 the app placed tap targets
+ZONES FAILED: flip-2x2 the card was removed again
+ZONES FAILED: month-4x2 card placed
+ZONES FAILED: studio-4x2 card placed
+ZONES FAILED: clock-4x2 card placed

@@ -1,0 +1,7 @@
+Performing Streamed Install
+Success
+package:com.mrabuhaiba.widgets
+package:com.google.android.calendar
+package:com.android.providers.calendar
+package:com.google.android.deskclock
+package:com.android.chrome
