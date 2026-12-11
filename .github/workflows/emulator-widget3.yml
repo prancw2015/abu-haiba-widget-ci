@@ -279,9 +279,11 @@ jobs:
                           break
                   spot = (360, 530) if card is None else center(card['b'])
                   print('tapping %s (%s)' % (str(spot), 'from the dump' if card else 'drop point'), flush=True)
-                  for cand in (spot, (360, 530), (400, 600)):
+                  for cand in ((360, 530), (400, 600), (360, 480)):
+                      home()
+                      time.sleep(2.5)
                       tap(*cand)
-                      time.sleep(3.5)
+                      time.sleep(4)
                       if focus_pkg() == PKG:
                           break
                   shot('s49-after-tap')
