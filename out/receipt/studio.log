@@ -1,0 +1,38 @@
+=== digital-4x2 design=1 size=1 weather=False
+digital-4x2 home dump (32 nodes): [('FrameLayout', (0, 0, 1080, 2400)), ('LinearLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('View', (0, 0, 1080, 2400)), ('ScrollView', (0, 0, 1080, 2400)), ('ViewGroup', (29, 130, 1051, 1719)), ('ViewGroup', (57, 158, 1023, 1691)), ('FrameLayout', (57, 158, 1023, 431)), ('FrameLayout', (99, 158, 1023, 431)), ('ViewPager', (99, 158, 1023, 431)), ('ViewGroup', (99, 158, 1023, 431)), ('RelativeLayout', (99, 227, 1023, 362))]
+CHECK digital-4x2 the app logged its zones: FAIL no "zones id=" line: the card was never pinned
+=== hijri-4x2 design=3 size=1 weather=False
+hijri-4x2 home dump (31 nodes): [('FrameLayout', (0, 0, 1080, 2400)), ('LinearLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('View', (0, 0, 1080, 2400)), ('ScrollView', (0, 0, 1080, 2400)), ('ViewGroup', (29, 130, 1051, 1719)), ('ViewGroup', (57, 158, 1023, 1691)), ('FrameLayout', (57, 158, 1023, 431)), ('FrameLayout', (99, 158, 1023, 431)), ('ViewPager', (99, 158, 1023, 431)), ('ViewGroup', (99, 158, 1023, 431)), ('RelativeLayout', (99, 227, 1023, 362))]
+CHECK hijri-4x2 the app logged its zones: FAIL no "zones id=" line: the card was never pinned
+=== analog-4x2 design=0 size=1 weather=False
+analog-4x2 home dump (32 nodes): [('FrameLayout', (0, 0, 1080, 2400)), ('LinearLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('View', (0, 0, 1080, 2400)), ('ScrollView', (0, 0, 1080, 2400)), ('ViewGroup', (29, 130, 1051, 1719)), ('ViewGroup', (57, 158, 1023, 1691)), ('FrameLayout', (57, 158, 1023, 431)), ('FrameLayout', (99, 158, 1023, 431)), ('ViewPager', (99, 158, 1023, 431)), ('ViewGroup', (99, 158, 1023, 431)), ('RelativeLayout', (99, 227, 1023, 362))]
+CHECK analog-4x2 the app logged its zones: FAIL no "zones id=" line: the card was never pinned
+=== calli-2x2 design=4 size=0 weather=False
+calli-2x2 home dump (32 nodes): [('FrameLayout', (0, 0, 1080, 2400)), ('LinearLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('View', (0, 0, 1080, 2400)), ('ScrollView', (0, 0, 1080, 2400)), ('ViewGroup', (29, 130, 1051, 1719)), ('ViewGroup', (57, 158, 1023, 1691)), ('FrameLayout', (57, 158, 1023, 431)), ('FrameLayout', (99, 158, 1023, 431)), ('ViewPager', (99, 158, 1023, 431)), ('ViewGroup', (99, 158, 1023, 431)), ('RelativeLayout', (99, 227, 1023, 362))]
+CHECK calli-2x2 the app logged its zones: FAIL no "zones id=" line: the card was never pinned
+=== flip-2x2 design=2 size=0 weather=False
+flip-2x2 home dump (32 nodes): [('FrameLayout', (0, 0, 1080, 2400)), ('LinearLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('View', (0, 0, 1080, 2400)), ('ScrollView', (0, 0, 1080, 2400)), ('ViewGroup', (29, 130, 1051, 1719)), ('ViewGroup', (57, 158, 1023, 1691)), ('FrameLayout', (57, 158, 1023, 431)), ('FrameLayout', (99, 158, 1023, 431)), ('ViewPager', (99, 158, 1023, 431)), ('ViewGroup', (99, 158, 1023, 431)), ('RelativeLayout', (99, 227, 1023, 362))]
+CHECK flip-2x2 the app logged its zones: FAIL no "zones id=" line: the card was never pinned
+=== month-4x2 design=5 size=1 weather=False
+month-4x2 home dump (32 nodes): [('FrameLayout', (0, 0, 1080, 2400)), ('LinearLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('View', (0, 0, 1080, 2400)), ('ScrollView', (0, 0, 1080, 2400)), ('ViewGroup', (29, 130, 1051, 1719)), ('ViewGroup', (57, 158, 1023, 1691)), ('FrameLayout', (57, 158, 1023, 431)), ('FrameLayout', (99, 158, 1023, 431)), ('ViewPager', (99, 158, 1023, 431)), ('ViewGroup', (99, 158, 1023, 431)), ('RelativeLayout', (99, 227, 1023, 362))]
+CHECK month-4x2 the app logged its zones: FAIL no "zones id=" line: the card was never pinned
+=== studio-4x2 design=7 size=1 weather=False
+studio-4x2 home dump (32 nodes): [('FrameLayout', (0, 0, 1080, 2400)), ('LinearLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('View', (0, 0, 1080, 2400)), ('ScrollView', (0, 0, 1080, 2400)), ('ViewGroup', (29, 130, 1051, 1719)), ('ViewGroup', (57, 158, 1023, 1691)), ('FrameLayout', (57, 158, 1023, 431)), ('FrameLayout', (99, 158, 1023, 431)), ('ViewPager', (99, 158, 1023, 431)), ('ViewGroup', (99, 158, 1023, 431)), ('RelativeLayout', (99, 227, 1023, 362))]
+CHECK studio-4x2 the app logged its zones: FAIL no "zones id=" line: the card was never pinned
+=== clock-4x2 design=8 size=1 weather=True
+clock-4x2 home dump (32 nodes): [('FrameLayout', (0, 0, 1080, 2400)), ('LinearLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('FrameLayout', (0, 0, 1080, 2400)), ('View', (0, 0, 1080, 2400)), ('ScrollView', (0, 0, 1080, 2400)), ('ViewGroup', (29, 130, 1051, 1719)), ('ViewGroup', (57, 158, 1023, 1691)), ('FrameLayout', (57, 158, 1023, 431)), ('FrameLayout', (99, 158, 1023, 431)), ('ViewPager', (99, 158, 1023, 431)), ('ViewGroup', (99, 158, 1023, 431)), ('RelativeLayout', (99, 227, 1023, 362))]
+CHECK clock-4x2 the app logged its zones: FAIL no "zones id=" line: the card was never pinned
+designs measured: 0/8
+renders so far: 0, waiting 80s to see the card redraw itself
+renders after 80s: 0 (+0)
+CHECK the card still redraws itself every minute: FAIL renders +0 in 80s
+ZONES SUMMARY 0/9 passed
+ZONES FAILED: digital-4x2 the app logged its zones
+ZONES FAILED: hijri-4x2 the app logged its zones
+ZONES FAILED: analog-4x2 the app logged its zones
+ZONES FAILED: calli-2x2 the app logged its zones
+ZONES FAILED: flip-2x2 the app logged its zones
+ZONES FAILED: month-4x2 the app logged its zones
+ZONES FAILED: studio-4x2 the app logged its zones
+ZONES FAILED: clock-4x2 the app logged its zones
+ZONES FAILED: the card still redraws itself every minute
