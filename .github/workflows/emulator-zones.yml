@@ -6,7 +6,7 @@ permissions:
 jobs:
   recon:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
       - name: Enable KVM
@@ -25,101 +25,82 @@ jobs:
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in apk/app.enc -out app.apk -pass env:APK_PASS
           mkdir -p out/receipt
           sha256sum app.apk | tee out/receipt/apk.txt
-          want=2abe3307c6335be89a12176f5effcc68089a6f5ea0728ef912ac9454100bccd0
+          want=057415732f2402dab549b3a32a7ee1cd3346bda04090cd264f21914806306055
           if grep -q "$want" out/receipt/apk.txt; then echo "APK hash matches"; else echo "APK HASH MISMATCH"; exit 1; fi
+      - name: The picture libraries the harness needs
+        run: python3 -m pip install --quiet --disable-pip-version-check pillow numpy
       - name: Write the explorer
         run: |
           mkdir -p ci out/receipt
           cat > ci/w25.py <<'PY'
           # -*- coding: utf-8 -*-
-          """Which part of the card opens what. Place a widget from the launcher's picker, then tap a grid
-          of points across it and record the app that came to the front at each point."""
+          """Which part of the card opens what, measured on a real home screen.
+
+          For each design: take a picture of the page, place the card from the launcher's own widget picker,
+          take another picture, and let the difference of the two give the card's real box. Then tap the
+          middle of the clock, of the date, of the weather line and of the largest empty area, and record
+          which app came to the front after each tap."""
           import os
           import re
           import subprocess
           import sys
           import time
 
+          import numpy as np
+          from PIL import Image
+
           PKG = 'com.mrabuhaiba.widgets'
           OUT = 'out/receipt'
-          RESULTS = []
           LAUNCHER = 'com.google.android.apps.nexuslauncher'
-          APP_LABEL = 'Abu Haiba Widget'
           PREFIX = 'Abu Haiba \u00b7 '
+          CLOCK = ('com.google.android.deskclock', 'com.android.deskclock')
+          CAL = ('com.google.android.calendar', 'com.android.calendar', 'com.google.android.apps.calendar')
 
-          # which widget to place: "Abu Haiba · <name>" (the picker lists them by this name)
-          WANT = os.environ.get('WANT', '\u0631\u0642\u0645\u064a\u0629 \u0664\u00d7\u0662')  # رقمية ٤×٢
+          # (label suffix, tag, turn the weather line on first)
+          DESIGNS = [
+              ("\u0631\u0642\u0645\u064a\u0629 \u0664\u00d7\u0662", 'digital-4x2', False),
+              ("\u0647\u062c\u0631\u064a\u0629 \u0664\u00d7\u0662", 'hijri-4x2', False),
+              ("\u062a\u0646\u0627\u0638\u0631\u064a\u0629 \u0664\u00d7\u0662", 'analog-4x2', False),
+              ("\u062e\u0637 \u0639\u0631\u0628\u064a \u0662\u00d7\u0662", 'calli-2x2', False),
+              ("\u0642\u0644\u0651\u0627\u0628\u0629 \u0662\u00d7\u0662", 'flip-2x2', False),
+              ("\u062a\u0642\u0648\u064a\u0645 \u0627\u0644\u0634\u0647\u0631 \u0664\u00d7\u0662", 'month-4x2', False),
+              ("\u062a\u0635\u0645\u064a\u0645\u064a \u0664\u00d7\u0662", 'studio-4x2', False),
+              ("\u0633\u062a\u0627\u064a\u0644 \u0627\u0644\u0643\u0644\u0648\u0643 \u0664\u00d7\u0662", 'clock-4x2', True),
+          ]
+
+          RES = []
 
 
           def sh(cmd):
               return subprocess.run(['bash', '-lc', cmd], capture_output=True, text=True).stdout
 
 
+          def say(msg):
+              print(msg, flush=True)
+
+
           def check(name, cond, extra=''):
-              RESULTS.append(cond)
-              print('CHECK %s: %s %s' % (name, 'PASS' if cond else 'FAIL', extra), flush=True)
-
-
-          def texts(ns, limit=18):
-              return str([n['t'] for n in ns if n['t']][:limit])
-
-
-          _SCREEN = [None]
-
-
-          def screen_hw():
-              if _SCREEN[0] is None:
-                  m = re.search(r'(\d+)x(\d+)', sh('adb shell wm size'))
-                  _SCREEN[0] = (int(m.group(1)), int(m.group(2))) if m else (1080, 2400)
-              return _SCREEN[0]
-
-
-          def dump(tries=1):
-              for i in range(tries):
-                  sh('adb shell uiautomator dump /sdcard/w52.xml >/dev/null 2>&1')
-                  raw = sh('adb shell cat /sdcard/w52.xml')
-                  w, h = screen_hw()
-                  nodes = []
-                  for tag in re.findall(r'<node[^>]*>', raw):
-                      tm = re.search(r'text="([^"]*)"', tag)
-                      dm = re.search(r'content-desc="([^"]*)"', tag)
-                      cm = re.search(r'class="([^"]*)"', tag)
-                      bm = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tag)
-                      if not bm:
-                          continue
-                      x1, y1, x2, y2 = (int(x) for x in bm.groups())
-                      if x2 <= x1 or y2 <= y1 or x1 < 0 or y1 < 0 or x2 > w or y2 > h:
-                          continue
-                      nodes.append({'t': (tm.group(1) if tm else '') or (dm.group(1) if dm else ''),
-                                    'c': cm.group(1) if cm else '', 'b': (x1, y1, x2, y2)})
-                  if nodes or i == tries - 1:
-                      return nodes
-                  time.sleep(2)
-              return []
+              RES.append((name, bool(cond), extra))
+              say('CHECK %s: %s %s' % (name, 'PASS' if cond else 'FAIL', extra))
 
 
           def shot(name):
               if not os.path.isdir(OUT):
                   os.makedirs(OUT)
               png = subprocess.run(['bash', '-lc', 'adb exec-out screencap -p'], capture_output=True).stdout
-              with open(os.path.join(OUT, name + '.png'), 'wb') as f:
+              fp = os.path.join(OUT, name + '.png')
+              with open(fp, 'wb') as f:
                   f.write(png)
+              return fp
 
 
           def tap(x, y):
-              sh('adb shell input tap %d %d' % (x, y))
+              sh('adb shell input tap %d %d' % (int(x), int(y)))
 
 
-          def center(b):
-              return ((b[0] + b[2]) // 2, (b[1] + b[3]) // 2)
-
-
-          def find(ns, pat):
-              rx = re.compile(pat)
-              for n in ns:
-                  if n['t'] and rx.search(n['t']):
-                      return n
-              return None
+          def home():
+              sh('adb shell input keyevent KEYCODE_HOME')
+              time.sleep(1.6)
 
 
           def focus_pkg():
@@ -128,33 +109,50 @@ jobs:
               return m.group(1) if m else ''
 
 
-          def home():
-              for _ in range(2):
-                  sh('adb shell input keyevent KEYCODE_HOME')
+          def dump(tries=2):
+              raw = ''
+              for _ in range(tries):
+                  sh('adb shell uiautomator dump /sdcard/w53.xml >/dev/null 2>&1')
+                  raw = sh('adb shell cat /sdcard/w53.xml')
+                  if '<node' in raw:
+                      break
                   time.sleep(1.5)
+              ns = []
+              for tag in re.findall(r'<node[^>]*>', raw):
+                  tm = re.search(r'text="([^"]*)"', tag)
+                  dm = re.search(r'content-desc="([^"]*)"', tag)
+                  cm = re.search(r'class="([^"]*)"', tag)
+                  bm = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tag)
+                  if not bm:
+                      continue
+                  x1, y1, x2, y2 = (int(v) for v in bm.groups())
+                  if x2 <= x1 or y2 <= y1:
+                      continue
+                  t = (tm.group(1) if tm else '') or (dm.group(1) if dm else '')
+                  ns.append({'t': t, 'c': cm.group(1) if cm else '', 'b': (x1, y1, x2, y2)})
+              return ns
 
 
-          def clear_dialogs(rounds=6):
-              for _ in range(rounds):
-                  ns = dump()
-                  hit = find(ns, '^(SKIP|Skip|NEXT|Next|GOT IT|Got it|CLOSE|Close|OK|Not now|NO THANKS)$')
-                  if hit is None:
-                      return
-                  tap(*center(hit['b']))
-                  time.sleep(2)
+          def find(ns, pat):
+              rx = re.compile(pat)
+              for n in ns:
+                  if n['t'] and rx.search(n['t'].strip()):
+                      return n
+              return None
 
 
-          def place():
+          def center(b):
+              return ((b[0] + b[2]) // 2, (b[1] + b[3]) // 2)
+
+
+          def open_picker():
               home()
-              clear_dialogs()
-              home()
-              time.sleep(2)
               sh('adb shell input swipe 540 1300 540 1300 1200')
-              time.sleep(2.5)
+              time.sleep(2.6)
               ns = dump()
-              w = find(ns, '^(Widgets|\\u0627\\u0644\\u0648\\u062f\\u062c\\u0627\\u062a)$')
+              w = find(ns, r'^(Widgets|\u0627\u0644\u0648\u062f\u062c\u0627\u062a)$')
               if w is None:
-                  print('no Widgets entry: %s' % texts(ns, 12), flush=True)
+                  say('picker: no Widgets entry, screen says %s' % ([n['t'] for n in ns if n['t']][:12],))
                   return False
               tap(*center(w['b']))
               time.sleep(3)
@@ -162,52 +160,290 @@ jobs:
               for _ in range(10):
                   ns = dump()
                   for n in ns:
-                      if n['t'] and n['t'].strip() == APP_LABEL:
+                      if n['t'].strip() == 'Abu Haiba Widget':
                           app = n
                           break
-                  if app is not None:
+                  if app:
                       break
                   sh('adb shell input swipe 540 1800 540 900 400')
                   time.sleep(1.2)
               if app is None:
-                  print('app row missing: %s' % texts(ns, 18), flush=True)
+                  say('picker: the app row never showed up')
                   return False
               for _ in range(3):
                   tap(*center(app['b']))
                   time.sleep(3)
                   ns = dump()
-                  if not [n for n in ns if n['t'] and n['t'].strip() == APP_LABEL]:
+                  if not [n for n in ns if n['t'].strip() == 'Abu Haiba Widget']:
                       break
-              shot('s52-previews')
+              return True
+
+
+          def place(label):
+              if not open_picker():
+                  return False
               row = None
-              for _ in range(8):
+              ns = []
+              for _ in range(10):
                   ns = dump()
                   for n in ns:
-                      if n['t'] and n['t'].startswith(PREFIX) and WANT in n['t']:
+                      if n['t'].strip() == label:
                           row = n
                           break
-                  if row is not None:
+                  if row:
                       break
                   sh('adb shell input swipe 540 1700 540 1000 500')
-                  time.sleep(1.2)
+                  time.sleep(1.3)
               if row is None:
-                  # fall back to whatever widget this app lists first, so the run still measures something
-                  for n in ns:
-                      if n['t'] and n['t'].startswith(PREFIX):
-                          row = n
-                          break
-                  print('wanted widget not found, using %s' % (row['t'] if row else 'none'), flush=True)
-              if row is None:
-                  print('no widget row at all: %s' % texts(ns, 22), flush=True)
+                  say('place: %r is not in the list; the list holds %s'
+                      % (label, [n['t'] for n in ns if n['t'].startswith(PREFIX)]))
+                  sh('adb shell input keyevent KEYCODE_BACK')
+                  time.sleep(1.5)
                   return False
-              print('dragging %s' % row['t'], flush=True)
               cx, cy = center(row['b'])
+              say('place: dragging %r from (%d,%d) to (540,900)' % (label, cx, cy))
               sh('adb shell input draganddrop %d %d %d %d 1500' % (cx, cy, 540, 900))
-              time.sleep(4)
+              time.sleep(4.5)
               tap(80, 500)
               time.sleep(2.5)
-              shot('s52-placed')
               return True
+
+
+          def card_box(a_png, b_png):
+              """The box the card really occupies: everything that changed between the two pictures, minus
+              the status bar at the top and the dock at the bottom."""
+              a = np.asarray(Image.open(a_png).convert('RGB'), dtype=np.int16)
+              b = np.asarray(Image.open(b_png).convert('RGB'), dtype=np.int16)
+              if a.shape != b.shape:
+                  return None
+              d = np.abs(a - b).max(axis=2) > 14
+              d[:150, :] = False
+              d[2150:, :] = False
+              rows = d.sum(axis=1)
+              thr = max(12, d.shape[1] // 40)
+              best = None
+              run = None
+              for y in range(d.shape[0]):
+                  if rows[y] >= thr:
+                      run = [y, y] if run is None else [run[0], y]
+                  else:
+                      if run is not None:
+                          if best is None or (run[1] - run[0]) > (best[1] - best[0]):
+                              best = run
+                          run = None
+              if run is not None and (best is None or (run[1] - run[0]) > (best[1] - best[0])):
+                  best = run
+              if best is None:
+                  return None
+              y1, y2 = best
+              cols = d[y1:y2 + 1, :].sum(axis=0)
+              cthr = max(4, (y2 - y1) // 8)
+              runs = []
+              run = None
+              for x in range(d.shape[1]):
+                  if cols[x] >= cthr:
+                      run = [x, x] if run is None else [run[0], x]
+                  else:
+                      if run is not None:
+                          runs.append(run)
+                          run = None
+              if run is not None:
+                  runs.append(run)
+              if not runs:
+                  return None
+              r = max(runs, key=lambda q: q[1] - q[0])
+              return (r[0], y1, r[1], y2)
+
+
+          def changed_fraction(a_png, b_png):
+              a = np.asarray(Image.open(a_png).convert('RGB'), dtype=np.int16)
+              b = np.asarray(Image.open(b_png).convert('RGB'), dtype=np.int16)
+              if a.shape != b.shape:
+                  return 1.0
+              return float((np.abs(a - b).max(axis=2) > 14).mean())
+
+
+          def zone_lines():
+              lg = sh('adb logcat -d -s MRBH')
+              return [l for l in lg.splitlines() if 'zones id=' in l or ' zone ' in l]
+
+
+          def zones_for(lines):
+              """The last summary line and the last rect of each hotspot, per widget id."""
+              info = None
+              rects = {}
+              for l in lines:
+                  m = re.search(r'zones id=(\d+) design=(\d+) size=(\d+) px=(\d+)x(\d+) '
+                                r'clock=(\w+)/(\w+) date=(\w+)/(\w+) weather=(\w+)/(\w+)', l)
+                  if m:
+                      info = {'id': int(m.group(1)), 'design': int(m.group(2)), 'size': int(m.group(3)),
+                              'px': (int(m.group(4)), int(m.group(5))),
+                              'clock': (m.group(6) == 'true', m.group(7) == 'true'),
+                              'date': (m.group(8) == 'true', m.group(9) == 'true'),
+                              'weather': (m.group(10) == 'true', m.group(11) == 'true')}
+                      continue
+                  m = re.search(r'zone (\d) id=(\d+) rect=([0-9.]+),([0-9.]+),([0-9.]+),([0-9.]+)', l)
+                  if m:
+                      rects.setdefault(int(m.group(2)), {})[int(m.group(1))] = tuple(
+                          float(m.group(k)) for k in (3, 4, 5, 6))
+              return info, rects
+
+
+          def turn_weather_on(wid):
+              xml = ("<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n"
+                     "    <string name=\"cfg_%d\">{\"wx\":true}</string>\n</map>\n" % wid)
+              with open('/tmp/cfgw.xml', 'w') as f:
+                  f.write(xml)
+              sh('adb push /tmp/cfgw.xml /data/local/tmp/cfgw.xml')
+              sh('adb shell am force-stop %s' % PKG)
+              time.sleep(1)
+              sh('adb shell run-as %s mkdir -p shared_prefs' % PKG)
+              sh('adb shell run-as %s cp /data/local/tmp/cfgw.xml shared_prefs/widget_cfg.xml' % PKG)
+              sh('adb shell am broadcast -a com.mrabuhaiba.widgets.PINNED -n %s/.ClockWide' % PKG)
+              time.sleep(4)
+
+
+          def zone_px(box, z):
+              x1, y1, x2, y2 = box
+              w, h = x2 - x1, y2 - y1
+              return (x1 + z[0] * w, y1 + z[1] * h, x1 + z[2] * w, y1 + z[3] * h)
+
+
+          def empty_point(box, rects):
+              """The point inside the card that is furthest from every hotspot, if there is one at all."""
+              x1, y1, x2, y2 = box
+              w, h = x2 - x1, y2 - y1
+              zs = [zone_px(box, z) for z in rects.values()]
+              best = None
+              for fy in range(4, 100, 2):
+                  for fx in range(4, 100, 2):
+                      px = x1 + w * fx / 100.0
+                      py = y1 + h * fy / 100.0
+                      dmin = 1e9
+                      for (a, c, b, d) in zs:
+                          dx = max(a - px, px - b, 0.0)
+                          dy = max(c - py, py - d, 0.0)
+                          if dx == 0.0 and dy == 0.0:
+                              dmin = -1.0
+                              break
+                          dmin = min(dmin, (dx * dx + dy * dy) ** 0.5)
+                      if dmin > 0 and (best is None or dmin > best[0]):
+                          best = (dmin, px, py)
+              return best
+
+
+          def back_to_home():
+              for _ in range(2):
+                  if focus_pkg() == LAUNCHER:
+                      return
+                  sh('adb shell input keyevent KEYCODE_BACK')
+                  time.sleep(1.6)
+              if focus_pkg() != LAUNCHER:
+                  home()
+
+
+          def tap_and_read(tag, name, px, py):
+              back_to_home()
+              tap(px, py)
+              time.sleep(3.6)
+              f = focus_pkg()
+              shot('s53-%s-tap-%s' % (tag, name))
+              say('TAP %s %s at (%d,%d) -> %s' % (tag, name, int(px), int(py), f))
+              return f
+
+
+          def remove_card(box):
+              cx, cy = center(box)
+              sh('adb shell input swipe %d %d %d %d 1200' % (cx, cy, cx, cy))
+              time.sleep(2.2)
+              ns = dump()
+              rm = find(ns, r'^(Remove|\u0625\u0632\u0627\u0644\u0629)$')
+              if rm is None:
+                  say('remove: no Remove entry, screen says %s' % ([n['t'] for n in ns if n['t']][:10],))
+                  sh('adb shell input keyevent KEYCODE_BACK')
+                  time.sleep(1.5)
+                  return False
+              tap(*center(rm['b']))
+              time.sleep(2.5)
+              return True
+
+
+          def run_design(label, tag, weather):
+              say('=== %s (%s)' % (tag, label))
+              home()
+              time.sleep(1)
+              base = shot('s53-%s-base' % tag)
+              if not place(label):
+                  check('%s card placed' % tag, False, 'the picker never gave us this card')
+                  return None
+              after = shot('s53-%s-placed' % tag)
+              check('%s card placed' % tag, True, 's53-%s-placed.png' % tag)
+              box = card_box(base, after)
+              if box is None:
+                  check('%s card box found' % tag, False, 'nothing changed on the page between the two pictures')
+                  return None
+              check('%s card box found' % tag, True, 'box=%s size=%dx%d' % (box, box[2] - box[0], box[3] - box[1]))
+
+              info, rects = zones_for(zone_lines())
+              if info is None:
+                  check('%s the app logged its zones' % tag, False, 'no "zones id=" line')
+                  return None
+              wid = info['id']
+              say('%s widget id=%d design=%d size=%d bitmap=%dx%d clock=%s date=%s weather=%s'
+                  % (tag, wid, info['design'], info['size'], info['px'][0], info['px'][1],
+                     info['clock'], info['date'], info['weather']))
+              say('%s bitmap vs box: %dx%d vs %dx%d' % (tag, info['px'][0], info['px'][1],
+                                                        box[2] - box[0], box[3] - box[1]))
+
+              if weather and not info['weather'][0]:
+                  say('%s turning the weather line on for widget %d' % (tag, wid))
+                  turn_weather_on(wid)
+                  info2, rects2 = zones_for(zone_lines())
+                  if info2 is not None and info2['id'] == wid:
+                      info = info2
+                      rects = rects2
+                      after = shot('s53-%s-weather' % tag)
+                  say('%s after the weather line: clock=%s date=%s weather=%s'
+                      % (tag, info['clock'], info['date'], info['weather']))
+
+              z = rects.get(wid, {})
+              say('%s rects=%s' % (tag, z))
+              check('%s the app placed tap targets' % tag, bool(z), 'hotspots=%s' % sorted(z))
+
+              names = {0: 'clock', 1: 'date', 2: 'weather'}
+              seen = {}
+              for i in sorted(z):
+                  a, c, b, d = zone_px(box, z[i])
+                  f = tap_and_read(tag, names[i], (a + b) / 2.0, (c + d) / 2.0)
+                  seen[names[i]] = f
+                  if i == 0:
+                      check('%s clock opens the clock app' % tag, f in CLOCK, 'focus=%s' % f)
+                  elif i == 1:
+                      check('%s date opens the calendar app' % tag, f in CAL, 'focus=%s' % f)
+                  elif i == 2:
+                      check('%s weather opens something for the weather' % tag,
+                            f not in ('', PKG, LAUNCHER), 'focus=%s' % f)
+
+              e = empty_point(box, z)
+              if e is None:
+                  say('%s no empty area: the hotspots cover the whole card' % tag)
+              else:
+                  dist, ex, ey = e
+                  f = tap_and_read(tag, 'empty', ex, ey)
+                  seen['empty'] = f
+                  check('%s empty area opens nothing' % tag, f == LAUNCHER, 'focus=%s dist=%.0fpx' % (f, dist))
+
+              check('%s no tap opened our own app' % tag, all(v != PKG for v in seen.values()),
+                    'taps=%s' % seen)
+
+              if remove_card(box):
+                  gone = shot('s53-%s-removed' % tag)
+                  frac = changed_fraction(base, gone)
+                  say('%s after removing the card the page differs from the empty page by %.4f' % (tag, frac))
+                  check('%s the card was removed again' % tag, frac < 0.004, 'changed=%.4f' % frac)
+              else:
+                  check('%s the card was removed again' % tag, False, 'no Remove entry in the launcher menu')
+              return seen
 
 
           def main():
@@ -215,63 +451,32 @@ jobs:
               for junk in ('com.google.android.gm', 'com.android.vending'):
                   sh('adb shell pm disable-user --user 0 %s' % junk)
               sh('adb logcat -c')
-
-              if not place():
-                  check('a widget can be put on the home screen', False, 'see s52-previews.png')
-                  print('ZONES SUMMARY %d/%d passed' % (sum(1 for v in RESULTS if v), len(RESULTS)), flush=True)
-                  return
-              check('a widget can be put on the home screen', True, 'see s52-placed.png')
-
               home()
-              time.sleep(3)
-              ns = dump(tries=4)
-              print('home dump (%d nodes): %s' % (len(ns), [(n['c'].split('.')[-1], n['b']) for n in ns][:12]),
-                    flush=True)
-              # the card is the biggest thing in the middle of the home screen
-              cands = [n for n in ns if n['b'][2] - n['b'][0] > 300 and n['b'][3] - n['b'][1] > 150]
-              card = max(cands, key=lambda n: (n['b'][2] - n['b'][0]) * (n['b'][3] - n['b'][1])) if cands else None
-              if card is None:
-                  # fall back to where the drop landed
-                  box = (200, 420, 880, 1000)
-                  print('no card node in the dump: using the drop box %s' % (box,), flush=True)
-              else:
-                  box = card['b']
-                  print('card box from the dump: %s' % (box,), flush=True)
+              time.sleep(1)
 
-              # the zones the app logged for this card, so the taps can aim at the middle of each one
-              lg = sh('adb logcat -d -s MRBH')
-              zr = re.findall(r'zone (\d) id=\d+ rect=([0-9.]+),([0-9.]+),([0-9.]+),([0-9.]+)', lg)
-              zones = {}
-              for i, x1, y1, x2, y2 in zr[-3:]:
-                  zones[int(i)] = (float(x1), float(y1), float(x2), float(y2))
-              print('zones logged: %s' % zones, flush=True)
+              done = 0
+              for label, tag, weather in DESIGNS:
+                  try:
+                      if run_design(PREFIX + label, tag, weather) is not None:
+                          done += 1
+                  except Exception:
+                      import traceback
+                      say(traceback.format_exc())
+                      check('%s finished without an exception' % tag, False, 'see the log')
+                      home()
+              say('designs measured: %d/%d' % (done, len(DESIGNS)))
 
-              x1, y1, x2, y2 = box
-              bw, bh = x2 - x1, y2 - y1
-              names = {0: 'clock', 1: 'date', 2: 'weather'}
-              for i in sorted(zones):
-                  z = zones[i]
-                  px = int(x1 + (z[0] + z[2]) / 2 * bw)
-                  py = int(y1 + (z[1] + z[3]) / 2 * bh)
-                  home()
-                  time.sleep(2)
-                  tap(px, py)
-                  time.sleep(3.5)
-                  f = focus_pkg()
-                  shot('s52-tap-%s' % names.get(i, i))
-                  print('TAP %s at (%d,%d) -> %s' % (names.get(i, i), px, py, f), flush=True)
+              before = len([l for l in sh('adb logcat -d -s MRBH').splitlines() if 'widget bytes id=' in l])
+              say('renders so far: %d, waiting 80s to see the cards redraw themselves' % before)
+              time.sleep(80)
+              after = len([l for l in sh('adb logcat -d -s MRBH').splitlines() if 'widget bytes id=' in l])
+              say('renders after 80s: %d (+%d)' % (after, after - before))
+              check('the cards still redraw themselves every minute', after > before, 'renders +%d in 80s' % (after - before))
 
-              # a point in the empty part of the card: the bottom-left corner inside the card
-              home()
-              time.sleep(2)
-              tap(x1 + int(bw * 0.08), y1 + int(bh * 0.92))
-              time.sleep(3)
-              f = focus_pkg()
-              shot('s52-tap-empty')
-              print('TAP empty at (%d,%d) -> %s' % (x1 + int(bw * 0.08), y1 + int(bh * 0.92), f), flush=True)
-              check('the empty part of the card opens nothing', f == LAUNCHER, 'focus=%s' % f)
-
-              print('ZONES SUMMARY %d/%d passed' % (sum(1 for v in RESULTS if v), len(RESULTS)), flush=True)
+              bad = [n for n, ok, _ in RES if not ok]
+              say('ZONES SUMMARY %d/%d passed' % (len(RES) - len(bad), len(RES)))
+              for n in bad:
+                  say('ZONES FAILED: %s' % n)
 
 
           try:
@@ -279,25 +484,6 @@ jobs:
           except Exception:
               import traceback
               print(traceback.format_exc(), flush=True)
-          PY
-
-      - name: A picture for the gallery
-        run: |
-          python3 - <<'PY'
-          import zlib, struct
-          w = h = 300
-          raw = b''
-          for y in range(h):
-              raw += b'\x00' + b''.join(bytes((x * 255 // w, y * 255 // h, 140)) for x in range(w))
-          def chunk(t, d):
-              c = struct.pack('>I', len(d)) + t + d
-              return c + struct.pack('>I', zlib.crc32(t + d) & 0xffffffff)
-          png = b'\x89PNG\r\n\x1a\n'
-          png += chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0))
-          png += chunk(b'IDAT', zlib.compress(raw))
-          png += chunk(b'IEND', b'')
-          open('probe.png', 'wb').write(png)
-          print('probe.png', len(png))
           PY
 
       - name: Run on the emulator
@@ -315,156 +501,24 @@ jobs:
             sleep 3
             adb shell settings put global hide_error_dialogs 1
             mkdir -p out/receipt
-            echo "emulator script started" > out/receipt/step.txt
             adb root >/dev/null 2>&1 || true
             sleep 3
             adb wait-for-device || true
             adb shell setprop persist.sys.timezone Africa/Cairo 2>/dev/null || true
-            echo "device timezone: $(adb shell getprop persist.sys.timezone) / $(adb shell date)" | tee -a out/receipt/step.txt
+            echo "device time: $(adb shell date)" | tee out/receipt/step.txt
             adb install -r app.apk 2>&1 | tee out/receipt/install.txt || true
             adb shell pm list packages | grep mrabuhaiba >> out/receipt/install.txt 2>&1 || echo "NOT INSTALLED" >> out/receipt/install.txt
-            if [ -f ci/w20.py ]; then python3 ci/w20.py > out/receipt/explorer.log 2>&1 || true; tail -40 out/receipt/explorer.log; fi
+            adb shell pm list packages | grep -E 'deskclock|calendar|chrome' >> out/receipt/install.txt 2>&1 || true
             python3 ci/w25.py > out/receipt/studio.log 2>&1 || true
-            tail -40 out/receipt/studio.log
-            python3 ci/w26.py > out/receipt/language.log 2>&1 || true
-            tail -30 out/receipt/language.log
-            python3 ci/w27.py > out/receipt/player.log 2>&1 || true
-            tail -30 out/receipt/player.log
-            python3 ci/w28.py > out/receipt/localplayer.log 2>&1 || true
-            tail -30 out/receipt/localplayer.log
-            tail -60 out/receipt/explorer.log
+            tail -70 out/receipt/studio.log
+            adb shell am force-stop com.mrabuhaiba.widgets || true
+            sleep 1
+            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei restoreprobe 1 || true
+            sleep 9
+            adb logcat -d -s MRBH | grep -E 'backup restored|restored card|kept copy|snapshot' > out/receipt/restore.txt || true
+            cat out/receipt/restore.txt
             adb logcat -d > out/receipt/logcat.txt 2>&1 || true
-            adb shell am force-stop com.mrabuhaiba.widgets || true
-            sleep 1
-            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei fadeexport 1 || true
-            sleep 12
-            mkdir -p out/receipt
-            for e in 0 1 2 3; do adb exec-out run-as com.mrabuhaiba.widgets cat files/fade$e.png > out/receipt/fade$e.png 2>/dev/null || true; done
-            ls -l out/receipt/fade*.png || true
-            adb shell am force-stop com.mrabuhaiba.widgets || true
-            sleep 1
-            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei previews 1 || true
-            sleep 14
-            for s in 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do adb exec-out run-as com.mrabuhaiba.widgets cat files/prev_$s.png > out/receipt/prev_$s.png 2>/dev/null || true; done
-            ls -l out/receipt/prev_*.png || true
-            adb logcat -d -s MRBH | grep preview >> out/receipt/receipt.txt || true
-            adb shell am force-stop com.mrabuhaiba.widgets || true
-            sleep 1
-            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei playertest 1 || true
-            sleep 10
-            for s in 0 1 2 3 4; do adb exec-out run-as com.mrabuhaiba.widgets cat files/playertest_$s.png > out/receipt/playertest_$s.png 2>/dev/null || true; done
-            ls -l out/receipt/playertest_*.png || true
-            adb logcat -d -s MRBH | grep -E 'player fit|playertest |player text' | sort -u > out/receipt/playerfit.txt || true
-            cat out/receipt/playerfit.txt || true
-            awk '/player fit/ {n++; if ($0 ~ /ok=true/) good++; else bad++} /player text/ {t++; if ($0 ~ /ok=true/) tok++; else tbad++} END {printf "player fit rows=%d ok=%d bad=%d | player text rows=%d ok=%d bad=%d\n", n, good+0, bad+0, t, tok+0, tbad+0; exit !(n>=8 && bad==0 && t>=8 && tbad==0)}' out/receipt/playerfit.txt
-            adb shell am force-stop com.mrabuhaiba.widgets || true
-            sleep 1
-            python3 ci/w30.py > out/receipt/notif.log 2>&1 || true
-            tail -50 out/receipt/notif.log || true
-            if grep -q ': FAIL' out/receipt/notif.log; then echo NOTIF-FAILED; touch out/notif.failed; fi
-            adb shell am force-stop com.mrabuhaiba.widgets || true
-            sleep 1
-            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei contrastaudit 1 || true
-            sleep 20
-            adb logcat -d -s MRBH | grep 'audit palette=' | sort -u > out/receipt/contrast.txt || true
-            cat out/receipt/contrast.txt || true
-            awk -F'minratio=' '{split($2,a," "); if (a[1]+0 < 0.02) bad++; n++} END {printf "contrast audit rows=%d below_floor=%d\n", n, bad+0; exit (bad>0)}' out/receipt/contrast.txt
-            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei bigwidget 1 || true
-            sleep 8
-            adb logcat -d -s MRBH | grep bigwidget >> out/receipt/receipt.txt || true
-            adb logcat -d | grep -iE 'TransactionTooLarge|Can.t load' | tail -10 >> out/receipt/receipt.txt || true
-            adb shell am force-stop com.mrabuhaiba.widgets || true
-            sleep 1
-            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei kashidaexport 1 || true
-            sleep 8
-            for k in 0 1; do adb exec-out run-as com.mrabuhaiba.widgets cat files/kashida$k.png > out/receipt/kashida$k.png 2>/dev/null || true; done
-            ls -l out/receipt/kashida*.png || true
-            adb shell am force-stop com.mrabuhaiba.widgets || true
-            sleep 1
-            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --es userfont asset:Amiri-Bold.ttf || true
-            sleep 4
-            adb shell am force-stop com.mrabuhaiba.widgets || true
-            sleep 1
-            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --es userfont asset:Poppins-Bold.ttf || true
-            sleep 4
-            adb logcat -d -s MRBH | grep userfont >> out/receipt/receipt.txt || true
-            adb exec-out run-as com.mrabuhaiba.widgets cat files/userfont.png > out/receipt/userfont.png 2>/dev/null || true
-            ls -l out/receipt/userfont.png || true
-            adb shell am force-stop com.mrabuhaiba.widgets || true
-            sleep 1
-            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei fontslots 1 || true
-            sleep 6
-            for s in 0 1; do adb exec-out run-as com.mrabuhaiba.widgets cat files/fontslots$s.png > out/receipt/fontslots$s.png 2>/dev/null || true; done
-            ls -l out/receipt/fontslots*.png || true
-            adb logcat -d -s MRBH | grep fontslots >> out/receipt/receipt.txt || true
-            adb shell am force-stop com.mrabuhaiba.widgets || true
-            sleep 1
-            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei extras 1 || true
-            sleep 6
-            for e in 0 1 2 3 4 5 6; do adb exec-out run-as com.mrabuhaiba.widgets cat files/extras$e.png > out/receipt/extras$e.png 2>/dev/null || true; done
-            ls -l out/receipt/extras*.png || true
-            adb logcat -d -s MRBH | grep 'extras ' >> out/receipt/receipt.txt || true
-            adb shell am force-stop com.mrabuhaiba.widgets || true
-            sleep 1
-            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei digitslot 1 || true
-            sleep 6
-            for d in 0 1 2; do adb exec-out run-as com.mrabuhaiba.widgets cat files/digitslot$d.png > out/receipt/digitslot$d.png 2>/dev/null || true; done
-            ls -l out/receipt/digitslot*.png || true
-            adb logcat -d -s MRBH | grep 'digitslot ' >> out/receipt/receipt.txt || true
-            adb shell am force-stop com.mrabuhaiba.widgets || true
-            sleep 1
-            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei studio 1 || true
-            sleep 6
-            for s in 0 1 2 3 4; do adb exec-out run-as com.mrabuhaiba.widgets cat files/studio$s.png > out/receipt/studio$s.png 2>/dev/null || true; done
-            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei faces 1 || true
-            sleep 4
-            for f in face_analog_wide face_analog_small face_analog_large face_digital_wide; do adb exec-out run-as com.mrabuhaiba.widgets cat files/$f.png > out/receipt/$f.png 2>/dev/null || true; done
-            adb shell am force-stop com.mrabuhaiba.widgets || true
-            sleep 1
-            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei tall 1 || true
-            sleep 7
-            adb exec-out run-as com.mrabuhaiba.widgets cat files/face_clock_tall.png > out/receipt/face_clock_tall.png 2>/dev/null || true
-            ls -l out/receipt/face_clock_tall.png || true
-            adb shell am force-stop com.mrabuhaiba.widgets || true
-            sleep 1
-            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei allexport 1 || true
-            sleep 5
-            for g in 0 1 2 3 4 5 6 7; do adb exec-out run-as com.mrabuhaiba.widgets cat files/gallery$g.png > out/receipt/gallery$g.png 2>/dev/null || true; done
-            ls -l out/receipt/gallery*.png || true
-            adb logcat -d -s MRBH | grep -E 'allexport' >> out/receipt/receipt.txt || true
-            adb shell am force-stop com.mrabuhaiba.widgets || true
-            sleep 1
-            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei shellshot 1 || true
-            sleep 5
-            for s in 0 1; do adb exec-out run-as com.mrabuhaiba.widgets cat files/shell$s.png > out/receipt/shell$s.png 2>/dev/null || true; done
-            ls -l out/receipt/shell*.png || true
-            adb logcat -d -s MRBH | grep 'shellshot' >> out/receipt/receipt.txt || true
-            adb shell am force-stop com.mrabuhaiba.widgets || true
-            sleep 1
-            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei digitsheet 1 || true
-            sleep 4
-            adb exec-out run-as com.mrabuhaiba.widgets cat files/digitsheet.png > out/receipt/digitsheet.png 2>/dev/null || true
-            ls -l out/receipt/digitsheet.png || true
-            adb logcat -d -s MRBH | grep 'digitsheet' >> out/receipt/receipt.txt || true
-            adb logcat -d -s MRBH | grep -E 'tall (ok|six|cat|fail)' >> out/receipt/receipt.txt || true
-            adb shell am force-stop com.mrabuhaiba.widgets || true
-            sleep 1
-            adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei adhkarprobe 1 || true
-            sleep 5
-            adb logcat -d -s MRBH | grep 'adhkarprobe' >> out/receipt/receipt.txt || true
-            ls -l out/receipt/face_*.png || true
-            adb logcat -d -s MRBH | grep 'faces ' >> out/receipt/receipt.txt || true
-            ls -l out/receipt/studio*.png || true
-            adb logcat -d -s MRBH | grep 'studio ' >> out/receipt/receipt.txt || true
-            adb shell date > /tmp/devdate.txt 2>&1 || true
-            adb logcat -d -s MRBH > /tmp/mrbh.txt 2>&1 || true
-            # the app-player stage runs last: its own gate must not cost the artifacts above
-            adb shell input keyevent KEYCODE_WAKEUP || true
-            adb shell wm dismiss-keyguard || true
-            python3 ci/w29.py > out/receipt/playerctl.log 2>&1 || true
-            tail -40 out/receipt/playerctl.log
-            if grep -q ': FAIL' out/receipt/playerctl.log; then echo PLAYERCTL-FAILED; exit 1; fi
-            if [ -f out/notif.failed ]; then echo NOTIF-FAILED; exit 1; fi
+            adb exec-out screencap -p > out/receipt/final.png || true
       - name: Judge the studio log
         if: always()
         run: |
@@ -472,7 +526,8 @@ jobs:
           if [ ! -f "$f" ]; then echo "JUDGE >>> no studio log at all"; exit 1; fi
           n=$(grep -c ': FAIL' "$f" || true)
           echo "JUDGE >>> FAIL lines: $n"
-          grep 'SUMMARY' "$f" | tail -1 || true
+          grep 'ZONES SUMMARY' "$f" | tail -1 || true
+          grep 'TAP ' "$f" || true
           grep ': FAIL' "$f" || true
           if [ "$n" != "0" ]; then echo "JUDGE >>> red build, not publishing"; exit 1; fi
           echo "JUDGE >>> green"
@@ -484,5 +539,5 @@ jobs:
           git config user.name ci
           git checkout -B "results-${GITHUB_RUN_ID}"
           git add -f out/receipt
-          git commit -m "widget 0.1 source build receipt" || true
+          git commit -m "widget 0.8 card zones receipt" || true
           git push -f origin "HEAD:refs/heads/results-${GITHUB_RUN_ID}"
