@@ -1,0 +1,3 @@
+wanted widget not listed: ['Abu Haiba Widget', '18 widgets', 'Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢', 'Widgets', 'Search', 'Quick Actions', 'Search YouTube', 'Voice search', 'Home', 'Home', 'Shorts', 'Shorts', 'Subscriptions', 'Subscriptions', 'Quick Actions', '4 × 2', 'The fastest way to search and browse YouTube']
+CHECK a widget can be put on the home screen: FAIL see s52-previews.png
+ZONES SUMMARY 0/1 passed
