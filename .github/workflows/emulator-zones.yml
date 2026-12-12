@@ -20,7 +20,7 @@ jobs:
     - name: Decode the test APKs
       env:
         APK_PASS: ${{ secrets.CI_APK_PASS }}
-      run: "set -e\nmkdir -p out/receipt\nfor pair in \"apk/app.enc app.apk NEW\" \"apk/old.enc old.apk OLD\"; do\n  set -- $pair\n  openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in $1 -out $2 -pass env:APK_PASS\n  sha256sum $2 | tee -a out/receipt/apk.txt\ndone\ngrep -q 1c9e51e8a60919a874a03742705df3e1eff3f761ef7a978f204f9d822952ee41 out/receipt/apk.txt || { echo \"NEW APK HASH MISMATCH\"; exit 1; }\ngrep -q e50663074ca8fea25c8fdcba5f9952371fc61d882c33b524005d3b881af9d003 out/receipt/apk.txt || { echo \"OLD APK HASH MISMATCH\"; exit 1; }\necho \"both APKs match\"\n"
+      run: "set -e\nmkdir -p out/receipt\nfor pair in \"apk/app.enc app.apk NEW\" \"apk/old.enc old.apk OLD\"; do\n  set -- $pair\n  openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in $1 -out $2 -pass env:APK_PASS\n  sha256sum $2 | tee -a out/receipt/apk.txt\ndone\ngrep -q 9ab11cf356be0202078132c329cee7e153fe43a58cb5aa129788c0af33d8ad8f out/receipt/apk.txt || { echo \"NEW APK HASH MISMATCH\"; exit 1; }\ngrep -q e50663074ca8fea25c8fdcba5f9952371fc61d882c33b524005d3b881af9d003 out/receipt/apk.txt || { echo \"OLD APK HASH MISMATCH\"; exit 1; }\necho \"both APKs match\"\n"
     - name: The picture libraries the harness needs
       run: python3 -m pip install --quiet --disable-pip-version-check pillow numpy
     - name: Write the explorer
