@@ -1,0 +1,437 @@
+PICKER before: ['Abu Haiba Widget', '18 widgets', 'Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢', '2 × 2', 'Widgets', 'Search', 'Quick Actions', 'Search YouTube', 'Voice search', 'Home', 'Home', 'Shorts', 'Shorts', 'Subscriptions', 'Subscriptions', 'Quick Actions', '4 × 2', 'The fastest way to search and browse YouTube']
+PICKER size label: 'Abu Haiba · تصميمي ٢×٢'
+PICKER size label: 'Abu Haiba · تصميمي ٢×٢'
+PICKER size label: '2 × 2'
+PICKER size label: '4 × 2'
+=== digital-4x2 design=1 size=1 weather=False label=Abu Haiba · رقمية ٤×٢
+pin: screen says [('Abu Haiba Widget', (42, 1103, 1038, 1188)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1188, 1038, 1260)), ('Abu Haiba · رقمية ٤×٢', (57, 1344, 1023, 1932)), ('Abu Haiba · رقمية ٤×٢', (84, 1953, 996, 2004)), ('4 × 2', (84, 2004, 996, 2055)), ('وقت رقمي بسيط مع اليوم والتاريخ', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: the card rendered after 2 checks
+digital-4x2 launcher bindings: [27] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogSmall}} |   [28] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogWide}} |   [29] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogLarge}} |   [30] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalSmall}} |   [31] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalWide}} |   [32] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioSmall}} |   [33] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioWide}} |   [34] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockSmall}} |   [35] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockWide}} |   [36] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockTall}} |   [37] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.FlipWidget}} |   [38] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWidget}} |   [39] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.CalliWidget}} |   [40] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWidget}} |   [41] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWidget}} |   [42] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWideWidget}} |   [43] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWideWidget}} |   [44] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWideWidget}} |   [45] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PlayerWidget}} |     provider=ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalWide}}
+digital-4x2: nothing landed on the page, trying the widget list
+picker rows: ['Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢']
+picker rows: ['Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تقويم الشهر ٢×٢', 'Abu Haiba · تقويم الشهر ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · تناظرية ٢×٢']
+picker rows: ['Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · خط عربي ٢×٢', 'Abu Haiba · خط عربي ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · رقمية ٢×٢']
+picker rows: ['Abu Haiba · رقمية ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢']
+picker rows: ['Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢', 'Abu Haiba · هجرية ٢×٢', 'Abu Haiba · هجرية ٢×٢', 'Abu Haiba · المشغّل ٤×٢']
+picker rows: ['Abu Haiba · هجرية ٢×٢', 'Abu Haiba · المشغّل ٤×٢', 'Abu Haiba · المشغّل ٤×٢', 'Abu Haiba · تصميمي ٤×٢', 'Abu Haiba · تصميمي ٤×٢', 'Abu Haiba · تقويم الشهر ٤×٢']
+picker rows: ['Abu Haiba · تقويم الشهر ٤×٢', 'Abu Haiba · تقويم الشهر ٤×٢', 'Abu Haiba · تناظرية ٤×٢', 'Abu Haiba · تناظرية ٤×٢', 'Abu Haiba · رقمية ٤×٢']
+picker: dragging 'Abu Haiba · رقمية ٤×٢' from (540,2116) to (540,900)
+digital-4x2 widget id=3 design=1 size=1 bitmap=670x229 clock=(True, True) date=(True, True) weather=(False, True)
+CHECK digital-4x2 card placed: PASS box=(57, 473, 1023, 1061) from dump:LauncherAppWidgetHostView
+digital-4x2 bitmap=670x229 view=None box=966x588
+COVER digital-4x2 widget=966x588 painted=100% wide x 100% tall (ink (np.int64(57), np.int64(473), np.int64(1022), np.int64(1060)), filled 49% of the box)
+CHECK digital-4x2 card fills the widget frame: PASS painted 100% wide x 100% tall
+digital-4x2 log: 12-12 12:30:58.401  6886  6886 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+digital-4x2 log: 12-12 12:30:58.401  6886  6886 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+digital-4x2 log: 12-12 12:30:58.401  6886  6886 I MRBH    : target weather try0 -> none
+digital-4x2 log: 12-12 12:30:58.401  6886  6886 I MRBH    : target weather try1 -> none
+digital-4x2 log: 12-12 12:30:58.401  6886  6886 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+digital-4x2 log: 12-12 12:30:58.473  6886  6886 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+digital-4x2 log: 12-12 12:30:58.473  6886  6886 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+digital-4x2 log: 12-12 12:30:58.473  6886  6886 I MRBH    : target weather try0 -> none
+digital-4x2 log: 12-12 12:30:58.473  6886  6886 I MRBH    : target weather try1 -> none
+digital-4x2 log: 12-12 12:30:58.474  6886  6886 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+digital-4x2 log: 12-12 12:31:03.531  6886  6886 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+digital-4x2 log: 12-12 12:31:03.531  6886  6886 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+digital-4x2 log: 12-12 12:31:03.532  6886  6886 I MRBH    : target weather try0 -> none
+digital-4x2 log: 12-12 12:31:03.532  6886  6886 I MRBH    : target weather try1 -> none
+digital-4x2 log: 12-12 12:31:03.532  6886  6886 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+digital-4x2 log: 12-12 12:32:00.521  6886  6886 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+digital-4x2 log: 12-12 12:32:00.521  6886  6886 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+digital-4x2 log: 12-12 12:32:00.521  6886  6886 I MRBH    : target weather try0 -> none
+digital-4x2 log: 12-12 12:32:00.521  6886  6886 I MRBH    : target weather try1 -> none
+digital-4x2 log: 12-12 12:32:00.522  6886  6886 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+digital-4x2 log: 12-12 12:32:23.073  6886  6886 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+digital-4x2 log: 12-12 12:32:23.073  6886  6886 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+digital-4x2 log: 12-12 12:32:23.073  6886  6886 I MRBH    : target weather try0 -> none
+digital-4x2 log: 12-12 12:32:23.074  6886  6886 I MRBH    : target weather try1 -> none
+digital-4x2 log: 12-12 12:32:23.074  6886  6886 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+digital-4x2 rects={0: (4, 37, 962, 161), 1: (4, 172, 962, 293)}
+CHECK digital-4x2 the app placed tap targets: PASS hotspots=[0, 1]
+TAP digital-4x2 clock at (540,572) -> com.google.android.deskclock
+CHECK digital-4x2 clock opens the clock app: PASS focus=com.google.android.deskclock
+TAP digital-4x2 date at (540,705) -> com.google.android.calendar
+CHECK digital-4x2 date opens the calendar app: PASS focus=com.google.android.calendar
+TAP digital-4x2 empty at (95,1049) -> com.google.android.apps.nexuslauncher
+CHECK digital-4x2 empty area opens nothing: PASS focus=com.google.android.apps.nexuslauncher dist=283px
+CHECK digital-4x2 no tap opened our own app: PASS taps={'clock': 'com.google.android.deskclock', 'date': 'com.google.android.calendar', 'empty': 'com.google.android.apps.nexuslauncher'}
+=== hijri-4x2 design=3 size=1 weather=False label=Abu Haiba · هجرية ٤×٢
+pin: screen says [('Abu Haiba Widget', (42, 1103, 1038, 1188)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1188, 1038, 1260)), ('Abu Haiba · هجرية ٤×٢', (57, 1344, 1023, 1932)), ('Abu Haiba · هجرية ٤×٢', (84, 1953, 996, 2004)), ('4 × 2', (84, 2004, 996, 2055)), ('التاريخ الهجري في كارت عريض', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: the card rendered after 2 checks
+hijri-4x2 launcher bindings: [27] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogSmall}} |   [28] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogWide}} |   [29] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogLarge}} |   [30] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalSmall}} |   [31] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalWide}} |   [32] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioSmall}} |   [33] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioWide}} |   [34] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockSmall}} |   [35] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockWide}} |   [36] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockTall}} |   [37] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.FlipWidget}} |   [38] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWidget}} |   [39] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.CalliWidget}} |   [40] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWidget}} |   [41] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWidget}} |   [42] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWideWidget}} |   [43] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWideWidget}} |   [44] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWideWidget}} |   [45] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PlayerWidget}} |     provider=ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWideWidget}}
+hijri-4x2: nothing landed on the page, trying the widget list
+picker rows: ['Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢']
+picker rows: ['Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تقويم الشهر ٢×٢', 'Abu Haiba · تقويم الشهر ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · خط عربي ٢×٢']
+picker rows: ['Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · خط عربي ٢×٢', 'Abu Haiba · خط عربي ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢']
+picker rows: ['Abu Haiba · رقمية ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢']
+picker rows: ['Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢', 'Abu Haiba · هجرية ٢×٢', 'Abu Haiba · هجرية ٢×٢', 'Abu Haiba · المشغّل ٤×٢']
+picker rows: ['Abu Haiba · المشغّل ٤×٢', 'Abu Haiba · المشغّل ٤×٢', 'Abu Haiba · تصميمي ٤×٢', 'Abu Haiba · تصميمي ٤×٢', 'Abu Haiba · تقويم الشهر ٤×٢']
+picker rows: ['Abu Haiba · تصميمي ٤×٢', 'Abu Haiba · تصميمي ٤×٢', 'Abu Haiba · تقويم الشهر ٤×٢', 'Abu Haiba · تقويم الشهر ٤×٢', 'Abu Haiba · تناظرية ٤×٢', 'Abu Haiba · تناظرية ٤×٢', 'Abu Haiba · رقمية ٤×٢']
+picker rows: ['Abu Haiba · رقمية ٤×٢', 'Abu Haiba · رقمية ٤×٢', 'Abu Haiba · ستايل الكلوك ٤×٢', 'Abu Haiba · ستايل الكلوك ٤×٢', 'Abu Haiba · مواقيت الصلاة ٤×٢']
+picker rows: ['Abu Haiba · مواقيت الصلاة ٤×٢', 'Abu Haiba · مواقيت الصلاة ٤×٢', 'Abu Haiba · هجرية ٤×٢', 'Abu Haiba · هجرية ٤×٢', 'Abu Haiba · تناظرية ٤×٤']
+picker: dragging 'Abu Haiba · هجرية ٤×٢' from (540,1192) to (540,900)
+hijri-4x2 widget id=5 design=3 size=1 bitmap=670x229 clock=(False, True) date=(True, True) weather=(False, True)
+CHECK hijri-4x2 card placed: PASS box=(57, 473, 1023, 1061) from dump:LauncherAppWidgetHostView
+hijri-4x2 bitmap=670x229 view=None box=966x588
+COVER hijri-4x2 widget=966x588 painted=100% wide x 100% tall (ink (np.int64(57), np.int64(473), np.int64(1022), np.int64(1060)), filled 49% of the box)
+CHECK hijri-4x2 card fills the widget frame: PASS painted 100% wide x 100% tall
+hijri-4x2 log: 12-12 12:33:08.694  7840  7840 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+hijri-4x2 log: 12-12 12:33:08.694  7840  7840 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+hijri-4x2 log: 12-12 12:33:08.695  7840  7840 I MRBH    : target weather try0 -> none
+hijri-4x2 log: 12-12 12:33:08.695  7840  7840 I MRBH    : target weather try1 -> none
+hijri-4x2 log: 12-12 12:33:08.695  7840  7840 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+hijri-4x2 log: 12-12 12:33:08.750  7840  7840 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+hijri-4x2 log: 12-12 12:33:08.755  7840  7840 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+hijri-4x2 log: 12-12 12:33:08.756  7840  7840 I MRBH    : target weather try0 -> none
+hijri-4x2 log: 12-12 12:33:08.756  7840  7840 I MRBH    : target weather try1 -> none
+hijri-4x2 log: 12-12 12:33:08.757  7840  7840 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+hijri-4x2 log: 12-12 12:34:00.507  7840  7840 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+hijri-4x2 log: 12-12 12:34:00.508  7840  7840 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+hijri-4x2 log: 12-12 12:34:00.508  7840  7840 I MRBH    : target weather try0 -> none
+hijri-4x2 log: 12-12 12:34:00.508  7840  7840 I MRBH    : target weather try1 -> none
+hijri-4x2 log: 12-12 12:34:00.508  7840  7840 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+hijri-4x2 log: 12-12 12:34:46.703  7840  7840 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+hijri-4x2 log: 12-12 12:34:46.704  7840  7840 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+hijri-4x2 log: 12-12 12:34:46.704  7840  7840 I MRBH    : target weather try0 -> none
+hijri-4x2 log: 12-12 12:34:46.704  7840  7840 I MRBH    : target weather try1 -> none
+hijri-4x2 log: 12-12 12:34:46.704  7840  7840 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+hijri-4x2 log: 12-12 12:35:00.508  7840  7840 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+hijri-4x2 log: 12-12 12:35:00.509  7840  7840 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+hijri-4x2 log: 12-12 12:35:00.509  7840  7840 I MRBH    : target weather try0 -> none
+hijri-4x2 log: 12-12 12:35:00.509  7840  7840 I MRBH    : target weather try1 -> none
+hijri-4x2 log: 12-12 12:35:00.509  7840  7840 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+hijri-4x2 log: 12-12 12:35:00.515  7840  7840 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+hijri-4x2 log: 12-12 12:35:00.515  7840  7840 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+hijri-4x2 log: 12-12 12:35:00.515  7840  7840 I MRBH    : target weather try0 -> none
+hijri-4x2 log: 12-12 12:35:00.515  7840  7840 I MRBH    : target weather try1 -> none
+hijri-4x2 log: 12-12 12:35:00.516  7840  7840 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+hijri-4x2 rects={1: (4, 4, 962, 326)}
+CHECK hijri-4x2 the app placed tap targets: PASS hotspots=[1]
+TAP hijri-4x2 date at (540,638) -> com.google.android.calendar
+CHECK hijri-4x2 date opens the calendar app: PASS focus=com.google.android.calendar
+TAP hijri-4x2 empty at (95,1049) -> com.google.android.apps.nexuslauncher
+CHECK hijri-4x2 empty area opens nothing: PASS focus=com.google.android.apps.nexuslauncher dist=250px
+CHECK hijri-4x2 no tap opened our own app: PASS taps={'date': 'com.google.android.calendar', 'empty': 'com.google.android.apps.nexuslauncher'}
+=== analog-4x2 design=0 size=1 weather=False label=Abu Haiba · تناظرية ٤×٢
+pin: screen says [('Abu Haiba Widget', (42, 1103, 1038, 1188)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1188, 1038, 1260)), ('Abu Haiba · تناظرية ٤×٢', (57, 1344, 1023, 1932)), ('Abu Haiba · تناظرية ٤×٢', (84, 1953, 996, 2004)), ('4 × 2', (84, 2004, 996, 2055)), ('قرص تناظري عريض مع اليوم والتاريخ', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: the card rendered after 2 checks
+analog-4x2 launcher bindings: [27] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogSmall}} |   [28] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogWide}} |   [29] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogLarge}} |   [30] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalSmall}} |   [31] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalWide}} |   [32] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioSmall}} |   [33] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioWide}} |   [34] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockSmall}} |   [35] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockWide}} |   [36] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockTall}} |   [37] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.FlipWidget}} |   [38] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWidget}} |   [39] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.CalliWidget}} |   [40] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWidget}} |   [41] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWidget}} |   [42] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWideWidget}} |   [43] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWideWidget}} |   [44] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWideWidget}} |   [45] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PlayerWidget}} |     provider=ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogWide}}
+analog-4x2: nothing landed on the page, trying the widget list
+picker rows: ['Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢']
+picker rows: ['Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تقويم الشهر ٢×٢', 'Abu Haiba · تقويم الشهر ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · تناظرية ٢×٢']
+picker rows: ['Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · خط عربي ٢×٢', 'Abu Haiba · خط عربي ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · رقمية ٢×٢']
+picker rows: ['Abu Haiba · رقمية ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢']
+picker rows: ['Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢', 'Abu Haiba · هجرية ٢×٢', 'Abu Haiba · هجرية ٢×٢', 'Abu Haiba · المشغّل ٤×٢']
+picker rows: ['Abu Haiba · هجرية ٢×٢', 'Abu Haiba · المشغّل ٤×٢', 'Abu Haiba · المشغّل ٤×٢', 'Abu Haiba · تصميمي ٤×٢', 'Abu Haiba · تصميمي ٤×٢', 'Abu Haiba · تقويم الشهر ٤×٢']
+picker rows: ['Abu Haiba · تصميمي ٤×٢', 'Abu Haiba · تقويم الشهر ٤×٢', 'Abu Haiba · تقويم الشهر ٤×٢', 'Abu Haiba · تناظرية ٤×٢', 'Abu Haiba · تناظرية ٤×٢', 'Abu Haiba · رقمية ٤×٢']
+picker: dragging 'Abu Haiba · تناظرية ٤×٢' from (540,1462) to (540,900)
+analog-4x2 widget id=7 design=0 size=1 bitmap=670x229 clock=(True, True) date=(True, True) weather=(False, True)
+CHECK analog-4x2 card placed: PASS box=(57, 473, 1023, 1061) from dump:LauncherAppWidgetHostView
+analog-4x2 bitmap=670x229 view=None box=966x588
+COVER analog-4x2 widget=966x588 painted=100% wide x 100% tall (ink (np.int64(57), np.int64(473), np.int64(1022), np.int64(1060)), filled 50% of the box)
+CHECK analog-4x2 card fills the widget frame: PASS painted 100% wide x 100% tall
+analog-4x2 log: 12-12 12:35:25.795  8889  8889 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+analog-4x2 log: 12-12 12:35:25.913  8889  8889 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+analog-4x2 log: 12-12 12:35:25.916  8889  8889 I MRBH    : target weather try0 -> none
+analog-4x2 log: 12-12 12:35:25.916  8889  8889 I MRBH    : target weather try1 -> none
+analog-4x2 log: 12-12 12:35:25.916  8889  8889 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+analog-4x2 log: 12-12 12:35:25.992  8889  8889 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+analog-4x2 log: 12-12 12:35:26.000  8889  8889 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+analog-4x2 log: 12-12 12:35:26.001  8889  8889 I MRBH    : target weather try0 -> none
+analog-4x2 log: 12-12 12:35:26.001  8889  8889 I MRBH    : target weather try1 -> none
+analog-4x2 log: 12-12 12:35:26.004  8889  8889 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+analog-4x2 log: 12-12 12:36:00.509  8889  8889 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+analog-4x2 log: 12-12 12:36:00.509  8889  8889 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+analog-4x2 log: 12-12 12:36:00.509  8889  8889 I MRBH    : target weather try0 -> none
+analog-4x2 log: 12-12 12:36:00.509  8889  8889 I MRBH    : target weather try1 -> none
+analog-4x2 log: 12-12 12:36:00.509  8889  8889 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+analog-4x2 log: 12-12 12:36:50.241  8889  8889 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+analog-4x2 log: 12-12 12:36:50.241  8889  8889 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+analog-4x2 log: 12-12 12:36:50.241  8889  8889 I MRBH    : target weather try0 -> none
+analog-4x2 log: 12-12 12:36:50.241  8889  8889 I MRBH    : target weather try1 -> none
+analog-4x2 log: 12-12 12:36:50.242  8889  8889 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+analog-4x2 log: 12-12 12:37:00.507  8889  8889 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+analog-4x2 log: 12-12 12:37:00.507  8889  8889 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+analog-4x2 log: 12-12 12:37:00.507  8889  8889 I MRBH    : target weather try0 -> none
+analog-4x2 log: 12-12 12:37:00.507  8889  8889 I MRBH    : target weather try1 -> none
+analog-4x2 log: 12-12 12:37:00.508  8889  8889 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+analog-4x2 log: 12-12 12:37:00.513  8889  8889 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+analog-4x2 log: 12-12 12:37:00.513  8889  8889 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+analog-4x2 log: 12-12 12:37:00.513  8889  8889 I MRBH    : target weather try0 -> none
+analog-4x2 log: 12-12 12:37:00.514  8889  8889 I MRBH    : target weather try1 -> none
+analog-4x2 log: 12-12 12:37:00.514  8889  8889 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+analog-4x2 rects={0: (666, 30, 936, 300), 1: (30, 37, 645, 293)}
+CHECK analog-4x2 the app placed tap targets: PASS hotspots=[0, 1]
+TAP analog-4x2 clock at (858,638) -> com.google.android.deskclock
+CHECK analog-4x2 clock opens the clock app: PASS focus=com.google.android.deskclock
+TAP analog-4x2 date at (394,638) -> com.google.android.calendar
+CHECK analog-4x2 date opens the calendar app: PASS focus=com.google.android.calendar
+TAP analog-4x2 empty at (95,1049) -> com.google.android.apps.nexuslauncher
+CHECK analog-4x2 empty area opens nothing: PASS focus=com.google.android.apps.nexuslauncher dist=283px
+CHECK analog-4x2 no tap opened our own app: PASS taps={'clock': 'com.google.android.deskclock', 'date': 'com.google.android.calendar', 'empty': 'com.google.android.apps.nexuslauncher'}
+=== calli-2x2 design=4 size=0 weather=False label=Abu Haiba · خط عربي ٢×٢
+pin: screen says [('Abu Haiba Widget', (42, 1103, 1038, 1188)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1188, 1038, 1260)), ('Abu Haiba · خط عربي ٢×٢', (309, 1344, 771, 1932)), ('Abu Haiba · خط عربي ٢×٢', (84, 1953, 996, 2004)), ('2 × 2', (84, 2004, 996, 2055)), ('الوقت بخط عربي', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: the card rendered after 2 checks
+calli-2x2 launcher bindings: [27] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogSmall}} |   [28] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogWide}} |   [29] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogLarge}} |   [30] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalSmall}} |   [31] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalWide}} |   [32] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioSmall}} |   [33] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioWide}} |   [34] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockSmall}} |   [35] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockWide}} |   [36] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockTall}} |   [37] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.FlipWidget}} |   [38] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWidget}} |   [39] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.CalliWidget}} |   [40] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWidget}} |   [41] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWidget}} |   [42] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWideWidget}} |   [43] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWideWidget}} |   [44] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWideWidget}} |   [45] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PlayerWidget}} |     provider=ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.CalliWidget}}
+calli-2x2: nothing landed on the page, trying the widget list
+picker rows: ['Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢']
+picker rows: ['Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تقويم الشهر ٢×٢', 'Abu Haiba · تقويم الشهر ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · خط عربي ٢×٢']
+picker: dragging 'Abu Haiba · خط عربي ٢×٢' from (540,2387) to (540,900)
+calli-2x2 widget id=9 design=4 size=0 bitmap=462x331 clock=(True, True) date=(True, True) weather=(False, True)
+CHECK calli-2x2 card placed: PASS box=(57, 158, 1023, 1691) from dump:ViewGroup
+calli-2x2 bitmap=462x331 view=None box=966x1533
+calli-2x2 log: 12-12 12:37:35.482  9545  9545 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+calli-2x2 log: 12-12 12:37:35.483  9545  9545 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+calli-2x2 log: 12-12 12:37:35.484  9545  9545 I MRBH    : target weather try0 -> none
+calli-2x2 log: 12-12 12:37:35.490  9545  9545 I MRBH    : target weather try1 -> none
+calli-2x2 log: 12-12 12:37:35.491  9545  9545 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+calli-2x2 log: 12-12 12:37:35.572  9545  9545 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+calli-2x2 log: 12-12 12:37:35.572  9545  9545 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+calli-2x2 log: 12-12 12:37:35.572  9545  9545 I MRBH    : target weather try0 -> none
+calli-2x2 log: 12-12 12:37:35.573  9545  9545 I MRBH    : target weather try1 -> none
+calli-2x2 log: 12-12 12:37:35.573  9545  9545 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+calli-2x2 log: 12-12 12:38:00.508  9545  9545 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+calli-2x2 log: 12-12 12:38:00.508  9545  9545 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+calli-2x2 log: 12-12 12:38:00.508  9545  9545 I MRBH    : target weather try0 -> none
+calli-2x2 log: 12-12 12:38:00.508  9545  9545 I MRBH    : target weather try1 -> none
+calli-2x2 log: 12-12 12:38:00.509  9545  9545 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+calli-2x2 log: 12-12 12:38:26.933  9545  9545 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+calli-2x2 log: 12-12 12:38:26.933  9545  9545 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+calli-2x2 log: 12-12 12:38:26.933  9545  9545 I MRBH    : target weather try0 -> none
+calli-2x2 log: 12-12 12:38:26.934  9545  9545 I MRBH    : target weather try1 -> none
+calli-2x2 log: 12-12 12:38:26.934  9545  9545 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+calli-2x2 rects={0: (4, 37, 458, 188), 1: (4, 203, 458, 320)}
+CHECK calli-2x2 the app placed tap targets: PASS hotspots=[0, 1]
+TAP calli-2x2 clock at (288,270) -> com.google.android.calendar
+CHECK calli-2x2 clock opens the clock app: FAIL focus=com.google.android.calendar
+TAP calli-2x2 date at (288,419) -> com.google.android.apps.nexuslauncher
+CHECK calli-2x2 date opens the calendar app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP calli-2x2 empty at (1003,1660) -> com.google.android.permissioncontroller
+CHECK calli-2x2 empty area opens nothing: FAIL focus=com.google.android.permissioncontroller dist=1279px
+CHECK calli-2x2 no tap opened our own app: PASS taps={'clock': 'com.google.android.calendar', 'date': 'com.google.android.apps.nexuslauncher', 'empty': 'com.google.android.permissioncontroller'}
+=== flip-2x2 design=2 size=0 weather=False label=Abu Haiba · قلّابة ٢×٢
+pin: screen says [('Abu Haiba Widget', (42, 1103, 1038, 1188)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1188, 1038, 1260)), ('Abu Haiba · قلّابة ٢×٢', (309, 1344, 771, 1932)), ('Abu Haiba · قلّابة ٢×٢', (84, 1953, 996, 2004)), ('2 × 2', (84, 2004, 996, 2055)), ('أرقام تتقلّب كل دقيقة', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: the card rendered after 2 checks
+flip-2x2 launcher bindings: [27] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogSmall}} |   [28] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogWide}} |   [29] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogLarge}} |   [30] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalSmall}} |   [31] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalWide}} |   [32] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioSmall}} |   [33] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioWide}} |   [34] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockSmall}} |   [35] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockWide}} |   [36] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockTall}} |   [37] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.FlipWidget}} |   [38] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWidget}} |   [39] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.CalliWidget}} |   [40] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWidget}} |   [41] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWidget}} |   [42] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWideWidget}} |   [43] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWideWidget}} |   [44] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWideWidget}} |   [45] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PlayerWidget}} |     provider=ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.FlipWidget}}
+flip-2x2: nothing landed on the page, trying the widget list
+picker rows: ['Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢']
+picker rows: ['Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تقويم الشهر ٢×٢', 'Abu Haiba · تقويم الشهر ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · خط عربي ٢×٢']
+picker rows: ['Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · خط عربي ٢×٢', 'Abu Haiba · خط عربي ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢']
+picker rows: ['Abu Haiba · رقمية ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢']
+picker: dragging 'Abu Haiba · قلّابة ٢×٢' from (540,1496) to (540,900)
+flip-2x2 widget id=11 design=2 size=0 bitmap=462x331 clock=(True, True) date=(True, True) weather=(False, True)
+CHECK flip-2x2 card placed: PASS box=(309, 473, 771, 1061) from dump:LauncherAppWidgetHostView
+flip-2x2 bitmap=462x331 view=None box=462x588
+COVER flip-2x2 widget=462x588 painted=100% wide x 100% tall (ink (np.int64(309), np.int64(473), np.int64(770), np.int64(1060)), filled 51% of the box)
+CHECK flip-2x2 card fills the widget frame: PASS painted 100% wide x 100% tall
+flip-2x2 log: 12-12 12:39:11.006 10144 10144 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+flip-2x2 log: 12-12 12:39:11.006 10144 10144 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+flip-2x2 log: 12-12 12:39:11.006 10144 10144 I MRBH    : target weather try0 -> none
+flip-2x2 log: 12-12 12:39:11.006 10144 10144 I MRBH    : target weather try1 -> none
+flip-2x2 log: 12-12 12:39:11.007 10144 10144 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+flip-2x2 log: 12-12 12:39:11.039 10144 10144 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+flip-2x2 log: 12-12 12:39:11.039 10144 10144 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+flip-2x2 log: 12-12 12:39:11.041 10144 10144 I MRBH    : target weather try0 -> none
+flip-2x2 log: 12-12 12:39:11.041 10144 10144 I MRBH    : target weather try1 -> none
+flip-2x2 log: 12-12 12:39:11.041 10144 10144 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+flip-2x2 log: 12-12 12:40:00.511 10144 10144 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+flip-2x2 log: 12-12 12:40:00.512 10144 10144 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+flip-2x2 log: 12-12 12:40:00.512 10144 10144 I MRBH    : target weather try0 -> none
+flip-2x2 log: 12-12 12:40:00.512 10144 10144 I MRBH    : target weather try1 -> none
+flip-2x2 log: 12-12 12:40:00.512 10144 10144 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+flip-2x2 log: 12-12 12:40:15.352 10144 10144 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+flip-2x2 log: 12-12 12:40:15.353 10144 10144 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+flip-2x2 log: 12-12 12:40:15.353 10144 10144 I MRBH    : target weather try0 -> none
+flip-2x2 log: 12-12 12:40:15.353 10144 10144 I MRBH    : target weather try1 -> none
+flip-2x2 log: 12-12 12:40:15.353 10144 10144 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+flip-2x2 rects={0: (4, 37, 458, 161), 1: (4, 173, 458, 294)}
+CHECK flip-2x2 the app placed tap targets: PASS hotspots=[0, 1]
+TAP flip-2x2 clock at (540,572) -> com.google.android.deskclock
+CHECK flip-2x2 clock opens the clock app: PASS focus=com.google.android.deskclock
+TAP flip-2x2 date at (540,706) -> com.google.android.calendar
+CHECK flip-2x2 date opens the calendar app: PASS focus=com.google.android.calendar
+TAP flip-2x2 empty at (327,1049) -> com.google.android.apps.nexuslauncher
+CHECK flip-2x2 empty area opens nothing: PASS focus=com.google.android.apps.nexuslauncher dist=282px
+CHECK flip-2x2 no tap opened our own app: PASS taps={'clock': 'com.google.android.deskclock', 'date': 'com.google.android.calendar', 'empty': 'com.google.android.apps.nexuslauncher'}
+=== month-4x2 design=5 size=1 weather=False label=Abu Haiba · تقويم الشهر ٤×٢
+pin: screen says [('Abu Haiba Widget', (42, 1103, 1038, 1188)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1188, 1038, 1260)), ('Abu Haiba · تقويم الشهر ٤×٢', (57, 1344, 1023, 1932)), ('Abu Haiba · تقويم الشهر ٤×٢', (84, 1953, 996, 2004)), ('4 × 2', (84, 2004, 996, 2055)), ('الشهر كامل والتاريخ النهاردة في كارت عريض', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: the card rendered after 2 checks
+month-4x2 launcher bindings: [27] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogSmall}} |   [28] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogWide}} |   [29] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogLarge}} |   [30] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalSmall}} |   [31] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalWide}} |   [32] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioSmall}} |   [33] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioWide}} |   [34] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockSmall}} |   [35] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockWide}} |   [36] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockTall}} |   [37] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.FlipWidget}} |   [38] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWidget}} |   [39] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.CalliWidget}} |   [40] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWidget}} |   [41] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWidget}} |   [42] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWideWidget}} |   [43] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWideWidget}} |   [44] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWideWidget}} |   [45] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PlayerWidget}} |     provider=ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWideWidget}}
+month-4x2: nothing landed on the page, trying the widget list
+picker rows: ['Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢']
+picker rows: ['Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تقويم الشهر ٢×٢', 'Abu Haiba · تقويم الشهر ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · تناظرية ٢×٢']
+picker rows: ['Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · خط عربي ٢×٢', 'Abu Haiba · خط عربي ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · رقمية ٢×٢']
+picker rows: ['Abu Haiba · رقمية ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢']
+picker rows: ['Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢', 'Abu Haiba · هجرية ٢×٢', 'Abu Haiba · هجرية ٢×٢', 'Abu Haiba · المشغّل ٤×٢']
+picker rows: ['Abu Haiba · هجرية ٢×٢', 'Abu Haiba · المشغّل ٤×٢', 'Abu Haiba · المشغّل ٤×٢', 'Abu Haiba · تصميمي ٤×٢', 'Abu Haiba · تصميمي ٤×٢', 'Abu Haiba · تقويم الشهر ٤×٢']
+picker: dragging 'Abu Haiba · تقويم الشهر ٤×٢' from (540,2198) to (540,900)
+month-4x2 widget id=13 design=5 size=1 bitmap=670x229 clock=(False, True) date=(True, True) weather=(False, True)
+CHECK month-4x2 card placed: PASS box=(57, 473, 1023, 1061) from dump:LauncherAppWidgetHostView
+month-4x2 bitmap=670x229 view=None box=966x588
+COVER month-4x2 widget=966x588 painted=100% wide x 100% tall (ink (np.int64(57), np.int64(473), np.int64(1022), np.int64(1060)), filled 49% of the box)
+CHECK month-4x2 card fills the widget frame: PASS painted 100% wide x 100% tall
+month-4x2 log: 12-12 12:41:00.877 10711 10711 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+month-4x2 log: 12-12 12:41:00.877 10711 10711 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+month-4x2 log: 12-12 12:41:00.878 10711 10711 I MRBH    : target weather try0 -> none
+month-4x2 log: 12-12 12:41:00.878 10711 10711 I MRBH    : target weather try1 -> none
+month-4x2 log: 12-12 12:41:00.878 10711 10711 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+month-4x2 log: 12-12 12:41:00.939 10711 10711 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+month-4x2 log: 12-12 12:41:00.939 10711 10711 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+month-4x2 log: 12-12 12:41:00.943 10711 10711 I MRBH    : target weather try0 -> none
+month-4x2 log: 12-12 12:41:00.943 10711 10711 I MRBH    : target weather try1 -> none
+month-4x2 log: 12-12 12:41:00.943 10711 10711 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+month-4x2 log: 12-12 12:42:00.509 10711 10711 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+month-4x2 log: 12-12 12:42:00.509 10711 10711 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+month-4x2 log: 12-12 12:42:00.509 10711 10711 I MRBH    : target weather try0 -> none
+month-4x2 log: 12-12 12:42:00.509 10711 10711 I MRBH    : target weather try1 -> none
+month-4x2 log: 12-12 12:42:00.509 10711 10711 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+month-4x2 log: 12-12 12:42:18.448 10711 10711 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+month-4x2 log: 12-12 12:42:18.449 10711 10711 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+month-4x2 log: 12-12 12:42:18.449 10711 10711 I MRBH    : target weather try0 -> none
+month-4x2 log: 12-12 12:42:18.449 10711 10711 I MRBH    : target weather try1 -> none
+month-4x2 log: 12-12 12:42:18.449 10711 10711 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+month-4x2 rects={1: (4, 4, 962, 326)}
+CHECK month-4x2 the app placed tap targets: PASS hotspots=[1]
+TAP month-4x2 date at (540,638) -> com.google.android.calendar
+CHECK month-4x2 date opens the calendar app: PASS focus=com.google.android.calendar
+TAP month-4x2 empty at (95,1049) -> com.google.android.apps.nexuslauncher
+CHECK month-4x2 empty area opens nothing: PASS focus=com.google.android.apps.nexuslauncher dist=250px
+CHECK month-4x2 no tap opened our own app: PASS taps={'date': 'com.google.android.calendar', 'empty': 'com.google.android.apps.nexuslauncher'}
+=== studio-4x2 design=7 size=1 weather=False label=Abu Haiba · تصميمي ٤×٢
+pin: screen says [('Abu Haiba Widget', (42, 1103, 1038, 1188)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1188, 1038, 1260)), ('Abu Haiba · تصميمي ٤×٢', (57, 1344, 1023, 1932)), ('Abu Haiba · تصميمي ٤×٢', (84, 1953, 996, 2004)), ('4 × 2', (84, 2004, 996, 2055)), ('كارت صممته بنفسك في الاستوديو، بعرض أربع خلايا', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: the card rendered after 2 checks
+studio-4x2 launcher bindings: [27] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogSmall}} |   [28] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogWide}} |   [29] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogLarge}} |   [30] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalSmall}} |   [31] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalWide}} |   [32] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioSmall}} |   [33] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioWide}} |   [34] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockSmall}} |   [35] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockWide}} |   [36] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockTall}} |   [37] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.FlipWidget}} |   [38] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWidget}} |   [39] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.CalliWidget}} |   [40] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWidget}} |   [41] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWidget}} |   [42] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWideWidget}} |   [43] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWideWidget}} |   [44] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWideWidget}} |   [45] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PlayerWidget}} |     provider=ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioWide}}
+studio-4x2: nothing landed on the page, trying the widget list
+picker rows: ['Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢']
+picker rows: ['Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تقويم الشهر ٢×٢', 'Abu Haiba · تقويم الشهر ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · تناظرية ٢×٢']
+picker rows: ['Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · خط عربي ٢×٢', 'Abu Haiba · خط عربي ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · رقمية ٢×٢']
+picker rows: ['Abu Haiba · رقمية ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢']
+picker rows: ['Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢', 'Abu Haiba · هجرية ٢×٢', 'Abu Haiba · هجرية ٢×٢', 'Abu Haiba · المشغّل ٤×٢']
+picker rows: ['Abu Haiba · هجرية ٢×٢', 'Abu Haiba · هجرية ٢×٢', 'Abu Haiba · المشغّل ٤×٢', 'Abu Haiba · المشغّل ٤×٢', 'Abu Haiba · تصميمي ٤×٢', 'Abu Haiba · تصميمي ٤×٢', 'Abu Haiba · تقويم الشهر ٤×٢']
+picker: dragging 'Abu Haiba · تصميمي ٤×٢' from (540,1680) to (540,900)
+studio-4x2 widget id=15 design=7 size=1 bitmap=670x229 clock=(True, True) date=(True, True) weather=(False, True)
+CHECK studio-4x2 card placed: PASS box=(99, 158, 1023, 431) from dump:FrameLayout
+studio-4x2 bitmap=670x229 view=None box=924x273
+studio-4x2 log: 12-12 12:42:57.235 11282 11282 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-12 12:42:57.235 11282 11282 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-12 12:42:57.235 11282 11282 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-12 12:42:57.235 11282 11282 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-12 12:42:57.236 11282 11282 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-12 12:42:57.328 11282 11282 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-12 12:42:57.328 11282 11282 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-12 12:42:57.329 11282 11282 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-12 12:42:57.329 11282 11282 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-12 12:42:57.329 11282 11282 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-12 12:43:02.407 11282 11282 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-12 12:43:02.425 11282 11282 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-12 12:43:02.425 11282 11282 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-12 12:43:02.425 11282 11282 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-12 12:43:02.425 11282 11282 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-12 12:44:00.507 11282 11282 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-12 12:44:00.507 11282 11282 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-12 12:44:00.508 11282 11282 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-12 12:44:00.508 11282 11282 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-12 12:44:00.508 11282 11282 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-12 12:44:14.909 11282 11282 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-12 12:44:14.910 11282 11282 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-12 12:44:14.910 11282 11282 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-12 12:44:14.910 11282 11282 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-12 12:44:14.910 11282 11282 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 rects={1: (408, 176, 558, 240)}
+CHECK studio-4x2 the app placed tap targets: PASS hotspots=[1]
+TAP studio-4x2 date at (582,366) -> com.google.android.apps.nexuslauncher
+CHECK studio-4x2 date opens the calendar app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP studio-4x2 empty at (135,168) -> com.google.android.apps.nexuslauncher
+CHECK studio-4x2 empty area opens nothing: PASS focus=com.google.android.apps.nexuslauncher dist=406px
+CHECK studio-4x2 no tap opened our own app: PASS taps={'date': 'com.google.android.apps.nexuslauncher', 'empty': 'com.google.android.apps.nexuslauncher'}
+=== clock-4x2 design=8 size=1 weather=True label=Abu Haiba · ستايل الكلوك ٤×٢
+pin: screen says [('Abu Haiba Widget', (42, 1103, 1038, 1188)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1188, 1038, 1260)), ('Abu Haiba · ستايل الكلوك ٤×٢', (57, 1344, 1023, 1932)), ('Abu Haiba · ستايل الكلوك ٤×٢', (84, 1953, 996, 2004)), ('4 × 2', (84, 2004, 996, 2055)), ('قلّابة واسم اليوم وتاريخين، بعرض أربع خلايا', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: the card rendered after 2 checks
+clock-4x2 launcher bindings: [27] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogSmall}} |   [28] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogWide}} |   [29] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogLarge}} |   [30] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalSmall}} |   [31] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalWide}} |   [32] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioSmall}} |   [33] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioWide}} |   [34] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockSmall}} |   [35] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockWide}} |   [36] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockTall}} |   [37] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.FlipWidget}} |   [38] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWidget}} |   [39] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.CalliWidget}} |   [40] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWidget}} |   [41] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWidget}} |   [42] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWideWidget}} |   [43] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWideWidget}} |   [44] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWideWidget}} |   [45] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PlayerWidget}} |     provider=ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockWide}}
+clock-4x2: nothing landed on the page, trying the widget list
+picker rows: ['Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢']
+picker rows: ['Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تقويم الشهر ٢×٢', 'Abu Haiba · تقويم الشهر ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · تناظرية ٢×٢']
+picker rows: ['Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · خط عربي ٢×٢', 'Abu Haiba · خط عربي ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · رقمية ٢×٢']
+picker rows: ['Abu Haiba · رقمية ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢']
+picker rows: ['Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢', 'Abu Haiba · هجرية ٢×٢', 'Abu Haiba · هجرية ٢×٢', 'Abu Haiba · المشغّل ٤×٢']
+picker rows: ['Abu Haiba · هجرية ٢×٢', 'Abu Haiba · هجرية ٢×٢', 'Abu Haiba · المشغّل ٤×٢', 'Abu Haiba · المشغّل ٤×٢', 'Abu Haiba · تصميمي ٤×٢', 'Abu Haiba · تصميمي ٤×٢', 'Abu Haiba · تقويم الشهر ٤×٢']
+picker rows: ['Abu Haiba · تصميمي ٤×٢', 'Abu Haiba · تصميمي ٤×٢', 'Abu Haiba · تقويم الشهر ٤×٢', 'Abu Haiba · تقويم الشهر ٤×٢', 'Abu Haiba · تناظرية ٤×٢', 'Abu Haiba · تناظرية ٤×٢', 'Abu Haiba · رقمية ٤×٢']
+picker rows: ['Abu Haiba · تناظرية ٤×٢', 'Abu Haiba · رقمية ٤×٢', 'Abu Haiba · رقمية ٤×٢', 'Abu Haiba · ستايل الكلوك ٤×٢', 'Abu Haiba · ستايل الكلوك ٤×٢', 'Abu Haiba · مواقيت الصلاة ٤×٢']
+picker: dragging 'Abu Haiba · ستايل الكلوك ٤×٢' from (540,1492) to (540,900)
+clock-4x2 widget id=17 design=8 size=1 bitmap=670x229 clock=(True, True) date=(True, True) weather=(False, True)
+CHECK clock-4x2 card placed: PASS box=(57, 473, 1023, 1061) from dump:LauncherAppWidgetHostView
+clock-4x2 bitmap=670x229 view=None box=966x588
+COVER clock-4x2 widget=966x588 painted=100% wide x 100% tall (ink (np.int64(57), np.int64(473), np.int64(1022), np.int64(1060)), filled 51% of the box)
+CHECK clock-4x2 card fills the widget frame: PASS painted 100% wide x 100% tall
+clock-4x2 log: 12-12 12:44:52.425 11839 11839 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-12 12:44:52.427 11839 11839 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-12 12:44:52.427 11839 11839 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-12 12:44:52.427 11839 11839 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-12 12:44:52.428 11839 11839 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-12 12:44:52.500 11839 11839 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-12 12:44:52.501 11839 11839 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-12 12:44:52.501 11839 11839 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-12 12:44:52.501 11839 11839 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-12 12:44:52.501 11839 11839 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-12 12:45:00.580 11839 11839 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-12 12:45:00.581 11839 11839 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-12 12:45:00.581 11839 11839 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-12 12:45:00.581 11839 11839 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-12 12:45:00.581 11839 11839 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-12 12:46:00.511 11839 11839 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-12 12:46:00.511 11839 11839 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-12 12:46:00.511 11839 11839 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-12 12:46:00.511 11839 11839 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-12 12:46:00.511 11839 11839 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-12 12:46:23.449 11839 11839 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-12 12:46:23.450 11839 11839 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-12 12:46:23.450 11839 11839 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-12 12:46:23.450 11839 11839 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-12 12:46:23.450 11839 11839 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 the weather line was not on the card, turning it on for widget 17
+setwx: the weather line never turned on
+clock-4x2 rects={0: (4, 4, 962, 187), 1: (4, 202, 962, 300)}
+CHECK clock-4x2 the app placed tap targets: PASS hotspots=[0, 1]
+TAP clock-4x2 clock at (540,568) -> com.google.android.deskclock
+CHECK clock-4x2 clock opens the clock app: PASS focus=com.google.android.deskclock
+TAP clock-4x2 date at (540,724) -> com.google.android.calendar
+CHECK clock-4x2 date opens the calendar app: PASS focus=com.google.android.calendar
+TAP clock-4x2 empty at (95,1049) -> com.google.android.apps.nexuslauncher
+CHECK clock-4x2 empty area opens nothing: PASS focus=com.google.android.apps.nexuslauncher dist=276px
+CHECK clock-4x2 no tap opened our own app: PASS taps={'clock': 'com.google.android.deskclock', 'date': 'com.google.android.calendar', 'empty': 'com.google.android.apps.nexuslauncher'}
+COVER clock-4x6 render=610x1073 ink=(0, 0, 609, 1072) painted=100% wide x 100% tall
+CHECK clock-4x6 card painted 100% of its own frame: PASS painted 100% wide x 100% tall
+designs measured: 9/9
+=== player card buttons
+pin: screen says [('كل ودجت أبو هيبة في مكان واحد', (190, 95, 1027, 136)), ('الرئيسية', (190, 136, 1027, 254)), ('تناظرية عريضة', (361, 884, 985, 963)), ('٤×٢ · ٦ ألوان · ٦ خطوط', (361, 963, 985, 1004)), ('أضف إلى الشاشة', (95, 898, 361, 989)), ('الساعة', (162, 1109, 1027, 1192)), ('المعرض', (53, 1118, 162, 1183)), ('تناظرية', (677, 1669, 1001, 1732)), ('٢×٢', (638, 1681, 677, 1719)), ('تناظرية', (236, 1563, 560, 1626)), ('٤×٢', (197, 1575, 236, 1613)), ('تناظرية', (53, 1669, 119, 1732))]
+pin: screen says [('كل ودجت أبو هيبة في مكان واحد', (190, 95, 1027, 136)), ('الرئيسية', (190, 136, 1027, 254)), ('تناظرية عريضة', (361, 884, 985, 963)), ('٤×٢ · ٦ ألوان · ٦ خطوط', (361, 963, 985, 1004)), ('أضف إلى الشاشة', (95, 898, 361, 989)), ('الساعة', (162, 1109, 1027, 1192)), ('المعرض', (53, 1118, 162, 1183)), ('تناظرية', (677, 1669, 1001, 1732)), ('٢×٢', (638, 1681, 677, 1719)), ('تناظرية', (236, 1563, 560, 1626)), ('٤×٢', (197, 1575, 236, 1613)), ('تناظرية', (53, 1669, 119, 1732))]
+pin: no card rendered
+picker rows: ['Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢']
+picker rows: ['Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تقويم الشهر ٢×٢', 'Abu Haiba · تقويم الشهر ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · خط عربي ٢×٢']
+picker rows: ['Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · خط عربي ٢×٢', 'Abu Haiba · خط عربي ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢']
+picker rows: ['Abu Haiba · رقمية ٢×٢', 'Abu Haiba · رقمية ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢']
+picker rows: ['Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢', 'Abu Haiba · هجرية ٢×٢', 'Abu Haiba · هجرية ٢×٢', 'Abu Haiba · المشغّل ٤×٢']
+picker: dragging 'Abu Haiba · المشغّل ٤×٢' from (540,2333) to (540,900)
+player log: 12-12 12:50:35.357 12754 12754 I MRBH    : player buttons id=18 k=1.441791 toggle=(604,269) r=33 left=(505) right=(703) what2=next what3=prev
+player buttons: toggle=(604,269) left=505 right=703 r=33 origin=(57, 788)
+TAP player toggle at (661,1057) -> toggle
+TAP player left at (562,1057) -> next
+TAP player right at (760,1057) -> prev
+CHECK player: the three buttons send three different commands: PASS got=['toggle', 'next', 'prev']
+CHECK player: play/pause is the middle button: PASS middle sent toggle
+renders so far: 11, waiting 80s to see the card redraw itself
+renders after 80s: 12 (+1)
+CHECK the card still redraws itself every minute: PASS renders +1 in 80s
+ZONES SUMMARY 51/55 passed
+ZONES FAILED: calli-2x2 clock opens the clock app
+ZONES FAILED: calli-2x2 date opens the calendar app
+ZONES FAILED: calli-2x2 empty area opens nothing
+ZONES FAILED: studio-4x2 date opens the calendar app
