@@ -1,5 +1,5 @@
 name: Widget 0.8 card zones and frame check
-true:
+on:
   workflow_dispatch: null
 permissions:
   contents: write
