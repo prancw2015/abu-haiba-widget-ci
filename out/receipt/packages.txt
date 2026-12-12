@@ -1,0 +1,4 @@
+package:com.google.android.calendar
+package:com.android.providers.calendar
+package:com.google.android.deskclock
+package:com.android.chrome
