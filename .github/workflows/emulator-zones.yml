@@ -1,4 +1,4 @@
-name: Widget card pixels from the app cache, and the tall 4x6 box
+name: Widget the tall 4x6 card box
 on:
   workflow_dispatch: null
 permissions:
@@ -33,7 +33,7 @@ jobs:
     - name: Write the harness
       run: |
         mkdir -p ci out/receipt
-        cat > ci/w109.py <<'PY'
+        cat > ci/w110.py <<'PY'
         # -*- coding: utf-8 -*-
         """The picture comes from the app itself: every card it draws is cut into slices and written to
         cache/card_<id>_<n>.png, so the pixels can be compared without depending on which launcher page
@@ -155,29 +155,21 @@ jobs:
                 os.makedirs(OUT)
             say('adb root: %s' % sh('adb root 2>&1').strip()[:60])
             time.sleep(3)
-            say('date set: %s' % sh('adb shell date 090112002026.00 2>&1').strip())
-            say('date now: %s' % sh('adb shell date').strip())
-            for apk, tag, shot in [('v22.apk', '0.8.22', 'a1-0822-card'),
-                                   ('v23.apk', '0.8.23', 'a2-0823-card'),
-                                   ('app.apk', '0.8.24', 'b1-0824-card')]:
-                try:
-                    one(apk, tag, shot)
-                except Exception as e:
-                    say('%s THREW: %r' % (tag, e))
-            try:
-                say('==== B: the tall 4x6 clock card ====')
-                sh('adb logcat -c')
-                pin(8, 2, 'tall')
-                time.sleep(10)
-                stitch('tall', 'tall-card')
-                say('TALL LOG: %s' % sh("adb logcat -d -s MRBH | grep -E 'livesize|card slices|tall' | tail -8").strip()[:1200])
-            except Exception as e:
-                say('TALL THREW: %r' % (e,))
+            say('install 0.8.24: %s' % sh('adb install -r app.apk 2>&1').strip()[-40:])
+            say('version: %s' % version())
+            # the pin hook only runs when the activity is created, so kill the app first
+            sh('adb shell am force-stop %s' % PKG)
+            time.sleep(2)
+            sh('adb logcat -c')
+            pin(8, 2, 'tall')
+            time.sleep(12)
+            stitch('tall', 'tall-card')
+            say('TALL LOG: %s' % sh("adb logcat -d -s MRBH | grep -E 'livesize|card slices|tall ok|tall six' | tail -8").strip()[:1200])
 
 
         main()
         PY
-        python3 -c "import ast; ast.parse(open('ci/w109.py').read()); print('harness parses')"
+        python3 -c "import ast; ast.parse(open('ci/w110.py').read()); print('harness parses')"
     - name: Run on the emulator
       uses: reactivecircus/android-emulator-runner@v2
       with:
@@ -200,7 +192,7 @@ jobs:
           adb shell settings put global auto_time_zone 0 || true
           adb shell setprop persist.sys.timezone Africa/Cairo 2>/dev/null || true
           echo "device time: $(adb shell date)" | tee out/receipt/step.txt
-          python3 ci/w109.py > out/receipt/studio.log 2>&1 || true
+          python3 ci/w110.py > out/receipt/studio.log 2>&1 || true
           tail -220 out/receipt/studio.log || true
           adb logcat -d > out/receipt/logcat.txt 2>&1 || true
     - name: Publish the receipt
