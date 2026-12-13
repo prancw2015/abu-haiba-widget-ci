@@ -1,0 +1,18 @@
+adb root: adbd is already running as root
+install vc30: Performing Streamed Install
+Success
+version: versionName=0.8.22
+pin vc30 hijri: tapped add to home screen
+vc30 hosts: [(57, 223, 1023, 809)]
+vc30 hosts: [(57, 223, 1023, 809)]
+LIVESIZE vc30: 12-13 22:42:15.779  3504  3504 I MRBH    : livesize id=2 dp=368x223 px=966x585
+12-13 22:42:15.974  3504  3504 I MRBH    : card slices id=2 px=966x585 bytes=2260440 via=file
+12-13 22:42:15.999  3504  3504 I MRBH    : livesize id=2 dp=368x223 px=966x585
+12-13 22:42:16.219  3504  3504 I MRBH    : card slices id=2 px=966x585 bytes=2260440 via=file
+12-13 22:43:00.516  3504  3504 I MRBH    : livesize id=2 dp=368x223 px=966x585
+12-13 22:43:00.604  3504  3504 I MRBH    : card slices id=2 px=966x585 bytes=2260440 via=file
+install vc31: ba.widgets signatures do not match newer version; ignoring!]
+version: versionName=0.8.22
+vc31 hosts: [(57, 223, 1023, 809)]
+LIVESIZE vc31: 
+vc31 hosts late: [(57, 223, 1023, 809)]
