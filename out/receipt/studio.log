@@ -1,0 +1,40 @@
+adb root: adbd is already running as root
+---- 0.8.22 ----
+install 0.8.22: Performing Streamed Install
+Success
+version: versionName=0.8.22
+prefs files: 
+no prefs file yet
+0.8.22: no place, the card will show "حدد مدينتك"
+pin 0.8.22: tapped
+cache 0.8.22: ids=[2]
+cache 0.8.22: id=2 slices=5
+stitched p1-0822-card (966, 585)
+LOG 0.8.22: 12-14 00:24:52.721  4941  4941 I MRBH    : livesize id=2 dp=368x223 px=966x585
+12-14 00:24:52.813  4941  4941 I MRBH    : card slices id=2 px=966x585 bytes=2260440 via=file
+12-14 00:25:00.525  4941  4941 I MRBH    : livesize id=2 dp=368x223 px=966x585
+12-14 00:25:00.591  4941  4941 I MRBH    : card slices id=2 px=966x585 bytes=2260440 via=file
+---- 0.8.24 ----
+install 0.8.24: Performing Streamed Install
+Success
+version: versionName=0.8.24
+prefs files: 
+no prefs file yet
+0.8.24: no place, the card will show "حدد مدينتك"
+pin 0.8.24: tapped
+cache 0.8.24: ids=[3]
+cache 0.8.24: id=3 slices=5
+stitched p2-0824-card (966, 585)
+LOG 0.8.24: 12-14 00:25:30.305  6680  6680 I MRBH    : livesize id=3 dp=368x223 px=966x585
+12-14 00:25:30.394  6680  6680 I MRBH    : card slices id=3 px=966x585 bytes=2260440 via=file
+12-14 00:25:30.535  6680  6680 I MRBH    : livesize id=3 dp=368x223 px=966x585
+12-14 00:25:30.584  6680  6680 I MRBH    : card slices id=3 px=966x585 bytes=2260440 via=file
+==== tall 4x6 ====
+wm size: Physical size: 1080x2400 | Override size: 1080x2900
+pin tall: no button; screen=['كل ودجت أبو هيبة في مكان واحد', 'الرئيسية', 'تناظرية عريضة', '٤×٢ · ٦ ألوان · ٦ خطوط', 'أضف إلى الشاشة', 'الساعة', 'المعرض', 'تناظرية']
+pin tall returned False
+cache tall: ids=[3]
+cache tall: id=3 slices=5
+stitched tall-card (966, 585)
+TALL LOG: 12-14 00:26:04.956  6929  6929 I MRBH    : pin: slot=9 supported=true
+12-14 00:26:04.968  6929  6929 I MRBH    : pin: request=true for com.mrabuhaiba.widgets.ClockTall
