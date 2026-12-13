@@ -1,0 +1,40 @@
+adb root: adbd is already running as root
+date set: Tue Sep  1 12:00:00 EEST 2026
+date now: Tue Sep  1 12:00:00 EEST 2026
+---- 0.8.22 ----
+install 0.8.22: Performing Streamed Install
+Success
+version: versionName=0.8.22
+pin 0.8.22: tapped
+0.8.22 hosts: []
+LOG 0.8.22: 09-01 12:00:14.381  4295  4295 I MRBH    : livesize id=2 dp=368x223 px=966x585
+09-01 12:00:14.892  4295  4295 I MRBH    : card slices id=2 px=966x585 bytes=2260440 via=file
+09-01 12:00:15.202  4295  4295 I MRBH    : livesize id=2 dp=368x223 px=966x585
+09-01 12:00:15.325  4295  4295 I MRBH    : card slices id=2 px=966x585 bytes=2260440 via=file
+---- 0.8.23 ----
+install 0.8.23: Performing Streamed Install
+Success
+version: versionName=0.8.23
+pin 0.8.23: tapped
+0.8.23 hosts: []
+LOG 0.8.23: 09-01 12:00:46.324  5223  5223 I MRBH    : card slices id=3 px=966x585 bytes=2260440 via=file
+09-01 12:00:46.363  5223  5223 I MRBH    : livesize id=3 dp=368x223 px=966x585
+09-01 12:00:46.541  5223  5223 I MRBH    : card slices id=3 px=966x585 bytes=2260440 via=file
+09-01 12:01:00.503  5223  5223 I MRBH    : livesize id=3 dp=368x223 px=966x585
+09-01 12:01:00.554  5223  5223 I MRBH    : card slices id=3 px=966x585 bytes=2260440 via=file
+---- 0.8.24 ----
+install 0.8.24: Performing Streamed Install
+Success
+version: versionName=0.8.24
+pin 0.8.24: tapped
+0.8.24 hosts: []
+LOG 0.8.24: 09-01 12:01:17.086  5533  5533 I MRBH    : hijri wide month=رَبِيع الأَوَّل year=١٤٤٨ w=966 h=585 split=483 rightW=440
+09-01 12:01:17.279  5533  5533 I MRBH    : card slices id=4 px=966x585 bytes=2260440 via=file
+09-01 12:01:17.334  5533  5533 I MRBH    : livesize id=4 dp=368x223 px=966x585
+09-01 12:01:17.372  5533  5533 I MRBH    : hijri wide month=رَبِيع الأَوَّل year=١٤٤٨ w=966 h=585 split=483 rightW=440
+09-01 12:01:17.454  5533  5533 I MRBH    : card slices id=4 px=966x585 bytes=2260440 via=file
+==== C: six rows ====
+date back: Sun Dec 13 22:00:00 EET 2026
+wm size: Physical size: 1080x2400 | Override size: 1080x2900
+pin C: no add-to-home button; screen text was ['كل ودجت أبو هيبة في مكان واحد', 'الرئيسية', 'تناظرية عريضة', '٤×٢ · ٦ ألوان · ٦ خطوط', 'أضف إلى الشاشة', 'الساعة', 'المعرض', 'تناظرية']
+C hosts: []
