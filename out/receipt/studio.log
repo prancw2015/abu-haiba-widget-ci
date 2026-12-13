@@ -1,0 +1,38 @@
+adb root: adbd is already running as root
+install old: Performing Streamed Install
+Success
+appops: 
+appops check: REQUEST_INSTALL_PACKAGES: allow
+version before: versionName=0.8.15
+tabs: ['كل ودجت أبو هيبة في مكان واحد', 'الرئيسية', 'تناظرية عريضة', '٤×٢ · ٦ ألوان · ٦ خطوط', 'أضف إلى الشاشة', 'الساعة', 'المعرض', 'تناظرية', '٢×٢', 'تناظرية', '٤×٢', 'تناظرية', 'التاريخ والمواقيت', 'الرئيسية', 'الرياضة']
+tap 'حسابي' at (118,2253)
+after 'حسابي': ['الإعدادات', 'حسابي', 'أ', 'أبو هيبة', 'الإصدار 0.8.15 (22)', 'اللغة', 'لغة الواجهة', 'العربية', 'الودجت ما بيتأثرش: النص اللي انت كتبه بيفضل زي ما هو.', 'المشغّل', 'ملفاتي', 'افتح المشغّل', 'إذن الإشعارات', 'مقفول', 'المظهر', 'الثيم', 'داكن', 'أرقام عربية', 'نظام ٢٤ ساعة', 'الودجت']
+scroll 1: ['الإعدادات', 'حسابي', 'المظهر', 'الثيم', 'داكن', 'أرقام عربية', 'نظام ٢٤ ساعة', 'الودجت', 'التصميم الافتراضي', 'تناظرية عريضة', 'تحديث كل دقيقة', 'محاذاة الشبكة', 'تلقائي', 'مواقيت الصلاة', 'المكان', 'غير محدد', 'طريقة الحساب', 'الهيئة المصرية', 'مذهب العصر', 'شافعي', 'الصلاحيات', 'الإشعارات', 'قريباً', 'الموقع', 'قريباً']
+scroll 2: ['الإعدادات', 'حسابي', 'محاذاة الشبكة', 'تلقائي', 'مواقيت الصلاة', 'المكان', 'غير محدد', 'طريقة الحساب', 'الهيئة المصرية', 'مذهب العصر', 'شافعي', 'الصلاحيات', 'الإشعارات', 'قريباً', 'الموقع', 'قريباً', 'المحفوظات', 'التصاميم المفضلة', '٠ من ١٠', 'تصاميمي المحفوظة', 'قريباً', 'نسخة احتياطية', 'صدّر كل الإعدادات', 'ملف تحفظه بره التطبيق', 'استرجع من ملف']
+scroll 3: ['الإعدادات', 'حسابي', 'الإشعارات', 'قريباً', 'الموقع', 'قريباً', 'المحفوظات', 'التصاميم المفضلة', '٠ من ١٠', 'تصاميمي المحفوظة', 'قريباً', 'نسخة احتياطية', 'صدّر كل الإعدادات', 'ملف تحفظه بره التطبيق', 'استرجع من ملف', 'يرجّع الكروت والتصاميم', 'عن التطبيق', 'الإصدار', '0.8.15 (22)', 'تحديث التطبيق', 'اضغط للفحص', 'مصادر البيانات', 'الخطوط والتراخيص', 'صُنع في القاهرة', 'الرئيسية']
+tap 'تحديث التطبيق' at (619,1645)
+update row found: True
+dialog: ['تحديث متاح', 'إصدار جديد: 0.8.23&#10;عندك: 0.8.15&#10;&#10;الكارت بقى بيتّرسم بمقاس المكان اللي اللانشر بيديهوله، فالصورة بتطلع بنفس بكسل الشاشة بدل ما اللانشر يمدّها. ده اتقاس على ٤×٢ و٢×٢. كارت ٤×٦ لسه محتاج تأكيد على الموبايل. وفي كارت الكلوك: التاريخ الهجري بقى على اليمين والميلادي على الشمال، وكل سنة فوق تاريخها، وكشيدة اسم اليوم بقت شغالة. والدوسة على الكارت: الساعة تفتح تطبيق الساعة، والتاريخ يفتح التقويم، وسطر الطقس يفتح اللي بيعالج الطقس على الجهاز، وباقي الكارت مبيعملش حاجة.', 'بعدين', 'نزّل وثبّت']
+tap 'نزّل وثبّت' at (884,1641)
+download tapped, waiting
+   5s focus=com.google.android.apps.nexuslauncher
+   10s focus=com.google.android.apps.nexuslauncher
+   15s focus=com.google.android.apps.nexuslauncher
+   20s focus=com.google.android.apps.nexuslauncher
+   25s focus=com.google.android.apps.nexuslauncher
+   30s focus=com.google.android.apps.nexuslauncher
+   35s focus=com.google.android.apps.nexuslauncher
+   40s focus=com.google.android.apps.nexuslauncher
+   45s focus=com.google.android.apps.nexuslauncher
+   50s focus=com.google.android.apps.nexuslauncher
+   55s focus=com.google.android.apps.nexuslauncher
+   60s focus=com.google.android.apps.nexuslauncher
+   65s focus=com.google.android.apps.nexuslauncher
+   70s focus=com.google.android.apps.nexuslauncher
+installer screen: ['Abu Haiba Widget', 'Do you want to update this app?', 'Cancel', 'Update']
+tap 'Update' at (888,1379)
+install tapped, waiting
+version after: versionName=0.8.15
+focus after: com.google.android.apps.nexuslauncher
+prefs: 
+widgets: 19
