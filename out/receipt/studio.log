@@ -1,0 +1,24 @@
+install: Performing Streamed Install
+Success
+pin: tapping Add to home screen at (831,2253)
+card box: (57, 223, 1023, 809)
+--- hierarchy around the card
+   LauncherAppWidgetHostView (57, 223, 1023, 809) clickable=false
+   FrameLayout (57, 223, 1023, 809) clickable=false
+   LinearLayout (57, 223, 1023, 809) clickable=false
+   ImageView (57, 223, 1023, 357) clickable=true
+   ImageView (57, 357, 1023, 497) clickable=true
+   ImageView (57, 497, 1023, 620) clickable=true
+   ImageView (57, 620, 1023, 690) clickable=true
+   ImageView (57, 690, 1023, 809) clickable=true
+--- control tap on the at-a-glance date
+   control node None
+--- tap on the card at (540,516)
+   focus after card tap: com.google.android.calendar
+--- START lines in the whole run: 6
+   12-13 04:22:14.172   524   543 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.
+   12-13 04:22:16.073   524  1914 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.mrabuhaiba.widgets/.MainActivity (has extras)} with LAUNCH_MULTIPLE from 
+   12-13 04:22:16.951   524  2438 I ActivityTaskManager: START u0 {act=android.content.pm.action.CONFIRM_PIN_APPWIDGET flg=0x10008000 cmp=com.google.android.apps.n
+   12-13 04:22:31.927   524   543 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.
+   12-13 04:22:44.846   524  1771 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.goo
+   12-13 04:22:45.458   524   598 I ActivityTaskManager: START u0 {cmp=com.google.android.calendar/.launch.oobe.WhatsNewFullScreen} with LAUNCH_MULTIPLE from uid 1
