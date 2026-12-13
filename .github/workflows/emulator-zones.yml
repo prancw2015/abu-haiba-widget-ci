@@ -1,4 +1,4 @@
-name: Widget each version with a fresh card on a long month
+name: Widget card pixels from the app cache, and the tall 4x6 box
 on:
   workflow_dispatch: null
 permissions:
@@ -33,13 +33,14 @@ jobs:
     - name: Write the harness
       run: |
         mkdir -p ci out/receipt
-        cat > ci/w108.py <<'PY'
+        cat > ci/w109.py <<'PY'
         # -*- coding: utf-8 -*-
-        """Each version gets a fresh install and its own freshly pinned card, so nothing depends on a
-        launcher page or on an update keeping the card.
-        A: 0.8.22 then 0.8.23, same design, same box, same day (19 ربيع الأوّل 1448) - did the drawing change?
-        B: 0.8.24 with the rule fix on the same day - does the month line clear the rule?
-        C: a card stretched toward six rows."""
+        """The picture comes from the app itself: every card it draws is cut into slices and written to
+        cache/card_<id>_<n>.png, so the pixels can be compared without depending on which launcher page
+        the card landed on.
+
+        A: 0.8.22, 0.8.23, 0.8.24 each draw the wide Hijri card on 19 ربيع الأوّل 1448 -> one picture each.
+        B: the tall clock card (4x6 provider) is pinned on 0.8.24 and its real box is read from the log."""
         import os
         import re
         import subprocess
@@ -59,46 +60,22 @@ jobs:
 
         def nodes():
             raw = ''
-            for _ in range(3):
-                sh('adb shell uiautomator dump /sdcard/w108.xml >/dev/null 2>&1')
-                raw = sh('adb shell cat /sdcard/w108.xml')
+            for _ in range(2):
+                sh('adb shell uiautomator dump /sdcard/w109.xml >/dev/null 2>&1')
+                raw = sh('adb shell cat /sdcard/w109.xml')
                 if '<node' in raw:
                     break
                 time.sleep(1.5)
             out = []
             for tag in re.findall(r'<node[^>]*>', raw):
-                cm = re.search(r'class="([^"]*)"', tag)
-                bm = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tag)
                 tm = re.search(r'text="([^"]*)"', tag)
-                if not bm:
-                    continue
-                x1, y1, x2, y2 = (int(v) for v in bm.groups())
-                if x2 <= x1 or y2 <= y1:
-                    continue
-                out.append({'c': cm.group(1) if cm else '', 'b': (x1, y1, x2, y2),
-                            't': tm.group(1) if tm else ''})
+                if tm and tm.group(1):
+                    out.append(tm.group(1))
             return out
-
-
-        def hosts():
-            return sorted([n['b'] for n in nodes()
-                           if 'LauncherAppWidgetHostView' in n['c'] and n['b'][2] - n['b'][0] > 400])
-
-
-        def shot(name):
-            png = subprocess.run(['bash', '-lc', 'adb exec-out screencap -p'], capture_output=True).stdout
-            open(os.path.join(OUT, name + '.png'), 'wb').write(png)
 
 
         def version():
             return sh('adb shell dumpsys package %s | grep -m1 versionName' % PKG).strip()
-
-
-        def home_twice():
-            sh('adb shell input keyevent KEYCODE_HOME')
-            time.sleep(2)
-            sh('adb shell input keyevent KEYCODE_HOME')
-            time.sleep(3)
 
 
         def pin(design, size, tag):
@@ -106,59 +83,71 @@ jobs:
             time.sleep(3)
             ok = False
             for k in range(10):
-                raw = sh('adb shell uiautomator dump /sdcard/w108p.xml >/dev/null 2>&1; adb shell cat /sdcard/w108p.xml')
+                raw = sh('adb shell uiautomator dump /sdcard/w109p.xml >/dev/null 2>&1; adb shell cat /sdcard/w109p.xml')
                 m = re.search(r'text="Add to home screen"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', raw)
                 if m:
                     sh('adb shell input tap %d %d' % ((int(m.group(1)) + int(m.group(3))) // 2,
                                                       (int(m.group(2)) + int(m.group(4))) // 2))
                     ok = True
-                    say('pin %s: tapped' % tag)
                     break
                 time.sleep(1.5)
-            if not ok:
-                say('pin %s: no add-to-home button; screen text was %s' % (tag, [n['t'] for n in nodes() if n['t']][:8]))
-            time.sleep(10)
-            home_twice()
+            say('pin %s: %s' % (tag, 'tapped' if ok else 'no button; screen=%s' % nodes()[:8]))
+            time.sleep(12)
+            sh('adb shell input keyevent KEYCODE_HOME')
             time.sleep(3)
+            return ok
+
+
+        def stitch(tag, want):
+            """Pull every slice of the newest card in the app's cache and stack them back into one picture."""
+            from PIL import Image
+            listing = sh('adb shell ls /data/data/%s/cache/ 2>&1' % PKG)
+            ids = sorted({int(m) for m in re.findall(r'card_(\d+)_\d+\.png', listing)})
+            say('cache %s: ids=%s' % (tag, ids))
+            if not ids:
+                say('cache %s: listing was %s' % (tag, listing.strip()[:300]))
+                return None
+            wid = ids[-1]
+            parts = []
+            for i in range(6):
+                b = subprocess.run(['bash', '-lc', 'adb exec-out cat /data/data/%s/cache/card_%d_%d.png' % (PKG, wid, i)],
+                                   capture_output=True).stdout
+                if len(b) < 200:
+                    break
+                p = os.path.join(OUT, '%s-slice%d.png' % (tag, i))
+                open(p, 'wb').write(b)
+                parts.append(p)
+            say('cache %s: id=%d slices=%d' % (tag, wid, len(parts)))
+            if not parts:
+                return None
+            ims = [Image.open(p).convert('RGB') for p in parts]
+            w = max(i.size[0] for i in ims)
+            h = sum(i.size[1] for i in ims)
+            out = Image.new('RGB', (w, h), (0, 0, 0))
+            y = 0
+            for i in ims:
+                out.paste(i, (0, y))
+                y += i.size[1]
+            p = os.path.join(OUT, want + '.png')
+            out.save(p)
+            say('stitched %s %s from %s' % (want, out.size, [i.size for i in ims]))
+            return out.size
 
 
         def loglines(tag):
             say('LOG %s: %s' % (tag, sh("adb logcat -d -s MRBH | grep -E 'hijri wide|livesize|card slices' | tail -5").strip()[:800]))
 
 
-        def crop(name, box, scale, out):
-            from PIL import Image
-            im = Image.open(os.path.join(OUT, name + '.png')).convert('RGB')
-            x1, y1, x2, y2 = box
-            x1 = max(0, x1); y1 = max(0, y1)
-            x2 = min(im.size[0], x2); y2 = min(im.size[1], y2)
-            c = im.crop((x1, y1, x2, y2))
-            if scale != 1:
-                c = c.resize((int(c.size[0] * scale), int(c.size[1] * scale)), Image.LANCZOS)
-            c.save(os.path.join(OUT, out + '.png'))
-            say('crop -> %s %s' % (out, c.size))
-
-
-        def one(apk, tag, shotname, crops):
+        def one(apk, tag, shot):
             say('---- %s ----' % tag)
             sh('adb uninstall %s' % PKG)
             time.sleep(1)
-            say('install %s: %s' % (tag, sh('adb install -r %s 2>&1' % apk).strip()[-50:]))
+            say('install %s: %s' % (tag, sh('adb install -r %s 2>&1' % apk).strip()[-40:]))
             say('version: %s' % version())
             sh('adb logcat -c')
             pin(3, 1, tag)
-            shot(shotname)
-            hb = hosts()
-            say('%s hosts: %s' % (tag, hb))
+            stitch(tag, shot)
             loglines(tag)
-            if hb and crops:
-                box = hb[0]
-                w = box[2] - box[0]
-                h = box[3] - box[1]
-                crop(shotname, box, 1.0, shotname + '-card')
-                crop(shotname, (box[0] + int(w * 0.26), box[1] + int(h * 0.64),
-                                box[0] + int(w * 0.84), box[1] + int(h * 0.98)), 3.0, shotname + '-rule-zoom')
-            return hb
 
 
         def main():
@@ -168,67 +157,27 @@ jobs:
             time.sleep(3)
             say('date set: %s' % sh('adb shell date 090112002026.00 2>&1').strip())
             say('date now: %s' % sh('adb shell date').strip())
+            for apk, tag, shot in [('v22.apk', '0.8.22', 'a1-0822-card'),
+                                   ('v23.apk', '0.8.23', 'a2-0823-card'),
+                                   ('app.apk', '0.8.24', 'b1-0824-card')]:
+                try:
+                    one(apk, tag, shot)
+                except Exception as e:
+                    say('%s THREW: %r' % (tag, e))
             try:
-                one('v22.apk', '0.8.22', 'a1-0822', False)
-            except Exception as e:
-                say('A1 THREW: %r' % (e,))
-            try:
-                one('v23.apk', '0.8.23', 'a2-0823', False)
-            except Exception as e:
-                say('A2 THREW: %r' % (e,))
-            try:
-                one('app.apk', '0.8.24', 'b1-0824', True)
-            except Exception as e:
-                say('B THREW: %r' % (e,))
-
-            try:
-                say('==== C: six rows ====')
-                say('date back: %s' % sh('adb shell date 121322002026.00 2>&1').strip())
-                sh('adb shell wm size 1080x2900')
-                time.sleep(3)
-                wm = sh('adb shell wm size').strip()
-                say('wm size: %s' % wm.replace('\n', ' | '))
-                if 'Override' not in wm:
-                    say('C: the size override did not take, trying density instead')
-                    sh('adb shell wm density 330')
-                    time.sleep(3)
-                    say('wm density: %s' % sh('adb shell wm density').strip().replace('\n', ' | '))
-                sh('adb shell am force-stop com.google.android.apps.nexuslauncher')
-                time.sleep(2)
-                home_twice()
-                time.sleep(6)
+                say('==== B: the tall 4x6 clock card ====')
                 sh('adb logcat -c')
-                hb = hosts()
-                if not hb:
-                    pin(3, 1, 'C')
-                    hb = hosts()
-                say('C hosts: %s' % hb)
-                if hb:
-                    x1, y1, x2, y2 = hb[0]
-                    cx, cy = (x1 + x2) // 2, (y1 + y2) // 2
-                    for k in range(4):
-                        sh('adb shell input swipe %d %d %d %d 1300' % (cx, cy, cx, cy))
-                        time.sleep(3)
-                        row = int((y2 - y1) / 2)
-                        sh('adb shell input swipe %d %d %d %d 900' % (x2 - 8, y2 - 8, x2 - 8, y2 - 8 + row))
-                        time.sleep(2.5)
-                        sh('adb shell input keyevent KEYCODE_BACK')
-                        time.sleep(3)
-                        now = hosts()
-                        say('C cycle %d -> %s' % (k + 1, now))
-                        if now:
-                            x1, y1, x2, y2 = now[0]
-                            cx, cy = (x1 + x2) // 2, (y1 + y2) // 2
-                    shot('c1-six-rows')
-                    say('C hosts final: %s' % hosts())
-                    loglines('C')
+                pin(8, 2, 'tall')
+                time.sleep(10)
+                stitch('tall', 'tall-card')
+                say('TALL LOG: %s' % sh("adb logcat -d -s MRBH | grep -E 'livesize|card slices|tall' | tail -8").strip()[:1200])
             except Exception as e:
-                say('C THREW: %r' % (e,))
+                say('TALL THREW: %r' % (e,))
 
 
         main()
         PY
-        python3 -c "import ast; ast.parse(open('ci/w108.py').read()); print('harness parses')"
+        python3 -c "import ast; ast.parse(open('ci/w109.py').read()); print('harness parses')"
     - name: Run on the emulator
       uses: reactivecircus/android-emulator-runner@v2
       with:
@@ -251,7 +200,7 @@ jobs:
           adb shell settings put global auto_time_zone 0 || true
           adb shell setprop persist.sys.timezone Africa/Cairo 2>/dev/null || true
           echo "device time: $(adb shell date)" | tee out/receipt/step.txt
-          python3 ci/w108.py > out/receipt/studio.log 2>&1 || true
+          python3 ci/w109.py > out/receipt/studio.log 2>&1 || true
           tail -220 out/receipt/studio.log || true
           adb logcat -d > out/receipt/logcat.txt 2>&1 || true
     - name: Publish the receipt
