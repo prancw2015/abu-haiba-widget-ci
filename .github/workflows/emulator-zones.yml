@@ -1,4 +1,4 @@
-name: Widget the prayer card with a city, 0.8.22 against 0.8.24
+name: Widget prayer card with a place, and the tall card on six rows
 on:
   workflow_dispatch: null
 permissions:
@@ -33,11 +33,10 @@ jobs:
     - name: Write the harness
       run: |
         mkdir -p ci out/receipt
-        cat > ci/w111.py <<'PY'
+        cat > ci/w112.py <<'PY'
         # -*- coding: utf-8 -*-
-        """The prayer card needs a city before it draws anything, so the place is written straight into the
-        app's prefs (lat/lon/city, the keys Place.java reads), then the wide prayer card is pinned and the
-        pixels the app drew are pulled out of its cache. 0.8.22 against 0.8.24, same place, same minute."""
+        """Prayer card first (the place is written after the widget exists, then the card is redrawn), then
+        the tall 4x6 card on a six-row grid."""
         import os
         import re
         import subprocess
@@ -56,14 +55,18 @@ jobs:
             print(m, flush=True)
 
 
-        def nodes_text():
-            raw = ''
+        def dump():
             for _ in range(2):
-                sh('adb shell uiautomator dump /sdcard/w111.xml >/dev/null 2>&1')
-                raw = sh('adb shell cat /sdcard/w111.xml')
+                sh('adb shell uiautomator dump /sdcard/w112.xml >/dev/null 2>&1')
+                raw = sh('adb shell cat /sdcard/w112.xml')
                 if '<node' in raw:
-                    break
+                    return raw
                 time.sleep(1.5)
+            return ''
+
+
+        def texts(raw=None):
+            raw = raw if raw is not None else dump()
             return [t for t in re.findall(r'text="([^"]*)"', raw) if t]
 
 
@@ -71,19 +74,51 @@ jobs:
             return sh('adb shell dumpsys package %s | grep -m1 versionName' % PKG).strip()
 
 
+        def tap_add():
+            """Confirm the launcher's pin dialog. Its wording varies, and uiautomator sometimes catches the
+            app window first, so try the known labels, then ENTER as a last resort."""
+            time.sleep(4)
+            for k in range(14):
+                raw = dump()
+                for pat in ['Add to home screen', 'Add to Home screen', 'Add widget', 'إضافة إلى الشاشة', 'إضافة']:
+                    m = re.search(r'text="%s[^"]*"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"' % re.escape(pat), raw)
+                    if m:
+                        sh('adb shell input tap %d %d' % ((int(m.group(1)) + int(m.group(3))) // 2,
+                                                          (int(m.group(2)) + int(m.group(4))) // 2))
+                        return 'tapped %s' % pat
+                if k == 5:
+                    sh('adb shell input keyevent KEYCODE_ENTER')
+                    time.sleep(1)
+                time.sleep(1.5)
+            return 'no confirm button; screen=%s' % texts(raw)[:8]
+
+
+        def pin(design, size, tag):
+            sh('adb shell am force-stop %s' % PKG)
+            time.sleep(2)
+            sh('adb shell am start -n %s/.MainActivity --ei pindesign %d --ei pinsize %d' % (PKG, design, size))
+            res = tap_add()
+            say('pin %s: %s' % (tag, res))
+            time.sleep(10)
+            sh('adb shell input keyevent KEYCODE_HOME')
+            time.sleep(3)
+            return res.startswith('tapped')
+
+
+        def last_id():
+            m = re.findall(r'livesize id=(\d+)', sh('adb logcat -d -s MRBH'))
+            return int(m[-1]) if m else -1
+
+
         def set_place():
-            """Write lat/lon/city into the app's prefs file, the keys Place.java reads."""
             listing = sh('adb shell ls %s 2>&1' % PREFS)
-            say('prefs files: %s' % listing.strip()[:200])
             names = re.findall(r'([A-Za-z0-9_.-]+\.xml)', listing)
+            say('prefs files: %s' % listing.strip()[:150])
             if not names:
-                say('no prefs file yet')
                 return False
             name = names[0]
             body = sh('adb shell cat %s/%s' % (PREFS, name))
-            say('prefs before: %s' % body.strip()[:200])
             if '<map>' not in body:
-                say('prefs file has no map')
                 return False
             if 'name="lat"' in body:
                 say('place already set')
@@ -91,35 +126,12 @@ jobs:
             add = ('    <float name="lat" value="30.0444" />\n'
                    '    <float name="lon" value="31.2357" />\n'
                    '    <string name="city">القاهرة</string>\n')
-            new = body.replace('</map>', add + '</map>')
-            open('/tmp/place.xml', 'w', encoding='utf-8').write(new)
-            say('push: %s' % sh('adb push /tmp/place.xml /data/local/tmp/place.xml 2>&1').strip()[-60:])
+            open('/tmp/place.xml', 'w', encoding='utf-8').write(body.replace('</map>', add + '</map>'))
+            say('push: %s' % sh('adb push /tmp/place.xml /data/local/tmp/place.xml 2>&1').strip()[-50:])
             sh('adb shell "cat /data/local/tmp/place.xml > %s/%s"' % (PREFS, name))
             after = sh('adb shell cat %s/%s' % (PREFS, name))
             ok = 'name="lat"' in after
-            say('prefs after ok=%s: %s' % (ok, after.strip()[:300]))
-            return ok
-
-
-        def pin(design, size, tag):
-            sh('adb shell am force-stop %s' % PKG)
-            time.sleep(2)
-            sh('adb shell am start -n %s/.MainActivity --ei pindesign %d --ei pinsize %d' % (PKG, design, size))
-            time.sleep(3)
-            ok = False
-            for k in range(10):
-                raw = sh('adb shell uiautomator dump /sdcard/w111p.xml >/dev/null 2>&1; adb shell cat /sdcard/w111p.xml')
-                m = re.search(r'text="Add to home screen"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', raw)
-                if m:
-                    sh('adb shell input tap %d %d' % ((int(m.group(1)) + int(m.group(3))) // 2,
-                                                      (int(m.group(2)) + int(m.group(4))) // 2))
-                    ok = True
-                    break
-                time.sleep(1.5)
-            say('pin %s: %s' % (tag, 'tapped' if ok else 'no button; screen=%s' % nodes_text()[:8]))
-            time.sleep(12)
-            sh('adb shell input keyevent KEYCODE_HOME')
-            time.sleep(3)
+            say('prefs ok=%s: %s' % (ok, after.strip()[:240]))
             return ok
 
 
@@ -156,23 +168,32 @@ jobs:
             return out.size
 
 
-        def one(apk, tag, shot):
-            say('---- %s ----' % tag)
+        def prayer(apk, tag, shot):
+            say('---- prayer %s ----' % tag)
             sh('adb uninstall %s' % PKG)
             time.sleep(1)
             say('install %s: %s' % (tag, sh('adb install -r %s 2>&1' % apk).strip()[-40:]))
             say('version: %s' % version())
-            # the app has to run once so it writes its prefs file
-            sh('adb shell am start -n %s/.MainActivity' % PKG)
-            time.sleep(7)
+            sh('adb logcat -c')
+            # the widget has to exist first: that is what makes the app write its prefs file
+            if not pin(6, 1, tag):
+                say('%s: pin failed' % tag)
+                return
+            wid = last_id()
+            say('%s: widget id %s' % (tag, wid))
             sh('adb shell am force-stop %s' % PKG)
             time.sleep(2)
-            if not set_place():
-                say('%s: no place, the card will show "حدد مدينتك"' % tag)
-            sh('adb logcat -c')
-            pin(6, 1, tag)
+            ok = set_place()
+            say('%s: place written=%s' % (tag, ok))
+            if not ok or wid < 0:
+                return
+            # redraw every card now that the place is there
+            sh('adb shell am start -n %s/.MainActivity --ei setkash 0 --ei pinid %d' % (PKG, wid))
+            time.sleep(8)
+            sh('adb shell input keyevent KEYCODE_HOME')
+            time.sleep(3)
             stitch(tag, shot)
-            say('LOG %s: %s' % (tag, sh("adb logcat -d -s MRBH | grep -E 'livesize|card slices' | tail -4").strip()[:600]))
+            say('LOG %s: %s' % (tag, sh("adb logcat -d -s MRBH | grep -E 'livesize|card slices|setkash' | tail -5").strip()[:600]))
 
 
         def main():
@@ -183,37 +204,31 @@ jobs:
             for apk, tag, shot in [('v22.apk', '0.8.22', 'p1-0822-card'),
                                    ('app.apk', '0.8.24', 'p2-0824-card')]:
                 try:
-                    one(apk, tag, shot)
+                    prayer(apk, tag, shot)
                 except Exception as e:
                     say('%s THREW: %r' % (tag, e))
-
-
-        def tall():
-            """A 4x6 card needs a six-row home grid before the launcher will accept the pin request."""
-            say('==== tall 4x6 ====')
-            sh('adb shell wm size 1080x2900')
-            time.sleep(4)
-            wm = sh('adb shell wm size').strip().replace(chr(10), ' | ')
-            say('wm size: %s' % wm)
-            sh('adb shell am force-stop com.google.android.apps.nexuslauncher')
-            time.sleep(2)
-            sh('adb shell input keyevent KEYCODE_HOME')
-            time.sleep(8)
-            sh('adb logcat -c')
-            ok = pin(8, 2, 'tall')
-            say('pin tall returned %s' % ok)
-            time.sleep(10)
-            stitch('tall', 'tall-card')
-            say('TALL LOG: %s' % sh("adb logcat -d -s MRBH | grep -E 'pin:|livesize|card slices|tall ok|tall six' | tail -10").strip()[:1200])
+            try:
+                say('==== tall 4x6 on a six-row grid ====')
+                sh('adb shell wm size 1080x2900')
+                time.sleep(4)
+                say('wm size: %s' % sh('adb shell wm size').strip().replace(chr(10), ' | '))
+                sh('adb shell am force-stop com.google.android.apps.nexuslauncher')
+                time.sleep(2)
+                sh('adb shell input keyevent KEYCODE_HOME')
+                time.sleep(8)
+                sh('adb logcat -c')
+                ok = pin(8, 2, 'tall')
+                say('tall pinned=%s id=%s' % (ok, last_id()))
+                time.sleep(10)
+                stitch('tall', 'tall-card')
+                say('TALL LOG: %s' % sh("adb logcat -d -s MRBH | grep -E 'pin:|livesize|card slices|tall ok|tall six' | tail -8").strip()[:1000])
+            except Exception as e:
+                say('TALL THREW: %r' % (e,))
 
 
         main()
-        try:
-            tall()
-        except Exception as e:
-            say('TALL THREW: %r' % (e,))
         PY
-        python3 -c "import ast; ast.parse(open('ci/w111.py').read()); print('harness parses')"
+        python3 -c "import ast; ast.parse(open('ci/w112.py').read()); print('harness parses')"
     - name: Run on the emulator
       uses: reactivecircus/android-emulator-runner@v2
       with:
@@ -236,7 +251,7 @@ jobs:
           adb shell settings put global auto_time_zone 0 || true
           adb shell setprop persist.sys.timezone Africa/Cairo 2>/dev/null || true
           echo "device time: $(adb shell date)" | tee out/receipt/step.txt
-          python3 ci/w111.py > out/receipt/studio.log 2>&1 || true
+          python3 ci/w112.py > out/receipt/studio.log 2>&1 || true
           tail -220 out/receipt/studio.log || true
           adb logcat -d > out/receipt/logcat.txt 2>&1 || true
     - name: Publish the receipt
