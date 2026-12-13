@@ -1,0 +1,47 @@
+adb root: adbd is already running as root
+date set: Tue Sep  1 12:00:00 EEST 2026
+date now: Tue Sep  1 12:00:00 EEST 2026
+---- 0.8.22 ----
+install 0.8.22: Performing Streamed Install
+Success
+version: versionName=0.8.22
+pin 0.8.22: tapped
+cache 0.8.22: ids=[2]
+cache 0.8.22: id=2 slices=5
+stitched a1-0822-card (966, 585) from [(966, 135), (966, 140), (966, 123), (966, 70), (966, 117)]
+LOG 0.8.22: 09-01 12:00:11.861  4383  4383 I MRBH    : livesize id=2 dp=368x223 px=966x585
+09-01 12:00:12.183  4383  4383 I MRBH    : card slices id=2 px=966x585 bytes=2260440 via=file
+09-01 12:00:12.325  4383  4383 I MRBH    : livesize id=2 dp=368x223 px=966x585
+09-01 12:00:12.462  4383  4383 I MRBH    : card slices id=2 px=966x585 bytes=2260440 via=file
+---- 0.8.23 ----
+install 0.8.23: Performing Streamed Install
+Success
+version: versionName=0.8.23
+pin 0.8.23: tapped
+cache 0.8.23: ids=[3]
+cache 0.8.23: id=3 slices=5
+stitched a2-0823-card (966, 585) from [(966, 135), (966, 140), (966, 123), (966, 70), (966, 117)]
+LOG 0.8.23: 09-01 12:00:35.920  5208  5208 I MRBH    : livesize id=3 dp=368x223 px=966x585
+09-01 12:00:36.016  5208  5208 I MRBH    : card slices id=3 px=966x585 bytes=2260440 via=file
+09-01 12:00:36.040  5208  5208 I MRBH    : livesize id=3 dp=368x223 px=966x585
+09-01 12:00:36.228  5208  5208 I MRBH    : card slices id=3 px=966x585 bytes=2260440 via=file
+---- 0.8.24 ----
+install 0.8.24: Performing Streamed Install
+Success
+version: versionName=0.8.24
+pin 0.8.24: tapped
+cache 0.8.24: ids=[4]
+cache 0.8.24: id=4 slices=5
+stitched b1-0824-card (966, 585) from [(966, 135), (966, 140), (966, 123), (966, 70), (966, 117)]
+LOG 0.8.24: 09-01 12:01:00.193  5465  5465 I MRBH    : hijri wide month=رَبِيع الأَوَّل year=١٤٤٨ w=966 h=585 split=483 rightW=440
+09-01 12:01:00.371  5465  5465 I MRBH    : card slices id=4 px=966x585 bytes=2260440 via=file
+09-01 12:01:00.440  5465  5465 I MRBH    : livesize id=4 dp=368x223 px=966x585
+09-01 12:01:00.453  5465  5465 I MRBH    : hijri wide month=رَبِيع الأَوَّل year=١٤٤٨ w=966 h=585 split=483 rightW=440
+09-01 12:01:00.502  5465  5465 I MRBH    : card slices id=4 px=966x585 bytes=2260440 via=file
+==== B: the tall 4x6 clock card ====
+pin tall: no button; screen=['كل ودجت أبو هيبة في مكان واحد', 'الرئيسية', 'تناظرية عريضة', '٤×٢ · ٦ ألوان · ٦ خطوط', 'أضف إلى الشاشة', 'الساعة', 'المعرض', 'تناظرية']
+cache tall: ids=[4]
+cache tall: id=4 slices=5
+stitched tall-card (966, 585) from [(966, 135), (966, 140), (966, 123), (966, 70), (966, 117)]
+TALL LOG: 09-01 12:02:00.504  5465  5465 I MRBH    : livesize id=4 dp=368x223 px=966x585
+09-01 12:02:00.544  5465  5465 I MRBH    : card slices id=4 px=966x585 bytes=2260440 via=file
