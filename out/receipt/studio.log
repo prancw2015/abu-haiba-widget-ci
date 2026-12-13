@@ -1,0 +1,14 @@
+install: Performing Streamed Install
+Success
+pin: tapped Add to home screen
+card box: (57, 223, 1023, 809)
+control icon: None
+TAP card-centre at (540,516) -> com.google.android.calendar
+focus after card tap: com.google.android.calendar
+START lines: 6
+   12-13 06:12:15.709   526   544 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=c
+   12-13 06:12:18.376   526   827 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.mrabuhaiba.widgets/.MainActivity (has extras)} with LAUNCH_MULT
+   12-13 06:12:18.991   526  2407 I ActivityTaskManager: START u0 {act=android.content.pm.action.CONFIRM_PIN_APPWIDGET flg=0x10008000 cmp=com.google.andr
+   12-13 06:12:33.323   526   544 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=c
+   12-13 06:12:51.323   526  1776 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 c
+   12-13 06:12:51.702   526  1776 I ActivityTaskManager: START u0 {cmp=com.google.android.calendar/.launch.oobe.WhatsNewFullScreen} with LAUNCH_MULTIPLE 
