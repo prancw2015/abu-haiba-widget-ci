@@ -1,4 +1,4 @@
-name: Widget 0.8.22 against 0.8.23, same card same box
+name: Widget 0.8.22 to 0.8.24 on one long-month card, and a six-row box
 on:
   workflow_dispatch: null
 permissions:
@@ -14,25 +14,31 @@ jobs:
         echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
         sudo udevadm control --reload-rules
         sudo udevadm trigger --name-match=kvm
-    - name: Fetch the published 0.8.22 and decode the 0.8.23 twin
+    - name: Fetch 0.8.22 and 0.8.23, decode 0.8.24
       env:
         APK_PASS: ${{ secrets.CI_APK_PASS }}
       run: |
         set -e
         mkdir -p out/receipt
-        curl -sL -o vc30.apk 'https://drive.usercontent.google.com/download?id=1B4Oh4jZbyFuFTaaBb7w5UnSdQufYmdRA&export=download&confirm=t'
+        curl -sL -o v22.apk 'https://drive.usercontent.google.com/download?id=1B4Oh4jZbyFuFTaaBb7w5UnSdQufYmdRA&export=download&confirm=t'
+        curl -sL -o v23.apk 'https://drive.usercontent.google.com/download?id=1zNhTG021Olic83K_D4VqWt4HVQyaq1V8&export=download&confirm=t'
         openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in apk/app.enc -out app.apk -pass env:APK_PASS
-        sha256sum vc30.apk app.apk | tee out/receipt/apk.txt
-        grep -q 93e69b2370adc70b33dddfcad63a746406d4c63a3d2a162c6abc9001155453e1 out/receipt/apk.txt || { echo "0.8.22 HASH MISMATCH"; exit 1; }
-        grep -q 2f094c00df96e6b01543d945af039761991c8abe547c93ee9213ff95268a43f0 out/receipt/apk.txt || { echo "0.8.23 HASH MISMATCH"; exit 1; }
-        echo "both APKs match"
+        sha256sum v22.apk v23.apk app.apk | tee out/receipt/apk.txt
+        grep -q 93e69b2370adc70b33dddfcad63a746406d4c63a3d2a162c6abc9001155453e1 out/receipt/apk.txt || { echo "0.8.22 MISMATCH"; exit 1; }
+        grep -q d536ea1fcfa2f8597e9a828e354d45ec8c7b823bc29a700d8db8575b2572d00f out/receipt/apk.txt || { echo "0.8.23 MISMATCH"; exit 1; }
+        grep -q ac36cc1f064c4030853bdc85b70db86f4604795659abbfd636bba068be18401c out/receipt/apk.txt || { echo "0.8.24 MISMATCH"; exit 1; }
+        echo "all three match"
+    - name: The picture library
+      run: python3 -m pip install --quiet --disable-pip-version-check pillow
     - name: Write the harness
       run: |
         mkdir -p ci out/receipt
-        cat > ci/w105.py <<'PY'
+        cat > ci/w107.py <<'PY'
         # -*- coding: utf-8 -*-
-        """Same card, same day, same box: 0.8.22 (vc30) against 0.8.23 (vc31).
-        If the two screenshots are identical, vc31 did not touch the drawing."""
+        """One run, three answers.
+        A: 0.8.22 then 0.8.23, same card, same day, same box - did the drawing change?
+        B: 0.8.24 with the rule fix, on a long month (ربيع الأوّل) - does the month line clear the rule?
+        C: how big is the box when the card is stretched to six rows?"""
         import os
         import re
         import subprocess
@@ -53,8 +59,8 @@ jobs:
         def nodes():
             raw = ''
             for _ in range(2):
-                sh('adb shell uiautomator dump /sdcard/w105.xml >/dev/null 2>&1')
-                raw = sh('adb shell cat /sdcard/w105.xml')
+                sh('adb shell uiautomator dump /sdcard/w107.xml >/dev/null 2>&1')
+                raw = sh('adb shell cat /sdcard/w107.xml')
                 if '<node' in raw:
                     break
                 time.sleep(1.5)
@@ -90,22 +96,39 @@ jobs:
         def pin(design, size, tag):
             sh('adb shell am start -n %s/.MainActivity --ei pindesign %d --ei pinsize %d' % (PKG, design, size))
             time.sleep(3)
+            ok = False
             for k in range(8):
-                raw = sh('adb shell uiautomator dump /sdcard/w105p.xml >/dev/null 2>&1; adb shell cat /sdcard/w105p.xml')
+                raw = sh('adb shell uiautomator dump /sdcard/w107p.xml >/dev/null 2>&1; adb shell cat /sdcard/w107p.xml')
                 m = re.search(r'text="Add to home screen"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', raw)
                 if m:
                     sh('adb shell input tap %d %d' % ((int(m.group(1)) + int(m.group(3))) // 2,
                                                       (int(m.group(2)) + int(m.group(4))) // 2))
-                    say('pin %s: tapped add to home screen' % tag)
+                    ok = True
+                    say('pin %s: tapped' % tag)
                     break
                 time.sleep(1.5)
+            if not ok:
+                say('pin %s: no add-to-home button' % tag)
             time.sleep(10)
             sh('adb shell input keyevent KEYCODE_HOME')
-            time.sleep(3)
+            time.sleep(4)
 
 
-        def drawlines(tag):
-            say('LIVESIZE %s: %s' % (tag, sh("adb logcat -d -s MRBH | grep -E 'livesize|card slices|dates' | tail -10").strip()[:1500]))
+        def loglines(tag):
+            say('LOG %s: %s' % (tag, sh("adb logcat -d -s MRBH | grep -E 'hijri wide|livesize|card slices' | tail -6").strip()[:900]))
+
+
+        def crop(name, box, scale, out):
+            from PIL import Image
+            im = Image.open(os.path.join(OUT, name + '.png')).convert('RGB')
+            x1, y1, x2, y2 = box
+            x1 = max(0, x1); y1 = max(0, y1)
+            x2 = min(im.size[0], x2); y2 = min(im.size[1], y2)
+            c = im.crop((x1, y1, x2, y2))
+            if scale != 1:
+                c = c.resize((int(c.size[0] * scale), int(c.size[1] * scale)), Image.LANCZOS)
+            c.save(os.path.join(OUT, out + '.png'))
+            say('crop -> %s %s' % (out, c.size))
 
 
         def main():
@@ -113,39 +136,93 @@ jobs:
                 os.makedirs(OUT)
             say('adb root: %s' % sh('adb root 2>&1').strip()[:60])
             time.sleep(3)
-            sh('adb uninstall %s' % PKG)
-            time.sleep(1)
-            say('install vc30: %s' % sh('adb install -r vc30.apk 2>&1').strip()[-60:])
-            say('version: %s' % version())
-            sh('adb logcat -c')
-            pin(3, 1, 'vc30 hijri')
-            shot('c30-hijri')
-            say('vc30 hosts: %s' % hosts())
-            pin(1, 1, 'vc30 digital')
-            shot('c30-both')
-            say('vc30 hosts: %s' % hosts())
-            drawlines('vc30')
+            # a long hijri month for the whole run: 2026-09-01 is 19 ربيع الأوّل 1448
+            say('date: %s' % sh('adb shell date 090112002026.00 2>&1').strip())
+            say('date now: %s' % sh('adb shell date').strip())
 
-            sh('adb logcat -c')
-            say('install vc31: %s' % sh('adb install -r app.apk 2>&1').strip()[-60:])
-            say('version: %s' % version())
-            # open the app once so the cards redraw against the new build, then go home
-            sh('adb shell am start -n %s/.MainActivity' % PKG)
-            time.sleep(8)
-            sh('adb shell input keyevent KEYCODE_HOME')
-            time.sleep(6)
-            shot('c31-both')
-            say('vc31 hosts: %s' % hosts())
-            drawlines('vc31')
-            # a second picture a little later, in case the redraw lands after the first one
-            time.sleep(20)
-            shot('c31-both-late')
-            say('vc31 hosts late: %s' % hosts())
+            try:
+                say('==== A: 0.8.22 then 0.8.23 ====')
+                sh('adb uninstall %s' % PKG)
+                time.sleep(1)
+                say('install 0.8.22: %s' % sh('adb install -r v22.apk 2>&1').strip()[-60:])
+                say('version: %s' % version())
+                sh('adb logcat -c')
+                pin(3, 1, 'A 0.8.22')
+                shot('a1-0822')
+                say('A 0.8.22 hosts: %s' % hosts())
+                loglines('0.8.22')
+                say('install 0.8.23: %s' % sh('adb install -r v23.apk 2>&1').strip()[-60:])
+                say('version: %s' % version())
+                time.sleep(20)
+                sh('adb shell input keyevent KEYCODE_HOME')
+                time.sleep(6)
+                shot('a2-0823')
+                say('A 0.8.23 hosts: %s' % hosts())
+                loglines('0.8.23')
+            except Exception as e:
+                say('PART A THREW: %r' % (e,))
+
+            try:
+                say('==== B: 0.8.24 with the rule fix, on ربيع الأوّل ====')
+                say('install 0.8.24: %s' % sh('adb install -r app.apk 2>&1').strip()[-60:])
+                say('version: %s' % version())
+                sh('adb logcat -c')
+                time.sleep(20)
+                sh('adb shell input keyevent KEYCODE_HOME')
+                time.sleep(6)
+                shot('b1-0824')
+                hb = hosts()
+                say('B hosts: %s' % hb)
+                loglines('0.8.24')
+                if hb:
+                    box = hb[0]
+                    w = box[2] - box[0]
+                    h = box[3] - box[1]
+                    crop('b1-0824', box, 1.0, 'b1-card')
+                    crop('b1-0824', (box[0] + int(w * 0.28), box[1] + int(h * 0.66),
+                                     box[0] + int(w * 0.82), box[1] + int(h * 0.96)), 3.0, 'b1-rule-zoom')
+            except Exception as e:
+                say('PART B THREW: %r' % (e,))
+
+            try:
+                say('==== C: six rows ====')
+                say('date back: %s' % sh('adb shell date 121322002026.00 2>&1').strip())
+                sh('adb shell wm size 1080x2900')
+                time.sleep(4)
+                say('wm size: %s' % sh('adb shell wm size').strip())
+                sh('adb shell am force-stop com.google.android.apps.nexuslauncher')
+                time.sleep(2)
+                sh('adb shell input keyevent KEYCODE_HOME')
+                time.sleep(8)
+                sh('adb logcat -c')
+                hb = hosts()
+                if not hb:
+                    pin(3, 1, 'C')
+                    hb = hosts()
+                say('C hosts: %s' % hb)
+                if hb:
+                    x1, y1, x2, y2 = hb[0]
+                    cx, cy = (x1 + x2) // 2, (y1 + y2) // 2
+                    sh('adb shell input swipe %d %d %d %d 1300' % (cx, cy, cx, cy))
+                    time.sleep(3)
+                    step = int((y2 - y1) / 2) + 10
+                    for k in range(6):
+                        sh('adb shell input swipe %d %d %d %d 900' % (x2 - 8, y2 - 8, x2 - 8, y2 - 8 + step))
+                        time.sleep(2.5)
+                        y2 += step
+                        say('C drag %d -> y=%d' % (k + 1, y2))
+                    sh('adb shell input keyevent KEYCODE_BACK')
+                    time.sleep(5)
+                    shot('c1-six-rows')
+                    say('C hosts final: %s' % hosts())
+                    loglines('C')
+            except Exception as e:
+                say('PART C THREW: %r' % (e,))
 
 
         main()
         PY
-        python3 -c "import ast; ast.parse(open('ci/w105.py').read()); print('harness parses')"
+        python3 -c "import ast; ast.parse(open('ci/w107.py').read()); print('harness parses')"
     - name: Run on the emulator
       uses: reactivecircus/android-emulator-runner@v2
       with:
@@ -164,10 +241,12 @@ jobs:
           adb root >/dev/null 2>&1 || true
           sleep 3
           adb wait-for-device || true
+          adb shell settings put global auto_time 0 || true
+          adb shell settings put global auto_time_zone 0 || true
           adb shell setprop persist.sys.timezone Africa/Cairo 2>/dev/null || true
           echo "device time: $(adb shell date)" | tee out/receipt/step.txt
-          python3 ci/w105.py > out/receipt/studio.log 2>&1 || true
-          tail -200 out/receipt/studio.log || true
+          python3 ci/w107.py > out/receipt/studio.log 2>&1 || true
+          tail -220 out/receipt/studio.log || true
           adb logcat -d > out/receipt/logcat.txt 2>&1 || true
     - name: Publish the receipt
       if: always()
@@ -177,5 +256,5 @@ jobs:
         git config user.name ci
         git checkout -B "results-${GITHUB_RUN_ID}"
         git add -f out/receipt
-        git commit -m "0.8.22 against 0.8.23 receipt" || true
+        git commit -m "three-version long-month receipt" || true
         git push -f origin "HEAD:refs/heads/results-${GITHUB_RUN_ID}"
