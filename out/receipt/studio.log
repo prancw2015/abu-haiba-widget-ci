@@ -1,0 +1,17 @@
+install: Performing Streamed Install
+Success
+pin: tapped Add to home screen
+card box: (57, 158, 1023, 746)
+slices: {0: (0, 0, 135), 1: (0, 135, 276), 2: (0, 276, 400), 3: (1, 400, 470), 4: (1, 470, 588)}
+TAP slice0 (clock) at (540,225) -> com.google.android.deskclock
+TAP slice1 (clock) at (540,363) -> com.google.android.deskclock
+TAP slice2 (clock) at (540,496) -> com.google.android.deskclock
+TAP slice3 (date) at (540,593) -> com.google.android.calendar
+TAP slice4 (date) at (540,687) -> com.google.android.calendar
+START lines: 18
+   12-13 08:22:42.102   518   554 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x1000
+   12-13 08:22:50.149   518  1195 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x
+   12-13 08:22:50.654   518  2040 I ActivityTaskManager: START u0 {cmp=com.google.android.calendar/.launch.oobe.WhatsNewFullScreen} with LAUNCH
+   12-13 08:22:54.805   518   554 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x1000
+   12-13 08:23:02.830   518  2694 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x
+   12-13 08:23:07.079   518   554 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x1000
