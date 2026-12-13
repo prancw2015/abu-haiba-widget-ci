@@ -1,0 +1,52 @@
+=== A: the 4x6 clock card
+install: Performing Streamed Install
+Success
+tall card box: None
+launcher host nodes: []
+=== B: the update dialog, from the previous release
+install old: Performing Streamed Install
+Success
+installed version: versionName=0.8.15
+update row tapped: False
+   node 'كل ودجت أبو هيبة في مكان واحد'
+   node 'الرئيسية'
+   node 'تناظرية عريضة'
+   node '٤×٢ · ٦ ألوان · ٦ خطوط'
+   node 'أضف إلى الشاشة'
+   node 'الساعة'
+   node 'المعرض'
+   node 'تناظرية'
+   node '٢×٢'
+   node 'تناظرية'
+   node '٤×٢'
+   node 'تناظرية'
+   node 'التاريخ والمواقيت'
+   node 'الرئيسية'
+   node 'الرياضة'
+   node 'الودجت'
+   node 'استوديو'
+   node 'الصور'
+   node 'الحي'
+   node 'حسابي'
+download tapped: False
+upd dir: run-as: package not debuggable: com.mrabuhaiba.widgets
+   after node 'كل ودجت أبو هيبة في مكان واحد'
+   after node 'الرئيسية'
+   after node 'تناظرية عريضة'
+   after node '٤×٢ · ٦ ألوان · ٦ خطوط'
+   after node 'أضف إلى الشاشة'
+   after node 'الساعة'
+   after node 'المعرض'
+   after node 'تناظرية'
+   after node '٢×٢'
+   after node 'تناظرية'
+   after node '٤×٢'
+   after node 'تناظرية'
+   after node 'التاريخ والمواقيت'
+   after node 'الرئيسية'
+   after node 'الرياضة'
+   after node 'الودجت'
+   after node 'استوديو'
+   after node 'الصور'
+   after node 'الحي'
+   after node 'حسابي'

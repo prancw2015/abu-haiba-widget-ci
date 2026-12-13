@@ -1,0 +1,953 @@
+--------- beginning of main
+12-13 16:20:33.249  6061  6173 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-13 16:20:33.251  6148  7309 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-13 16:20:33.258  6148  7309 I Icing   : Indexing done com.google.android.gms-apps
+12-13 16:20:33.259  6148  7309 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-13 16:20:33.259  6148  7309 I Icing   : Indexing done com.google.android.gms-apps
+--------- beginning of system
+12-13 16:20:33.291   523   596 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.apps.wellbeing; callingUid: 10119; uidState: BTOP; uidBFSL: [BFSL]; intent: Intent { cmp=com.google.android.apps.wellbeing/com.google.apps.tiktok.concurrent.InternalForegroundService (has extras) }; code:BACKGROUND_ACTIVITY_PERMISSION; tempAllowListReason:<null>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-13 16:20:33.511   523   596 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10195; state: DISABLED
+12-13 16:20:33.511   523   596 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10195; state: DISABLED
+12-13 16:20:33.511   523   596 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10195; state: DISABLED
+12-13 16:20:33.511   523   596 D CompatibilityChangeReporter: Compat change id reported: 265451093; UID 10195; state: DISABLED
+12-13 16:20:33.511   523   596 D CompatibilityChangeReporter: Compat change id reported: 265456536; UID 10195; state: DISABLED
+12-13 16:20:33.511   523   596 D CompatibilityChangeReporter: Compat change id reported: 255940284; UID 10195; state: DISABLED
+12-13 16:20:33.511   523   596 D CompatibilityChangeReporter: Compat change id reported: 236283604; UID 10195; state: DISABLED
+12-13 16:20:33.511   523   596 D CompatibilityChangeReporter: Compat change id reported: 263959004; UID 10195; state: DISABLED
+12-13 16:20:33.511   523   596 D CompatibilityChangeReporter: Compat change id reported: 264304459; UID 10195; state: DISABLED
+12-13 16:20:33.511   523   596 D CompatibilityChangeReporter: Compat change id reported: 264301586; UID 10195; state: DISABLED
+12-13 16:20:33.511   523   596 D CompatibilityChangeReporter: Compat change id reported: 254631730; UID 10195; state: DISABLED
+12-13 16:20:33.511   523   596 D CompatibilityChangeReporter: Compat change id reported: 273509367; UID 10195; state: DISABLED
+12-13 16:20:33.511   523   596 D CompatibilityChangeReporter: Compat change id reported: 263259275; UID 10195; state: DISABLED
+12-13 16:20:33.512   523   596 D CompatibilityChangeReporter: Compat change id reported: 174042980; UID 10195; state: DISABLED
+12-13 16:20:33.512   523   596 D CompatibilityChangeReporter: Compat change id reported: 174042936; UID 10195; state: DISABLED
+12-13 16:20:33.512   523   596 D CompatibilityChangeReporter: Compat change id reported: 181136395; UID 10195; state: DISABLED
+12-13 16:20:33.512   523   596 D CompatibilityChangeReporter: Compat change id reported: 194480991; UID 10195; state: ENABLED
+12-13 16:20:33.515   523   596 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 10195; state: DISABLED
+12-13 16:20:33.515   523   596 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 10195; state: DISABLED
+12-13 16:20:33.515   523   596 D CompatibilityChangeReporter: Compat change id reported: 197654537; UID 10195; state: ENABLED
+12-13 16:20:33.516   523   596 V SplashScreenExceptionList: SplashScreen checking exception for package com.mrabuhaiba.widgets (target sdk:34) -> false
+12-13 16:20:33.516   523   596 D CompatibilityChangeReporter: Compat change id reported: 205907456; UID 10195; state: ENABLED
+12-13 16:20:33.522   523   596 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.mrabuhaiba.widgets/.MainActivity} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-13 16:20:33.527   837   868 V WindowManagerShell: Transition requested: android.os.BinderProxy@e7b6529 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=13 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.mrabuhaiba.widgets/.MainActivity } baseActivity=ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MainActivity} topActivity=ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MainActivity} origActivity=null realActivity=ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MainActivity} numActivities=1 lastActiveTime=195390 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@a12c0ae} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{5453e4f com.mrabuhaiba.widgets.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-13 16:20:33.533   837   880 D SplashScreenView: Build android.window.SplashScreenView{1c1706b V.E...... ......ID 0,0-0,0}
+12-13 16:20:33.533   837   880 D SplashScreenView: Icon: view: android.widget.ImageView{d5fa7c8 V.ED..... ......I. 0,0-0,0 #10204f0 android:id/splashscreen_icon_view} drawable: com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$ImmobileIconDrawable@3899061 size: 420
+12-13 16:20:33.533   837   880 D SplashScreenView: Branding: view: android.view.View{7963786 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-13 16:20:33.543   402   402 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-13 16:20:33.552   523  2459 D CoreBackPreview: Window{8118f3e u0 Splash Screen com.mrabuhaiba.widgets}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@dae4816, mPriority=0, mIsAnimationCallback=false}
+12-13 16:20:33.559   523   545 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10195; state: DISABLED
+12-13 16:20:33.559   523   545 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10195; state: DISABLED
+12-13 16:20:33.559   523   545 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10195; state: DISABLED
+12-13 16:20:33.560   523   545 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10195; state: ENABLED
+12-13 16:20:33.562   523   553 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10195; state: ENABLED
+12-13 16:20:33.565   523   606 D CompatibilityChangeReporter: Compat change id reported: 265195908; UID 10195; state: ENABLED
+12-13 16:20:33.589   338   338 D Zygote  : Forked child process 7323
+12-13 16:20:33.616   523   553 W ActivityManager: Slow operation: 67ms so far, now at startProcess: returned from zygote!
+12-13 16:20:33.616   523   553 W ActivityManager: Slow operation: 68ms so far, now at startProcess: done updating battery stats
+12-13 16:20:33.616   523   553 W ActivityManager: Slow operation: 68ms so far, now at startProcess: building log message
+12-13 16:20:33.616   523   553 I ActivityManager: Start proc 7323:com.mrabuhaiba.widgets/u0a195 for next-top-activity {com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MainActivity}
+12-13 16:20:33.616   523   553 W ActivityManager: Slow operation: 68ms so far, now at startProcess: starting to update pids map
+12-13 16:20:33.616   523   553 W ActivityManager: Slow operation: 68ms so far, now at startProcess: done updating pids map
+12-13 16:20:33.648   523   542 V WindowManager: Sent Transition #18 createdAt=12-13 14:20:33.512 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=13 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.mrabuhaiba.widgets/.MainActivity } baseActivity=ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MainActivity} topActivity=ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MainActivity} origActivity=null realActivity=ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MainActivity} numActivities=1 lastActiveTime=195390 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{8d0e0a1 Task{571eaf #13 type=standard A=10195:com.mrabuhaiba.widgets}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{2e6e2c6 com.mrabuhaiba.widgets.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-13 16:20:33.648   523   542 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-13 16:20:33.648   523   542 V WindowManager:     info={id=18 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{8d0e0a1 Task{571eaf #13 type=standard A=10195:com.mrabuhaiba.widgets}}} m=OPEN f=NONE leash=Surface(name=Task=13)/@0x6e9a08f sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{1b789e9 Task{d8bffc7 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x740c8d6 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-13 16:20:33.652  1675  1675 I GsaVoiceInteractionSrv: Handling ACTION_STOP_HOTWORD
+12-13 16:20:33.652  1675  2241 E HwDetectorWithState: a: 3
+12-13 16:20:33.654   837   868 V WindowManagerShell: onTransitionReady android.os.BinderProxy@e7b6529: {id=18 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@788856a} m=OPEN f=NONE leash=Surface(name=Task=13)/@0x218593f sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@7c34a5b} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x549620c sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-13 16:20:33.654   837   868 V WindowManagerShell: Playing animation for (#18)android.os.BinderProxy@e7b6529@0
+12-13 16:20:33.654   837   868 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@86af6c5
+12-13 16:20:33.654   837   868 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@e19481a
+12-13 16:20:33.654   837   868 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@2d7cf4b
+12-13 16:20:33.654   837   868 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@60e4d28
+12-13 16:20:33.654   837   868 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-13 16:20:33.654   837   868 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@4893a41
+12-13 16:20:33.654   837   868 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@d73cbe6
+12-13 16:20:33.654   837   868 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@c521527
+12-13 16:20:33.654   837   868 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=18 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@788856a} m=OPEN f=NONE leash=Surface(name=Task=13)/@0x218593f sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@7c34a5b} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x549620c sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-13 16:20:33.654   837   868 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@186cb1b, appThread = android.app.IApplicationThread$Stub$Proxy@a28e4b8, debugName = LauncherToDream }}
+12-13 16:20:33.654   837   868 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@769a291, appThread = android.app.IApplicationThread$Stub$Proxy@4a895f6, debugName = QuickstepLaunchHome }}
+12-13 16:20:33.654   837   868 V WindowManagerShell:  Delegate animation for #18 to null
+12-13 16:20:33.654   837   868 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@db39940
+12-13 16:20:33.654   837   868 V WindowManagerShell: start default transition animation, info = {id=18 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@788856a} m=OPEN f=NONE leash=Surface(name=Task=13)/@0x218593f sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@7c34a5b} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x549620c sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-13 16:20:33.658   837   868 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@14653d1 animAttr=0x13 type=OPEN isEntrance=false
+12-13 16:20:33.658   837   868 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@48b5c0d animAttr=0x12 type=OPEN isEntrance=true
+12-13 16:20:33.659   837   868 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@db39940
+12-13 16:20:33.696  7323  7323 I buhaiba.widgets: Using CollectorTypeCC GC.
+12-13 16:20:33.697  7323  7323 W buhaiba.widgets: Unexpected CPU variant for x86: x86_64.
+12-13 16:20:33.697  7323  7323 W buhaiba.widgets: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-13 16:20:33.699  7323  7323 E buhaiba.widgets: Not starting debugger since process cannot load the jdwp agent.
+12-13 16:20:33.704   837   868 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#18)android.os.BinderProxy@e7b6529@0
+12-13 16:20:33.757   837   868 V WindowManagerShell: Track 0 became idle
+12-13 16:20:33.757   837   868 V WindowManagerShell: All active transition animations finished
+12-13 16:20:33.757   837   868 W Looper  : Slow dispatch took 53ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.DefaultTransitionHandler$$ExternalSyntheticLambda0@49eac09 m=0
+12-13 16:20:33.757   523  2459 W ActivityManager: Slow operation: 54ms so far, now at attachApplicationLocked: immediately before bindApplication
+12-13 16:20:33.760   523  2459 W ActivityManager: Slow operation: 56ms so far, now at attachApplicationLocked: immediately after bindApplication
+12-13 16:20:33.760   523  2459 W ActivityManager: Slow operation: 57ms so far, now at attachApplicationLocked: after updateLruProcessLocked
+12-13 16:20:33.779   523   542 V WindowManager: Finish Transition #18: created at 12-13 14:20:33.512 collect-started=0.039ms request-sent=8.571ms started=15.53ms ready=123.835ms sent=124.905ms finished=242.58ms
+12-13 16:20:33.787  7323  7323 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10195; state: ENABLED
+12-13 16:20:33.787  7323  7323 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10195; state: ENABLED
+12-13 16:20:33.788   523   537 D CompatibilityChangeReporter: Compat change id reported: 170503758; UID 10195; state: ENABLED
+12-13 16:20:33.790  7323  7323 D nativeloader: Configuring clns-6 for other apk /data/app/~~6tyG0pfqYlBpNWhD0-KQUw==/com.mrabuhaiba.widgets-PFUAsvtdNeVl7rx9QzhF2g==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~6tyG0pfqYlBpNWhD0-KQUw==/com.mrabuhaiba.widgets-PFUAsvtdNeVl7rx9QzhF2g==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.mrabuhaiba.widgets
+12-13 16:20:33.793  7323  7323 V GraphicsEnvironment: Currently set values for:
+12-13 16:20:33.793  7323  7323 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-13 16:20:33.793  7323  7323 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-13 16:20:33.794  7323  7323 V GraphicsEnvironment: ANGLE GameManagerService for com.mrabuhaiba.widgets: false
+12-13 16:20:33.794  7323  7323 V GraphicsEnvironment: com.mrabuhaiba.widgets is not listed in per-application setting
+12-13 16:20:33.794  7323  7323 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-13 16:20:33.807   523  2459 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10195. pid: 7323
+12-13 16:20:33.814  7323  7340 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-13 16:20:33.816  7323  7340 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-13 16:20:33.820  7323  7340 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-13 16:20:33.886  7323  7323 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10195; state: ENABLED
+12-13 16:20:33.897  7323  7323 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10195; state: ENABLED
+12-13 16:20:33.902  2370  4301 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-13 16:20:33.902  2370  2370 I DialerRetryPolicy: com.android.voicemail.impl.scheduling.RetryPolicy.onCompleted:118 discarding deferred status [CONTEXT enable_persistent_logger=true ]
+12-13 16:20:33.905  2370  2370 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.prepareStop:371 no more tasks, stopping service if no task are added in 5000 millis [CONTEXT enable_persistent_logger=true ]
+12-13 16:20:33.907  2370  2370 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:41 Impression: VVM_AUTO_RETRY_ACTIVATION
+12-13 16:20:33.907  2370  2370 I DialerTaskReceiver: com.android.voicemail.impl.scheduling.TaskReceiver.onReceive:68 task received [CONTEXT enable_persistent_logger=true ]
+12-13 16:20:33.908  2370  2370 I DialerTaskReceiver: com.android.voicemail.impl.scheduling.TaskReceiver.onReceive:73 TaskExecutor already running [CONTEXT enable_persistent_logger=true ]
+12-13 16:20:33.908  2370  2370 I DialerTasks: com.android.voicemail.impl.scheduling.Tasks.createTask:59 Task.createTask create task:com.android.voicemail.impl.ActivationTask [CONTEXT enable_persistent_logger=true ]
+12-13 16:20:33.908  2370  2370 I DialerRetryPolicy: com.android.voicemail.impl.scheduling.RetryPolicy.onCreate:81 retry #2 for com.android.voicemail.impl.ActivationTask@f91920b queued, executing in 5000 [CONTEXT enable_persistent_logger=true ]
+12-13 16:20:33.909  7323  7323 I MRBH    : glyphcheck slot=الشهر الهجري arabic=true glyphok=true glyphpix=ok
+12-13 16:20:33.909  7323  7323 I MRBH    : glyphcheck slot=الأرقام arabic=true glyphok=true glyphpix=ok
+12-13 16:20:33.914  2370  2370 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.addTask:299 com.android.voicemail.impl.ActivationTask@f91920b added [CONTEXT enable_persistent_logger=true ]
+12-13 16:20:33.914  2370  2370 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.runNextTask:345 minimal wait time:4995 [CONTEXT enable_persistent_logger=true ]
+12-13 16:20:33.914  2370  2370 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.sleep:355 sleep for 4995 millis [CONTEXT enable_persistent_logger=true ]
+12-13 16:20:33.927  7323  7323 I MRBH    : glyphcheck slot=الشهر الهجري arabic=true glyphok=true glyphpix=ok
+12-13 16:20:33.927  7323  7323 I MRBH    : glyphcheck slot=الأرقام arabic=true glyphok=true glyphpix=ok
+12-13 16:20:33.930  7323  7323 I MRBH    : glyphcheck slot=الشهر الهجري arabic=true glyphok=true glyphpix=ok
+12-13 16:20:33.931  7323  7323 I MRBH    : glyphcheck slot=الأرقام arabic=true glyphok=true glyphpix=ok
+12-13 16:20:33.933  7323  7323 I MRBH    : glyphcheck slot=الشهر الهجري arabic=true glyphok=true glyphpix=ok
+12-13 16:20:33.933  7323  7323 I MRBH    : glyphcheck slot=الأرقام arabic=true glyphok=true glyphpix=ok
+12-13 16:20:33.936  7323  7323 I MRBH    : glyphcheck slot=الشهر الهجري arabic=true glyphok=true glyphpix=ok
+12-13 16:20:33.936  7323  7323 I MRBH    : glyphcheck slot=الأرقام arabic=true glyphok=true glyphpix=ok
+12-13 16:20:33.938  7323  7323 I MRBH    : glyphcheck slot=الشهر الهجري arabic=true glyphok=true glyphpix=ok
+12-13 16:20:33.939  7323  7323 I MRBH    : glyphcheck slot=الأرقام arabic=true glyphok=true glyphpix=ok
+12-13 16:20:33.940  7323  7323 I MRBH    : glyphcheck slot=الشهر الهجري arabic=true glyphok=true glyphpix=ok
+12-13 16:20:33.941  7323  7323 I MRBH    : glyphcheck slot=الأرقام arabic=true glyphok=true glyphpix=ok
+12-13 16:20:33.944  7323  7323 I MRBH    : glyphcheck slot=الشهر الهجري arabic=true glyphok=true glyphpix=ok
+12-13 16:20:33.944  7323  7323 I MRBH    : glyphcheck slot=الأرقام arabic=true glyphok=true glyphpix=ok
+12-13 16:20:33.948  7323  7323 I MRBH    : glyphcheck slot=اليوم arabic=true glyphok=true glyphpix=ok
+12-13 16:20:33.948  7323  7323 I MRBH    : glyphcheck slot=الساعة arabic=true glyphok=true glyphpix=ok
+12-13 16:20:33.951  7323  7323 I MRBH    : glyphcheck slot=اليوم arabic=true glyphok=true glyphpix=ok
+12-13 16:20:33.951  7323  7323 I MRBH    : glyphcheck slot=الساعة arabic=true glyphok=true glyphpix=ok
+12-13 16:20:33.953  7323  7323 I MRBH    : glyphcheck slot=اليوم arabic=true glyphok=true glyphpix=ok
+12-13 16:20:33.953  7323  7323 I MRBH    : glyphcheck slot=الساعة arabic=true glyphok=true glyphpix=ok
+12-13 16:20:33.956  7323  7323 I MRBH    : glyphcheck slot=اليوم arabic=true glyphok=true glyphpix=ok
+12-13 16:20:33.956  7323  7323 I MRBH    : glyphcheck slot=الساعة arabic=true glyphok=true glyphpix=ok
+12-13 16:20:33.962  7323  7323 I MRBH    : glyphcheck slot=الشهر الهجري arabic=true glyphok=true glyphpix=ok
+12-13 16:20:33.965  7323  7323 I MRBH    : glyphcheck slot=الشهر الهجري arabic=true glyphok=true glyphpix=ok
+12-13 16:20:33.969  7323  7323 I MRBH    : glyphcheck slot=الشهر الميلادي arabic=true glyphok=true glyphpix=ok
+12-13 16:20:33.971  7323  7323 I MRBH    : glyphcheck slot=الشهر الميلادي arabic=true glyphok=true glyphpix=ok
+12-13 16:20:33.973  7323  7323 I MRBH    : glyphcheck slot=الساعة arabic=true glyphok=true glyphpix=ok
+12-13 16:20:33.975  7323  7323 I MRBH    : glyphcheck slot=الساعة arabic=true glyphok=true glyphpix=ok
+12-13 16:20:33.978  7323  7323 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10195; state: DISABLED
+12-13 16:20:33.979  7323  7323 W OpenGLRenderer: Unknown dataspace 0
+12-13 16:20:33.991   523  2223 D CoreBackPreview: Window{5be514e u0 com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d5eec05, mPriority=0, mIsAnimationCallback=false}
+12-13 16:20:34.013   402   424 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10195 pid=0
+12-13 16:20:34.013   402   424 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10195 => denied (153 us)
+12-13 16:20:34.013   402   424 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10195 pid=0
+12-13 16:20:34.013   402   424 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10195 => denied (651 us)
+12-13 16:20:34.014   402   424 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10195 pid=0
+12-13 16:20:34.014   402   424 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10195 => denied (91 us)
+12-13 16:20:34.035  7323  7339 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-13 16:20:34.067   136   136 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-13 16:20:34.068  7323  7339 I Gralloc4: mapper 4.x is not supported
+--------- beginning of kernel
+12-13 16:20:34.234     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-13 16:20:34.990   523   613 D ActivityManager: freezing 3906 com.google.android.rkpdapp
+12-13 16:20:35.035  7323  7343 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[MainActivity]#0) as ready
+12-13 16:20:35.036  7323  7343 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[MainActivity]#1) as ready
+12-13 16:20:35.037   523  2459 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10195 pid=0
+12-13 16:20:35.037   523  2459 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10195 => denied (423 us)
+12-13 16:20:35.037   523  2459 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10195 pid=0
+12-13 16:20:35.037   523  2459 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10195 => denied (201 us)
+12-13 16:20:35.037   523  2459 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10195 pid=0
+12-13 16:20:35.037   523  2459 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10195 => denied (75 us)
+12-13 16:20:35.042   523   542 I ActivityTaskManager: Displayed com.mrabuhaiba.widgets/.MainActivity for user 0: +1s528ms
+12-13 16:20:35.102   837   877 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@784a847
+12-13 16:20:35.103   523  2223 W InputManager-JNI: Input channel object '8118f3e Splash Screen com.mrabuhaiba.widgets (client)' was disposed without first being removed with the input manager!
+12-13 16:20:35.108   523  2459 D CoreBackPreview: Window{8118f3e u0 Splash Screen com.mrabuhaiba.widgets EXITING}: Setting back callback null
+12-13 16:20:35.112   523   596 D OomAdjuster: Not killing cached processes
+12-13 16:20:35.118  3631  3684 I ImeTracker: com.google.android.apps.nexuslauncher:9aade611: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-13 16:20:35.118  3631  3699 D OneSearchSuggestProvider: Shut down the binder channel
+12-13 16:20:35.119  3631  6474 I IPCThreadState: oneway function results for code 2 on binder at 0x72385acfd0d0 will be dropped but finished with status UNKNOWN_TRANSACTION
+12-13 16:20:35.128   523   596 I ImeTracker: com.google.android.apps.nexuslauncher:9aade611: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-13 16:20:35.144  1033  1299 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-13 16:20:35.146  1033  1299 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-13 16:20:35.252  7323  7323 I Choreographer: Skipped 74 frames!  The application may be doing too much work on its main thread.
+12-13 16:20:35.255   523  2223 D CompatibilityChangeReporter: Compat change id reported: 214016041; UID 10195; state: ENABLED
+12-13 16:20:35.255   523  2223 I ImeTracker: com.mrabuhaiba.widgets:d8675842: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-13 16:20:35.255   523  2223 I ImeTracker: com.mrabuhaiba.widgets:d8675842: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-13 16:20:35.259  1577  1577 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-13 16:20:35.259  1577  1577 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-13 16:20:35.259  1577  1577 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.mrabuhaiba.widgets fieldId=0 fieldName=null extras=null}, false)
+12-13 16:20:35.259  1577  1577 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-13 16:20:35.260  1577  1577 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-13 16:20:35.349  1539  1539 V ContactsProvider: Scheduled notifyChange started.
+12-13 16:20:35.367  7323  7336 I OpenGLRenderer: Davey! duration=1263ms; Flags=1, FrameTimelineVsyncId=10524, IntendedVsync=195858071384, Vsync=195858071384, InputEventId=0, HandleInputStart=195858698217, AnimationStart=195858698507, PerformTraversalsStart=195858698677, DrawStart=195957973853, FrameDeadline=195874738050, FrameInterval=195858692606, FrameStartTime=16666666, SyncQueued=195965365585, SyncStart=195965713496, IssueDrawCommandsStart=195972817989, SwapBuffers=196991791001, FrameCompleted=197121529038, DequeueBufferDuration=5610, QueueBufferDuration=8451579, GpuCompleted=197121457766, SwapBuffersCompleted=197121529038, DisplayPresentTime=-4607578574709028928, CommandSubmissionCompleted=196991791001, 
+12-13 16:20:35.368  1033  1033 D BluetoothPbapService:  onChange on contact uri 
+12-13 16:20:35.405  7323  7336 I OpenGLRenderer: Davey! duration=1318ms; Flags=0, FrameTimelineVsyncId=10539, IntendedVsync=195874738050, Vsync=197108071334, InputEventId=0, HandleInputStart=197122507932, AnimationStart=197122508522, PerformTraversalsStart=197122522068, DrawStart=197122599973, FrameDeadline=197141404666, FrameInterval=197122250221, FrameStartTime=16666666, SyncQueued=197122652892, SyncStart=197123329283, IssueDrawCommandsStart=197131698387, SwapBuffers=197143917953, FrameCompleted=197194189644, DequeueBufferDuration=4047, QueueBufferDuration=565845, GpuCompleted=197194189644, SwapBuffersCompleted=197189548859, DisplayPresentTime=-3514663721146550048, CommandSubmissionCompleted=197143917953, 
+12-13 16:20:35.443  1033  7350 D BluetoothPbapUtils: primaryVersionCounter = 0, secondaryVersionCounter=0
+12-13 16:20:35.456  1577  1587 I putmethod.latin: JIT allocated 106KB for compiled code of boolean drz.a(ikb, java.lang.Object[])
+12-13 16:20:35.457  1577  1587 I putmethod.latin: Compiler allocated 5216KB to compile boolean drz.a(ikb, java.lang.Object[])
+12-13 16:20:35.462  6061  7120 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.icing.proxy.IcingInternalCorporaUpdateService started execution. cause:9 exec_start_elapsed_seconds: 197 [CONTEXT service_id=218 ]
+12-13 16:20:35.465  6061  7038 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.icing.proxy.IcingInternalCorporaUpdateService finished executing. cause:9 result: 1 elapsed_millis: 9 uptime_millis: 9 exec_start_elapsed_seconds: 197 [CONTEXT service_id=218 ]
+12-13 16:20:35.689   523  2280 D WifiNl80211Manager: Scan result ready event
+12-13 16:20:35.689   523  2280 D WifiNative: Scan result ready event
+12-13 16:20:35.778   523   613 D ActivityManager: freezing 3248 com.google.android.gms.unstable
+12-13 16:20:36.374   523  2280 W JobScheduler: Job didn't exist in JobStore: c5f57d4 #u0a154/7 com.google.android.contacts/com.google.android.apps.contacts.shortcut.ShortcutJobService
+12-13 16:20:36.521   837   837 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-13 16:20:36.522   523  3518 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-13 16:20:37.294   523   551 W ProcessStats: Tracking association SourceState{bc8497 com.google.android.gms.persistent/10131 BFgs #13663} whose proc state 4 is better than process ProcessState{c79da84 com.google.process.gservices/10131 pkg=com.google.android.gsf} proc state 8 (3692 skipped)
+12-13 16:20:37.375   523   537 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-13 16:20:37.375   523   537 D PackageManager: Clear ephemeral installer activity
+12-13 16:20:37.379   523   537 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-13 16:20:37.379   523   537 D PackageManager: Clear ephemeral installer activity
+12-13 16:20:38.382  1033  1033 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-13 16:20:38.382  1057  1057 D CarrierSvcBindHelper: onPackageModified: com.google.android.contacts
+12-13 16:20:38.382  1033  1033 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-13 16:20:38.384  1057  1057 D CarrierSvcBindHelper: No carrier app for: 0
+12-13 16:20:38.384   523   627 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-13 16:20:38.385   837   837 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-13 16:20:38.388   839  7303 I PermissionControllerServiceImpl: Updating user sensitive for uid 10154
+12-13 16:20:38.389   837   905 D StylusManager: Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-13 16:20:38.391   523   551 E system_server: No package ID 7f found for resource ID 0x7f080107.
+12-13 16:20:38.391   523   551 E system_server: No package ID 7f found for resource ID 0x7f150560.
+12-13 16:20:38.396   837   905 D StylusManager: Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-13 16:20:38.397  1057  1390 D ImsResolver: maybeAddedImsService, packageName: com.google.android.contacts
+12-13 16:20:38.399   837   905 D StylusManager: Stylus InputDevice changed: 6 virtio_input_multi_touch_3
+12-13 16:20:38.399   837   905 D StylusManager: Stylus InputDevice changed: 11 virtio_input_multi_touch_8
+12-13 16:20:38.400   837   905 D StylusManager: Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+12-13 16:20:38.400  1644  1644 I AiAiEcho: AppFetcherImpl onPackageChanged com.google.android.contacts.
+12-13 16:20:38.401  1644  3156 I AiAiEcho: AppIndexer Package:[com.google.android.contacts] UserProfile:[0] Enabled:[true].
+12-13 16:20:38.401  1644  3156 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.google.android.contacts], userId:[0], reason:[package is updated.].
+12-13 16:20:38.401   837   905 D StylusManager: Stylus InputDevice changed: 8 virtio_input_multi_touch_5
+12-13 16:20:38.402   837   905 D StylusManager: Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-13 16:20:38.403   837   905 D StylusManager: Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+12-13 16:20:38.403   837   905 D StylusManager: Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-13 16:20:38.404   837   905 D StylusManager: Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-13 16:20:38.404   837   905 D StylusManager: Stylus InputDevice changed: 7 virtio_input_multi_touch_4
+12-13 16:20:38.741   523   552 D ActivityManager: sync unfroze 5387 com.google.android.settings.intelligence for 3
+12-13 16:20:38.886  6061  7278 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-13 16:20:38.897  6148  6281 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-13 16:20:38.901  6061  7311 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-13 16:20:38.902  6061  6877 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-13 16:20:38.903  6061  6877 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-13 16:20:38.906  6148  6281 I Icing   : Indexing done com.google.android.gms-apps
+12-13 16:20:38.911  2370  4301 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor$WorkerThreadHandler.handleMessage:221 executing task com.android.voicemail.impl.ActivationTask@f91920b [CONTEXT enable_persistent_logger=true ]
+12-13 16:20:38.911  2370  2370 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:41 Impression: VVM_ACTIVATION_STARTED
+12-13 16:20:38.914  2370  4301 I DialerPreOMigrationHandler: com.android.voicemail.impl.PreOMigrationHandler.migrate:76 ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, 1, UserHandle{0} already migrated [CONTEXT enable_persistent_logger=true ]
+12-13 16:20:38.917  2370  4301 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.isCarrierAppInstalled:637 carrier app not installed in this device [CONTEXT ratelimit_period="1 MINUTES [skipped: 4]" ]
+12-13 16:20:38.917  2370  4301 I DialerVoicemailStatus: com.android.voicemail.impl.VoicemailStatus$Editor.apply:112 enter
+12-13 16:20:38.918  2370  4301 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.insertOrUpdateVoicemailStatus:196 enter
+12-13 16:20:38.920  2370  3013 I DialerRestVoicemailEnabledFn: com.android.dialer.voicemail.service.impl.vvmclients.rest.RestVoicemailEnabledFn.isEnabled:51 disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 23]" ]
+12-13 16:20:38.920  2370  3013 I DialerCvvmEnabledFn: com.android.dialer.voicemail.service.impl.vvmclients.omtp.protocol.cvvm.CvvmEnabledFn.isEnabled:37 disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 11]" ]
+12-13 16:20:38.932  2370  3013 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-13 16:20:38.932  2370  3013 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.lambda$insertOrUpdateVoicemailStatus$5:213 merged status: # kee@6600c263
+12-13 16:20:38.933  2370  4301 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.onExecuteInBackgroundThread:292 VVM content provider configured - vvm_type_cvvm PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-13 16:20:38.933  2370  4301 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.updateVoicemailsWithIccId:477 conversion disabled [CONTEXT enable_persistent_logger=true ]
+12-13 16:20:38.934  2370  4301 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_ACTIVATING PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-13 16:20:38.934  2370  4301 I DialerVoicemailStatus: com.android.voicemail.impl.VoicemailStatus$Editor.apply:112 enter
+12-13 16:20:38.935  2370  4301 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.insertOrUpdateVoicemailStatus:196 enter
+12-13 16:20:38.945  2370  3013 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-13 16:20:38.945  2370  3013 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.lambda$insertOrUpdateVoicemailStatus$5:213 merged status: # kee@6600c263
+12-13 16:20:38.947  2370  4301 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.onExecuteInBackgroundThread:339 sending an activation request [CONTEXT enable_persistent_logger=true ]
+12-13 16:20:38.949  1057  1095 D SmsNumberUtils: enter filterDestAddr. destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-13 16:20:38.949  1057  1095 D SmsNumberUtils: destAddr is not formatted.
+12-13 16:20:38.949  1057  1095 D SmsNumberUtils: leave filterDestAddr, new destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-13 16:20:38.953  2370  4301 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:46 Impression: CVVM_SEND_VVM_SMS
+12-13 16:20:39.454  2370  2370 I DialerStatusSmsFetcher: com.android.voicemail.impl.sms.StatusSmsFetcher.onReceive:106 Request SMS successfully sent [CONTEXT enable_persistent_logger=true ]
+12-13 16:20:39.783  6148  6148 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.auth.cryptauth.cryptauthservice.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-13 16:20:39.812  7365  7365 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 16:20:39.812  7365  7365 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 16:20:39.820   136   136 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-13 16:20:39.820  7365  7366 I Gralloc4: mapper 4.x is not supported
+12-13 16:20:39.987     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-13 16:20:40.159   523   537 D OomAdjuster: Not killing cached processes
+12-13 16:20:40.160  6148  6148 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-13 16:20:40.164  6148  6148 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.ocr.service.internal.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsInternalApiService }
+12-13 16:20:40.297  7367  7367 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-13 16:20:40.301  7367  7367 I AndroidRuntime: Using default boot image
+12-13 16:20:40.301  7367  7367 I AndroidRuntime: Leaving lock profiling enabled
+12-13 16:20:40.303  7367  7367 I app_process: Core platform API reporting enabled, enforcing=false
+12-13 16:20:40.303  7367  7367 I app_process: Using CollectorTypeCC GC.
+12-13 16:20:40.355  7367  7367 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-13 16:20:40.364  7367  7367 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-13 16:20:40.364  7367  7367 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-13 16:20:40.368  7367  7367 W app_process: Unexpected CPU variant for x86: x86_64.
+12-13 16:20:40.368  7367  7367 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-13 16:20:40.370  7367  7367 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-13 16:20:40.370  7367  7367 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-13 16:20:40.382  7367  7367 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-13 16:20:40.384  7367  7367 D UiAutomationConnection: Created on user UserHandle{0}
+12-13 16:20:40.385  7367  7367 I UiAutomation: Initialized for user 0 on display 0
+12-13 16:20:40.385  7367  7367 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-13 16:20:40.386   523   537 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-13 16:20:40.386   523   537 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-13 16:20:40.387   523   537 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-13 16:20:40.388  7367  7381 V UiAutomation: Init UiAutomation@e2dcd8f[id=15, displayId=0, flags=0]
+12-13 16:20:40.389   523   523 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-13 16:20:40.390   523   537 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-13 16:20:40.390  1644  2303 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-13 16:20:40.400  1644  2303 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-13 16:20:40.401  1644  1901 I AiAiEcho: Predicting[0]: 
+12-13 16:20:40.402  1644  1901 I AiAiEcho: EchoTargets: 
+12-13 16:20:40.402  1644  1901 I AiAiEcho: Filtered by AiAi flag check: 
+12-13 16:20:40.402  1644  1901 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-13 16:20:40.402  1644  1901 I AiAiEcho: Predicting[0]: 
+12-13 16:20:40.402  1644  1901 I AiAiEcho: EchoTargets: 
+12-13 16:20:40.402  1644  1901 I AiAiEcho: Filtered by AiAi flag check: 
+12-13 16:20:40.402  1644  1901 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-13 16:20:40.402  1644  1901 I AiAiEcho: Predicting[0]: 
+12-13 16:20:40.402  1644  1901 I AiAiEcho: EchoTargets: 
+12-13 16:20:40.402  1644  1901 I AiAiEcho: Filtered by AiAi flag check: 
+12-13 16:20:40.402  1644  1901 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-13 16:20:40.402  1644  1901 I AiAiEcho: Predicting[0]: 
+12-13 16:20:40.402  1644  1901 I AiAiEcho: EchoTargets: 
+12-13 16:20:40.402  1644  1901 I AiAiEcho: Filtered by AiAi flag check: 
+12-13 16:20:40.403  1644  1901 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-13 16:20:40.403  1644  1901 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-13 16:20:40.403  1644  1901 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-13 16:20:40.403  1644  1901 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-13 16:20:40.403  1644  1901 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-13 16:20:40.413   837   837 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-13 16:20:40.413   837   837 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-13 16:20:40.415  1753  2245 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-13 16:20:40.415  1753  2245 I A       : Nga state changed to NgaStateDetails{state=DISABLED, isSpecialExperience=false}
+12-13 16:20:40.417  1675  1723 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-13 16:20:40.417  1675  1723 I A       : [Memory] eligibility: StashEligibility{4}
+12-13 16:20:40.418   523   921 D SafetySourceDataValidator: No cert check requested for package com.google.android.permissioncontroller
+12-13 16:20:40.419  1675  2260 I A       : Unsubscribed to apa or classic variant change.
+12-13 16:20:40.510  6148  6148 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.mdd.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-13 16:20:41.020   523   613 D ActivityManager: freezing 4448 com.google.android.apps.messaging
+12-13 16:20:41.307     0     0 I logd    : start watching /data/system/packages.list ...
+12-13 16:20:41.309     0     0 I logd    : ReadPackageList, total packages: 200
+12-13 16:20:41.262   523   613 D ActivityManager: freezing 2836 com.android.chrome
+12-13 16:20:41.294   523   613 D ActivityManager: freezing 3165 com.google.android.documentsui
+12-13 16:20:41.296   523   829 W FileUtils: Failed to chmod(AtomicFile[/data/system_de/0/system/game-manager-service.xml]): android.system.ErrnoException: chmod failed: ENOENT (No such file or directory)
+12-13 16:20:41.387  6148  6148 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.feedback.internal.IFeedbackService dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-13 16:20:41.402  6148  6148 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.pay.service.BIND dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-13 16:20:41.404   523   613 D ActivityManager: freezing 7255 com.android.externalstorage
+12-13 16:20:41.416  7367  7367 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c3c2; boundsInParent: Rect(0, 0 - 0, 68); boundsInScreen: Rect(1027, 1106 - 1027, 1174); boundsInWindow: Rect(1027, 1106 - 1027, 1174); packageName: com.mrabuhaiba.widgets; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:41.416  7367  7367 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d2c6; boundsInParent: Rect(0, 0 - 0, 26); boundsInScreen: Rect(1027, 1257 - 1027, 1283); boundsInWindow: Rect(1027, 1257 - 1027, 1283); packageName: com.mrabuhaiba.widgets; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:41.419  7367  7367 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@11297; boundsInParent: Rect(0, 0 - 39, 38); boundsInScreen: Rect(53, 1746 - -205, 1784); boundsInWindow: Rect(53, 1746 - -205, 1784); packageName: com.mrabuhaiba.widgets; className: android.widget.TextView; text: ٤×٤; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:41.419  7367  7367 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@11658; boundsInParent: Rect(0, 0 - 415, 546); boundsInScreen: Rect(53, 1283 - -296, 1829); boundsInWindow: Rect(53, 1283 - -296, 1829); packageName: com.mrabuhaiba.widgets; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:41.419  7367  7367 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1291d; boundsInParent: Rect(0, 0 - 415, 334); boundsInScreen: Rect(53, 1389 - -737, 1723); boundsInWindow: Rect(53, 1389 - -737, 1723); packageName: com.mrabuhaiba.widgets; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:41.419  7367  7367 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@13be2; boundsInParent: Rect(0, 0 - 0, 63); boundsInScreen: Rect(1027, 1829 - 1027, 1892); boundsInWindow: Rect(1027, 1829 - 1027, 1892); packageName: com.mrabuhaiba.widgets; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:41.420  7367  7367 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@14725; boundsInParent: Rect(0, 0 - 0, 26); boundsInScreen: Rect(1027, 1975 - 1027, 2001); boundsInWindow: Rect(1027, 1975 - 1027, 2001); packageName: com.mrabuhaiba.widgets; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:41.421  7367  7367 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@159ea; boundsInParent: Rect(0, 0 - 363, 63); boundsInScreen: Rect(638, 2452 - 1001, 2337); boundsInWindow: Rect(638, 2452 - 1001, 2337); packageName: com.mrabuhaiba.widgets; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:41.421  7367  7367 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@16caf; boundsInParent: Rect(0, 0 - 363, 63); boundsInScreen: Rect(197, 2452 - 560, 2337); boundsInWindow: Rect(197, 2452 - 560, 2337); packageName: com.mrabuhaiba.widgets; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:41.422  7367  7367 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@17f74; boundsInParent: Rect(0, 0 - 363, 63); boundsInScreen: Rect(53, 2452 - 119, 2337); boundsInWindow: Rect(53, 2452 - 119, 2337); packageName: com.mrabuhaiba.widgets; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:41.422  7367  7367 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@18ab7; boundsInParent: Rect(0, 0 - 0, 63); boundsInScreen: Rect(1027, 2547 - 1027, 2337); boundsInWindow: Rect(1027, 2547 - 1027, 2337); packageName: com.mrabuhaiba.widgets; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:41.422  7367  7367 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@18e78; boundsInParent: Rect(0, 0 - 974, 83); boundsInScreen: Rect(53, 2610 - 1027, 2337); boundsInWindow: Rect(53, 2610 - 1027, 2337); packageName: com.mrabuhaiba.widgets; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:41.422  7367  7367 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@199bb; boundsInParent: Rect(0, 0 - 0, 26); boundsInScreen: Rect(1027, 2693 - 1027, 2337); boundsInWindow: Rect(1027, 2693 - 1027, 2337); packageName: com.mrabuhaiba.widgets; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:41.422  7367  7367 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@19d7c; boundsInParent: Rect(0, 0 - 974, 137); boundsInScreen: Rect(53, 2719 - 1027, 2337); boundsInWindow: Rect(53, 2719 - 1027, 2337); packageName: com.mrabuhaiba.widgets; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:41.428  7367  7367 W AccessibilityNodeInfoDumper: Fetch time: 14ms
+12-13 16:20:41.429   523   921 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-13 16:20:41.429   523   921 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-13 16:20:41.430  7367  7367 D AndroidRuntime: Shutting down VM
+12-13 16:20:41.435   523   523 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-13 16:20:41.437   523   613 D ActivityManager: freezing 2079 android.process.media
+12-13 16:20:41.438  1644  2303 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-13 16:20:41.446  1753  2245 I A       : NGA enabled in interactor.
+12-13 16:20:41.446  1753  2245 I A       : Nga state changed to NgaStateDetails{state=ENABLED, isSpecialExperience=false}
+12-13 16:20:41.451  1644  1901 I AiAiEcho: Predicting[0]: 
+12-13 16:20:41.452  1644  1901 I AiAiEcho: EchoTargets: 
+12-13 16:20:41.452  1644  1901 I AiAiEcho: Filtered by AiAi flag check: 
+12-13 16:20:41.452  1644  1901 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-13 16:20:41.452  1644  1901 I AiAiEcho: Predicting[0]: 
+12-13 16:20:41.452  1644  1901 I AiAiEcho: EchoTargets: 
+12-13 16:20:41.452  1644  1901 I AiAiEcho: Filtered by AiAi flag check: 
+12-13 16:20:41.453  1644  1901 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-13 16:20:41.453  1644  1901 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-13 16:20:41.454  1644  1901 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-13 16:20:41.456  1675  1733 I A       : Initializing all components
+12-13 16:20:41.457  1675  1733 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-13 16:20:41.457  1675  1733 I A       : [Memory] eligibility: StashEligibility{6}
+12-13 16:20:41.457  1675  2243 I A       : onIsEnabledChanged, isEnabled: false
+12-13 16:20:41.457  1675  2243 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:41.457  1675  2243 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:41.457  1675  2243 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:41.457  1675  2243 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:41.457  1675  2243 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:41.457  1675  2243 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:41.457  1675  2243 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:41.457  1675  2243 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:41.457  1675  2243 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:41.457  1675  2243 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:41.457  1675  2243 I A       : onOpaVisibilityChanged: false
+12-13 16:20:41.457  1675  2243 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:41.457  1675  2243 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:41.457  1675  2243 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:41.457  1675  2243 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:41.457  1675  2243 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:41.457  1675  2243 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:41.458  1675  2243 I A       : Setting session to type: NO_SESSION
+12-13 16:20:41.458  1675  2243 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:41.458  1675  2243 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:41.458  1675  2243 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:41.458  1675  2243 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:41.458  1675  2243 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:41.458  1675  2243 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:41.458  1675  2243 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:41.458  1675  2243 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:41.458  1675  2243 I A       : setNavBarVisible: GestureNavBarVisible{navbarVisible=true}
+12-13 16:20:41.458  1675  2243 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:41.458  1675  2243 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:41.458  1675  2243 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:41.458  1675  2243 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:41.458  1675  2243 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:41.458  1675  2243 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:41.458  1675  2243 I A       : onDisabled. Registered: false
+12-13 16:20:41.459  1675  2260 I A       : State changed: IDLE => IDLE by NGA_STATE_CHANGED and N/A with Optional.empty
+12-13 16:20:41.460  1675  2260 I A       : Recognizer choice: (recognizer_type: 1, recognizer_mode: 1, choice_reason: 4)
+12-13 16:20:41.460  1675  2260 I A       : onActiveStateChangeEvent: IDLE => IDLE
+12-13 16:20:41.461  1675  2260 I A       : #onActiveStateChangeEvent, newState: IDLE, previousState: IDLE.
+12-13 16:20:41.466   837   837 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-13 16:20:41.467   523   537 D CompatibilityChangeReporter: Compat change id reported: 197654537; UID 10195; state: ENABLED
+12-13 16:20:41.468  1675  2243 I A       : Initialize
+12-13 16:20:41.468  1675  2243 I A       : on opa visibility changed false
+12-13 16:20:41.468  1675  2243 I A       : on opa visibility changed false
+12-13 16:20:41.469  1675  2243 I A       : stopListening(NGA_PAUSED_UNKNOWN_REASON, NGA_CREATE), idleOverride=NOT_LISTENING
+12-13 16:20:41.471  1675  2243 I NgaEntryPointEventSendr: setupConnection
+12-13 16:20:41.483  1675  2243 I NgaEntryPointEventSendr: State changed: Disconnected => Connecting
+12-13 16:20:41.484  1753  1753 I A       : Creating pss binder().
+12-13 16:20:41.484  1675  2243 I NgaEntryPointEventSendr: onServiceConnected
+12-13 16:20:41.484  1753  2919 I A       : Calling beginBinderSession().
+12-13 16:20:41.485  1753  2919 I A       : beginBinderSession(): calling binder
+12-13 16:20:41.485  1675  2243 I NgaEntryPointEventSendr: State changed: Connecting => Ready
+12-13 16:20:41.486  1675  2260 I A       : Successfully initialized all components
+12-13 16:20:41.489   523  2280 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+12-13 16:20:41.500  1753  2854 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 60] task was not run. Callback from Service received after client was disposed.
+12-13 16:20:41.501  1753  3293 I PBSessionCacheImpl: Deleted sessionId[7711572705447691] from persistence.
+12-13 16:20:41.502  1753  2854 W SearchServiceCore: Abort, client detached.
+12-13 16:20:41.503  1675  2260 I NgaEntryPointEventSendr: State changed: Ready => Disconnected (onOpaDisconnected)
+12-13 16:20:43.096   158  7123 I keystore2: system/security/keystore2/src/watchdog.rs:319 - Watchdog thread idle -> terminating. Have a great day.
+12-13 16:20:43.382  6148  7099 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-13 16:20:43.390  6148  7099 I ChimeraConfigurator: Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+12-13 16:20:43.393  6148  7099 I GmsDebugLogger: [73] 1801
+12-13 16:20:43.394  6148  7099 W ZappDownloader: No successful module downloads for requested features [vision.ocr].
+12-13 16:20:43.394  6148  7099 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-13 16:20:43.396  6148  7099 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-13 16:20:43.396  6148  7099 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-13 16:20:43.397  6148  7356 W Vision  : Request for optional module download of ocr failed. Request again.
+12-13 16:20:43.397  6148  7356 W Vision  : Would have logged:
+12-13 16:20:43.397  6148  7356 W Vision  : # dsae@37884fe7
+12-13 16:20:43.397  6148  7356 I Vision  : Schedule retrying download ocr at 205267 with backoff 20 seconds
+12-13 16:20:45.905   523  2280 D OomAdjuster: Not killing cached processes
+12-13 16:20:46.521   837   837 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-13 16:20:46.775  7386  7386 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 16:20:46.776  7386  7386 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 16:20:46.790   136   136 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-13 16:20:46.790  7386  7387 I Gralloc4: mapper 4.x is not supported
+12-13 16:20:46.956     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-13 16:20:47.272  7388  7388 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-13 16:20:47.276  7388  7388 I AndroidRuntime: Using default boot image
+12-13 16:20:47.276  7388  7388 I AndroidRuntime: Leaving lock profiling enabled
+12-13 16:20:47.278  7388  7388 I app_process: Core platform API reporting enabled, enforcing=false
+12-13 16:20:47.278  7388  7388 I app_process: Using CollectorTypeCC GC.
+12-13 16:20:47.330  7388  7388 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-13 16:20:47.339  7388  7388 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-13 16:20:47.339  7388  7388 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-13 16:20:47.344  7388  7388 W app_process: Unexpected CPU variant for x86: x86_64.
+12-13 16:20:47.344  7388  7388 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-13 16:20:47.345  7388  7388 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-13 16:20:47.346  7388  7388 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-13 16:20:47.357  7388  7388 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-13 16:20:47.359  7388  7388 D UiAutomationConnection: Created on user UserHandle{0}
+12-13 16:20:47.359  7388  7388 I UiAutomation: Initialized for user 0 on display 0
+12-13 16:20:47.359  7388  7388 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-13 16:20:47.360   523  2280 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-13 16:20:47.360   523  2280 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-13 16:20:47.361   523  2280 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-13 16:20:47.362  1644  2303 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-13 16:20:47.362   523   523 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-13 16:20:47.364  1644  1901 I AiAiEcho: Predicting[0]: 
+12-13 16:20:47.364  1644  1901 I AiAiEcho: EchoTargets: 
+12-13 16:20:47.364  1644  1901 I AiAiEcho: Filtered by AiAi flag check: 
+12-13 16:20:47.364  7388  7402 V UiAutomation: Init UiAutomation@a0066e[id=16, displayId=0, flags=0]
+12-13 16:20:47.364  1644  1901 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-13 16:20:47.364  1644  1901 I AiAiEcho: Predicting[0]: 
+12-13 16:20:47.364  1644  1901 I AiAiEcho: EchoTargets: 
+12-13 16:20:47.364  1644  1901 I AiAiEcho: Filtered by AiAi flag check: 
+12-13 16:20:47.364  1644  1901 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-13 16:20:47.365  1753  2211 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-13 16:20:47.365  1753  2211 I A       : Nga state changed to NgaStateDetails{state=DISABLED, isSpecialExperience=false}
+12-13 16:20:47.366  1675  5230 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-13 16:20:47.366  1675  5230 I A       : [Memory] eligibility: StashEligibility{4}
+12-13 16:20:47.366  1675  2260 I A       : Unsubscribed to apa or classic variant change.
+12-13 16:20:47.368  1644  1901 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-13 16:20:47.368   837   837 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-13 16:20:47.369  1644  1901 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-13 16:20:47.376   523  2280 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-13 16:20:47.383  1644  2303 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-13 16:20:47.384   523  2459 D SafetySourceDataValidator: No cert check requested for package com.google.android.permissioncontroller
+12-13 16:20:47.385  1644  1901 I AiAiEcho: Predicting[0]: 
+12-13 16:20:47.386  1644  1901 I AiAiEcho: EchoTargets: 
+12-13 16:20:47.386  1644  1901 I AiAiEcho: Filtered by AiAi flag check: 
+12-13 16:20:47.386  1644  1901 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-13 16:20:47.386  1644  1901 I AiAiEcho: Predicting[0]: 
+12-13 16:20:47.386  1644  1901 I AiAiEcho: EchoTargets: 
+12-13 16:20:47.386  1644  1901 I AiAiEcho: Filtered by AiAi flag check: 
+12-13 16:20:47.386  1644  1901 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-13 16:20:47.387  1644  1901 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-13 16:20:47.387  1644  1901 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-13 16:20:47.387   837   837 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-13 16:20:48.187  6061  6061 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.nearby.exposurenotification.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiServiceNoInstantApps }
+12-13 16:20:48.370  7388  7388 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c3c9; boundsInParent: Rect(0, 0 - 0, 68); boundsInScreen: Rect(1027, 1106 - 1027, 1174); boundsInWindow: Rect(1027, 1106 - 1027, 1174); packageName: com.mrabuhaiba.widgets; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:48.370  7388  7388 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d2cd; boundsInParent: Rect(0, 0 - 0, 26); boundsInScreen: Rect(1027, 1257 - 1027, 1283); boundsInWindow: Rect(1027, 1257 - 1027, 1283); packageName: com.mrabuhaiba.widgets; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:48.373  7388  7388 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1129e; boundsInParent: Rect(0, 0 - 39, 38); boundsInScreen: Rect(53, 1746 - -205, 1784); boundsInWindow: Rect(53, 1746 - -205, 1784); packageName: com.mrabuhaiba.widgets; className: android.widget.TextView; text: ٤×٤; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:48.373  7388  7388 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1165f; boundsInParent: Rect(0, 0 - 415, 546); boundsInScreen: Rect(53, 1283 - -296, 1829); boundsInWindow: Rect(53, 1283 - -296, 1829); packageName: com.mrabuhaiba.widgets; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:48.374  7388  7388 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@12924; boundsInParent: Rect(0, 0 - 415, 334); boundsInScreen: Rect(53, 1389 - -737, 1723); boundsInWindow: Rect(53, 1389 - -737, 1723); packageName: com.mrabuhaiba.widgets; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:48.374  7388  7388 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@13be9; boundsInParent: Rect(0, 0 - 0, 63); boundsInScreen: Rect(1027, 1829 - 1027, 1892); boundsInWindow: Rect(1027, 1829 - 1027, 1892); packageName: com.mrabuhaiba.widgets; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:48.374  7388  7388 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1472c; boundsInParent: Rect(0, 0 - 0, 26); boundsInScreen: Rect(1027, 1975 - 1027, 2001); boundsInWindow: Rect(1027, 1975 - 1027, 2001); packageName: com.mrabuhaiba.widgets; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:48.376  7388  7388 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@159f1; boundsInParent: Rect(0, 0 - 363, 63); boundsInScreen: Rect(638, 2452 - 1001, 2337); boundsInWindow: Rect(638, 2452 - 1001, 2337); packageName: com.mrabuhaiba.widgets; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:48.376  7388  7388 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@16cb6; boundsInParent: Rect(0, 0 - 363, 63); boundsInScreen: Rect(197, 2452 - 560, 2337); boundsInWindow: Rect(197, 2452 - 560, 2337); packageName: com.mrabuhaiba.widgets; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:48.377  7388  7388 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@17f7b; boundsInParent: Rect(0, 0 - 363, 63); boundsInScreen: Rect(53, 2452 - 119, 2337); boundsInWindow: Rect(53, 2452 - 119, 2337); packageName: com.mrabuhaiba.widgets; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:48.377  7388  7388 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@18abe; boundsInParent: Rect(0, 0 - 0, 63); boundsInScreen: Rect(1027, 2547 - 1027, 2337); boundsInWindow: Rect(1027, 2547 - 1027, 2337); packageName: com.mrabuhaiba.widgets; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:48.377  7388  7388 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@18e7f; boundsInParent: Rect(0, 0 - 974, 83); boundsInScreen: Rect(53, 2610 - 1027, 2337); boundsInWindow: Rect(53, 2610 - 1027, 2337); packageName: com.mrabuhaiba.widgets; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:48.377  7388  7388 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@199c2; boundsInParent: Rect(0, 0 - 0, 26); boundsInScreen: Rect(1027, 2693 - 1027, 2337); boundsInWindow: Rect(1027, 2693 - 1027, 2337); packageName: com.mrabuhaiba.widgets; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:48.377  7388  7388 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@19d83; boundsInParent: Rect(0, 0 - 974, 137); boundsInScreen: Rect(53, 2719 - 1027, 2337); boundsInWindow: Rect(53, 2719 - 1027, 2337); packageName: com.mrabuhaiba.widgets; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:48.384  7388  7388 W AccessibilityNodeInfoDumper: Fetch time: 17ms
+12-13 16:20:48.387   523  2280 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-13 16:20:48.387   523  2280 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-13 16:20:48.387  1644  2303 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-13 16:20:48.387  1644  1901 I AiAiEcho: Predicting[0]: 
+12-13 16:20:48.387  1644  1901 I AiAiEcho: EchoTargets: 
+12-13 16:20:48.387  1644  1901 I AiAiEcho: Filtered by AiAi flag check: 
+12-13 16:20:48.387  1644  1901 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-13 16:20:48.387  1644  1901 I AiAiEcho: Predicting[0]: 
+12-13 16:20:48.387  1644  1901 I AiAiEcho: EchoTargets: 
+12-13 16:20:48.387  1644  1901 I AiAiEcho: Filtered by AiAi flag check: 
+12-13 16:20:48.387  1644  1901 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-13 16:20:48.388  7388  7388 D AndroidRuntime: Shutting down VM
+12-13 16:20:48.390  1753  2211 I A       : NGA enabled in interactor.
+12-13 16:20:48.390  1753  2211 I A       : Nga state changed to NgaStateDetails{state=ENABLED, isSpecialExperience=false}
+12-13 16:20:48.393  1675  5230 I A       : Initializing all components
+12-13 16:20:48.394  1675  2260 I A       : onIsEnabledChanged, isEnabled: false
+12-13 16:20:48.394  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:48.394  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:48.394  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:48.394  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:48.394  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:48.394  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:48.394  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:48.394  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:48.394  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:48.394  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:48.394  1675  2260 I A       : onOpaVisibilityChanged: false
+12-13 16:20:48.394  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:48.394  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:48.394  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:48.394  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:48.394  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:48.394  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:48.394  1675  2260 I A       : Setting session to type: NO_SESSION
+12-13 16:20:48.394  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:48.394  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:48.394  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:48.394  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:48.394  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:48.394  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:48.394  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:48.394  1675  5230 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-13 16:20:48.394  1675  5230 I A       : [Memory] eligibility: StashEligibility{6}
+12-13 16:20:48.394  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:48.394  1675  2260 I A       : setNavBarVisible: GestureNavBarVisible{navbarVisible=true}
+12-13 16:20:48.395  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:48.395  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:48.395  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:48.395  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:48.395  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:48.395  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:48.395  1675  2260 I A       : onDisabled. Registered: false
+12-13 16:20:48.395  1675  2260 I A       : stopListening(NGA_PAUSED_UNKNOWN_REASON, NGA_CREATE), idleOverride=NOT_LISTENING
+12-13 16:20:48.395  1675  2260 I A       : on opa visibility changed false
+12-13 16:20:48.395  1675  2260 I A       : on opa visibility changed false
+12-13 16:20:48.396  1675  2243 I A       : Initialize
+12-13 16:20:48.398   523   523 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-13 16:20:48.399  1675  2260 I NgaEntryPointEventSendr: setupConnection
+12-13 16:20:48.399  1644  1901 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-13 16:20:48.399  1644  1901 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-13 16:20:48.400  1675  2243 I A       : State changed: IDLE => IDLE by NGA_STATE_CHANGED and N/A with Optional.empty
+12-13 16:20:48.400   837   837 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-13 16:20:48.400   523  2459 W ProcessStats: Tracking association SourceState{8adb3c0 com.google.android.googlequicksearchbox:interactor/10132 BFgs #13792} whose proc state 4 is better than process ProcessState{42d9687 com.google.android.googlequicksearchbox:search/10132 pkg=com.google.android.googlequicksearchbox} proc state 14 (375 skipped)
+12-13 16:20:48.401  1675  2243 I A       : Recognizer choice: (recognizer_type: 1, recognizer_mode: 1, choice_reason: 4)
+12-13 16:20:48.401  1753  1753 I A       : Creating pss binder().
+12-13 16:20:48.402  1675  2260 I NgaEntryPointEventSendr: State changed: Disconnected => Connecting
+12-13 16:20:48.404  1675  2260 I NgaEntryPointEventSendr: onServiceConnected
+12-13 16:20:48.404  1753  2921 I A       : Calling beginBinderSession().
+12-13 16:20:48.404  1753  2921 I A       : beginBinderSession(): calling binder
+12-13 16:20:48.404  1675  2260 I NgaEntryPointEventSendr: State changed: Connecting => Ready
+12-13 16:20:48.409  1675  2243 I A       : onActiveStateChangeEvent: IDLE => IDLE
+12-13 16:20:48.409  1675  2243 I A       : #onActiveStateChangeEvent, newState: IDLE, previousState: IDLE.
+12-13 16:20:48.416   523   536 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+12-13 16:20:48.430  1675  2260 I A       : Successfully initialized all components
+12-13 16:20:48.432  1753  2854 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 60] task was not run. Callback from Service received after client was disposed.
+12-13 16:20:48.434  1753  3293 I PBSessionCacheImpl: Deleted sessionId[7711572705447694] from persistence.
+12-13 16:20:48.439  1753  2854 W SearchServiceCore: Abort, client detached.
+12-13 16:20:48.440  1675  2243 I NgaEntryPointEventSendr: State changed: Ready => Disconnected (onOpaDisconnected)
+12-13 16:20:48.770   523   613 D ActivityManager: freezing 5387 com.google.android.settings.intelligence
+12-13 16:20:49.730  7406  7406 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-13 16:20:49.733  7406  7406 I AndroidRuntime: Using default boot image
+12-13 16:20:49.734  7406  7406 I AndroidRuntime: Leaving lock profiling enabled
+12-13 16:20:49.736  7406  7406 I app_process: Core platform API reporting enabled, enforcing=false
+12-13 16:20:49.736  7406  7406 I app_process: Using CollectorTypeCC GC.
+12-13 16:20:49.789  7406  7406 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-13 16:20:49.797  7406  7406 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-13 16:20:49.797  7406  7406 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-13 16:20:49.801  7406  7406 W app_process: Unexpected CPU variant for x86: x86_64.
+12-13 16:20:49.801  7406  7406 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-13 16:20:49.803  7406  7406 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-13 16:20:49.803  7406  7406 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-13 16:20:49.815  7406  7406 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-13 16:20:49.817  7406  7406 D UiAutomationConnection: Created on user UserHandle{0}
+12-13 16:20:49.817  7406  7406 I UiAutomation: Initialized for user 0 on display 0
+12-13 16:20:49.817  7406  7406 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-13 16:20:49.818   523   537 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-13 16:20:49.818   523   537 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-13 16:20:49.819   523   537 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-13 16:20:49.820  7406  7420 V UiAutomation: Init UiAutomation@5e53b40[id=17, displayId=0, flags=0]
+12-13 16:20:49.820   523   523 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-13 16:20:49.820  1644  2303 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-13 16:20:49.820  1644  1901 I AiAiEcho: Predicting[0]: 
+12-13 16:20:49.821  1644  1901 I AiAiEcho: EchoTargets: 
+12-13 16:20:49.821  1644  1901 I AiAiEcho: Filtered by AiAi flag check: 
+12-13 16:20:49.821  1644  1901 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-13 16:20:49.824  1644  1901 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-13 16:20:49.825   837   837 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-13 16:20:49.825  1753  2211 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-13 16:20:49.825  1753  2211 I A       : Nga state changed to NgaStateDetails{state=DISABLED, isSpecialExperience=false}
+12-13 16:20:49.826  1675  2918 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-13 16:20:49.826  1675  2918 I A       : [Memory] eligibility: StashEligibility{4}
+12-13 16:20:49.831   523   537 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-13 16:20:49.832  1644  2303 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-13 16:20:49.832  1644  1901 I AiAiEcho: Predicting[0]: 
+12-13 16:20:49.832  1644  1901 I AiAiEcho: EchoTargets: 
+12-13 16:20:49.832  1644  1901 I AiAiEcho: Filtered by AiAi flag check: 
+12-13 16:20:49.832  1644  1901 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-13 16:20:49.833  1644  1901 I AiAiEcho: Predicting[0]: 
+12-13 16:20:49.833  1644  1901 I AiAiEcho: EchoTargets: 
+12-13 16:20:49.833  1644  1901 I AiAiEcho: Filtered by AiAi flag check: 
+12-13 16:20:49.833  1644  1901 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-13 16:20:49.836  1644  1901 I AiAiEcho: Predicting[0]: 
+12-13 16:20:49.836  1644  1901 I AiAiEcho: EchoTargets: 
+12-13 16:20:49.836  1644  1901 I AiAiEcho: Filtered by AiAi flag check: 
+12-13 16:20:49.836  1644  1901 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-13 16:20:49.836  1644  1901 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-13 16:20:49.836  1644  1901 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-13 16:20:49.837  1644  1901 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-13 16:20:49.837   837   837 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-13 16:20:49.843  1675  2260 I A       : Unsubscribed to apa or classic variant change.
+12-13 16:20:49.848   523   537 D SafetySourceDataValidator: No cert check requested for package com.google.android.permissioncontroller
+12-13 16:20:50.847  7406  7406 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c3e0; boundsInParent: Rect(0, 0 - 0, 68); boundsInScreen: Rect(1027, 1106 - 1027, 1174); boundsInWindow: Rect(1027, 1106 - 1027, 1174); packageName: com.mrabuhaiba.widgets; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:50.848  7406  7406 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d2e4; boundsInParent: Rect(0, 0 - 0, 26); boundsInScreen: Rect(1027, 1257 - 1027, 1283); boundsInWindow: Rect(1027, 1257 - 1027, 1283); packageName: com.mrabuhaiba.widgets; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:50.850  7406  7406 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@112b5; boundsInParent: Rect(0, 0 - 39, 38); boundsInScreen: Rect(53, 1746 - -205, 1784); boundsInWindow: Rect(53, 1746 - -205, 1784); packageName: com.mrabuhaiba.widgets; className: android.widget.TextView; text: ٤×٤; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:50.850  7406  7406 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@11676; boundsInParent: Rect(0, 0 - 415, 546); boundsInScreen: Rect(53, 1283 - -296, 1829); boundsInWindow: Rect(53, 1283 - -296, 1829); packageName: com.mrabuhaiba.widgets; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:50.850  7406  7406 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1293b; boundsInParent: Rect(0, 0 - 415, 334); boundsInScreen: Rect(53, 1389 - -737, 1723); boundsInWindow: Rect(53, 1389 - -737, 1723); packageName: com.mrabuhaiba.widgets; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:50.851  7406  7406 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@13c00; boundsInParent: Rect(0, 0 - 0, 63); boundsInScreen: Rect(1027, 1829 - 1027, 1892); boundsInWindow: Rect(1027, 1829 - 1027, 1892); packageName: com.mrabuhaiba.widgets; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:50.851  7406  7406 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@14743; boundsInParent: Rect(0, 0 - 0, 26); boundsInScreen: Rect(1027, 1975 - 1027, 2001); boundsInWindow: Rect(1027, 1975 - 1027, 2001); packageName: com.mrabuhaiba.widgets; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:50.852  7406  7406 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@15a08; boundsInParent: Rect(0, 0 - 363, 63); boundsInScreen: Rect(638, 2452 - 1001, 2337); boundsInWindow: Rect(638, 2452 - 1001, 2337); packageName: com.mrabuhaiba.widgets; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:50.853  7406  7406 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@16ccd; boundsInParent: Rect(0, 0 - 363, 63); boundsInScreen: Rect(197, 2452 - 560, 2337); boundsInWindow: Rect(197, 2452 - 560, 2337); packageName: com.mrabuhaiba.widgets; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:50.853  7406  7406 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@17f92; boundsInParent: Rect(0, 0 - 363, 63); boundsInScreen: Rect(53, 2452 - 119, 2337); boundsInWindow: Rect(53, 2452 - 119, 2337); packageName: com.mrabuhaiba.widgets; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:50.853  7406  7406 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@18ad5; boundsInParent: Rect(0, 0 - 0, 63); boundsInScreen: Rect(1027, 2547 - 1027, 2337); boundsInWindow: Rect(1027, 2547 - 1027, 2337); packageName: com.mrabuhaiba.widgets; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:50.853  7406  7406 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@18e96; boundsInParent: Rect(0, 0 - 974, 83); boundsInScreen: Rect(53, 2610 - 1027, 2337); boundsInWindow: Rect(53, 2610 - 1027, 2337); packageName: com.mrabuhaiba.widgets; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:50.853  7406  7406 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@199d9; boundsInParent: Rect(0, 0 - 0, 26); boundsInScreen: Rect(1027, 2693 - 1027, 2337); boundsInWindow: Rect(1027, 2693 - 1027, 2337); packageName: com.mrabuhaiba.widgets; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:50.853  7406  7406 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@19d9a; boundsInParent: Rect(0, 0 - 974, 137); boundsInScreen: Rect(53, 2719 - 1027, 2337); boundsInWindow: Rect(53, 2719 - 1027, 2337); packageName: com.mrabuhaiba.widgets; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:20:50.859  7406  7406 W AccessibilityNodeInfoDumper: Fetch time: 14ms
+12-13 16:20:50.861  1644  3622 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-13 16:20:50.862   523   537 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-13 16:20:50.862   523   537 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-13 16:20:50.862   523   523 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-13 16:20:50.863  1644  1901 I AiAiEcho: Predicting[0]: 
+12-13 16:20:50.863  1644  1901 I AiAiEcho: EchoTargets: 
+12-13 16:20:50.863  1644  1901 I AiAiEcho: Filtered by AiAi flag check: 
+12-13 16:20:50.863  1644  1901 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-13 16:20:50.863  1644  1901 I AiAiEcho: Predicting[0]: 
+12-13 16:20:50.863  1644  1901 I AiAiEcho: EchoTargets: 
+12-13 16:20:50.863  1644  1901 I AiAiEcho: Filtered by AiAi flag check: 
+12-13 16:20:50.863  1644  1901 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-13 16:20:50.863  1644  1901 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-13 16:20:50.864  1644  1901 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-13 16:20:50.865  7406  7406 D AndroidRuntime: Shutting down VM
+12-13 16:20:50.865  1753  2211 I A       : NGA enabled in interactor.
+12-13 16:20:50.866  1753  2211 I A       : Nga state changed to NgaStateDetails{state=ENABLED, isSpecialExperience=false}
+12-13 16:20:50.867  1675  2887 I A       : Initializing all components
+12-13 16:20:50.868  1675  2887 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-13 16:20:50.868  1675  2887 I A       : [Memory] eligibility: StashEligibility{6}
+12-13 16:20:50.868  1675  2243 I A       : State changed: IDLE => IDLE by NGA_STATE_CHANGED and N/A with Optional.empty
+12-13 16:20:50.868   837   837 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-13 16:20:50.869  1675  2243 I A       : Recognizer choice: (recognizer_type: 1, recognizer_mode: 1, choice_reason: 4)
+12-13 16:20:50.875  1675  2243 I A       : onActiveStateChangeEvent: IDLE => IDLE
+12-13 16:20:50.875  1675  2243 I A       : #onActiveStateChangeEvent, newState: IDLE, previousState: IDLE.
+12-13 16:20:50.876  1675  2260 I A       : onIsEnabledChanged, isEnabled: false
+12-13 16:20:50.876  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:50.876  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:50.876  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:50.877  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:50.877  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:50.877  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:50.877  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:50.877  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:50.877  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:50.877  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:50.877  1675  2260 I A       : onOpaVisibilityChanged: false
+12-13 16:20:50.877  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:50.877  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:50.877  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:50.877  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:50.877  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:50.877  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:50.877  1675  2260 I A       : Setting session to type: NO_SESSION
+12-13 16:20:50.877  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:50.877  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:50.877  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:50.877  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:50.877  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:50.877  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:50.877  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:50.877  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:50.877  1675  2260 I A       : setNavBarVisible: GestureNavBarVisible{navbarVisible=true}
+12-13 16:20:50.877  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:50.877  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:50.877  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:50.877  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:50.877  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:50.877  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:20:50.877  1675  2260 I A       : onDisabled. Registered: false
+12-13 16:20:50.882  1675  2243 I A       : Initialize
+12-13 16:20:50.882  1675  2243 I A       : on opa visibility changed false
+12-13 16:20:50.882  1675  2243 I A       : on opa visibility changed false
+12-13 16:20:50.883  1675  2243 I A       : stopListening(NGA_PAUSED_UNKNOWN_REASON, NGA_CREATE), idleOverride=NOT_LISTENING
+12-13 16:20:50.888  1675  2243 I NgaEntryPointEventSendr: setupConnection
+12-13 16:20:50.895  1753  1753 I A       : Creating pss binder().
+12-13 16:20:50.897  1675  2243 I NgaEntryPointEventSendr: State changed: Disconnected => Connecting
+12-13 16:20:50.897  1675  2243 I NgaEntryPointEventSendr: onServiceConnected
+12-13 16:20:50.897  1753  3309 I A       : Calling beginBinderSession().
+12-13 16:20:50.897  1753  3309 I A       : beginBinderSession(): calling binder
+12-13 16:20:50.898  1675  2243 I NgaEntryPointEventSendr: State changed: Connecting => Ready
+12-13 16:20:50.900   523  2280 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+12-13 16:20:50.907  1675  2243 I A       : Successfully initialized all components
+12-13 16:20:50.908   523  2280 D OomAdjuster: Not killing cached processes
+12-13 16:20:50.909  1753  2854 I PBSessionCacheImpl: Deleted sessionId[7711572705447697] from persistence.
+12-13 16:20:50.909  1675  2243 I NgaEntryPointEventSendr: State changed: Ready => Disconnected (onOpaDisconnected)
+12-13 16:20:50.910  1753  2854 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 60] task was not run. Callback from Service received after client was disposed.
+12-13 16:20:50.914  1753  2854 W SearchServiceCore: Abort, client detached.
+12-13 16:20:54.207  6148  7309 I GMS_MM_Logger: Memory Metric Logging not allowed. Stopping.
+12-13 16:20:54.904   523   613 D ActivityManager: freezing 2135 com.google.android.contacts
+12-13 16:20:55.422  6148  6249 D TrafficStats: tagSocket(6) with statsTag=0x30001803, statsUid=-1
+12-13 16:20:56.521  2370  2370 W JobService: onNetworkChanged() not implemented in com.android.voicemail.impl.scheduling.TaskSchedulerJobService. Must override in a subclass.
+12-13 16:20:56.539   837   837 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-13 16:20:56.541   837   907 D EGL_emulation: app_time_stats: avg=29514.12ms min=29514.12ms max=29514.12ms count=1
+12-13 16:20:58.404   523  2280 D OomAdjuster: Not killing cached processes
+12-13 16:20:58.422   523   613 D ActivityManager: freezing 839 com.google.android.permissioncontroller
+12-13 16:20:59.028   523   768 D ConnectivityService: releasing NetworkRequest [ REQUEST id=147, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ] (release request)
+12-13 16:20:59.029   523   768 I ConnectivityService: Update capabilities for net 101 : -FOREGROUND
+12-13 16:20:59.031   337   337 I netd    : networkSetPermissionForNetwork(101, 1) <1.83ms>
+12-13 16:21:00.032   837   907 D EGL_emulation: app_time_stats: avg=3490.45ms min=3490.45ms max=3490.45ms count=1
+12-13 16:21:00.033  1644  1901 I AiAiEcho: Predicting[0]: 
+12-13 16:21:00.033  1644  1901 I AiAiEcho: EchoTargets: 
+12-13 16:21:00.033  1644  1901 I AiAiEcho: Filtered by AiAi flag check: 
+12-13 16:21:00.033  1644  1901 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-13 16:21:00.034  1644  1901 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-13 16:21:00.038   837   837 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-13 16:21:00.155  7323  7323 I MRBH    : glyphcheck slot=الشهر الهجري arabic=true glyphok=true glyphpix=ok
+12-13 16:21:00.155  7323  7323 I MRBH    : glyphcheck slot=الأرقام arabic=true glyphok=true glyphpix=ok
+12-13 16:21:00.157  7323  7323 I MRBH    : glyphcheck slot=الشهر الهجري arabic=true glyphok=true glyphpix=ok
+12-13 16:21:00.158  7323  7323 I MRBH    : glyphcheck slot=الأرقام arabic=true glyphok=true glyphpix=ok
+12-13 16:21:00.159  7323  7323 I MRBH    : glyphcheck slot=الشهر الهجري arabic=true glyphok=true glyphpix=ok
+12-13 16:21:00.159  7323  7323 I MRBH    : glyphcheck slot=الأرقام arabic=true glyphok=true glyphpix=ok
+12-13 16:21:00.161  7323  7323 I MRBH    : glyphcheck slot=الشهر الهجري arabic=true glyphok=true glyphpix=ok
+12-13 16:21:00.161  7323  7323 I MRBH    : glyphcheck slot=الأرقام arabic=true glyphok=true glyphpix=ok
+12-13 16:21:00.164  7323  7323 I MRBH    : glyphcheck slot=اليوم arabic=true glyphok=true glyphpix=ok
+12-13 16:21:00.164  7323  7323 I MRBH    : glyphcheck slot=الساعة arabic=true glyphok=true glyphpix=ok
+12-13 16:21:00.168  7323  7323 I MRBH    : glyphcheck slot=اليوم arabic=true glyphok=true glyphpix=ok
+12-13 16:21:00.168  7323  7323 I MRBH    : glyphcheck slot=الساعة arabic=true glyphok=true glyphpix=ok
+12-13 16:21:00.169  7323  7323 I MRBH    : glyphcheck slot=الشهر الهجري arabic=true glyphok=true glyphpix=ok
+12-13 16:21:00.171  7323  7323 I MRBH    : glyphcheck slot=الشهر الميلادي arabic=true glyphok=true glyphpix=ok
+12-13 16:21:00.173  7323  7323 I MRBH    : glyphcheck slot=الساعة arabic=true glyphok=true glyphpix=ok
+12-13 16:21:00.204  7323  7339 D EGL_emulation: app_time_stats: avg=2265.19ms min=33.02ms max=24187.39ms count=11
+12-13 16:21:02.595  6148  7309 I ContentMaintenance: Internal cache bytes used: 0; limit: 100000000; download size: 0
+12-13 16:21:02.596  6148  7309 I RealtimeCacheCleanup: Beginning Realtime garbage collection.
+12-13 16:21:02.597  6148  7309 I RealtimeCacheCleanup: Finished Realtime garbage collection.
+12-13 16:21:05.943   523  2280 D OomAdjuster: Not killing cached processes
+12-13 16:21:06.520   837   837 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-13 16:21:06.704   837   837 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-13 16:21:09.708   837   837 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-13 16:21:11.260   523   613 D ActivityManager: freezing 1596 com.google.android.apps.wellbeing
+12-13 16:21:11.261   523   613 D ActivityManager: freezing 1967 com.google.process.gapps
+12-13 16:21:11.261   523   613 D ActivityManager: freezing 1955 com.android.keychain
+12-13 16:21:11.261   523   613 D ActivityManager: freezing 1058 com.android.settings
+12-13 16:21:11.261   523   613 D ActivityManager: freezing 3859 com.android.dynsystem:dynsystem
+12-13 16:21:11.261   523   613 D ActivityManager: freezing 3814 com.android.dynsystem
+12-13 16:21:11.262   523   613 D ActivityManager: freezing 2259 com.android.localtransport
+12-13 16:21:12.712   837   837 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-13 16:21:15.716   837   837 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-13 16:21:16.521   837   837 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-13 16:21:17.181  7426  7426 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 16:21:17.181  7426  7426 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 16:21:17.193   136   136 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-13 16:21:17.193  7426  7427 I Gralloc4: mapper 4.x is not supported
+12-13 16:21:17.359     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-13 16:21:17.893  7430  7430 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-13 16:21:17.897  7430  7430 I AndroidRuntime: Using default boot image
+12-13 16:21:17.897  7430  7430 I AndroidRuntime: Leaving lock profiling enabled
+12-13 16:21:17.898  7430  7430 I app_process: Core platform API reporting enabled, enforcing=false
+12-13 16:21:17.899  7430  7430 I app_process: Using CollectorTypeCC GC.
+12-13 16:21:17.950  7430  7430 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-13 16:21:17.958  7430  7430 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-13 16:21:17.959  7430  7430 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-13 16:21:17.963  7430  7430 W app_process: Unexpected CPU variant for x86: x86_64.
+12-13 16:21:17.963  7430  7430 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-13 16:21:17.964  7430  7430 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-13 16:21:17.965  7430  7430 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-13 16:21:17.976  7430  7430 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-13 16:21:17.978  7430  7430 D UiAutomationConnection: Created on user UserHandle{0}
+12-13 16:21:17.978  7430  7430 I UiAutomation: Initialized for user 0 on display 0
+12-13 16:21:17.978  7430  7430 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-13 16:21:17.978   523  2280 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-13 16:21:17.979   523  2280 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-13 16:21:17.979   523  2280 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-13 16:21:17.980  1644  3622 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-13 16:21:17.980  1644  1901 I AiAiEcho: Predicting[0]: 
+12-13 16:21:17.980  1644  1901 I AiAiEcho: EchoTargets: 
+12-13 16:21:17.980  1644  1901 I AiAiEcho: Filtered by AiAi flag check: 
+12-13 16:21:17.980  1644  1901 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-13 16:21:17.981  1644  1901 I AiAiEcho: Predicting[0]: 
+12-13 16:21:17.981  1644  1901 I AiAiEcho: EchoTargets: 
+12-13 16:21:17.981  1644  1901 I AiAiEcho: Filtered by AiAi flag check: 
+12-13 16:21:17.981  1644  1901 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-13 16:21:17.981  1644  1901 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-13 16:21:17.981  1644  1901 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-13 16:21:17.981   837   837 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-13 16:21:17.983   523   523 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-13 16:21:17.984   523  2459 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-13 16:21:17.984  1644  2303 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-13 16:21:17.984  1644  1901 I AiAiEcho: Predicting[0]: 
+12-13 16:21:17.984  1644  1901 I AiAiEcho: EchoTargets: 
+12-13 16:21:17.984  1644  1901 I AiAiEcho: Filtered by AiAi flag check: 
+12-13 16:21:17.984  1644  1901 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-13 16:21:17.984  1644  1901 I AiAiEcho: Predicting[0]: 
+12-13 16:21:17.984  1644  1901 I AiAiEcho: EchoTargets: 
+12-13 16:21:17.984  1644  1901 I AiAiEcho: Filtered by AiAi flag check: 
+12-13 16:21:17.984  1644  1901 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-13 16:21:17.985  1644  1901 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-13 16:21:17.985  1753  2244 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-13 16:21:17.985  1644  1901 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-13 16:21:17.985  1753  2244 I A       : Nga state changed to NgaStateDetails{state=DISABLED, isSpecialExperience=false}
+12-13 16:21:17.986  1675  2887 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-13 16:21:17.986  1675  2887 I A       : [Memory] eligibility: StashEligibility{4}
+12-13 16:21:17.986  1675  2260 I A       : Unsubscribed to apa or classic variant change.
+12-13 16:21:17.990  7430  7444 V UiAutomation: Init UiAutomation@be88e45[id=18, displayId=0, flags=0]
+12-13 16:21:17.995   837   837 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-13 16:21:18.397   523   617 D OomAdjuster: Not killing cached processes
+12-13 16:21:18.405  6148  7448 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-13 16:21:18.413  6148  7448 I ChimeraConfigurator: Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+12-13 16:21:18.420  6148  7448 I GmsDebugLogger: [73] 1801
+12-13 16:21:18.421  6148  7448 W ZappDownloader: No successful module downloads for requested features [vision.ocr].
+12-13 16:21:18.422  6148  7448 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-13 16:21:18.427  6148  7448 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-13 16:21:18.427  6148  7448 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-13 16:21:18.429  6148  7446 W Vision  : Request for optional module download of ocr failed. Request again.
+12-13 16:21:18.429  6148  7446 W Vision  : Would have logged:
+12-13 16:21:18.429  6148  7446 W Vision  : # dsae@37884fe7
+12-13 16:21:18.430  6148  7446 I Vision  : Schedule retrying download ocr at 240299 with backoff 40 seconds
+12-13 16:21:18.720   837   837 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-13 16:21:18.992  7430  7430 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c3e3; boundsInParent: Rect(0, 0 - 0, 68); boundsInScreen: Rect(1027, 1106 - 1027, 1174); boundsInWindow: Rect(1027, 1106 - 1027, 1174); packageName: com.mrabuhaiba.widgets; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:21:18.992  7430  7430 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d2e7; boundsInParent: Rect(0, 0 - 0, 26); boundsInScreen: Rect(1027, 1257 - 1027, 1283); boundsInWindow: Rect(1027, 1257 - 1027, 1283); packageName: com.mrabuhaiba.widgets; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:21:18.995  7430  7430 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@112b8; boundsInParent: Rect(0, 0 - 39, 38); boundsInScreen: Rect(53, 1746 - -205, 1784); boundsInWindow: Rect(53, 1746 - -205, 1784); packageName: com.mrabuhaiba.widgets; className: android.widget.TextView; text: ٤×٤; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:21:18.995  7430  7430 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@11679; boundsInParent: Rect(0, 0 - 415, 546); boundsInScreen: Rect(53, 1283 - -296, 1829); boundsInWindow: Rect(53, 1283 - -296, 1829); packageName: com.mrabuhaiba.widgets; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:21:18.995  7430  7430 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1293e; boundsInParent: Rect(0, 0 - 415, 334); boundsInScreen: Rect(53, 1389 - -737, 1723); boundsInWindow: Rect(53, 1389 - -737, 1723); packageName: com.mrabuhaiba.widgets; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:21:18.995  7430  7430 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@13c03; boundsInParent: Rect(0, 0 - 0, 63); boundsInScreen: Rect(1027, 1829 - 1027, 1892); boundsInWindow: Rect(1027, 1829 - 1027, 1892); packageName: com.mrabuhaiba.widgets; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:21:18.996  7430  7430 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@14746; boundsInParent: Rect(0, 0 - 0, 26); boundsInScreen: Rect(1027, 1975 - 1027, 2001); boundsInWindow: Rect(1027, 1975 - 1027, 2001); packageName: com.mrabuhaiba.widgets; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:21:18.997  7430  7430 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@15a0b; boundsInParent: Rect(0, 0 - 363, 63); boundsInScreen: Rect(638, 2452 - 1001, 2337); boundsInWindow: Rect(638, 2452 - 1001, 2337); packageName: com.mrabuhaiba.widgets; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:21:18.997  7430  7430 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@16cd0; boundsInParent: Rect(0, 0 - 363, 63); boundsInScreen: Rect(197, 2452 - 560, 2337); boundsInWindow: Rect(197, 2452 - 560, 2337); packageName: com.mrabuhaiba.widgets; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:21:18.998  7430  7430 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@17f95; boundsInParent: Rect(0, 0 - 363, 63); boundsInScreen: Rect(53, 2452 - 119, 2337); boundsInWindow: Rect(53, 2452 - 119, 2337); packageName: com.mrabuhaiba.widgets; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:21:18.998  7430  7430 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@18ad8; boundsInParent: Rect(0, 0 - 0, 63); boundsInScreen: Rect(1027, 2547 - 1027, 2337); boundsInWindow: Rect(1027, 2547 - 1027, 2337); packageName: com.mrabuhaiba.widgets; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:21:18.998  7430  7430 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@18e99; boundsInParent: Rect(0, 0 - 974, 83); boundsInScreen: Rect(53, 2610 - 1027, 2337); boundsInWindow: Rect(53, 2610 - 1027, 2337); packageName: com.mrabuhaiba.widgets; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:21:18.998  7430  7430 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@199dc; boundsInParent: Rect(0, 0 - 0, 26); boundsInScreen: Rect(1027, 2693 - 1027, 2337); boundsInWindow: Rect(1027, 2693 - 1027, 2337); packageName: com.mrabuhaiba.widgets; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:21:18.998  7430  7430 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@19d9d; boundsInParent: Rect(0, 0 - 974, 137); boundsInScreen: Rect(53, 2719 - 1027, 2337); boundsInWindow: Rect(53, 2719 - 1027, 2337); packageName: com.mrabuhaiba.widgets; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 16:21:19.005  7430  7430 W AccessibilityNodeInfoDumper: Fetch time: 15ms
+12-13 16:21:19.008   523  2459 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-13 16:21:19.008  1644  3622 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-13 16:21:19.009   523  2459 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-13 16:21:19.009  1644  1901 I AiAiEcho: Predicting[0]: 
+12-13 16:21:19.009  1644  1901 I AiAiEcho: EchoTargets: 
+12-13 16:21:19.009  1644  1901 I AiAiEcho: Filtered by AiAi flag check: 
+12-13 16:21:19.009  1644  1901 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-13 16:21:19.009  1644  1901 I AiAiEcho: Predicting[0]: 
+12-13 16:21:19.009  1644  1901 I AiAiEcho: EchoTargets: 
+12-13 16:21:19.009  1644  1901 I AiAiEcho: Filtered by AiAi flag check: 
+12-13 16:21:19.009  1644  1901 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-13 16:21:19.009  1644  1901 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-13 16:21:19.010  1644  1901 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-13 16:21:19.010  7430  7430 D AndroidRuntime: Shutting down VM
+12-13 16:21:19.012  1753  2244 I A       : NGA enabled in interactor.
+12-13 16:21:19.012  1753  2244 I A       : Nga state changed to NgaStateDetails{state=ENABLED, isSpecialExperience=false}
+12-13 16:21:19.013  1675  2887 I A       : Initializing all components
+12-13 16:21:19.016  1675  2243 I A       : State changed: IDLE => IDLE by NGA_STATE_CHANGED and N/A with Optional.empty
+12-13 16:21:19.016  1675  2243 I A       : Recognizer choice: (recognizer_type: 1, recognizer_mode: 1, choice_reason: 4)
+12-13 16:21:19.017  1675  2260 I A       : onIsEnabledChanged, isEnabled: false
+12-13 16:21:19.017  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:21:19.017  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:21:19.017  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:21:19.017  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:21:19.017  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:21:19.017  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:21:19.017  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:21:19.017  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:21:19.017  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:21:19.017  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:21:19.017  1675  2260 I A       : onOpaVisibilityChanged: false
+12-13 16:21:19.017  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:21:19.017  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:21:19.017  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:21:19.017  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:21:19.017  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:21:19.017  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:21:19.018  1675  2260 I A       : Setting session to type: NO_SESSION
+12-13 16:21:19.018  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:21:19.018  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:21:19.018  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:21:19.018  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:21:19.018  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:21:19.018  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:21:19.018  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:21:19.018  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:21:19.018  1675  2260 I A       : setNavBarVisible: GestureNavBarVisible{navbarVisible=true}
+12-13 16:21:19.018  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:21:19.018  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:21:19.018  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:21:19.018  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:21:19.018  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:21:19.018  1675  2260 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-13 16:21:19.018  1675  2260 I A       : onDisabled. Registered: false
+12-13 16:21:19.018  1675  2887 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-13 16:21:19.018  1675  2887 I A       : [Memory] eligibility: StashEligibility{6}
+12-13 16:21:19.019   523   523 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-13 16:21:19.019  1675  2243 I A       : onActiveStateChangeEvent: IDLE => IDLE
+12-13 16:21:19.019  1675  2243 I A       : #onActiveStateChangeEvent, newState: IDLE, previousState: IDLE.
+12-13 16:21:19.021  1675  2243 I A       : Initialize
+12-13 16:21:19.022  1675  2243 I A       : on opa visibility changed false
+12-13 16:21:19.022  1675  2243 I A       : on opa visibility changed false
+12-13 16:21:19.022  1675  2243 I A       : stopListening(NGA_PAUSED_UNKNOWN_REASON, NGA_CREATE), idleOverride=NOT_LISTENING
+12-13 16:21:19.034  1675  2243 I NgaEntryPointEventSendr: setupConnection
+12-13 16:21:19.039   523   596 W ProcessStats: Tracking association SourceState{8adb3c0 com.google.android.googlequicksearchbox:interactor/10132 BFgs #13849} whose proc state 4 is better than process ProcessState{42d9687 com.google.android.googlequicksearchbox:search/10132 pkg=com.google.android.googlequicksearchbox} proc state 14 (5 skipped)
+12-13 16:21:19.040  1675  2243 I NgaEntryPointEventSendr: State changed: Disconnected => Connecting
+12-13 16:21:19.043  1675  2243 I A       : Successfully initialized all components
+12-13 16:21:19.046  1753  1753 I A       : Creating pss binder().
+12-13 16:21:19.046  1675  2243 I NgaEntryPointEventSendr: onServiceConnected
+12-13 16:21:19.047  1753  2921 I A       : Calling beginBinderSession().
+12-13 16:21:19.047  1753  2921 I A       : beginBinderSession(): calling binder
+12-13 16:21:19.048  1675  2243 I NgaEntryPointEventSendr: State changed: Connecting => Ready
+12-13 16:21:19.050   523  2262 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+12-13 16:21:19.058   837   837 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-13 16:21:19.060  1753  2854 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 241] task was not run. Callback from Service received after client was disposed.
+12-13 16:21:19.060  1753  2854 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 241] task was not run. Callback from Service received after client was disposed.
+12-13 16:21:19.061  1753  3293 I PBSessionCacheImpl: Deleted sessionId[7711572705447700] from persistence.
+12-13 16:21:19.062  1753  2854 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 60] task was not run. Callback from Service received after client was disposed.
+12-13 16:21:19.063  1753  2854 W SearchServiceCore: Abort, client detached.
+12-13 16:21:19.071  1675  2243 I NgaEntryPointEventSendr: State changed: Ready => Disconnected (onOpaDisconnected)
+12-13 16:21:19.090  1675  1675 V ClearcutMetricXmitter: Transmission is done.
+12-13 16:21:20.248     0     0 I logd    : logdr: UID=0 GID=0 PID=7455 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
