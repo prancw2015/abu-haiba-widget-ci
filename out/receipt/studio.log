@@ -1,0 +1,75 @@
+==== PART A: the update keeps version and settings ====
+adb root: adbd is already running as root
+install old: Performing Streamed Install
+Success
+appops: 
+appops check: REQUEST_INSTALL_PACKAGES: allow
+version before: versionName=0.8.17
+A hosts before: [(57, 223, 1023, 809)]
+PREFS before list: widget_cfg.xml
+PREFS before hash: ea840473935371c11cd54ed249f0ad16  widget_cfg.xml
+1762 widget_cfg.xml
+PREFS before body: <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="cfg_2">{&quot;v&quot;:2,&quot;ex&quot;:[],&quot;d&quot;:3,&quot;s&quot;:1,&quot;p&quot;:0,&quot;f&quot;:0,&quot;uf&quot;:&quot;&quot;,&quot;fd&quot;:-1,&quot;fm&quot;:-1,&quot;fh&quot;:-1,&quot;fc&quot;:-1,&quot;fn&quot;:-1,&quot;date&quot;:true,&quot;hijri&quot;:true,&quot;sec&quot;:false,&quot;h24&quot;:true,&quot;ar&quot;:true,&quot;tick&quot;:true,&quot;bat&quot;:false,&quot;kash&quot;:false,&quot;kamt&quot;:0,&quot;fade&quot;:false,&quot;fsz&quot;:20,&quot;fedg&quot;:1,&quot;fcol&quot;:0,&quot;ia&quot;:100,&quot;ba&quot;:100,&quot;bs&quot;:0,&quot;bi&quot;:0,&quot;wx&quot;:false,&quot;pr&quot;:false,&quot;ak&quot;:false,&quot;akm&quot;:60,&quot;aks&quot;:0,&quot;aka&quot;:true,&quot;pa&quot;:0.5,&quot;pya&quot;:0.9399999976158142,&quot;aa&quot;:1,&quot;pxt&quot;:0.5,&quot;pyt&quot;:0.699999988079071,&quot;atx&quot;:1,&quot;txt&quot;:&quot;نص جديد&quot;,&quot;zd&quot;:1,&quot;zc&quot;:1,&quot;zt&quot;:1,&quot;zh&quot;:1,&quot;za&quot;:1,&quot;zx&quot;:1,&quot;cd&quot;:0,&quot;cc&quot;:0,&quot;ct&quot;:0,&quot;ch&quot;:0,&quot;ca&quot;:0,&quot;cx&quot;:0,&quot;dv&quot;:0,&quot;dc&quot;:0,&quot;dp&quot;:2,&quot;em&quot;:0,&quot;ec&quot;:3,&quot;es&quot;:1,&quot;mo&quot;:0,&quot;ps&quot;:1,&quot;st&quot;:false,&quot;stn&quot;:&quot;&quot;,&quot;sd&quot;:true,&quot;sc&quot;:true,&quot;ord&quot;:&quot;day,clock,date,hijri,adhkar&quot;,&quot;gon&quot;:&quot;&quot;,&quot;ton&quot;:true,&quot;ad&quot;:1,&quot;ac&quot;:1,&quot;adt&quot;:1,&quot;ah&quot;:1,&quot;pd&quot;:0.5,&quot;pyd&quot;:0.20000000298023224,&quot;pc&quot;:0.5,&quot;pyc&quot;:0.46000000834465027,&quot;pt&quot;:0.5,&quot;ph&quot;:0.5,&quot;pyh&quot;:0.8500000238418579}</string>
+</map>
+WIDGETS before count: 20
+WIDGETS before ids: [28] provider ProviderId{user:0, app:10192, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogSmall}}
+  [29] provider ProviderId{user:0, app:10192, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogWide}}
+  [30] provider ProviderId{user:0, app:10192, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogLarge}}
+  [31] provider ProviderId{user:0, app:10192, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalSmall}}
+  [32] provider ProviderId{user:0, app:10192, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widg
+tabs: ['كل ودجت أبو هيبة في مكان واحد', 'الرئيسية', 'تناظرية عريضة', '٤×٢ · ٦ ألوان · ٦ خطوط', 'أضف إلى الشاشة', 'الساعة', 'المعرض', 'تناظرية', '٢×٢', 'تناظرية', '٤×٢', 'تناظرية', 'التاريخ والمواقيت', 'الرئيسية', 'الرياضة']
+tap 'حسابي' at (118,2253)
+tap 'تحديث التطبيق' at (619,1798)
+update row found: True
+dialog: ['تحديث متاح', 'إصدار جديد: 0.8.23&#10;عندك: 0.8.17&#10;&#10;الكارت بقى بيتّرسم بمقاس المكان اللي اللانشر بيديهوله، فالصورة بتطلع بنفس بكسل الشاشة بدل ما اللانشر يمدّها. ده اتقاس على ٤×٢ و٢×٢. كارت ٤×٦ لسه محتاج تأكيد على الموبايل. وفي كارت الكلوك: التاريخ الهجري بقى على اليمين والميلادي على الشمال، وكل سنة فوق تاريخها، وكشيدة اسم اليوم بقت شغالة. والدوسة على الكارت: الساعة تفتح تطبيق الساعة، والتاريخ يفتح التقويم، وسطر الطقس يفتح اللي بيعالج الطقس على الجهاز، وباقي الكارت مبيعملش حاجة.', 'بعدين', 'نزّل وثبّت']
+tap 'نزّل وثبّت' at (884,1641)
+download tapped, waiting
+   5s focus=com.google.android.packageinstaller
+installer screen: ['Abu Haiba Widget', 'Do you want to update this app?', 'Cancel', 'Update']
+tap 'Update' at (888,1379)
+install tapped, waiting
+version after: versionName=0.8.23
+focus after: com.google.android.packageinstaller
+PREFS after list: widget_cfg.xml
+PREFS after hash: ea840473935371c11cd54ed249f0ad16  widget_cfg.xml
+1762 widget_cfg.xml
+PREFS after body: <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="cfg_2">{&quot;v&quot;:2,&quot;ex&quot;:[],&quot;d&quot;:3,&quot;s&quot;:1,&quot;p&quot;:0,&quot;f&quot;:0,&quot;uf&quot;:&quot;&quot;,&quot;fd&quot;:-1,&quot;fm&quot;:-1,&quot;fh&quot;:-1,&quot;fc&quot;:-1,&quot;fn&quot;:-1,&quot;date&quot;:true,&quot;hijri&quot;:true,&quot;sec&quot;:false,&quot;h24&quot;:true,&quot;ar&quot;:true,&quot;tick&quot;:true,&quot;bat&quot;:false,&quot;kash&quot;:false,&quot;kamt&quot;:0,&quot;fade&quot;:false,&quot;fsz&quot;:20,&quot;fedg&quot;:1,&quot;fcol&quot;:0,&quot;ia&quot;:100,&quot;ba&quot;:100,&quot;bs&quot;:0,&quot;bi&quot;:0,&quot;wx&quot;:false,&quot;pr&quot;:false,&quot;ak&quot;:false,&quot;akm&quot;:60,&quot;aks&quot;:0,&quot;aka&quot;:true,&quot;pa&quot;:0.5,&quot;pya&quot;:0.9399999976158142,&quot;aa&quot;:1,&quot;pxt&quot;:0.5,&quot;pyt&quot;:0.699999988079071,&quot;atx&quot;:1,&quot;txt&quot;:&quot;نص جديد&quot;,&quot;zd&quot;:1,&quot;zc&quot;:1,&quot;zt&quot;:1,&quot;zh&quot;:1,&quot;za&quot;:1,&quot;zx&quot;:1,&quot;cd&quot;:0,&quot;cc&quot;:0,&quot;ct&quot;:0,&quot;ch&quot;:0,&quot;ca&quot;:0,&quot;cx&quot;:0,&quot;dv&quot;:0,&quot;dc&quot;:0,&quot;dp&quot;:2,&quot;em&quot;:0,&quot;ec&quot;:3,&quot;es&quot;:1,&quot;mo&quot;:0,&quot;ps&quot;:1,&quot;st&quot;:false,&quot;stn&quot;:&quot;&quot;,&quot;sd&quot;:true,&quot;sc&quot;:true,&quot;ord&quot;:&quot;day,clock,date,hijri,adhkar&quot;,&quot;gon&quot;:&quot;&quot;,&quot;ton&quot;:true,&quot;ad&quot;:1,&quot;ac&quot;:1,&quot;adt&quot;:1,&quot;ah&quot;:1,&quot;pd&quot;:0.5,&quot;pyd&quot;:0.20000000298023224,&quot;pc&quot;:0.5,&quot;pyc&quot;:0.46000000834465027,&quot;pt&quot;:0.5,&quot;ph&quot;:0.5,&quot;pyh&quot;:0.8500000238418579}</string>
+</map>
+WIDGETS after count: 20
+WIDGETS after ids: [28] provider ProviderId{user:0, app:10192, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogSmall}}
+  [29] provider ProviderId{user:0, app:10192, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogWide}}
+  [30] provider ProviderId{user:0, app:10192, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogLarge}}
+  [31] provider ProviderId{user:0, app:10192, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalSmall}}
+  [32] provider ProviderId{user:0, app:10192, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widg
+A hosts after: [(57, 223, 1023, 809)]
+A livesize: 12-13 22:17:56.655  6424  6424 I MRBH    : livesize id=2 dp=368x223 px=966x585
+12-13 22:17:57.367  6424  6424 I MRBH    : card slices id=2 px=966x585 bytes=2260440 via=file
+12-13 22:17:57.454  6424  6424 I MRBH    : livesize id=2 dp=368x223 px=966x585
+12-13 22:17:57.582  6424  6424 I MRBH    : card slices id=2 px=966x585 bytes=2260440 via=file
+12-13 22:18:02.637  6424  6424 I MRBH    : livesize id=2 dp=368x223 px=966x585
+12-13 22:18:02.683  6424  6424 I MRBH    : card slices id=2 px=966x585 bytes=2260440 via=file
+==== PART B: a six-row grid, and a card stretched to six rows ====
+B wm size: Physical size: 1080x2400
+B wm density: Physical density: 420
+B wm size now: Physical size: 1080x2400
+Override size: 1080x2900
+B hosts after resize: []
+B hosts after pin: [(57, 317, 1023, 903), (57, 945, 1023, 1531)]
+B card box: (57, 317, 1023, 903)
+B nodes after long press: []
+B drag 1 -> []
+B drag 2 -> []
+B drag 3 -> []
+B hosts final: [(57, 317, 1023, 1217), (57, 1259, 1023, 1845)]
+B livesize final: 12-13 22:18:48.452  6424  6424 I MRBH    : livesize id=3 dp=368x223 px=966x585
+12-13 22:18:48.513  6424  6424 I MRBH    : card slices id=3 px=966x585 bytes=2260440 via=file
+12-13 22:19:00.503  6424  6424 I MRBH    : livesize id=2 dp=368x223 px=966x585
+12-13 22:19:00.548  6424  6424 I MRBH    : card slices id=2 px=966x585 bytes=2260440 via=file
+12-13 22:19:00.551  6424  6424 I MRBH    : livesize id=3 dp=368x223 px=966x585
+12-13 22:19:00.595  6424  6424 I MRBH    : card slices id=3 px=966x585 bytes=2260440 via=file
+12-13 22:19:14.518  6424  6424 I MRBH    : livesize id=2 dp=368x342 px=966x898
+12-13 22:19:14.757  6424  6424 I MRBH    : card slices id=2 px=966x898 bytes=3469872 via=file
