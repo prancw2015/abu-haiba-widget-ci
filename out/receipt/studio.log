@@ -1,0 +1,53 @@
+adb root: adbd is already running as root
+---- prayer 0.8.22 ----
+install 0.8.22: Performing Streamed Install
+Success
+version: versionName=0.8.22
+0.8.22 place set: True
+0.8.22 app_prefs: <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <int name="wx_t" value="18" />
+    <string name="wx_s">clear</string>
+    <string name="city">مركز الحمام</string>
+    <int name="wx_p" value="0" />
+    <long name="wx_at" value="1797203998380" />
+    <float name="lon" value="31.502"
+pin 0.8.22: tapped Add to home screen
+cache 0.8.22: ids=[2]
+cache 0.8.22: id=2 slices=5
+stitched p1-0822-card (966, 585)
+LOG 0.8.22: 12-14 01:26:23.495  4659  4659 I MRBH    : livesize id=2 dp=368x223 px=966x585
+12-14 01:26:23.727  4659  4659 I MRBH    : card slices id=2 px=966x585 bytes=2260440 via=file
+12-14 01:26:23.846  4659  4659 I MRBH    : livesize id=2 dp=368x223 px=966x585
+12-14 01:26:23.959  4659  4659 I MRBH    : card slices id=2 px=966x585 bytes=2260440 via=file
+---- prayer 0.8.24 ----
+install 0.8.24: Performing Streamed Install
+Success
+version: versionName=0.8.24
+0.8.24 place set: True
+0.8.24 app_prefs: <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <int name="wx_t" value="18" />
+    <string name="wx_s">clear</string>
+    <string name="city">مركز الحمام</string>
+    <int name="wx_p" value="0" />
+    <long name="wx_at" value="1797204041412" />
+    <float name="lon" value="31.502"
+pin 0.8.24: tapped Add to home screen
+cache 0.8.24: ids=[3]
+cache 0.8.24: id=3 slices=5
+stitched p2-0824-card (966, 585)
+LOG 0.8.24: 12-14 01:27:05.239  6245  6245 I MRBH    : livesize id=3 dp=368x223 px=966x585
+12-14 01:27:05.403  6245  6245 I MRBH    : card slices id=3 px=966x585 bytes=2260440 via=file
+12-14 01:27:05.445  6245  6245 I MRBH    : livesize id=3 dp=368x223 px=966x585
+12-14 01:27:05.528  6245  6245 I MRBH    : card slices id=3 px=966x585 bytes=2260440 via=file
+==== the 4x4 box, to get the row height ====
+pin 4x4: tapped Add to home screen
+pin 4x4 ok=True
+cache 4x4: ids=[3, 4]
+cache 4x4: id=4 slices=5
+stitched grid-4x4 (966, 1213)
+GRID LOG: 12-14 01:27:28.649  6563  6563 I MRBH    : livesize id=4 dp=368x462 px=966x1213
+12-14 01:27:29.018  6563  6563 I MRBH    : card slices id=4 px=966x1213 bytes=4687032 via=file
+12-14 01:27:29.066  6563  6563 I MRBH    : livesize id=4 dp=368x462 px=966x1213
+12-14 01:27:29.189  6563  6563 I MRBH    : card slices id=4 px=966x1213 bytes=4687032 via=file
