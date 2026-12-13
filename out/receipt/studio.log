@@ -1,0 +1,50 @@
+adb root: adbd is already running as root
+---- prayer 0.8.22 ----
+install 0.8.22: Performing Streamed Install
+Success
+version: versionName=0.8.22
+pin 0.8.22: tapped Add to home screen
+0.8.22: widget id 2
+prefs files: widget_cfg.xml
+push: ushed, 0 skipped. 22.4 MB/s (1892 bytes in 0.000s)
+prefs ok=True: <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="cfg_2">{&quot;v&quot;:2,&quot;ex&quot;:[],&quot;d&quot;:6,&quot;s&quot;:1,&quot;p&quot;:0,&quot;f&quot;:0,&quot;uf&quot;:&quot;&quot;,&quot;fd&quot;:-1,&quot;f
+0.8.22: place written=True
+cache 0.8.22: ids=[2]
+cache 0.8.22: id=2 slices=5
+stitched p1-0822-card (966, 585)
+LOG 0.8.22: 12-14 00:55:55.250  4825  4825 I MRBH    : setkash id=2 kash=false amt=0
+12-14 00:55:57.608  4825  4825 I MRBH    : livesize id=2 dp=368x223 px=966x585
+12-14 00:55:57.728  4825  4825 I MRBH    : card slices id=2 px=966x585 bytes=2260440 via=file
+12-14 00:56:02.758  4825  4825 I MRBH    : livesize id=2 dp=368x223 px=966x585
+12-14 00:56:02.867  4825  4825 I MRBH    : card slices id=2 px=966x585 bytes=2260440 via=file
+---- prayer 0.8.24 ----
+install 0.8.24: Performing Streamed Install
+Success
+version: versionName=0.8.24
+pin 0.8.24: tapped Add to home screen
+0.8.24: widget id 3
+prefs files: widget_cfg.xml
+push: ushed, 0 skipped. 27.1 MB/s (1892 bytes in 0.000s)
+prefs ok=True: <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="cfg_3">{&quot;v&quot;:2,&quot;ex&quot;:[],&quot;d&quot;:6,&quot;s&quot;:1,&quot;p&quot;:0,&quot;f&quot;:0,&quot;uf&quot;:&quot;&quot;,&quot;fd&quot;:-1,&quot;f
+0.8.24: place written=True
+cache 0.8.24: ids=[3]
+cache 0.8.24: id=3 slices=5
+stitched p2-0824-card (966, 585)
+LOG 0.8.24: 12-14 00:56:25.488  5275  5275 I MRBH    : livesize id=3 dp=368x223 px=966x585
+12-14 00:56:25.655  5275  5275 I MRBH    : card slices id=3 px=966x585 bytes=2260440 via=file
+12-14 00:56:43.719  5955  5955 I MRBH    : setkash id=3 kash=false amt=0
+12-14 00:56:43.730  5955  5955 I MRBH    : livesize id=3 dp=368x223 px=966x585
+12-14 00:56:43.826  5955  5955 I MRBH    : card slices id=3 px=966x585 bytes=2260440 via=file
+==== tall 4x6 on a six-row grid ====
+wm size: Physical size: 1080x2400 | Override size: 1080x2900
+pin tall: no confirm button; screen=['كل ودجت أبو هيبة في مكان واحد', 'الرئيسية', 'تناظرية عريضة', '٤×٢ · ٦ ألوان · ٦ خطوط', 'أضف إلى الشاشة', 'الساعة', 'المعرض', 'تناظرية']
+tall pinned=False id=-1
+cache tall: ids=[3]
+cache tall: id=3 slices=5
+stitched tall-card (966, 585)
+TALL LOG: 12-14 00:57:15.332  6351  6351 I MRBH    : pin: slot=9 supported=true
+12-14 00:57:15.341  6351  6351 I MRBH    : pin: request=true for com.mrabuhaiba.widgets.ClockTall
