@@ -1,4 +1,4 @@
-name: Widget 0.8 card zones and frame check
+name: Widget update keeps settings, and a six-row card box
 on:
   workflow_dispatch: null
 permissions:
@@ -10,21 +10,275 @@ jobs:
     steps:
     - uses: actions/checkout@v4
     - name: Enable KVM
-      run: 'echo ''KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"'' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-
+      run: |
+        echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
         sudo udevadm control --reload-rules
-
         sudo udevadm trigger --name-match=kvm
-
-        '
     - name: Decode the test APKs
       env:
         APK_PASS: ${{ secrets.CI_APK_PASS }}
-      run: "set -e\nmkdir -p out/receipt\nfor pair in \"apk/app.enc app.apk NEW\" \"apk/old.enc old.apk OLD\"; do\n  set -- $pair\n  openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in $1 -out $2 -pass env:APK_PASS\n  sha256sum $2 | tee -a out/receipt/apk.txt\ndone\ngrep -q 2f094c00df96e6b01543d945af039761991c8abe547c93ee9213ff95268a43f0 out/receipt/apk.txt || { echo \"NEW APK HASH MISMATCH\"; exit 1; }\ngrep -q 088c6161f345f05e5d12d2dd562972b30561682a3334a43833c99aa7d56aa4dc out/receipt/apk.txt || { echo \"OLD APK HASH MISMATCH\"; exit 1; }\necho \"both APKs match\"\n"
-    - name: The picture libraries the harness needs
-      run: python3 -m pip install --quiet --disable-pip-version-check pillow numpy
-    - name: Write the explorer
-      run: "mkdir -p ci out/receipt\ncat > ci/w25.py <<'PY'\n# -*- coding: utf-8 -*-\n\"\"\"The update, end to end: previous release -> update dialog -> download -> installer -> installed\nversion, and whether the app's own stored settings are still there afterwards.\"\"\"\nimport os\nimport re\nimport subprocess\nimport time\n\nPKG = 'com.mrabuhaiba.widgets'\nOUT = 'out/receipt'\n\n\ndef sh(cmd):\n    return subprocess.run(['bash', '-lc', cmd], capture_output=True, text=True).stdout\n\n\ndef say(m):\n    print(m, flush=True)\n\n\ndef nodes():\n    raw = ''\n    for _ in range(2):\n        sh('adb shell uiautomator dump /sdcard/w96.xml >/dev/null 2>&1')\n        raw = sh('adb shell cat /sdcard/w96.xml')\n        if '<node' in raw:\n            break\n        time.sleep(1.5)\n    out = []\n    for tag in re.findall(r'<node[^>]*>', raw):\n        cm = re.search(r'class=\"([^\"]*)\"', tag)\n        bm = re.search(r'bounds=\"\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]\"', tag)\n        tm = re.search(r'text=\"([^\"]*)\"', tag)\n        if not bm:\n            continue\n        x1, y1, x2, y2 = (int(v) for v in bm.groups())\n        if x2 <= x1 or y2 <= y1:\n            continue\n        out.append({'c': cm.group(1) if cm else '', 'b': (x1, y1, x2, y2),\n                    't': tm.group(1) if tm else ''})\n    return out\n\n\ndef texts():\n    return [n['t'] for n in nodes() if n['t']]\n\n\ndef tap_text(needle):\n    for n in nodes():\n        if n['t'] and needle in n['t']:\n            x = (n['b'][0] + n['b'][2]) // 2\n            y = (n['b'][1] + n['b'][3]) // 2\n            say('tap %r at (%d,%d)' % (n['t'][:40], x, y))\n            sh('adb shell input tap %d %d' % (x, y))\n            return True\n    return False\n\n\ndef shot(name):\n    png = subprocess.run(['bash', '-lc', 'adb exec-out screencap -p'], capture_output=True).stdout\n    open(os.path.join(OUT, name + '.png'), 'wb').write(png)\n\n\ndef focus():\n    f = sh('adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus')\n    m = re.search(r'u0 ([A-Za-z0-9_.]+)/', f)\n    return m.group(1) if m else ''\n\n\ndef version():\n    return sh('adb shell dumpsys package %s | grep -m1 versionName' % PKG).strip()\n\n\ndef main():\n    if not os.path.isdir(OUT):\n        os.makedirs(OUT)\n    say('adb root: %s' % sh('adb root 2>&1').strip()[:60])\n    time.sleep(3)\n    sh('adb uninstall %s' % PKG)\n    time.sleep(1)\n    say('install old: %s' % sh('adb install -r old.apk 2>&1').strip()[-40:])\n    # the grant has to be set after the package exists, or it lands on nothing and the installer\n    # still stops on \"Allow from this source\"\n    say('appops: %s' % sh('adb shell appops set %s REQUEST_INSTALL_PACKAGES allow 2>&1' % PKG).strip()[:80])\n    say('appops check: %s' % sh('adb shell appops get %s REQUEST_INSTALL_PACKAGES 2>&1' % PKG).strip()[:80])\n    say('version before: %s' % version())\n    sh('adb logcat -c')\n    # put a card on the home screen first, so there is real stored state to survive the update\n    sh('adb shell am start -n %s/.MainActivity --ei pindesign 3 --ei pinsize 1' % PKG)\n    time.sleep(3)\n    for k in range(8):\n        raw = sh('adb shell uiautomator dump /sdcard/w102.xml >/dev/null 2>&1; adb shell cat /sdcard/w102.xml')\n        m = re.search(r'text=\"Add to home screen\"[^>]*bounds=\"\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]\"', raw)\n        if m:\n            sh('adb shell input tap %d %d' % ((int(m.group(1)) + int(m.group(3))) // 2,\n                                              (int(m.group(2)) + int(m.group(4))) // 2))\n            break\n        time.sleep(1.5)\n    time.sleep(9)\n    sh('adb shell input keyevent KEYCODE_HOME')\n    time.sleep(2)\n    shot('s102-before-update')\n    say('prefs before: %s' % sh('adb shell ls /data/data/%s/shared_prefs 2>&1' % PKG).strip()[:200])\n    say('prefs body before: %s' % sh('adb shell cat /data/data/%s/shared_prefs/*.xml 2>&1 | head -c 300' % PKG).strip()[:300])\n    say('widgets before: %s' % sh('adb shell dumpsys appwidget | grep -c \"com.mrabuhaiba\"').strip())\n    sh('adb shell am start -n %s/.MainActivity' % PKG)\n    time.sleep(5)\n    sh('adb shell am start -n %s/.MainActivity' % PKG)\n    time.sleep(6)\n    say('tabs: %s' % texts()[:15])\n\n    found = False\n    for tab in ['حسابي']:\n        if tap_text(tab):\n            time.sleep(3)\n            say('after %r: %s' % (tab, texts()[:20]))\n            for label in ['تحديث التطبيق', 'فحص التحديث']:\n                if tap_text(label):\n                    found = True\n                    break\n        if found:\n            break\n    for k in range(5):\n        if found:\n            break\n        sh('adb shell input swipe 540 1700 540 700 320')\n        time.sleep(2.2)\n        say('scroll %d: %s' % (k + 1, texts()[:25]))\n        found = tap_text('تحديث التطبيق')\n    say('update row found: %s' % found)\n    time.sleep(4)\n    shot('s96-update-dialog')\n    say('dialog: %s' % texts()[:20])\n    if not tap_text('نزّل'):\n        say('no download button')\n        return\n    say('download tapped, waiting')\n    opened = ''\n    for k in range(14):\n        time.sleep(5)\n        opened = focus()\n        say('   %ds focus=%s' % (5 * (k + 1), opened))\n        if 'packageinstaller' in opened or 'permissioncontroller' in opened:\n            break\n    shot('s96-installer')\n    say('installer screen: %s' % texts()[:15])\n    if not (tap_text('تثبيت') or tap_text('Install') or tap_text('Update') or tap_text('تحديث')):\n        say('no install button on screen: %s' % texts()[:20])\n        return\n    say('install tapped, waiting')\n    time.sleep(20)\n    shot('s96-after-install')\n    say('version after: %s' % version())\n    say('focus after: %s' % focus())\n    say('prefs after: %s' % sh('adb shell ls /data/data/%s/shared_prefs 2>&1' % PKG).strip()[:200])\n    say('prefs body after: %s' % sh('adb shell cat /data/data/%s/shared_prefs/*.xml 2>&1 | head -c 300' % PKG).strip()[:300])\n    say('widgets after: %s' % sh('adb shell dumpsys appwidget | grep -c \"com.mrabuhaiba\"').strip())\n    sh('adb shell input keyevent KEYCODE_HOME')\n    time.sleep(3)\n    shot('s102-after-update')\n    say('host nodes after: %s' % [n['b'] for n in nodes() if 'LauncherAppWidgetHostView' in n['c']])\n\n\nmain()\n\nPY\n"
+      run: |
+        set -e
+        mkdir -p out/receipt
+        for pair in "apk/app.enc app.apk NEW" "apk/old.enc old.apk OLD"; do
+          set -- $pair
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in $1 -out $2 -pass env:APK_PASS
+          sha256sum $2 | tee -a out/receipt/apk.txt
+        done
+        grep -q 2f094c00df96e6b01543d945af039761991c8abe547c93ee9213ff95268a43f0 out/receipt/apk.txt || { echo "NEW APK HASH MISMATCH"; exit 1; }
+        grep -q 088c6161f345f05e5d12d2dd562972b30561682a3334a43833c99aa7d56aa4dc out/receipt/apk.txt || { echo "OLD APK HASH MISMATCH"; exit 1; }
+        echo "both APKs match"
+    - name: Write the harness
+      run: |
+        mkdir -p ci out/receipt
+        cat > ci/w103.py <<'PY'
+        # -*- coding: utf-8 -*-
+        """Part A: does an in-app update keep the installed version AND the stored settings?
+        Part B: can the emulator give a card a six-row box, so a 4x6 can be measured here?"""
+        import os
+        import re
+        import subprocess
+        import time
+
+        PKG = 'com.mrabuhaiba.widgets'
+        OUT = 'out/receipt'
+        PREFS = '/data/data/%s/shared_prefs' % PKG
+
+
+        def sh(cmd):
+            return subprocess.run(['bash', '-lc', cmd], capture_output=True, text=True).stdout
+
+
+        def say(m):
+            print(m, flush=True)
+
+
+        def nodes():
+            raw = ''
+            for _ in range(2):
+                sh('adb shell uiautomator dump /sdcard/w103.xml >/dev/null 2>&1')
+                raw = sh('adb shell cat /sdcard/w103.xml')
+                if '<node' in raw:
+                    break
+                time.sleep(1.5)
+            out = []
+            for tag in re.findall(r'<node[^>]*>', raw):
+                cm = re.search(r'class="([^"]*)"', tag)
+                bm = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tag)
+                tm = re.search(r'text="([^"]*)"', tag)
+                if not bm:
+                    continue
+                x1, y1, x2, y2 = (int(v) for v in bm.groups())
+                if x2 <= x1 or y2 <= y1:
+                    continue
+                out.append({'c': cm.group(1) if cm else '', 'b': (x1, y1, x2, y2),
+                            't': tm.group(1) if tm else ''})
+            return out
+
+
+        def hosts():
+            return [n['b'] for n in nodes()
+                    if 'LauncherAppWidgetHostView' in n['c'] and n['b'][2] - n['b'][0] > 400]
+
+
+        def texts():
+            return [n['t'] for n in nodes() if n['t']]
+
+
+        def tap_text(needle):
+            for n in nodes():
+                if n['t'] and needle in n['t']:
+                    x = (n['b'][0] + n['b'][2]) // 2
+                    y = (n['b'][1] + n['b'][3]) // 2
+                    say('tap %r at (%d,%d)' % (n['t'][:40], x, y))
+                    sh('adb shell input tap %d %d' % (x, y))
+                    return True
+            return False
+
+
+        def shot(name):
+            png = subprocess.run(['bash', '-lc', 'adb exec-out screencap -p'], capture_output=True).stdout
+            open(os.path.join(OUT, name + '.png'), 'wb').write(png)
+
+
+        def focus():
+            f = sh('adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus')
+            m = re.search(r'u0 ([A-Za-z0-9_.]+)/', f)
+            return m.group(1) if m else ''
+
+
+        def version():
+            return sh('adb shell dumpsys package %s | grep -m1 versionName' % PKG).strip()
+
+
+        def prefs_state(tag):
+            """Everything the app has stored: the file list, a hash of the whole file, and the whole body."""
+            say('PREFS %s list: %s' % (tag, sh('adb shell ls %s 2>&1' % PREFS).strip()))
+            say('PREFS %s hash: %s' % (tag, sh('adb shell "cd %s && md5sum *.xml && wc -c *.xml"' % PREFS).strip()))
+            say('PREFS %s body: %s' % (tag, sh('adb shell "cd %s && cat *.xml"' % PREFS).strip()))
+
+
+        def widget_state(tag):
+            say('WIDGETS %s count: %s' % (tag, sh('adb shell dumpsys appwidget | grep -c "com.mrabuhaiba.widgets/"').strip()))
+            say('WIDGETS %s ids: %s' % (tag, sh('adb shell dumpsys appwidget | grep "com.mrabuhaiba.widgets/" | head -6').strip()[:600]))
+
+
+        def part_a():
+            say('==== PART A: the update keeps version and settings ====')
+            say('adb root: %s' % sh('adb root 2>&1').strip()[:60])
+            time.sleep(3)
+            sh('adb uninstall %s' % PKG)
+            time.sleep(1)
+            say('install old: %s' % sh('adb install -r old.apk 2>&1').strip()[-40:])
+            say('appops: %s' % sh('adb shell appops set %s REQUEST_INSTALL_PACKAGES allow 2>&1' % PKG).strip()[:80])
+            say('appops check: %s' % sh('adb shell appops get %s REQUEST_INSTALL_PACKAGES 2>&1' % PKG).strip()[:80])
+            say('version before: %s' % version())
+            sh('adb logcat -c')
+            # place a card first, so the settings under test are a real choice, not defaults
+            sh('adb shell am start -n %s/.MainActivity --ei pindesign 3 --ei pinsize 1' % PKG)
+            time.sleep(3)
+            for k in range(8):
+                raw = sh('adb shell uiautomator dump /sdcard/w103a.xml >/dev/null 2>&1; adb shell cat /sdcard/w103a.xml')
+                m = re.search(r'text="Add to home screen"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', raw)
+                if m:
+                    sh('adb shell input tap %d %d' % ((int(m.group(1)) + int(m.group(3))) // 2,
+                                                      (int(m.group(2)) + int(m.group(4))) // 2))
+                    break
+                time.sleep(1.5)
+            time.sleep(9)
+            sh('adb shell input keyevent KEYCODE_HOME')
+            time.sleep(3)
+            shot('a103-before-update')
+            say('A hosts before: %s' % hosts())
+            prefs_state('before')
+            widget_state('before')
+
+            sh('adb shell am start -n %s/.MainActivity' % PKG)
+            time.sleep(5)
+            sh('adb shell am start -n %s/.MainActivity' % PKG)
+            time.sleep(6)
+            say('tabs: %s' % texts()[:15])
+            found = False
+            if tap_text('حسابي'):
+                time.sleep(3)
+                for label in ['تحديث التطبيق', 'فحص التحديث']:
+                    if tap_text(label):
+                        found = True
+                        break
+            for k in range(5):
+                if found:
+                    break
+                sh('adb shell input swipe 540 1700 540 700 320')
+                time.sleep(2.2)
+                found = tap_text('تحديث التطبيق')
+            say('update row found: %s' % found)
+            time.sleep(4)
+            shot('a103-update-dialog')
+            say('dialog: %s' % texts()[:12])
+            if not tap_text('نزّل'):
+                say('no download button')
+                return
+            say('download tapped, waiting')
+            for k in range(14):
+                time.sleep(5)
+                opened = focus()
+                say('   %ds focus=%s' % (5 * (k + 1), opened))
+                if 'packageinstaller' in opened or 'permissioncontroller' in opened:
+                    break
+            shot('a103-installer')
+            say('installer screen: %s' % texts()[:12])
+            if not (tap_text('Update') or tap_text('Install') or tap_text('تثبيت') or tap_text('تحديث')):
+                say('no install button on screen: %s' % texts()[:20])
+                return
+            say('install tapped, waiting')
+            time.sleep(20)
+            say('version after: %s' % version())
+            say('focus after: %s' % focus())
+            shot('a103-after-install')
+            prefs_state('after')
+            widget_state('after')
+            sh('adb shell input keyevent KEYCODE_HOME')
+            time.sleep(4)
+            shot('a103-after-update')
+            say('A hosts after: %s' % hosts())
+            say('A livesize: %s' % sh("adb logcat -d -s MRBH | grep -E 'livesize|card slices' | tail -6").strip()[:900])
+
+
+        def part_b():
+            say('==== PART B: a six-row grid, and a card stretched to six rows ====')
+            say('B wm size: %s' % sh('adb shell wm size').strip())
+            say('B wm density: %s' % sh('adb shell wm density').strip())
+            # a taller display is what gives the launcher more rows; keep the width so a 4-wide card still fits
+            sh('adb shell wm size 1080x2900')
+            time.sleep(4)
+            sh('adb shell am force-stop com.google.android.apps.nexuslauncher')
+            time.sleep(2)
+            sh('adb shell input keyevent KEYCODE_HOME')
+            time.sleep(7)
+            shot('b103-grid')
+            say('B wm size now: %s' % sh('adb shell wm size').strip())
+            hb = hosts()
+            say('B hosts after resize: %s' % hb)
+            if not hb:
+                # nothing on the home screen: ask for the wide card again
+                sh('adb shell am start -n %s/.MainActivity --ei pindesign 3 --ei pinsize 1' % PKG)
+                time.sleep(3)
+                for k in range(8):
+                    raw = sh('adb shell uiautomator dump /sdcard/w103b.xml >/dev/null 2>&1; adb shell cat /sdcard/w103b.xml')
+                    m = re.search(r'text="Add to home screen"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', raw)
+                    if m:
+                        sh('adb shell input tap %d %d' % ((int(m.group(1)) + int(m.group(3))) // 2,
+                                                          (int(m.group(2)) + int(m.group(4))) // 2))
+                        break
+                    time.sleep(1.5)
+                time.sleep(10)
+                sh('adb shell input keyevent KEYCODE_HOME')
+                time.sleep(4)
+                hb = hosts()
+                say('B hosts after pin: %s' % hb)
+                shot('b103-pinned')
+            if not hb:
+                say('B no card on the home screen; six rows cannot be tried')
+                return
+            x1, y1, x2, y2 = hb[0]
+            say('B card box: %s' % (hb[0],))
+            # long-press the card so the launcher shows its resize frame
+            cx, cy = (x1 + x2) // 2, (y1 + y2) // 2
+            sh('adb shell input swipe %d %d %d %d 1300' % (cx, cy, cx, cy))
+            time.sleep(3)
+            shot('b103-longpress')
+            say('B nodes after long press: %s' % [n['b'] for n in nodes() if 'LauncherAppWidgetHostView' in n['c']])
+            # drag the bottom-right handle down, one step at a time
+            for k in range(3):
+                sh('adb shell input swipe %d %d %d %d 1000' % (x2 - 8, y2 - 8, x2 - 8, y2 + 210))
+                time.sleep(2.5)
+                cur = [n['b'] for n in nodes() if 'LauncherAppWidgetHostView' in n['c'] and n['b'][2] - n['b'][0] > 400]
+                say('B drag %d -> %s' % (k + 1, cur))
+                if cur:
+                    x1, y1, x2, y2 = cur[0]
+            sh('adb shell input keyevent KEYCODE_BACK')
+            time.sleep(3)
+            shot('b103-resized')
+            say('B hosts final: %s' % hosts())
+            say('B livesize final: %s' % sh("adb logcat -d -s MRBH | grep -E 'livesize|card slices' | tail -8").strip()[:1200])
+
+
+        def main():
+            if not os.path.isdir(OUT):
+                os.makedirs(OUT)
+            try:
+                part_a()
+            except Exception as e:
+                say('PART A THREW: %r' % (e,))
+            try:
+                part_b()
+            except Exception as e:
+                say('PART B THREW: %r' % (e,))
+
+
+        main()
+        PY
+        python3 -c "import ast,sys; ast.parse(open('ci/w103.py').read()); print('harness parses')"
     - name: Run on the emulator
       uses: reactivecircus/android-emulator-runner@v2
       with:
@@ -34,124 +288,27 @@ jobs:
         profile: pixel_6
         disable-animations: true
         emulator-options: -no-window -no-boot-anim -gpu swiftshader_indirect
-        script: 'adb wait-for-device
-
+        script: |
+          adb wait-for-device
           until adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; do sleep 2; done
-
           sleep 3
-
           adb shell settings put global hide_error_dialogs 1
-
-          mkdir -p out/receipt out/receipt/previews
-
+          mkdir -p out/receipt
           adb root >/dev/null 2>&1 || true
-
           sleep 3
-
           adb wait-for-device || true
-
           adb shell setprop persist.sys.timezone Africa/Cairo 2>/dev/null || true
-
           echo "device time: $(adb shell date)" | tee out/receipt/step.txt
-
-          adb shell pm list packages | grep -E ''deskclock|calendar|chrome'' > out/receipt/packages.txt 2>&1 || true
-
-          adb install -r old.apk 2>&1 | tee out/receipt/install-old.txt || true
-
-          adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei tall 1 || true
-
-          sleep 12
-
-          adb exec-out cat /data/data/com.mrabuhaiba.widgets/files/face_clock_tall.png > out/receipt/tall-before.png 2>/dev/null || true; if [ $(stat -c%s out/receipt/tall-before.png) -lt 1000 ]; then adb exec-out run-as com.mrabuhaiba.widgets cat files/face_clock_tall.png > out/receipt/tall-before.png 2>/dev/null || true; fi
-
-          ls -l out/receipt/tall-before.png || true
-
-          adb logcat -d -s MRBH | grep -E ''tall ok|tall countdown|tall six|tall adhkar'' > out/receipt/tall-before.txt 2>&1 || true
-
-          cat out/receipt/tall-before.txt || true
-
-          adb logcat -c || true
-
-          adb shell pm clear com.mrabuhaiba.widgets >/dev/null 2>&1 || true
-
-          adb uninstall com.mrabuhaiba.widgets >/dev/null 2>&1 || true
-
-          adb install -r app.apk 2>&1 | tee out/receipt/install.txt || true
-
-          adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei tall 1 || true
-
-          sleep 12
-
-          adb exec-out cat /data/data/com.mrabuhaiba.widgets/files/face_clock_tall.png > out/receipt/tall-after.png 2>/dev/null || true; if [ $(stat -c%s out/receipt/tall-after.png) -lt 1000 ]; then adb exec-out run-as com.mrabuhaiba.widgets cat files/face_clock_tall.png > out/receipt/tall-after.png 2>/dev/null || true; fi
-
-          ls -l out/receipt/tall-after.png || true
-
-          adb logcat -d -s MRBH | grep -E ''tall ok|tall countdown|tall six|tall adhkar|zonespace'' > out/receipt/tall-after.txt 2>&1 || true
-
-          cat out/receipt/tall-after.txt || true
-
-          adb shell pm clear com.mrabuhaiba.widgets >/dev/null 2>&1 || true
-
-          adb install -r app.apk >/dev/null 2>&1 || true
-
-          adb shell am start -n com.mrabuhaiba.widgets/.MainActivity --ei prevgen 1 || true
-
-          sleep 14
-
-          for s in 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18; do adb exec-out cat /data/data/com.mrabuhaiba.widgets/files/prev_$s.png > out/receipt/previews/prev_$s.png 2>/dev/null || true; if [ $(stat -c%s out/receipt/previews/prev_$s.png) -lt 1000 ]; then adb exec-out run-as com.mrabuhaiba.widgets cat files/prev_$s.png > out/receipt/previews/prev_$s.png 2>/dev/null || true; fi; done
-
-          ls -l out/receipt/previews | head -25 || true; ls -l out/receipt/tall-before.png out/receipt/tall-after.png || true
-
-          adb logcat -d -s MRBH | grep prevgen > out/receipt/prevgen.txt 2>&1 || true
-
-          cat out/receipt/prevgen.txt || true
-
-          adb shell pm clear com.mrabuhaiba.widgets >/dev/null 2>&1 || true
-
-          adb install -r app.apk >/dev/null 2>&1 || true
-
-          APK=$PWD/app.apk python3 ci/w25.py > out/receipt/studio.log 2>&1 || true
-
-          tail -150 out/receipt/studio.log || true
-
-          adb logcat -d > out/receipt/logcat.txt 2>&1 || true'
-    - name: Judge the studio log
-      if: always()
-      run: 'f=out/receipt/studio.log
-
-        if [ ! -f "$f" ]; then echo "JUDGE >>> no studio log at all"; exit 1; fi
-
-        if ! grep -q ''ZONES SUMMARY'' "$f"; then echo "JUDGE >>> the harness died before a summary"; tail -20 "$f"; exit 1; fi
-
-        n=$(grep -c '': FAIL'' "$f" || true)
-
-        echo "JUDGE >>> FAIL lines: $n"
-
-        grep ''ZONES SUMMARY'' "$f" | tail -1 || true
-
-        grep -E ''^COVER '' "$f" || true
-
-        grep '': FAIL'' "$f" || true
-
-        if [ "$n" != "0" ]; then echo "JUDGE >>> red build"; exit 1; fi
-
-        echo "JUDGE >>> green"
-
-        '
+          python3 ci/w103.py > out/receipt/studio.log 2>&1 || true
+          tail -200 out/receipt/studio.log || true
+          adb logcat -d > out/receipt/logcat.txt 2>&1 || true
     - name: Publish the receipt
       if: always()
-      run: 'cd "$GITHUB_WORKSPACE"
-
+      run: |
+        cd "$GITHUB_WORKSPACE"
         git config user.email ci@example.com
-
         git config user.name ci
-
         git checkout -B "results-${GITHUB_RUN_ID}"
-
         git add -f out/receipt
-
-        git commit -m "widget 0.8 frame and zones receipt" || true
-
+        git commit -m "update keeps settings, six-row box receipt" || true
         git push -f origin "HEAD:refs/heads/results-${GITHUB_RUN_ID}"
-
-        '
