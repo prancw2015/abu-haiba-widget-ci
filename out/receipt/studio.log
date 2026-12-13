@@ -1,0 +1,50 @@
+adb root: adbd is already running as root
+date: Tue Sep  1 12:00:00 EEST 2026
+date now: Tue Sep  1 12:00:00 EEST 2026
+==== A: 0.8.22 then 0.8.23 ====
+install 0.8.22: Performing Streamed Install
+Success
+version: versionName=0.8.22
+pin A 0.8.22: tapped
+A 0.8.22 hosts: [(57, 223, 1023, 809)]
+LOG 0.8.22: 09-01 12:00:11.193  3893  3893 I MRBH    : livesize id=2 dp=368x223 px=966x585
+09-01 12:00:11.378  3893  3893 I MRBH    : card slices id=2 px=966x585 bytes=2260440 via=file
+09-01 12:00:11.545  3893  3893 I MRBH    : livesize id=2 dp=368x223 px=966x585
+09-01 12:00:11.770  3893  3893 I MRBH    : card slices id=2 px=966x585 bytes=2260440 via=file
+install 0.8.23: Performing Streamed Install
+Success
+version: versionName=0.8.23
+A 0.8.23 hosts: []
+LOG 0.8.23: 09-01 12:00:11.545  3893  3893 I MRBH    : livesize id=2 dp=368x223 px=966x585
+09-01 12:00:11.770  3893  3893 I MRBH    : card slices id=2 px=966x585 bytes=2260440 via=file
+09-01 12:00:29.529  5028  5028 I MRBH    : livesize id=2 dp=368x223 px=966x585
+09-01 12:00:29.604  5028  5028 I MRBH    : card slices id=2 px=966x585 bytes=2260440 via=file
+09-01 12:00:29.614  5028  5028 I MRBH    : livesize id=2 dp=368x223 px=966x585
+09-01 12:00:29.706  5028  5028 I MRBH    : card slices id=2 px=966x585 bytes=2260440 via=file
+==== B: 0.8.24 with the rule fix, on ربيع الأوّل ====
+install 0.8.24: Performing Streamed Install
+Success
+version: versionName=0.8.24
+B hosts: []
+LOG 0.8.24: 09-01 12:01:04.763  5248  5248 I MRBH    : livesize id=2 dp=368x223 px=966x585
+09-01 12:01:04.767  5248  5248 I MRBH    : hijri wide month=رَبِيع الأَوَّل year=١٤٤٨ w=966 h=585 split=483 rightW=440
+09-01 12:01:04.800  5248  5248 I MRBH    : card slices id=2 px=966x585 bytes=2260440 via=file
+==== C: six rows ====
+date back: Sun Dec 13 22:00:00 EET 2026
+wm size: Physical size: 1080x2400
+Override size: 1080x2900
+pin C: tapped
+C hosts: [(57, 317, 1023, 903), (57, 945, 1023, 1531)]
+C drag 1 -> y=1206
+C drag 2 -> y=1509
+C drag 3 -> y=1812
+C drag 4 -> y=2115
+C drag 5 -> y=2418
+C drag 6 -> y=2721
+C hosts final: [(57, 317, 1023, 1217), (57, 1259, 1023, 1845)]
+LOG C: 12-13 22:00:45.298  5248  5248 I MRBH    : card slices id=2 px=966x898 bytes=3469872 via=file
+12-13 22:01:00.569  5248  5248 I MRBH    : livesize id=2 dp=368x342 px=966x898
+12-13 22:01:01.095  5248  5248 I MRBH    : card slices id=2 px=966x898 bytes=3469872 via=file
+12-13 22:01:01.241  5248  5248 I MRBH    : livesize id=3 dp=368x223 px=966x585
+12-13 22:01:01.275  5248  5248 I MRBH    : hijri wide month=رَجَب year=١٤٤٨ w=966 h=585 split=483 rightW=440
+12-13 22:01:01.431  5248  5248 I MRBH    : card slices id=3 px=966x585 bytes=2260440 via=file
