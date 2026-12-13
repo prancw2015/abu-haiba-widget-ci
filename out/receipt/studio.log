@@ -1,0 +1,409 @@
+PICKER before: ['Abu Haiba Widget', '18 widgets', 'Abu Haiba · تصميمي ٢×٢', '2 × 2', 'Widgets', 'Search', 'Quick Actions', 'Search YouTube', 'Voice search', 'Home', 'Home', 'Shorts', 'Shorts', 'Subscriptions', 'Subscriptions', 'Quick Actions', '4 × 2', 'The fastest way to search and browse YouTube']
+PICKER size label: 'Abu Haiba · تصميمي ٢×٢'
+PICKER size label: '2 × 2'
+PICKER size label: '4 × 2'
+=== digital-4x2 design=1 size=1 weather=False label=Abu Haiba · رقمية ٤×٢
+pin: screen says [('Abu Haiba Widget', (42, 1665, 1038, 1750)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1750, 1038, 1822)), ('Abu Haiba · رقمية ٤×٢', (84, 1953, 996, 2004)), ('4 × 2', (84, 2004, 996, 2055)), ('وقت رقمي بسيط مع اليوم والتاريخ', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: the card rendered after 2 checks
+digital-4x2 launcher bindings: [27] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogSmall}} |   [28] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogWide}} |   [29] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogLarge}} |   [30] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalSmall}} |   [31] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalWide}} |   [32] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioSmall}} |   [33] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioWide}} |   [34] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockSmall}} |   [35] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockWide}} |   [36] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockTall}} |   [37] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.FlipWidget}} |   [38] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWidget}} |   [39] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.CalliWidget}} |   [40] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWidget}} |   [41] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWidget}} |   [42] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWideWidget}} |   [43] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWideWidget}} |   [44] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWideWidget}} |   [45] provider ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PlayerWidget}} |     provider=ProviderId{user:0, app:10194, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalWide}}
+digital-4x2 the launcher host is on page 2: (57, 158, 1023, 746)
+digital-4x2 widget id=2 design=1 size=1 bitmap=966x588 clock=(True, True) date=(True, True) weather=(False, True)
+CHECK digital-4x2 card placed: PASS box=(57, 158, 1023, 746) from the launcher host view
+digital-4x2 bitmap=966x588 view=None box=966x588
+COVER digital-4x2 widget=966x588 painted=100% wide x 100% tall (ink (np.int64(57), np.int64(158), np.int64(1022), np.int64(745)), filled 80% of the box)
+CHECK digital-4x2 card fills the widget frame: PASS painted 100% wide x 100% tall
+digital-4x2 log: 12-13 06:57:10.851  6515  6515 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+digital-4x2 log: 12-13 06:57:10.853  6515  6515 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+digital-4x2 log: 12-13 06:57:10.853  6515  6515 I MRBH    : target weather try0 -> none
+digital-4x2 log: 12-13 06:57:10.853  6515  6515 I MRBH    : target weather try1 -> none
+digital-4x2 log: 12-13 06:57:10.854  6515  6515 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+digital-4x2 log: 12-13 06:57:11.158  6515  6515 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+digital-4x2 log: 12-13 06:57:11.159  6515  6515 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+digital-4x2 log: 12-13 06:57:11.160  6515  6515 I MRBH    : target weather try0 -> none
+digital-4x2 log: 12-13 06:57:11.160  6515  6515 I MRBH    : target weather try1 -> none
+digital-4x2 log: 12-13 06:57:11.164  6515  6515 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+digital-4x2 log: 12-13 06:58:00.578  6515  6515 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+digital-4x2 log: 12-13 06:58:00.579  6515  6515 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+digital-4x2 log: 12-13 06:58:00.579  6515  6515 I MRBH    : target weather try0 -> none
+digital-4x2 log: 12-13 06:58:00.579  6515  6515 I MRBH    : target weather try1 -> none
+digital-4x2 log: 12-13 06:58:00.579  6515  6515 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+digital-4x2 rects={0: (0, 59, 966, 294), 1: (0, 300, 966, 529)}
+CHECK digital-4x2 the app placed tap targets: PASS hotspots=[0, 1]
+digital-4x2 standing on the page that shows the card
+digital-4x2 slice taps: {0: (0, 0, 135), 1: (0, 135, 276), 2: (1, 276, 400), 3: (1, 400, 470), 4: (1, 470, 588)}
+CHECK digital-4x2 the app wired taps onto the slices: PASS slices=[0, 1, 2, 3, 4]
+TAP digital-4x2 clock@slice0 at (540,225) -> com.google.android.apps.nexuslauncher
+CHECK digital-4x2 the clock tap opens the clock app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP digital-4x2 clock@slice1 at (540,363) -> com.google.android.apps.nexuslauncher
+CHECK digital-4x2 the clock tap opens the clock app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP digital-4x2 date@slice2 at (540,496) -> com.google.android.apps.nexuslauncher
+CHECK digital-4x2 the date tap opens the calendar app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP digital-4x2 date@slice3 at (540,593) -> com.google.android.apps.nexuslauncher
+CHECK digital-4x2 the date tap opens the calendar app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP digital-4x2 date@slice4 at (540,687) -> com.google.android.apps.nexuslauncher
+CHECK digital-4x2 the date tap opens the calendar app: FAIL focus=com.google.android.apps.nexuslauncher
+digital-4x2 every slice carries an action, so there is no dead area to test
+CHECK digital-4x2 no tap opened our own app: PASS taps={'clock': 'com.google.android.apps.nexuslauncher', 'date': 'com.google.android.apps.nexuslauncher'}
+=== hijri-4x2 design=3 size=1 weather=False label=Abu Haiba · هجرية ٤×٢
+pin: screen says [('Abu Haiba Widget', (42, 1103, 1038, 1188)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1188, 1038, 1260)), ('Abu Haiba · هجرية ٤×٢', (84, 1953, 996, 2004)), ('4 × 2', (84, 2004, 996, 2055)), ('التاريخ الهجري في كارت عريض', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: the card rendered after 2 checks
+hijri-4x2 launcher bindings: [27] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogSmall}} |   [28] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogWide}} |   [29] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogLarge}} |   [30] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalSmall}} |   [31] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalWide}} |   [32] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioSmall}} |   [33] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioWide}} |   [34] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockSmall}} |   [35] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockWide}} |   [36] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockTall}} |   [37] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.FlipWidget}} |   [38] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWidget}} |   [39] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.CalliWidget}} |   [40] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWidget}} |   [41] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWidget}} |   [42] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWideWidget}} |   [43] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWideWidget}} |   [44] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWideWidget}} |   [45] provider ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PlayerWidget}} |     provider=ProviderId{user:0, app:10195, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWideWidget}}
+hijri-4x2 the launcher host is on page 2: (57, 158, 1023, 746)
+hijri-4x2 widget id=3 design=3 size=1 bitmap=966x588 clock=(False, True) date=(True, True) weather=(False, True)
+CHECK hijri-4x2 card placed: PASS box=(57, 158, 1023, 746) from the launcher host view
+hijri-4x2 bitmap=966x588 view=None box=966x588
+COVER hijri-4x2 widget=966x588 painted=100% wide x 100% tall (ink (np.int64(57), np.int64(158), np.int64(1022), np.int64(745)), filled 99% of the box)
+CHECK hijri-4x2 card fills the widget frame: PASS painted 100% wide x 100% tall
+hijri-4x2 log: 12-13 07:00:48.949  7822  7822 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+hijri-4x2 log: 12-13 07:00:48.950  7822  7822 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+hijri-4x2 log: 12-13 07:00:48.950  7822  7822 I MRBH    : target weather try0 -> none
+hijri-4x2 log: 12-13 07:00:48.950  7822  7822 I MRBH    : target weather try1 -> none
+hijri-4x2 log: 12-13 07:00:48.951  7822  7822 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+hijri-4x2 log: 12-13 07:00:49.122  7822  7822 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+hijri-4x2 log: 12-13 07:00:49.123  7822  7822 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+hijri-4x2 log: 12-13 07:00:49.123  7822  7822 I MRBH    : target weather try0 -> none
+hijri-4x2 log: 12-13 07:00:49.123  7822  7822 I MRBH    : target weather try1 -> none
+hijri-4x2 log: 12-13 07:00:49.123  7822  7822 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+hijri-4x2 log: 12-13 07:01:00.560  7822  7822 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+hijri-4x2 log: 12-13 07:01:00.560  7822  7822 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+hijri-4x2 log: 12-13 07:01:00.560  7822  7822 I MRBH    : target weather try0 -> none
+hijri-4x2 log: 12-13 07:01:00.560  7822  7822 I MRBH    : target weather try1 -> none
+hijri-4x2 log: 12-13 07:01:00.561  7822  7822 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+hijri-4x2 rects={1: (0, 0, 966, 588)}
+CHECK hijri-4x2 the app placed tap targets: PASS hotspots=[1]
+hijri-4x2 standing on the page that shows the card
+hijri-4x2 slice taps: {0: (1, 0, 135), 1: (1, 135, 276), 2: (1, 276, 400), 3: (1, 400, 470), 4: (1, 470, 588)}
+CHECK hijri-4x2 the app wired taps onto the slices: PASS slices=[0, 1, 2, 3, 4]
+TAP hijri-4x2 date@slice0 at (540,225) -> com.google.android.apps.nexuslauncher
+CHECK hijri-4x2 the date tap opens the calendar app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP hijri-4x2 date@slice1 at (540,363) -> com.google.android.apps.nexuslauncher
+CHECK hijri-4x2 the date tap opens the calendar app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP hijri-4x2 date@slice2 at (540,496) -> com.google.android.apps.nexuslauncher
+CHECK hijri-4x2 the date tap opens the calendar app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP hijri-4x2 date@slice3 at (540,593) -> com.google.android.apps.nexuslauncher
+CHECK hijri-4x2 the date tap opens the calendar app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP hijri-4x2 date@slice4 at (540,687) -> com.google.android.apps.nexuslauncher
+CHECK hijri-4x2 the date tap opens the calendar app: FAIL focus=com.google.android.apps.nexuslauncher
+hijri-4x2 every slice carries an action, so there is no dead area to test
+CHECK hijri-4x2 no tap opened our own app: PASS taps={'date': 'com.google.android.apps.nexuslauncher'}
+=== analog-4x2 design=0 size=1 weather=False label=Abu Haiba · تناظرية ٤×٢
+pin: screen says [('Abu Haiba Widget', (42, 1103, 1038, 1188)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1188, 1038, 1260)), ('Abu Haiba · تناظرية ٤×٢', (84, 1953, 996, 2004)), ('4 × 2', (84, 2004, 996, 2055)), ('قرص تناظري عريض مع اليوم والتاريخ', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: the card rendered after 2 checks
+analog-4x2 launcher bindings: [27] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogSmall}} |   [28] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogWide}} |   [29] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogLarge}} |   [30] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalSmall}} |   [31] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalWide}} |   [32] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioSmall}} |   [33] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioWide}} |   [34] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockSmall}} |   [35] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockWide}} |   [36] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockTall}} |   [37] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.FlipWidget}} |   [38] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWidget}} |   [39] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.CalliWidget}} |   [40] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWidget}} |   [41] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWidget}} |   [42] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWideWidget}} |   [43] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWideWidget}} |   [44] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWideWidget}} |   [45] provider ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PlayerWidget}} |     provider=ProviderId{user:0, app:10196, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogWide}}
+analog-4x2 the launcher host is on page 2: (57, 158, 1023, 746)
+analog-4x2 widget id=4 design=0 size=1 bitmap=966x588 clock=(True, True) date=(True, True) weather=(False, True)
+CHECK analog-4x2 card placed: PASS box=(57, 158, 1023, 746) from the launcher host view
+analog-4x2 bitmap=966x588 view=None box=966x588
+COVER analog-4x2 widget=966x588 painted=100% wide x 100% tall (ink (np.int64(57), np.int64(158), np.int64(1022), np.int64(745)), filled 99% of the box)
+CHECK analog-4x2 card fills the widget frame: PASS painted 100% wide x 100% tall
+analog-4x2 log: 12-13 07:04:25.135  8872  8872 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+analog-4x2 log: 12-13 07:04:25.136  8872  8872 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+analog-4x2 log: 12-13 07:04:25.137  8872  8872 I MRBH    : target weather try0 -> none
+analog-4x2 log: 12-13 07:04:25.137  8872  8872 I MRBH    : target weather try1 -> none
+analog-4x2 log: 12-13 07:04:25.138  8872  8872 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+analog-4x2 log: 12-13 07:04:25.358  8872  8872 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+analog-4x2 log: 12-13 07:04:25.358  8872  8872 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+analog-4x2 log: 12-13 07:04:25.359  8872  8872 I MRBH    : target weather try0 -> none
+analog-4x2 log: 12-13 07:04:25.359  8872  8872 I MRBH    : target weather try1 -> none
+analog-4x2 log: 12-13 07:04:25.359  8872  8872 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+analog-4x2 log: 12-13 07:05:00.563  8872  8872 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+analog-4x2 log: 12-13 07:05:00.563  8872  8872 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+analog-4x2 log: 12-13 07:05:00.563  8872  8872 I MRBH    : target weather try0 -> none
+analog-4x2 log: 12-13 07:05:00.563  8872  8872 I MRBH    : target weather try1 -> none
+analog-4x2 log: 12-13 07:05:00.564  8872  8872 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+analog-4x2 rects={0: (425, 47, 919, 541), 1: (47, 59, 402, 529)}
+CHECK analog-4x2 the app placed tap targets: PASS hotspots=[0, 1]
+analog-4x2 standing on the page that shows the card
+analog-4x2 slice taps: {0: (0, 0, 135), 1: (0, 135, 276), 2: (0, 276, 400), 3: (0, 400, 470), 4: (0, 470, 588)}
+CHECK analog-4x2 the app wired taps onto the slices: PASS slices=[0, 1, 2, 3, 4]
+TAP analog-4x2 clock@slice0 at (540,225) -> com.google.android.apps.nexuslauncher
+CHECK analog-4x2 the clock tap opens the clock app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP analog-4x2 clock@slice1 at (540,363) -> com.google.android.apps.nexuslauncher
+CHECK analog-4x2 the clock tap opens the clock app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP analog-4x2 clock@slice2 at (540,496) -> com.google.android.apps.nexuslauncher
+CHECK analog-4x2 the clock tap opens the clock app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP analog-4x2 clock@slice3 at (540,593) -> com.google.android.apps.nexuslauncher
+CHECK analog-4x2 the clock tap opens the clock app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP analog-4x2 clock@slice4 at (540,687) -> com.google.android.apps.nexuslauncher
+CHECK analog-4x2 the clock tap opens the clock app: FAIL focus=com.google.android.apps.nexuslauncher
+analog-4x2 every slice carries an action, so there is no dead area to test
+CHECK analog-4x2 no tap opened our own app: PASS taps={'clock': 'com.google.android.apps.nexuslauncher'}
+=== calli-2x2 design=4 size=0 weather=False label=Abu Haiba · خط عربي ٢×٢
+pin: screen says [('Abu Haiba Widget', (42, 1665, 1038, 1750)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1750, 1038, 1822)), ('Abu Haiba · خط عربي ٢×٢', (84, 1953, 996, 2004)), ('2 × 2', (84, 2004, 996, 2055)), ('الوقت بخط عربي', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: the card rendered after 2 checks
+calli-2x2 launcher bindings: [27] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogSmall}} |   [28] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogWide}} |   [29] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogLarge}} |   [30] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalSmall}} |   [31] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalWide}} |   [32] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioSmall}} |   [33] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioWide}} |   [34] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockSmall}} |   [35] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockWide}} |   [36] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockTall}} |   [37] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.FlipWidget}} |   [38] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWidget}} |   [39] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.CalliWidget}} |   [40] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWidget}} |   [41] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWidget}} |   [42] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWideWidget}} |   [43] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWideWidget}} |   [44] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWideWidget}} |   [45] provider ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PlayerWidget}} |     provider=ProviderId{user:0, app:10197, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.CalliWidget}}
+calli-2x2 the launcher host is on page 2: (57, 158, 519, 746)
+calli-2x2 widget id=5 design=4 size=0 bitmap=462x588 clock=(True, True) date=(True, True) weather=(False, True)
+CHECK calli-2x2 card placed: PASS box=(57, 158, 519, 746) from the launcher host view
+calli-2x2 bitmap=462x588 view=None box=462x588
+COVER calli-2x2 widget=462x588 painted=100% wide x 100% tall (ink (np.int64(57), np.int64(158), np.int64(518), np.int64(745)), filled 97% of the box)
+CHECK calli-2x2 card fills the widget frame: PASS painted 100% wide x 100% tall
+calli-2x2 log: 12-13 07:07:59.070  9737  9737 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+calli-2x2 log: 12-13 07:07:59.071  9737  9737 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+calli-2x2 log: 12-13 07:07:59.071  9737  9737 I MRBH    : target weather try0 -> none
+calli-2x2 log: 12-13 07:07:59.071  9737  9737 I MRBH    : target weather try1 -> none
+calli-2x2 log: 12-13 07:07:59.071  9737  9737 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+calli-2x2 log: 12-13 07:07:59.364  9737  9737 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+calli-2x2 log: 12-13 07:07:59.370  9737  9737 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+calli-2x2 log: 12-13 07:07:59.370  9737  9737 I MRBH    : target weather try0 -> none
+calli-2x2 log: 12-13 07:07:59.370  9737  9737 I MRBH    : target weather try1 -> none
+calli-2x2 log: 12-13 07:07:59.371  9737  9737 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+calli-2x2 log: 12-13 07:08:04.690  9737  9737 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+calli-2x2 log: 12-13 07:08:04.690  9737  9737 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+calli-2x2 log: 12-13 07:08:04.690  9737  9737 I MRBH    : target weather try0 -> none
+calli-2x2 log: 12-13 07:08:04.691  9737  9737 I MRBH    : target weather try1 -> none
+calli-2x2 log: 12-13 07:08:04.691  9737  9737 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+calli-2x2 rects={0: (0, 59, 462, 341), 1: (0, 353, 462, 576)}
+CHECK calli-2x2 the app placed tap targets: PASS hotspots=[0, 1]
+calli-2x2 standing on the page that shows the card
+calli-2x2 slice taps: {0: (0, 0, 135), 1: (0, 135, 276), 2: (0, 276, 400), 3: (1, 400, 470), 4: (1, 470, 588)}
+CHECK calli-2x2 the app wired taps onto the slices: PASS slices=[0, 1, 2, 3, 4]
+TAP calli-2x2 clock@slice0 at (288,225) -> com.google.android.apps.nexuslauncher
+CHECK calli-2x2 the clock tap opens the clock app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP calli-2x2 clock@slice1 at (288,363) -> com.google.android.apps.nexuslauncher
+CHECK calli-2x2 the clock tap opens the clock app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP calli-2x2 clock@slice2 at (288,496) -> com.google.android.apps.nexuslauncher
+CHECK calli-2x2 the clock tap opens the clock app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP calli-2x2 date@slice3 at (288,593) -> com.google.android.apps.nexuslauncher
+CHECK calli-2x2 the date tap opens the calendar app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP calli-2x2 date@slice4 at (288,687) -> com.google.android.apps.nexuslauncher
+CHECK calli-2x2 the date tap opens the calendar app: FAIL focus=com.google.android.apps.nexuslauncher
+calli-2x2 every slice carries an action, so there is no dead area to test
+CHECK calli-2x2 no tap opened our own app: PASS taps={'clock': 'com.google.android.apps.nexuslauncher', 'date': 'com.google.android.apps.nexuslauncher'}
+=== flip-2x2 design=2 size=0 weather=False label=Abu Haiba · قلّابة ٢×٢
+pin: screen says [('Abu Haiba Widget', (42, 1103, 1038, 1188)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1188, 1038, 1260)), ('Abu Haiba · قلّابة ٢×٢', (84, 1953, 996, 2004)), ('2 × 2', (84, 2004, 996, 2055)), ('أرقام تتقلّب كل دقيقة', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: the card rendered after 2 checks
+flip-2x2 launcher bindings: [27] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogSmall}} |   [28] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogWide}} |   [29] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogLarge}} |   [30] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalSmall}} |   [31] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalWide}} |   [32] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioSmall}} |   [33] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioWide}} |   [34] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockSmall}} |   [35] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockWide}} |   [36] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockTall}} |   [37] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.FlipWidget}} |   [38] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWidget}} |   [39] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.CalliWidget}} |   [40] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWidget}} |   [41] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWidget}} |   [42] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWideWidget}} |   [43] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWideWidget}} |   [44] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWideWidget}} |   [45] provider ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PlayerWidget}} |     provider=ProviderId{user:0, app:10198, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.FlipWidget}}
+flip-2x2 the launcher host is on page 2: (57, 158, 519, 746)
+flip-2x2 widget id=6 design=2 size=0 bitmap=462x588 clock=(True, True) date=(True, True) weather=(False, True)
+CHECK flip-2x2 card placed: PASS box=(57, 158, 519, 746) from the launcher host view
+flip-2x2 bitmap=462x588 view=None box=462x588
+COVER flip-2x2 widget=462x588 painted=100% wide x 100% tall (ink (np.int64(57), np.int64(158), np.int64(518), np.int64(745)), filled 98% of the box)
+CHECK flip-2x2 card fills the widget frame: PASS painted 100% wide x 100% tall
+flip-2x2 log: 12-13 07:11:34.737 10648 10648 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+flip-2x2 log: 12-13 07:11:34.738 10648 10648 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+flip-2x2 log: 12-13 07:11:34.738 10648 10648 I MRBH    : target weather try0 -> none
+flip-2x2 log: 12-13 07:11:34.738 10648 10648 I MRBH    : target weather try1 -> none
+flip-2x2 log: 12-13 07:11:34.739 10648 10648 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+flip-2x2 log: 12-13 07:11:34.826 10648 10648 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+flip-2x2 log: 12-13 07:11:34.827 10648 10648 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+flip-2x2 log: 12-13 07:11:34.827 10648 10648 I MRBH    : target weather try0 -> none
+flip-2x2 log: 12-13 07:11:34.827 10648 10648 I MRBH    : target weather try1 -> none
+flip-2x2 log: 12-13 07:11:34.827 10648 10648 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+flip-2x2 log: 12-13 07:12:00.533 10648 10648 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+flip-2x2 log: 12-13 07:12:00.533 10648 10648 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+flip-2x2 log: 12-13 07:12:00.533 10648 10648 I MRBH    : target weather try0 -> none
+flip-2x2 log: 12-13 07:12:00.533 10648 10648 I MRBH    : target weather try1 -> none
+flip-2x2 log: 12-13 07:12:00.534 10648 10648 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+flip-2x2 rects={0: (0, 46, 462, 307), 1: (0, 312, 462, 542)}
+CHECK flip-2x2 the app placed tap targets: PASS hotspots=[0, 1]
+flip-2x2 standing on the page that shows the card
+flip-2x2 slice taps: {0: (0, 0, 135), 1: (0, 135, 276), 2: (1, 276, 400), 3: (1, 400, 470), 4: (1, 470, 588)}
+CHECK flip-2x2 the app wired taps onto the slices: PASS slices=[0, 1, 2, 3, 4]
+TAP flip-2x2 clock@slice0 at (288,225) -> com.google.android.apps.nexuslauncher
+CHECK flip-2x2 the clock tap opens the clock app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP flip-2x2 clock@slice1 at (288,363) -> com.google.android.apps.nexuslauncher
+CHECK flip-2x2 the clock tap opens the clock app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP flip-2x2 date@slice2 at (288,496) -> com.google.android.apps.nexuslauncher
+CHECK flip-2x2 the date tap opens the calendar app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP flip-2x2 date@slice3 at (288,593) -> com.google.android.apps.nexuslauncher
+CHECK flip-2x2 the date tap opens the calendar app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP flip-2x2 date@slice4 at (288,687) -> com.google.android.apps.nexuslauncher
+CHECK flip-2x2 the date tap opens the calendar app: FAIL focus=com.google.android.apps.nexuslauncher
+flip-2x2 every slice carries an action, so there is no dead area to test
+CHECK flip-2x2 no tap opened our own app: PASS taps={'clock': 'com.google.android.apps.nexuslauncher', 'date': 'com.google.android.apps.nexuslauncher'}
+=== month-4x2 design=5 size=1 weather=False label=Abu Haiba · تقويم الشهر ٤×٢
+pin: screen says [('Abu Haiba Widget', (42, 1103, 1038, 1188)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1188, 1038, 1260)), ('Abu Haiba · تقويم الشهر ٤×٢', (84, 1953, 996, 2004)), ('4 × 2', (84, 2004, 996, 2055)), ('الشهر كامل والتاريخ النهاردة في كارت عريض', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: the card rendered after 2 checks
+month-4x2 launcher bindings: [27] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogSmall}} |   [28] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogWide}} |   [29] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogLarge}} |   [30] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalSmall}} |   [31] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalWide}} |   [32] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioSmall}} |   [33] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioWide}} |   [34] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockSmall}} |   [35] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockWide}} |   [36] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockTall}} |   [37] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.FlipWidget}} |   [38] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWidget}} |   [39] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.CalliWidget}} |   [40] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWidget}} |   [41] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWidget}} |   [42] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWideWidget}} |   [43] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWideWidget}} |   [44] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWideWidget}} |   [45] provider ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PlayerWidget}} |     provider=ProviderId{user:0, app:10199, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWideWidget}}
+month-4x2 the launcher host is on page 2: (57, 158, 1023, 746)
+month-4x2 widget id=7 design=5 size=1 bitmap=966x588 clock=(False, True) date=(True, True) weather=(False, True)
+CHECK month-4x2 card placed: PASS box=(57, 158, 1023, 746) from the launcher host view
+month-4x2 bitmap=966x588 view=None box=966x588
+COVER month-4x2 widget=966x588 painted=100% wide x 100% tall (ink (np.int64(57), np.int64(158), np.int64(1022), np.int64(745)), filled 100% of the box)
+CHECK month-4x2 card fills the widget frame: PASS painted 100% wide x 100% tall
+month-4x2 log: 12-13 07:15:10.022 11526 11526 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+month-4x2 log: 12-13 07:15:10.022 11526 11526 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+month-4x2 log: 12-13 07:15:10.023 11526 11526 I MRBH    : target weather try0 -> none
+month-4x2 log: 12-13 07:15:10.023 11526 11526 I MRBH    : target weather try1 -> none
+month-4x2 log: 12-13 07:15:10.023 11526 11526 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+month-4x2 log: 12-13 07:15:10.345 11526 11526 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+month-4x2 log: 12-13 07:15:10.345 11526 11526 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+month-4x2 log: 12-13 07:15:10.345 11526 11526 I MRBH    : target weather try0 -> none
+month-4x2 log: 12-13 07:15:10.345 11526 11526 I MRBH    : target weather try1 -> none
+month-4x2 log: 12-13 07:15:10.345 11526 11526 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+month-4x2 log: 12-13 07:16:00.558 11526 11526 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+month-4x2 log: 12-13 07:16:00.559 11526 11526 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+month-4x2 log: 12-13 07:16:00.559 11526 11526 I MRBH    : target weather try0 -> none
+month-4x2 log: 12-13 07:16:00.559 11526 11526 I MRBH    : target weather try1 -> none
+month-4x2 log: 12-13 07:16:00.559 11526 11526 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+month-4x2 rects={1: (0, 0, 966, 588)}
+CHECK month-4x2 the app placed tap targets: PASS hotspots=[1]
+month-4x2 standing on the page that shows the card
+month-4x2 slice taps: {0: (1, 0, 135), 1: (1, 135, 276), 2: (1, 276, 400), 3: (1, 400, 470), 4: (1, 470, 588)}
+CHECK month-4x2 the app wired taps onto the slices: PASS slices=[0, 1, 2, 3, 4]
+TAP month-4x2 date@slice0 at (540,225) -> com.google.android.apps.nexuslauncher
+CHECK month-4x2 the date tap opens the calendar app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP month-4x2 date@slice1 at (540,363) -> com.google.android.apps.nexuslauncher
+CHECK month-4x2 the date tap opens the calendar app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP month-4x2 date@slice2 at (540,496) -> com.google.android.apps.nexuslauncher
+CHECK month-4x2 the date tap opens the calendar app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP month-4x2 date@slice3 at (540,593) -> com.google.android.apps.nexuslauncher
+CHECK month-4x2 the date tap opens the calendar app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP month-4x2 date@slice4 at (540,687) -> com.google.android.apps.nexuslauncher
+CHECK month-4x2 the date tap opens the calendar app: FAIL focus=com.google.android.apps.nexuslauncher
+month-4x2 every slice carries an action, so there is no dead area to test
+CHECK month-4x2 no tap opened our own app: PASS taps={'date': 'com.google.android.apps.nexuslauncher'}
+=== studio-4x2 design=7 size=1 weather=False label=Abu Haiba · تصميمي ٤×٢
+pin: screen says [('Abu Haiba Widget', (42, 1103, 1038, 1188)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1188, 1038, 1260)), ('Abu Haiba · تصميمي ٤×٢', (84, 1953, 996, 2004)), ('4 × 2', (84, 2004, 996, 2055)), ('كارت صممته بنفسك في الاستوديو، بعرض أربع خلايا', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: the card rendered after 2 checks
+studio-4x2 launcher bindings: [27] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogSmall}} |   [28] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogWide}} |   [29] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogLarge}} |   [30] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalSmall}} |   [31] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalWide}} |   [32] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioSmall}} |   [33] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioWide}} |   [34] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockSmall}} |   [35] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockWide}} |   [36] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockTall}} |   [37] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.FlipWidget}} |   [38] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWidget}} |   [39] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.CalliWidget}} |   [40] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWidget}} |   [41] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWidget}} |   [42] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWideWidget}} |   [43] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWideWidget}} |   [44] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWideWidget}} |   [45] provider ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PlayerWidget}} |     provider=ProviderId{user:0, app:10200, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioWide}}
+studio-4x2 the launcher host is on page 2: (57, 158, 1023, 746)
+studio-4x2 widget id=8 design=7 size=1 bitmap=966x588 clock=(True, True) date=(True, True) weather=(False, True)
+CHECK studio-4x2 card placed: PASS box=(57, 158, 1023, 746) from the launcher host view
+studio-4x2 bitmap=966x588 view=None box=966x588
+COVER studio-4x2 widget=966x588 painted=100% wide x 100% tall (ink (np.int64(57), np.int64(158), np.int64(1022), np.int64(745)), filled 98% of the box)
+CHECK studio-4x2 card fills the widget frame: PASS painted 100% wide x 100% tall
+studio-4x2 log: 12-13 07:18:45.055 12434 12434 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-13 07:18:45.055 12434 12434 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-13 07:18:45.055 12434 12434 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-13 07:18:45.055 12434 12434 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-13 07:18:45.056 12434 12434 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-13 07:18:45.332 12434 12434 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-13 07:18:45.332 12434 12434 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-13 07:18:45.332 12434 12434 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-13 07:18:45.333 12434 12434 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-13 07:18:45.333 12434 12434 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 log: 12-13 07:19:00.576 12434 12434 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+studio-4x2 log: 12-13 07:19:00.577 12434 12434 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+studio-4x2 log: 12-13 07:19:00.577 12434 12434 I MRBH    : target weather try0 -> none
+studio-4x2 log: 12-13 07:19:00.577 12434 12434 I MRBH    : target weather try1 -> none
+studio-4x2 log: 12-13 07:19:00.577 12434 12434 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+studio-4x2 rects={1: (349, 307, 617, 435)}
+CHECK studio-4x2 the app placed tap targets: PASS hotspots=[1]
+studio-4x2 standing on the page that shows the card
+studio-4x2 slice taps: {0: (0, 0, 135), 1: (0, 135, 276), 2: (1, 276, 400), 3: (1, 400, 470)}
+CHECK studio-4x2 the app wired taps onto the slices: PASS slices=[0, 1, 2, 3]
+TAP studio-4x2 clock@slice0 at (540,225) -> com.google.android.apps.nexuslauncher
+CHECK studio-4x2 the clock tap opens the clock app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP studio-4x2 clock@slice1 at (540,363) -> com.google.android.apps.nexuslauncher
+CHECK studio-4x2 the clock tap opens the clock app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP studio-4x2 date@slice2 at (540,496) -> com.google.android.apps.nexuslauncher
+CHECK studio-4x2 the date tap opens the calendar app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP studio-4x2 date@slice3 at (540,593) -> com.google.android.apps.nexuslauncher
+CHECK studio-4x2 the date tap opens the calendar app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP studio-4x2 dead-slice4 at (540,687) -> com.google.android.apps.nexuslauncher
+CHECK studio-4x2 a slice with no action opens nothing: PASS focus=com.google.android.apps.nexuslauncher slice=4
+CHECK studio-4x2 no tap opened our own app: PASS taps={'clock': 'com.google.android.apps.nexuslauncher', 'date': 'com.google.android.apps.nexuslauncher', 'dead': 'com.google.android.apps.nexuslauncher'}
+=== clock-4x2 design=8 size=1 weather=True label=Abu Haiba · ستايل الكلوك ٤×٢
+pin: screen says [('Abu Haiba Widget', (42, 1665, 1038, 1750)), ('Touch &amp; hold the widget to move it around the home screen', (42, 1750, 1038, 1822)), ('Abu Haiba · ستايل الكلوك ٤×٢', (84, 1953, 996, 2004)), ('4 × 2', (84, 2004, 996, 2055)), ('قلّابة واسم اليوم وتاريخين، بعرض أربع خلايا', (84, 2055, 996, 2106)), ('Cancel', (372, 2190, 603, 2316)), ('Add to home screen', (624, 2190, 1038, 2316))]
+pin: tapping 'Add to home screen'
+pin: the card rendered after 2 checks
+clock-4x2 launcher bindings: [27] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogSmall}} |   [28] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogWide}} |   [29] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.AnalogLarge}} |   [30] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalSmall}} |   [31] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.DigitalWide}} |   [32] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioSmall}} |   [33] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.StudioWide}} |   [34] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockSmall}} |   [35] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockWide}} |   [36] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockTall}} |   [37] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.FlipWidget}} |   [38] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWidget}} |   [39] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.CalliWidget}} |   [40] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWidget}} |   [41] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWidget}} |   [42] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.HijriWideWidget}} |   [43] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.MonthWideWidget}} |   [44] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PrayerWideWidget}} |   [45] provider ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.PlayerWidget}} |     provider=ProviderId{user:0, app:10201, cmp:ComponentInfo{com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.ClockWide}}
+clock-4x2 the launcher host is on page 2: (57, 158, 1023, 746)
+clock-4x2 widget id=9 design=8 size=1 bitmap=966x588 clock=(True, True) date=(True, True) weather=(True, True)
+CHECK clock-4x2 card placed: PASS box=(57, 158, 1023, 746) from the launcher host view
+clock-4x2 bitmap=966x588 view=None box=966x588
+clock-4x2 kashida 60% pictured
+COVER clock-4x2 widget=966x588 painted=100% wide x 100% tall (ink (np.int64(57), np.int64(158), np.int64(1022), np.int64(745)), filled 99% of the box)
+CHECK clock-4x2 card fills the widget frame: PASS painted 100% wide x 100% tall
+clock-4x2 log: 12-13 07:22:20.102 13293 13293 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-13 07:22:20.103 13293 13293 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-13 07:22:20.103 13293 13293 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-13 07:22:20.103 13293 13293 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-13 07:22:20.104 13293 13293 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-13 07:22:20.412 13293 13293 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-13 07:22:20.412 13293 13293 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-13 07:22:20.412 13293 13293 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-13 07:22:20.412 13293 13293 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-13 07:22:20.413 13293 13293 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 log: 12-13 07:23:00.557 13293 13293 I MRBH    : target clock try0 -> com.google.android.deskclock/com.android.deskclock.HandleApiCalls
+clock-4x2 log: 12-13 07:23:00.557 13293 13293 I MRBH    : target calendar try0 -> com.google.android.calendar/com.android.calendar.AllInOneActivity
+clock-4x2 log: 12-13 07:23:00.557 13293 13293 I MRBH    : target weather try0 -> none
+clock-4x2 log: 12-13 07:23:00.557 13293 13293 I MRBH    : target weather try1 -> none
+clock-4x2 log: 12-13 07:23:00.558 13293 13293 I MRBH    : target weather try2 -> com.android.chrome/com.google.android.apps.chrome.IntentDispatcher
+clock-4x2 rects={0: (0, 0, 966, 341), 1: (0, 353, 966, 541), 2: (0, 520, 966, 582)}
+CHECK clock-4x2 the app placed tap targets: PASS hotspots=[0, 1, 2]
+clock-4x2 standing on the page that shows the card
+clock-4x2 slice taps: {0: (0, 0, 135), 1: (0, 135, 276), 2: (0, 276, 400), 3: (1, 400, 470), 4: (1, 470, 588)}
+CHECK clock-4x2 the app wired taps onto the slices: PASS slices=[0, 1, 2, 3, 4]
+TAP clock-4x2 clock@slice0 at (540,225) -> com.google.android.apps.nexuslauncher
+CHECK clock-4x2 the clock tap opens the clock app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP clock-4x2 clock@slice1 at (540,363) -> com.google.android.apps.nexuslauncher
+CHECK clock-4x2 the clock tap opens the clock app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP clock-4x2 clock@slice2 at (540,496) -> com.google.android.apps.nexuslauncher
+CHECK clock-4x2 the clock tap opens the clock app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP clock-4x2 date@slice3 at (540,593) -> com.google.android.apps.nexuslauncher
+CHECK clock-4x2 the date tap opens the calendar app: FAIL focus=com.google.android.apps.nexuslauncher
+TAP clock-4x2 date@slice4 at (540,687) -> com.google.android.apps.nexuslauncher
+CHECK clock-4x2 the date tap opens the calendar app: FAIL focus=com.google.android.apps.nexuslauncher
+clock-4x2 every slice carries an action, so there is no dead area to test
+CHECK clock-4x2 no tap opened our own app: PASS taps={'clock': 'com.google.android.apps.nexuslauncher', 'date': 'com.google.android.apps.nexuslauncher'}
+COVER clock-4x6 render=610x1073 ink=(0, 0, 609, 1072) painted=100% wide x 100% tall
+CHECK clock-4x6 card painted 100% of its own frame: PASS painted 100% wide x 100% tall
+designs measured: 9/9
+=== player card buttons
+pin: screen says [('كل ودجت أبو هيبة في مكان واحد', (190, 95, 1027, 136)), ('الرئيسية', (190, 136, 1027, 254)), ('تناظرية عريضة', (361, 884, 985, 963)), ('٤×٢ · ٦ ألوان · ٦ خطوط', (361, 963, 985, 1004)), ('أضف إلى الشاشة', (95, 898, 361, 989)), ('الساعة', (162, 1109, 1027, 1192)), ('المعرض', (53, 1118, 162, 1183)), ('تناظرية', (677, 1669, 1001, 1732)), ('٢×٢', (638, 1681, 677, 1719)), ('تناظرية', (236, 1563, 560, 1626)), ('٤×٢', (197, 1575, 236, 1613)), ('تناظرية', (53, 1669, 119, 1732))]
+pin: screen says [('كل ودجت أبو هيبة في مكان واحد', (190, 95, 1027, 136)), ('الرئيسية', (190, 136, 1027, 254)), ('تناظرية عريضة', (361, 884, 985, 963)), ('٤×٢ · ٦ ألوان · ٦ خطوط', (361, 963, 985, 1004)), ('أضف إلى الشاشة', (95, 898, 361, 989)), ('الساعة', (162, 1109, 1027, 1192)), ('المعرض', (53, 1118, 162, 1183)), ('تناظرية', (677, 1669, 1001, 1732)), ('٢×٢', (638, 1681, 677, 1719)), ('تناظرية', (236, 1563, 560, 1626)), ('٤×٢', (197, 1575, 236, 1613)), ('تناظرية', (53, 1669, 119, 1732))]
+pin: no card rendered
+picker rows: ['Abu Haiba · تصميمي ٢×٢']
+picker rows: ['Abu Haiba · تصميمي ٢×٢', 'Abu Haiba · تقويم الشهر ٢×٢', 'Abu Haiba · تناظرية ٢×٢']
+picker rows: ['Abu Haiba · تناظرية ٢×٢', 'Abu Haiba · خط عربي ٢×٢', 'Abu Haiba · رقمية ٢×٢']
+picker rows: ['Abu Haiba · رقمية ٢×٢', 'Abu Haiba · ستايل الكلوك ٢×٢', 'Abu Haiba · قلّابة ٢×٢']
+picker rows: ['Abu Haiba · قلّابة ٢×٢', 'Abu Haiba · مواقيت الصلاة ٢×٢', 'Abu Haiba · هجرية ٢×٢']
+picker rows: ['Abu Haiba · هجرية ٢×٢', 'Abu Haiba · المشغّل ٤×٢', 'Abu Haiba · تصميمي ٤×٢']
+picker: dragging 'Abu Haiba · المشغّل ٤×٢' from (540,1254) to (540,900)
+player log: no player buttons line
+CHECK player card shows its three buttons: FAIL no player buttons line in the log
+renders so far: 5, waiting 80s to see the card redraw itself
+renders after 80s: 5 (+0)
+CHECK the card still redraws itself every minute: FAIL renders +0 in 80s
+ZONES SUMMARY 42/83 passed
+ZONES FAILED: digital-4x2 the clock tap opens the clock app
+ZONES FAILED: digital-4x2 the clock tap opens the clock app
+ZONES FAILED: digital-4x2 the date tap opens the calendar app
+ZONES FAILED: digital-4x2 the date tap opens the calendar app
+ZONES FAILED: digital-4x2 the date tap opens the calendar app
+ZONES FAILED: hijri-4x2 the date tap opens the calendar app
+ZONES FAILED: hijri-4x2 the date tap opens the calendar app
+ZONES FAILED: hijri-4x2 the date tap opens the calendar app
+ZONES FAILED: hijri-4x2 the date tap opens the calendar app
+ZONES FAILED: hijri-4x2 the date tap opens the calendar app
+ZONES FAILED: analog-4x2 the clock tap opens the clock app
+ZONES FAILED: analog-4x2 the clock tap opens the clock app
+ZONES FAILED: analog-4x2 the clock tap opens the clock app
+ZONES FAILED: analog-4x2 the clock tap opens the clock app
+ZONES FAILED: analog-4x2 the clock tap opens the clock app
+ZONES FAILED: calli-2x2 the clock tap opens the clock app
+ZONES FAILED: calli-2x2 the clock tap opens the clock app
+ZONES FAILED: calli-2x2 the clock tap opens the clock app
+ZONES FAILED: calli-2x2 the date tap opens the calendar app
+ZONES FAILED: calli-2x2 the date tap opens the calendar app
+ZONES FAILED: flip-2x2 the clock tap opens the clock app
+ZONES FAILED: flip-2x2 the clock tap opens the clock app
+ZONES FAILED: flip-2x2 the date tap opens the calendar app
+ZONES FAILED: flip-2x2 the date tap opens the calendar app
+ZONES FAILED: flip-2x2 the date tap opens the calendar app
+ZONES FAILED: month-4x2 the date tap opens the calendar app
+ZONES FAILED: month-4x2 the date tap opens the calendar app
+ZONES FAILED: month-4x2 the date tap opens the calendar app
+ZONES FAILED: month-4x2 the date tap opens the calendar app
+ZONES FAILED: month-4x2 the date tap opens the calendar app
+ZONES FAILED: studio-4x2 the clock tap opens the clock app
+ZONES FAILED: studio-4x2 the clock tap opens the clock app
+ZONES FAILED: studio-4x2 the date tap opens the calendar app
+ZONES FAILED: studio-4x2 the date tap opens the calendar app
+ZONES FAILED: clock-4x2 the clock tap opens the clock app
+ZONES FAILED: clock-4x2 the clock tap opens the clock app
+ZONES FAILED: clock-4x2 the clock tap opens the clock app
+ZONES FAILED: clock-4x2 the date tap opens the calendar app
+ZONES FAILED: clock-4x2 the date tap opens the calendar app
+ZONES FAILED: player card shows its three buttons
+ZONES FAILED: the card still redraws itself every minute
