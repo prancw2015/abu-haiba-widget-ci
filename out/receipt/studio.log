@@ -1,0 +1,31 @@
+adb root: adbd is already running as root
+install: Performing Streamed Install
+Success
+version: versionName=0.8.28
+kashida row after 3 swipes
+screen g-cfg-1-off: 250118 bytes
+amount row while off: []
+after the switch: ['مقدار الكشيدة · 50% من الفراغ (أقصى 100%)']
+screen g-cfg-2-on: 257995 bytes
+amount row while on: ['مقدار الكشيدة · 50% من الفراغ (أقصى 100%)']
+prefs: 
+no seekbar on screen
+g-clock-0.png: 225079 bytes
+g-clock-50.png: 225377 bytes
+g-clock-100.png: 225376 bytes
+g-analog-wide-0.png: 57711 bytes
+g-analog-wide-100.png: 57744 bytes
+g-analog-tall-0.png: 77751 bytes
+g-analog-tall-100.png: 78281 bytes
+g-clock-tall-0.png: 226168 bytes
+g-clock-tall-100.png: 226410 bytes
+g-digital-0.png: 26617 bytes
+g-digital-100.png: 26617 bytes
+g-flip-0.png: 33146 bytes
+g-flip-100.png: 33146 bytes
+g-hijri-0.png: 37706 bytes
+g-hijri-100.png: 37706 bytes
+g-month-0.png: 41155 bytes
+g-month-100.png: 41155 bytes
+g-studio-0.png: 25328 bytes
+g-studio-100.png: 25328 bytes
