@@ -1,0 +1,13 @@
+adb root: adbd is already running as root
+install: Performing Streamed Install
+Success
+version: versionName=0.8.24
+allow listener: 
+listeners: com.mrabuhaiba.widgets/com.mrabuhaiba.widgets.Media:com.google.android.as/com.google.android.apps.miphone.aiai.common.notification.service.AiAiNotificationListenerService:com.google.android.apps.nexus
+pin: True
+BUTTONS: 12-14 09:25:34.235  4735  4735 I MRBH    : player buttons id=2 k=1.0 toggle=(610,477) r=59 left=(434) right=(785) what2=next what3=prev
+card box: (57, 223, 1023, 809)
+screen: play=(667,700) left=(491,700) right=(842,700)
+TAP play   x= 667 -> ['player tap toggle', 'media command toggle']
+TAP left   x= 491 -> ['player tap next', 'media command next']
+TAP right  x= 842 -> ['player tap prev', 'media command prev']

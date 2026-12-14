@@ -1,0 +1,97 @@
+--------- beginning of main
+12-14 09:26:03.207  1004  6080 D TrafficStats: tagSocket(6) with statsTag=0xffffff81, statsUid=-1
+12-14 09:26:03.207  1004  6081 D TrafficStats: tagSocket(68) with statsTag=0xffffff81, statsUid=-1
+12-14 09:26:03.208  1004  6080 D TrafficStats: tagSocket(6) with statsTag=0xffffff81, statsUid=-1
+12-14 09:26:03.208  1004  6081 D TrafficStats: tagSocket(108) with statsTag=0xffffff81, statsUid=-1
+12-14 09:26:03.209   338  6082 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-14 09:26:03.209   338  6082 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-14 09:26:03.209   338  6083 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-14 09:26:03.209   338  6082 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 09:26:03.209   338  6083 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-14 09:26:03.209   338  6083 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 09:26:03.209   338  6083 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 09:26:03.210   338  6082 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 09:26:03.211  1004  1004 W DnsResolver: resNetworkResult:android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-14 09:26:03.211   833   833 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-14 09:26:03.211  1004  6080 D NetworkMonitor/100: PROBE_DNS www.google.com 4ms FAIL in type ADDRCONFIG android.net.DnsResolver$DnsException: android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-14 09:26:03.212   338  6084 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-14 09:26:03.212  1004  1004 W DnsResolver: resNetworkResult:android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-14 09:26:03.212  1004  6081 D NetworkMonitor/100: PROBE_DNS connectivitycheck.gstatic.com 5ms FAIL in type ADDRCONFIG android.net.DnsResolver$DnsException: android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-14 09:26:03.213   338  6085 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-14 09:26:03.213   338  6087 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-14 09:26:03.213   338  6087 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-14 09:26:03.213   338  6087 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 09:26:03.213   338  6087 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 09:26:03.213   338  6087 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-14 09:26:03.213  1004  6081 D NetworkMonitor/100: PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "connectivitycheck.gstatic.com": No address associated with hostname
+12-14 09:26:03.213   338  6086 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-14 09:26:03.213   338  6086 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-14 09:26:03.214   338  6086 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 09:26:03.214   338  6086 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 09:26:03.214   338  6086 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-14 09:26:03.214  1004  6080 D NetworkMonitor/100: PROBE_HTTPS https://www.google.com/generate_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "www.google.com": No address associated with hostname
+12-14 09:26:03.215   338  6088 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-14 09:26:03.215   338  6089 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-14 09:26:03.215   338  6089 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-14 09:26:03.215   338  6089 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 09:26:03.215   338  6089 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 09:26:03.215   338  6089 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-14 09:26:03.215  1004  6079 D NetworkMonitor/100: PROBE_FALLBACK http://play.googleapis.com/generate_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "play.googleapis.com": No address associated with hostname
+12-14 09:26:03.216  1004  6079 D NetworkMonitor/100: isCaptivePortal: isSuccessful()=false isPortal()=false RedirectUrl=null isPartialConnectivity()=false Time=9ms
+12-14 09:26:03.216   525   764 D ConnectivityService: [100 WIFI] validation failed
+12-14 09:26:03.506  1092  1092 D TaplEvents: Main / Touch event: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=842.0, y[0]=700.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=103682, downTime=103682, deviceId=-1, source=0x1002, displayId=0, eventId=-631739602 }
+12-14 09:26:03.506  1092  1092 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=842.0, y[0]=700.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=103682, downTime=103682, deviceId=-1, source=0x1002, displayId=0, eventId=-631739602 }
+12-14 09:26:03.507  1092  1092 D TaplEvents: Main / Touch event: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=842.0, y[0]=700.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=103682, downTime=103682, deviceId=-1, source=0x1002, displayId=0, eventId=-231464794 }
+12-14 09:26:03.507  1092  1092 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=842.0, y[0]=700.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=103682, downTime=103682, deviceId=-1, source=0x1002, displayId=0, eventId=-231464794 }
+12-14 09:26:03.508   400   400 D audioserver: FGS Logger Transaction failed
+12-14 09:26:03.508   400   400 D audioserver: -129
+12-14 09:26:03.511  4735  4735 I MRBH    : player tap prev
+12-14 09:26:03.512   525  1915 I MediaSessionService: tempAllowlistTargetPkgIfPossible callingPackage:com.mrabuhaiba.widgets targetPackage:com.google.android.googlequicksearchbox reason:MediaSessionRecord:previous [WIU] [FGS]
+12-14 09:26:03.512  4735  4735 I MRBH    : media command prev
+12-14 09:26:03.556   400   501 D AudioFlinger: mixer(0x770dd65f4930) throttle end: throttle time(33)
+12-14 09:26:03.669   400   501 D audioserver: FGS Logger Transaction failed
+12-14 09:26:03.669   400   501 D audioserver: -129
+--------- beginning of system
+12-14 09:26:03.777   525   613 D ActivityManager: freezing 5838 com.google.android.webview
+12-14 09:26:04.414  4735  4735 I MRBH    : media title= artist= playing=false
+12-14 09:26:04.628   525   613 D ActivityManager: freezing 2640 com.android.chrome
+12-14 09:26:05.215   833   833 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-14 09:26:05.243   158  5985 I keystore2: system/security/keystore2/src/watchdog.rs:319 - Watchdog thread idle -> terminating. Have a great day.
+12-14 09:26:06.548   344  5015 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 598400
+12-14 09:26:06.615   525   613 D ActivityManager: freezing 2884 com.google.android.tts
+--------- beginning of kernel
+12-14 09:26:06.925     0     0 I logd    : logdr: UID=0 GID=0 PID=6099 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-14 09:26:06.885  1489  1489 V ContactsProvider: Scheduled notifyChange started.
+12-14 09:26:06.886  1029  1029 D BluetoothPbapService:  onChange on contact uri 
+12-14 09:26:06.892  1029  6105 D BluetoothPbapUtils: primaryVersionCounter = 0, secondaryVersionCounter=0
+12-14 09:26:06.908  5494  5557 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.icing.proxy.IcingInternalCorporaUpdateService started execution. cause:9 exec_start_elapsed_seconds: 107 [CONTEXT service_id=218 ]
+12-14 09:26:06.913  5494  5557 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.icing.proxy.IcingInternalCorporaUpdateService finished executing. cause:9 result: 1 elapsed_millis: 10 uptime_millis: 10 exec_start_elapsed_seconds: 107 [CONTEXT service_id=218 ]
+12-14 09:26:06.915  6104  6104 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-14 09:26:06.915  6104  6104 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-14 09:26:06.932   136   136 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-14 09:26:06.932  6104  6106 I Gralloc4: mapper 4.x is not supported
+12-14 09:26:07.186     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-14 09:26:07.082   525   613 D ActivityManager: freezing 3882 com.google.android.projection.gearhead:shared
+12-14 09:26:07.164   525   613 D ActivityManager: freezing 1759 com.google.android.youtube
+12-14 09:26:07.330   525   553 D ActivityManager: sync unfroze 2233 com.google.android.apps.wallpaper for 3
+12-14 09:26:07.335   525   553 D OomAdjuster: Not killing cached processes
+12-14 09:26:07.340  2233  6108 W DiskBasedLogger: Disk-based log buffer doesn't exist, so there's nothing to clean up.
+12-14 09:26:07.352  5580  6110 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-14 09:26:07.363  5580  6110 I ChimeraConfigurator: Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+12-14 09:26:07.379  5580  6110 I GmsDebugLogger: [73] 1801
+12-14 09:26:07.382  5580  6110 W ZappDownloader: No successful module downloads for requested features [vision.ocr].
+12-14 09:26:07.382  5580  6110 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-14 09:26:07.390  5580  6110 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-14 09:26:07.390  5580  6110 I ChimeraConfigurator: Update complete: success
+12-14 09:26:07.394  5580  6110 I GmsModuleFndr: Beginning GMS chimera module scan
+12-14 09:26:07.394  5580  6110 I ModuleSetMgr: Computing pending module set with APKs: [[AdsFdrDynamite.integ:231004600100000], [Cronetdynamite:231818190800], [Dynamiteloader:231818190000], [Dynamitemodulesa:231818190000], [Dynamitemodulesc:231818190000], [Googlecertificates:231818190000], [Mapsdynamite:231818190000], [Measurementdynamite:231818190000]]
+12-14 09:26:07.407  5580  6110 I ModuleSetMgr: Pending container module APKs: []
+12-14 09:26:07.407  5580  6110 I ModuleSetMgr: Pending non-container module APKs: []
+12-14 09:26:07.419  5580  6110 W PackageParser: Unknown element under <manifest>: queries at /data/user_de/0/com.google.android.gms/app_chimera/m/00000000/AdsDynamite.apk Binary XML file line #15
+12-14 09:26:07.431  5580  6110 W PackageParser: Unknown element under <manifest>: queries at /data/user_de/0/com.google.android.gms/app_chimera/m/00000004/DynamiteModulesC.apk Binary XML file line #15
+12-14 09:26:07.437  5580  6110 I ChimeraConfigurator: Checking 1 listeners. All downloaded: false
+12-14 09:26:07.437  5580  6110 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-14 09:26:07.440  5580  6109 W Vision  : Request for optional module download of ocr failed. Request again.
+12-14 09:26:07.440  5580  6109 W Vision  : Would have logged:
+12-14 09:26:07.440  5580  6109 W Vision  : # dsae@37884fe7
+12-14 09:26:07.440  5580  6109 I Vision  : Schedule retrying download ocr at 107617 with backoff 20 seconds
