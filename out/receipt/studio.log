@@ -1,0 +1,21 @@
+adb root: adbd is already running as root
+install: Performing Streamed Install
+Success
+version: versionName=0.8.25
+allow listener: 
+pin: True
+LOG target view=2130903041 size=118 at=(610,479) translate=(551,420)
+LOG target view=2130903042 size=73 at=(433,479) translate=(397,443)
+LOG target view=2130903043 size=73 at=(786,479) translate=(750,443)
+LOG player buttons id=2 k=1.0 toggle=(610,479) r=59 left=(433) right=(786) what2=next what3=prev
+LOG target view=2130903041 size=118 at=(610,479) translate=(551,420)
+LOG target view=2130903042 size=73 at=(433,479) translate=(397,443)
+LOG target view=2130903043 size=73 at=(786,479) translate=(750,443)
+LOG player buttons id=2 k=1.0 toggle=(610,479) r=59 left=(433) right=(786) what2=next what3=prev
+cache ids: [2]
+stitched pl5-drawn (966, 588)
+blob measure threw: ModuleNotFoundError("No module named 'numpy'")
+card box: (57, 158, 1023, 746)
+TAP play   x= 667 -> ['player tap toggle', 'media command toggle']
+TAP left   x= 490 -> ['player tap next', 'media command next']
+TAP right  x= 843 -> ['player tap prev', 'media command prev']

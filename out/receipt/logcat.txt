@@ -1,0 +1,36 @@
+--------- beginning of main
+12-14 09:52:42.850   519  2397 D ConnectivityService: requestNetwork for uid/pid:10156/1774 activeRequest: null callbackRequest: 137 [NetworkRequest [ REQUEST id=138, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-14 09:52:42.851   519   766 D ConnectivityService: NetReassign [138 : null → 100] [c 0] [a 0] [i 1]
+12-14 09:52:42.852   519   759 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=138, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-14 09:52:42.852   519   759 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=138, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-14 09:52:42.852   519   759 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=138, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-14 09:52:42.852   519   759 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=138, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-14 09:52:42.911  1774  2927 W YouTubeMusic: Invalid playback type; streaming data is not playable
+12-14 09:52:42.914  1774  1774 E Widget.RecentlyPlayed: Filling bundle but recently played items are EMPTY.
+12-14 09:52:43.624  1085  1085 D TaplEvents: Main / Touch event: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=843.0, y[0]=637.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=101695, downTime=101695, deviceId=-1, source=0x1002, displayId=0, eventId=-193422693 }
+12-14 09:52:43.624  1085  1085 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=843.0, y[0]=637.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=101695, downTime=101695, deviceId=-1, source=0x1002, displayId=0, eventId=-193422693 }
+12-14 09:52:43.625  1085  1085 D TaplEvents: Main / Touch event: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=843.0, y[0]=637.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=101695, downTime=101695, deviceId=-1, source=0x1002, displayId=0, eventId=-184930781 }
+12-14 09:52:43.625  1085  1085 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=843.0, y[0]=637.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=101695, downTime=101695, deviceId=-1, source=0x1002, displayId=0, eventId=-184930781 }
+12-14 09:52:43.626   396   396 D audioserver: FGS Logger Transaction failed
+12-14 09:52:43.626   396   396 D audioserver: -129
+12-14 09:52:43.628  4527  4527 I MRBH    : player tap prev
+12-14 09:52:43.628   519   534 I MediaSessionService: tempAllowlistTargetPkgIfPossible callingPackage:com.mrabuhaiba.widgets targetPackage:com.google.android.googlequicksearchbox reason:MediaSessionRecord:previous [WIU] [FGS]
+12-14 09:52:43.629  4527  4527 I MRBH    : media command prev
+12-14 09:52:43.673   396   504 D AudioFlinger: mixer(0x7b3b40e1c930) throttle end: throttle time(33)
+12-14 09:52:43.786   396   504 D audioserver: FGS Logger Transaction failed
+12-14 09:52:43.786   396   504 D audioserver: -129
+--------- beginning of system
+12-14 09:52:44.305   519   551 D OomAdjuster: Not killing cached processes
+12-14 09:52:44.369   519   613 D ActivityManager: freezing 1913 com.google.process.gapps
+12-14 09:52:44.531  4527  4527 I MRBH    : media title= artist= playing=false
+12-14 09:52:44.848   158  5161 I keystore2: system/security/keystore2/src/watchdog.rs:319 - Watchdog thread idle -> terminating. Have a great day.
+12-14 09:52:44.893   519   613 D ActivityManager: freezing 2774 com.android.chrome
+12-14 09:52:46.665   341  1665 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 746368
+12-14 09:52:46.750   835   835 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+--------- beginning of kernel
+12-14 09:52:47.000     0     0 I logd    : logdr: UID=0 GID=0 PID=5690 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-14 09:52:47.044  5695  5695 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-14 09:52:47.044  5695  5695 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-14 09:52:47.052   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-14 09:52:47.052  5695  5696 I Gralloc4: mapper 4.x is not supported
+12-14 09:52:47.241     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
