@@ -1,4 +1,4 @@
-name: Widget prayer card at 4x6, three sizes drawn
+name: Widget prayer 4x6 gallery chip and the six times
 on:
   workflow_dispatch: null
 permissions:
@@ -26,18 +26,17 @@ jobs:
         sha256sum v22.apk v23.apk app.apk | tee out/receipt/apk.txt
         grep -q 93e69b2370adc70b33dddfcad63a746406d4c63a3d2a162c6abc9001155453e1 out/receipt/apk.txt || { echo "0.8.22 MISMATCH"; exit 1; }
         grep -q d536ea1fcfa2f8597e9a828e354d45ec8c7b823bc29a700d8db8575b2572d00f out/receipt/apk.txt || { echo "0.8.23 MISMATCH"; exit 1; }
-        grep -q 53bd983e4abe5721941305cbf21ac0338629cdaabe0cf3720ae8b3a1165ac33c out/receipt/apk.txt || { echo "0.8.24 MISMATCH"; exit 1; }
+        grep -q ef681e393878929020e62024dceaf80254d9bde5d84882abb2e75c9d06280581 out/receipt/apk.txt || { echo "0.8.24 MISMATCH"; exit 1; }
         echo "all three match"
     - name: The picture library
       run: python3 -m pip install --quiet --disable-pip-version-check pillow
     - name: Write the harness
       run: |
         mkdir -p ci out/receipt
-        cat > ci/w117.py <<'PY'
+        cat > ci/w118.py <<'PY'
         # -*- coding: utf-8 -*-
-        """0.8.26: the prayer card at 4x6. The launcher cannot give a 4x6 box on this emulator (five-row
-        grid), so the card is drawn straight at the measured 4x6 box and saved, and the two older sizes are
-        drawn the same way as a reference."""
+        """0.8.26 final: the gallery chip for the new size, and the six times logged at one moment so the
+        three sizes can be compared against a single source line."""
         import os
         import re
         import subprocess
@@ -57,8 +56,8 @@ jobs:
 
         def dump():
             for _ in range(2):
-                sh('adb shell uiautomator dump /sdcard/w117.xml >/dev/null 2>&1')
-                raw = sh('adb shell cat /sdcard/w117.xml')
+                sh('adb shell uiautomator dump /sdcard/w118.xml >/dev/null 2>&1')
+                raw = sh('adb shell cat /sdcard/w118.xml')
                 if '<node' in raw:
                     return raw
                 time.sleep(1.5)
@@ -83,11 +82,10 @@ jobs:
         def pull(remote, name):
             b = subprocess.run(['bash', '-lc', 'adb exec-out cat %s' % remote], capture_output=True).stdout
             if len(b) < 200:
-                say('%s: missing (%d bytes)' % (name, len(b)))
-                return None
+                say('%s: missing' % name)
+                return
             open(os.path.join(OUT, name), 'wb').write(b)
             say('%s: %d bytes' % (name, len(b)))
-            return b
 
 
         def main():
@@ -99,49 +97,41 @@ jobs:
             time.sleep(1)
             say('install: %s' % sh('adb install -r app.apk 2>&1').strip()[-40:])
             say('version: %s' % sh('adb shell dumpsys package %s | grep -m1 versionName' % PKG).strip())
-            # the app's tall export sets the place on first run, so the prayer card has real times
+            # the place, then the six times as the app computes them
             sh('adb shell am start -n %s/.MainActivity --ei tall 1' % PKG)
             time.sleep(12)
-            say('place: %s' % sh('adb shell cat /data/data/%s/shared_prefs/app_prefs.xml 2>&1' % PKG).strip()[:200])
             sh('adb shell am force-stop %s' % PKG)
             time.sleep(2)
-
-            # the three sizes, drawn at the boxes the launcher gives (4x6 computed from measured 4x2 + 4x4)
-            for size, w, h in [(2, 966, 1841), (1, 966, 585), (0, 462, 585)]:
-                sh('adb shell am force-stop %s' % PKG)
-                time.sleep(1)
-                sh('adb logcat -c')
-                sh('adb shell am start -n %s/.MainActivity --ei shotdesign 6 --ei shotsize %d --ei shotw %d --ei shoth %d'
-                   % (PKG, size, w, h))
-                time.sleep(7)
-                say('shot %d: %s' % (size, sh("adb logcat -d -s MRBH | grep 'shot '").strip()[:200]))
-                pull('/data/data/%s/files/shot_6_%d.png' % (PKG, size), 'prayer-%dx%d.png' % (w, h))
-
-            # the picker thumbnail for the new provider
+            sh('adb logcat -c')
+            sh('adb shell am start -n %s/.MainActivity --ei prayers 1' % PKG)
+            time.sleep(8)
+            say('PRAYERS: %s' % sh("adb logcat -d -s MRBH | grep -iE 'prayer|fajr|dhuhr' | tail -6").strip()[:800])
+            # the tall card once more, at the exact 4x6 box
             sh('adb shell am force-stop %s' % PKG)
             time.sleep(1)
-            sh('adb shell am start -n %s/.MainActivity --ei prevgen 1' % PKG)
-            time.sleep(14)
-            pull('/data/data/%s/files/prev_19.png' % PKG, 'prev_19.png')
-            say('providers: %s' % sh('adb shell dumpsys package %s | grep -c PrayerTall' % PKG).strip())
-
-            # the gallery, so the new chip can be seen
+            sh('adb shell am start -n %s/.MainActivity --ei shotdesign 6 --ei shotsize 2 --ei shotw 966 --ei shoth 1841' % PKG)
+            time.sleep(7)
+            pull('/data/data/%s/files/shot_6_2.png' % PKG, 'tall-final.png')
+            # the gallery, filtered to the prayer designs, so the three size chips are on screen
             sh('adb shell am force-stop %s' % PKG)
             time.sleep(1)
             sh('adb shell am start -n %s/.MainActivity' % PKG)
-            time.sleep(7)
-            say('gallery tab: %s' % tap_text('المعرض'))
+            time.sleep(8)
+            say('gallery: %s' % tap_text('المعرض'))
             time.sleep(4)
-            shot('g1-gallery')
-            say('prayer entry: %s' % tap_text('مواقيت الصلاة'))
+            say('filter مواقيت: %s' % tap_text('مواقيت'))
             time.sleep(4)
-            shot('g2-prayer')
-            say('screen: %s' % [t for t in re.findall(r'text="([^"]*)"', dump()) if t][:20])
+            shot('g3-filter')
+            say('screen after filter: %s' % [t for t in re.findall(r'text="([^"]*)"', dump()) if t][:16])
+            say('open prayer design: %s' % tap_text('مواقيت الصلاة'))
+            time.sleep(5)
+            shot('g4-sizes')
+            say('screen after design: %s' % [t for t in re.findall(r'text="([^"]*)"', dump()) if t][:20])
 
 
         main()
         PY
-        python3 -c "import ast; ast.parse(open('ci/w117.py').read()); print('harness parses')"
+        python3 -c "import ast; ast.parse(open('ci/w118.py').read()); print('harness parses')"
     - name: Run on the emulator
       uses: reactivecircus/android-emulator-runner@v2
       with:
@@ -164,7 +154,7 @@ jobs:
           adb shell settings put global auto_time_zone 0 || true
           adb shell setprop persist.sys.timezone Africa/Cairo 2>/dev/null || true
           echo "device time: $(adb shell date)" | tee out/receipt/step.txt
-          python3 ci/w117.py > out/receipt/studio.log 2>&1 || true
+          python3 ci/w118.py > out/receipt/studio.log 2>&1 || true
           tail -220 out/receipt/studio.log || true
           adb logcat -d > out/receipt/logcat.txt 2>&1 || true
     - name: Publish the receipt
