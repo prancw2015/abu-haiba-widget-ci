@@ -1,4 +1,4 @@
-name: Widget player buttons placed by translation, taps and pixel gaps
+name: Widget prayer card at 4x6, three sizes drawn
 on:
   workflow_dispatch: null
 permissions:
@@ -26,18 +26,18 @@ jobs:
         sha256sum v22.apk v23.apk app.apk | tee out/receipt/apk.txt
         grep -q 93e69b2370adc70b33dddfcad63a746406d4c63a3d2a162c6abc9001155453e1 out/receipt/apk.txt || { echo "0.8.22 MISMATCH"; exit 1; }
         grep -q d536ea1fcfa2f8597e9a828e354d45ec8c7b823bc29a700d8db8575b2572d00f out/receipt/apk.txt || { echo "0.8.23 MISMATCH"; exit 1; }
-        grep -q b5298da25bd2986397fae78a295579133d68beeb05005b4b66bc414b50c1f7a4 out/receipt/apk.txt || { echo "0.8.24 MISMATCH"; exit 1; }
+        grep -q 53bd983e4abe5721941305cbf21ac0338629cdaabe0cf3720ae8b3a1165ac33c out/receipt/apk.txt || { echo "0.8.24 MISMATCH"; exit 1; }
         echo "all three match"
     - name: The picture library
       run: python3 -m pip install --quiet --disable-pip-version-check pillow
     - name: Write the harness
       run: |
         mkdir -p ci out/receipt
-        cat > ci/w116.py <<'PY'
+        cat > ci/w117.py <<'PY'
         # -*- coding: utf-8 -*-
-        """0.8.25: the three player targets are placed by translation now.
-        This run checks two things: each tap still sends its own action, and the three buttons really are at
-        three different places in the drawn bitmap - measured in pixels, not taken from the log."""
+        """0.8.26: the prayer card at 4x6. The launcher cannot give a 4x6 box on this emulator (five-row
+        grid), so the card is drawn straight at the measured 4x6 box and saved, and the two older sizes are
+        drawn the same way as a reference."""
         import os
         import re
         import subprocess
@@ -57,39 +57,21 @@ jobs:
 
         def dump():
             for _ in range(2):
-                sh('adb shell uiautomator dump /sdcard/w116.xml >/dev/null 2>&1')
-                raw = sh('adb shell cat /sdcard/w116.xml')
+                sh('adb shell uiautomator dump /sdcard/w117.xml >/dev/null 2>&1')
+                raw = sh('adb shell cat /sdcard/w117.xml')
                 if '<node' in raw:
                     return raw
                 time.sleep(1.5)
             return ''
 
 
-        def card_box():
+        def tap_text(needle):
             raw = dump()
-            best = None
-            for tag in re.findall(r'<node[^>]*>', raw):
-                if 'LauncherAppWidgetHostView' not in tag:
-                    continue
-                m = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tag)
-                if not m:
-                    continue
-                b = tuple(int(v) for v in m.groups())
-                if b[2] - b[0] > 400 and (best is None or b[2] - b[0] > best[2] - best[0]):
-                    best = b
-            return best
-
-
-        def tap_add():
-            time.sleep(4)
-            for k in range(14):
-                raw = dump()
-                m = re.search(r'text="Add to home screen[^"]*"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', raw)
-                if m:
-                    sh('adb shell input tap %d %d' % ((int(m.group(1)) + int(m.group(3))) // 2,
-                                                      (int(m.group(2)) + int(m.group(4))) // 2))
-                    return True
-                time.sleep(1.5)
+            m = re.search(r'text="%s[^"]*"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"' % re.escape(needle), raw)
+            if m:
+                sh('adb shell input tap %d %d' % ((int(m.group(1)) + int(m.group(3))) // 2,
+                                                  (int(m.group(2)) + int(m.group(4))) // 2))
+                return True
             return False
 
 
@@ -98,66 +80,14 @@ jobs:
             open(os.path.join(OUT, name + '.png'), 'wb').write(png)
 
 
-        def stitch(want):
-            from PIL import Image
-            listing = sh('adb shell ls /data/data/%s/cache/ 2>&1' % PKG)
-            ids = sorted({int(m) for m in re.findall(r'card_(\d+)_\d+\.png', listing)})
-            say('cache ids: %s' % ids)
-            if not ids:
+        def pull(remote, name):
+            b = subprocess.run(['bash', '-lc', 'adb exec-out cat %s' % remote], capture_output=True).stdout
+            if len(b) < 200:
+                say('%s: missing (%d bytes)' % (name, len(b)))
                 return None
-            wid = ids[-1]
-            parts = []
-            for i in range(6):
-                b = subprocess.run(['bash', '-lc', 'adb exec-out cat /data/data/%s/cache/card_%d_%d.png' % (PKG, wid, i)],
-                                   capture_output=True).stdout
-                if len(b) < 200:
-                    break
-                p = os.path.join(OUT, '%s-s%d.png' % (want, i))
-                open(p, 'wb').write(b)
-                parts.append(p)
-            ims = [Image.open(p).convert('RGB') for p in parts]
-            if not ims:
-                return None
-            w = max(i.size[0] for i in ims)
-            h = sum(i.size[1] for i in ims)
-            out = Image.new('RGB', (w, h), (0, 0, 0))
-            y = 0
-            for i in ims:
-                out.paste(i, (0, y))
-                y += i.size[1]
-            out.save(os.path.join(OUT, want + '.png'))
-            say('stitched %s %s' % (want, out.size))
-            return out.size
-
-
-        def blobs(png):
-            """Find the three button blobs in the bottom band of the drawn card."""
-            from PIL import Image
-            import numpy as np
-            a = np.array(Image.open(os.path.join(OUT, png + '.png')).convert('RGB')).astype(int)
-            h, w, _ = a.shape
-            band = a[int(h * 0.62):int(h * 0.98), :, :]
-            bright = band.sum(axis=2) / 3.0
-            mask = bright > 90
-            cols = mask.sum(axis=0)
-            groups = []
-            run = None
-            for x, v in enumerate(cols):
-                if v > 2:
-                    run = [x, x] if run is None else [run[0], x]
-                elif run is not None:
-                    groups.append(run)
-                    run = None
-            if run is not None:
-                groups.append(run)
-            groups = [g for g in groups if g[1] - g[0] > 6]
-            say('blob columns: %s' % groups)
-            cents = [(g[0] + g[1]) // 2 for g in groups]
-            say('blob centers x: %s' % cents)
-            if len(cents) >= 2:
-                gaps = [cents[i + 1] - cents[i] for i in range(len(cents) - 1)]
-                say('gaps px: %s' % gaps)
-            return cents
+            open(os.path.join(OUT, name), 'wb').write(b)
+            say('%s: %d bytes' % (name, len(b)))
+            return b
 
 
         def main():
@@ -169,52 +99,49 @@ jobs:
             time.sleep(1)
             say('install: %s' % sh('adb install -r app.apk 2>&1').strip()[-40:])
             say('version: %s' % sh('adb shell dumpsys package %s | grep -m1 versionName' % PKG).strip())
-            say('allow listener: %s' % sh('adb shell cmd notification allow_listener %s/%s.Media 2>&1' % (PKG, PKG)).strip()[:80])
-            time.sleep(2)
-            sh('adb shell am start -n %s/.MainActivity --ei fakeplayer 1' % PKG)
-            time.sleep(8)
+            # the app's tall export sets the place on first run, so the prayer card has real times
+            sh('adb shell am start -n %s/.MainActivity --ei tall 1' % PKG)
+            time.sleep(12)
+            say('place: %s' % sh('adb shell cat /data/data/%s/shared_prefs/app_prefs.xml 2>&1' % PKG).strip()[:200])
             sh('adb shell am force-stop %s' % PKG)
             time.sleep(2)
-            sh('adb logcat -c')
-            sh('adb shell am start -n %s/.MainActivity --ei pindesign 9 --ei pinsize 0' % PKG)
-            say('pin: %s' % tap_add())
-            time.sleep(12)
-            sh('adb shell input keyevent KEYCODE_HOME')
-            time.sleep(4)
-            shot('pl5-card')
-            log = sh('adb logcat -d -s MRBH')
-            for l in log.splitlines():
-                if 'player buttons' in l or 'target view=' in l:
-                    say('LOG %s' % l.split('MRBH    : ')[-1].strip())
-            stitch('pl5-drawn')
-            try:
-                blobs('pl5-drawn')
-            except Exception as e:
-                say('blob measure threw: %r' % (e,))
-            box = card_box()
-            tg = re.search(r'toggle=\((\d+),(\d+)\) r=(\d+)', log)
-            lx = re.search(r'left=\((\d+)\) right=\((\d+)\)', log)
-            say('card box: %s' % (box,))
-            if not (box and tg and lx):
-                say('cannot tap')
-                return
-            cx, cy = int(tg.group(1)), int(tg.group(2))
-            ox, oy = box[0], box[1]
-            for name, x in [('play', cx), ('left', int(lx.group(1))), ('right', int(lx.group(2)))]:
-                sh('adb logcat -c')
+
+            # the three sizes, drawn at the boxes the launcher gives (4x6 computed from measured 4x2 + 4x4)
+            for size, w, h in [(2, 966, 1841), (1, 966, 585), (0, 462, 585)]:
+                sh('adb shell am force-stop %s' % PKG)
                 time.sleep(1)
-                sh('adb shell input tap %d %d' % (ox + x, oy + cy))
-                time.sleep(3)
-                after = sh('adb logcat -d -s MRBH')
-                hits = [l.split('MRBH    : ')[-1].strip() for l in after.splitlines()
-                        if 'player tap' in l or 'media command' in l]
-                say('TAP %-6s x=%4d -> %s' % (name, ox + x, hits[:2] if hits else 'nothing'))
-            shot('pl6-after-taps')
+                sh('adb logcat -c')
+                sh('adb shell am start -n %s/.MainActivity --ei shotdesign 6 --ei shotsize %d --ei shotw %d --ei shoth %d'
+                   % (PKG, size, w, h))
+                time.sleep(7)
+                say('shot %d: %s' % (size, sh("adb logcat -d -s MRBH | grep 'shot '").strip()[:200]))
+                pull('/data/data/%s/files/shot_6_%d.png' % (PKG, size), 'prayer-%dx%d.png' % (w, h))
+
+            # the picker thumbnail for the new provider
+            sh('adb shell am force-stop %s' % PKG)
+            time.sleep(1)
+            sh('adb shell am start -n %s/.MainActivity --ei prevgen 1' % PKG)
+            time.sleep(14)
+            pull('/data/data/%s/files/prev_19.png' % PKG, 'prev_19.png')
+            say('providers: %s' % sh('adb shell dumpsys package %s | grep -c PrayerTall' % PKG).strip())
+
+            # the gallery, so the new chip can be seen
+            sh('adb shell am force-stop %s' % PKG)
+            time.sleep(1)
+            sh('adb shell am start -n %s/.MainActivity' % PKG)
+            time.sleep(7)
+            say('gallery tab: %s' % tap_text('المعرض'))
+            time.sleep(4)
+            shot('g1-gallery')
+            say('prayer entry: %s' % tap_text('مواقيت الصلاة'))
+            time.sleep(4)
+            shot('g2-prayer')
+            say('screen: %s' % [t for t in re.findall(r'text="([^"]*)"', dump()) if t][:20])
 
 
         main()
         PY
-        python3 -c "import ast; ast.parse(open('ci/w116.py').read()); print('harness parses')"
+        python3 -c "import ast; ast.parse(open('ci/w117.py').read()); print('harness parses')"
     - name: Run on the emulator
       uses: reactivecircus/android-emulator-runner@v2
       with:
@@ -237,7 +164,7 @@ jobs:
           adb shell settings put global auto_time_zone 0 || true
           adb shell setprop persist.sys.timezone Africa/Cairo 2>/dev/null || true
           echo "device time: $(adb shell date)" | tee out/receipt/step.txt
-          python3 ci/w116.py > out/receipt/studio.log 2>&1 || true
+          python3 ci/w117.py > out/receipt/studio.log 2>&1 || true
           tail -220 out/receipt/studio.log || true
           adb logcat -d > out/receipt/logcat.txt 2>&1 || true
     - name: Publish the receipt
