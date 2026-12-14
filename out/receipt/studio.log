@@ -1,0 +1,11 @@
+adb root: adbd is already running as root
+install: Performing Streamed Install
+Success
+version: versionName=0.8.29
+label while off: ['مقدار الكشيدة · 0% من الفراغ (أقصى 100%)']
+screen n-cfg-1-off: 238698 bytes
+label while on: ['مقدار الكشيدة · 50% من الفراغ (أقصى 100%)']
+screen n-cfg-2-on: 242594 bytes
+label after the drag: ['مقدار الكشيدة · 0% من الفراغ (أقصى 100%)']
+screen n-cfg-3-max: 241490 bytes
+preview texts: ['معاينة', 'تصميم الودجت', 'إغلاق', 'المكان', 'مركز الحمام', 'التاريخ الهجري']
