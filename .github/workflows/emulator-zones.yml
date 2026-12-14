@@ -1,4 +1,4 @@
-name: Kashida amount row inside the card and the bar dragged
+name: Kashida switch on and the bar dragged to the end
 on:
   workflow_dispatch: null
 permissions:
@@ -33,9 +33,9 @@ jobs:
     - name: Write the harness
       run: |
         mkdir -p ci out/receipt
-        cat > ci/w124.py <<'PY'
+        cat > ci/w125.py <<'PY'
         # -*- coding: utf-8 -*-
-        """0.8.29: the amount row sits under its switch inside the card, fully readable, and the bar drags."""
+        """0.8.29: the amount row sits under its switch inside the card; switch it on and drag the bar."""
         import os
         import re
         import subprocess
@@ -119,26 +119,28 @@ jobs:
                     break
                 swipe_up()
             say('label while off: %s' % [t for t in texts(dump()) if 'مقدار' in t])
-            shot('m-cfg-1-off')
+            shot('n-cfg-1-off')
 
             # the switch on the كشيدة line
             raw = dump()
-            row = node(raw, 'كشيدة')
-            sws = [tuple(int(m.group(i)) for i in range(1, 5)) for m in re.finditer(
+            m = re.search(r'text="([^"]*مقدار الكشيدة[^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', raw)
+            lab = tuple(int(m.group(i)) for i in range(2, 6)) if m else None
+            sws = [tuple(int(x.group(i)) for i in range(1, 5)) for x in re.finditer(
                 r'class="android\.widget\.Switch"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', raw)]
             pick = None
-            if row:
-                for b in sws:
-                    if abs((b[1] + b[3]) // 2 - (row[1] + row[3]) // 2) < 90:
-                        pick = b
+            if lab:
+                above = [b for b in sws if (b[1] + b[3]) // 2 < lab[1]]
+                if above:
+                    pick = max(above, key=lambda b: (b[1] + b[3]) // 2)
+            row = lab
             if not pick:
-                say('no switch for the kashida row; switches %s row %s' % (sws, row))
+                say('no switch above the amount label; switches %s label %s' % (sws, lab))
                 return
             sh('adb shell input tap %d %d' % ((pick[0] + pick[2]) // 2, (pick[1] + pick[3]) // 2))
             time.sleep(2)
             raw = dump()
             say('label while on: %s' % [t for t in texts(raw) if 'مقدار' in t])
-            shot('m-cfg-2-on')
+            shot('n-cfg-2-on')
 
             # drag the bar to the far end
             sb = node(dump(), None, 'android.widget.SeekBar')
@@ -150,14 +152,14 @@ jobs:
             time.sleep(2.5)
             raw = dump()
             say('label after the drag: %s' % [t for t in texts(raw) if 'مقدار' in t])
-            shot('m-cfg-3-max')
+            shot('n-cfg-3-max')
             # and a picture of the preview alone, to show the drawing follows the number
             say('preview texts: %s' % texts(raw)[:6])
 
 
         main()
         PY
-        python3 -c "import ast; ast.parse(open('ci/w124.py').read()); print('harness parses')"
+        python3 -c "import ast; ast.parse(open('ci/w125.py').read()); print('harness parses')"
     - name: Run on the emulator
       uses: reactivecircus/android-emulator-runner@v2
       with:
@@ -180,7 +182,7 @@ jobs:
           adb shell settings put global auto_time_zone 0 || true
           adb shell setprop persist.sys.timezone Africa/Cairo 2>/dev/null || true
           echo "device time: $(adb shell date)" | tee out/receipt/step.txt
-          python3 ci/w124.py > out/receipt/studio.log 2>&1 || true
+          python3 ci/w125.py > out/receipt/studio.log 2>&1 || true
           tail -220 out/receipt/studio.log || true
           adb logcat -d > out/receipt/logcat.txt 2>&1 || true
     - name: Publish the receipt
