@@ -1,0 +1,21 @@
+adb root: adbd is already running as root
+install: Performing Streamed Install
+Success
+version: versionName=0.8.27
+--- clock card 966x1841
+k-clock-0.png: 225646 bytes
+k-clock-1.png: 225591 bytes
+k-clock-100.png: 225941 bytes
+--- analog card 966x1213
+k-analog-0.png: 79376 bytes
+k-analog-1.png: 79376 bytes
+k-analog-100.png: 79376 bytes
+screen k-cfg-1-top: 239321 bytes
+kashida row found after 5 swipes
+screen k-cfg-2-row-off: 203035 bytes
+kashida on screen: ['كشيدة']
+screen k-cfg-3-row-on: 204163 bytes
+after the switch: []
+screen k-cfg-4-slider: 204163 bytes
+after rebuild: ['كشيدة']
+kashida prefs: 
