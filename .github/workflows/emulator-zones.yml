@@ -1,4 +1,4 @@
-name: Kashida slider to the end and every design at 0 and 100
+name: Kashida amount slider dragged to the end
 on:
   workflow_dispatch: null
 permissions:
@@ -33,9 +33,9 @@ jobs:
     - name: Write the harness
       run: |
         mkdir -p ci out/receipt
-        cat > ci/w122.py <<'PY'
+        cat > ci/w123.py <<'PY'
         # -*- coding: utf-8 -*-
-        """0.8.28 again: drag the amount to the far end, and sweep every design at 0 and 100 percent."""
+        """0.8.28: the amount slider itself, scrolled into view and dragged to the far end."""
         import os
         import re
         import subprocess
@@ -145,7 +145,7 @@ jobs:
                     say('kashida row after %d swipes' % i)
                     break
                 swipe_up()
-            shot('g-cfg-1-off')
+            shot('h-cfg-1-off')
             say('amount row while off: %s' % [t for t in texts(dump()) if 'مقدار' in t])
             if not found:
                 say('kashida row NOT found')
@@ -171,7 +171,7 @@ jobs:
                 swipe_up()
                 raw = dump()
                 label = [t for t in texts(raw) if 'مقدار' in t]
-            shot('g-cfg-2-on')
+            shot('h-cfg-2-on')
             say('amount row while on: %s' % label)
             say('prefs: %s' % sh('adb shell cat /data/data/%s/shared_prefs/*.xml | grep -o "kash[^ ]*"' % PKG).strip()[:200])
             # drag the amount to the far end
@@ -184,24 +184,29 @@ jobs:
                 say('seekbar %s -> tap %d,%d' % (sb, x, y))
                 raw2 = dump()
                 say('after the drag: %s' % [t for t in texts(raw2) if 'مقدار' in t])
-                shot('g-cfg-3-max')
+                shot('h-cfg-3-max')
             else:
                 say('no seekbar on screen')
 
-            # 2. the clock card at 0, 50 and 100
-            card(8, 2, 966, 1841, 0, 'g-clock-0.png')
-            card(8, 2, 966, 1841, 50, 'g-clock-50.png')
-            card(8, 2, 966, 1841, 100, 'g-clock-100.png')
-
-            # 3. which cards does the option reach at all
-            for d, s, w, h, nm in CARDS:
-                card(d, s, w, h, 0, 'g-%s-0.png' % nm)
-                card(d, s, w, h, 100, 'g-%s-100.png' % nm)
+            # 3. the preview after the drag, and a scroll further down so the bar itself is on screen
+            for i in range(3):
+                swipe_up()
+            raw3 = dump()
+            shot('h-cfg-4-scrolled')
+            sb2 = node(raw3, None, 'android.widget.SeekBar')
+            say('seekbar now: %s' % (sb2,))
+            if sb2:
+                y = (sb2[1] + sb2[3]) // 2
+                sh('adb shell input swipe %d %d %d %d 400' % (sb2[0] + 6, y, sb2[0] + int((sb2[2]-sb2[0]) * 0.97), y))
+                time.sleep(2)
+                raw4 = dump()
+                say('label after the drag: %s' % [t for t in texts(raw4) if 'مقدار' in t])
+                shot('h-cfg-5-dragged')
 
 
         main()
         PY
-        python3 -c "import ast; ast.parse(open('ci/w122.py').read()); print('harness parses')"
+        python3 -c "import ast; ast.parse(open('ci/w123.py').read()); print('harness parses')"
     - name: Run on the emulator
       uses: reactivecircus/android-emulator-runner@v2
       with:
@@ -224,7 +229,7 @@ jobs:
           adb shell settings put global auto_time_zone 0 || true
           adb shell setprop persist.sys.timezone Africa/Cairo 2>/dev/null || true
           echo "device time: $(adb shell date)" | tee out/receipt/step.txt
-          python3 ci/w122.py > out/receipt/studio.log 2>&1 || true
+          python3 ci/w123.py > out/receipt/studio.log 2>&1 || true
           tail -220 out/receipt/studio.log || true
           adb logcat -d > out/receipt/logcat.txt 2>&1 || true
     - name: Publish the receipt
