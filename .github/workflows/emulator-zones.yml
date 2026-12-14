@@ -1,4 +1,4 @@
-name: Kashida amount slider dragged to the end
+name: Kashida amount row inside the card and the bar dragged
 on:
   workflow_dispatch: null
 permissions:
@@ -26,16 +26,16 @@ jobs:
         sha256sum v22.apk v23.apk app.apk | tee out/receipt/apk.txt
         grep -q 93e69b2370adc70b33dddfcad63a746406d4c63a3d2a162c6abc9001155453e1 out/receipt/apk.txt || { echo "0.8.22 MISMATCH"; exit 1; }
         grep -q d536ea1fcfa2f8597e9a828e354d45ec8c7b823bc29a700d8db8575b2572d00f out/receipt/apk.txt || { echo "0.8.23 MISMATCH"; exit 1; }
-        grep -q 11a3d10cc8c65dec11d5a482dac9c954c597c777f470a8931ef76750f28b1f90 out/receipt/apk.txt || { echo "0.8.28 MISMATCH"; exit 1; }
+        grep -q ba9fc096f8bfe624d7ff59cb7efbfbceaea527a3f1735f2ac253538415e766f0 out/receipt/apk.txt || { echo "0.8.29 MISMATCH"; exit 1; }
         echo "all three match"
     - name: The picture library
       run: python3 -m pip install --quiet --disable-pip-version-check pillow
     - name: Write the harness
       run: |
         mkdir -p ci out/receipt
-        cat > ci/w123.py <<'PY'
+        cat > ci/w124.py <<'PY'
         # -*- coding: utf-8 -*-
-        """0.8.28: the amount slider itself, scrolled into view and dragged to the far end."""
+        """0.8.29: the amount row sits under its switch inside the card, fully readable, and the bar drags."""
         import os
         import re
         import subprocess
@@ -43,17 +43,7 @@ jobs:
 
         PKG = 'com.mrabuhaiba.widgets'
         OUT = 'out/receipt'
-
-        CARDS = [
-            (0, 1, 966, 585, 'analog-wide'),
-            (0, 2, 966, 1213, 'analog-tall'),
-            (8, 2, 966, 1841, 'clock-tall'),
-            (1, 1, 966, 585, 'digital'),
-            (2, 1, 966, 585, 'flip'),
-            (3, 1, 966, 585, 'hijri'),
-            (5, 1, 966, 585, 'month'),
-            (7, 1, 966, 585, 'studio'),
-        ]
+        SCREEN_H = 2400
 
 
         def sh(cmd):
@@ -66,8 +56,8 @@ jobs:
 
         def dump():
             for _ in range(2):
-                sh('adb shell uiautomator dump /sdcard/w121.xml >/dev/null 2>&1')
-                raw = sh('adb shell cat /sdcard/w121.xml')
+                sh('adb shell uiautomator dump /sdcard/w124.xml >/dev/null 2>&1')
+                raw = sh('adb shell cat /sdcard/w124.xml')
                 if '<node' in raw:
                     return raw
                 time.sleep(1.5)
@@ -84,39 +74,19 @@ jobs:
             say('screen %s: %d bytes' % (name, len(png)))
 
 
-        def pull(remote, name):
-            b = subprocess.run(['bash', '-lc', 'adb exec-out cat %s' % remote], capture_output=True).stdout
-            if len(b) < 200:
-                say('%s: missing' % name)
-                return
-            open(os.path.join(OUT, name), 'wb').write(b)
-            say('%s: %d bytes' % (name, len(b)))
-
-
-        def card(design, size, w, h, kash, name):
-            sh('adb shell am force-stop %s' % PKG)
-            time.sleep(1)
-            extra = ' --ei shotkash %d' % kash if kash else ''
-            sh('adb shell am start -n %s/.MainActivity --ei shotdesign %d --ei shotsize %d --ei shotw %d --ei shoth %d%s'
-               % (PKG, design, size, w, h, extra))
-            time.sleep(6)
-            remote = '/data/data/%s/files/shot_%d_%d%s.png' % (PKG, design, size, ('_k%d' % kash) if kash else '')
-            pull(remote, name)
-
-
         def node(raw, needle=None, cls=None):
             if cls:
                 pat = r'class="%s"[^>]*' % re.escape(cls)
             else:
                 pat = r'text="%s"' % re.escape(needle)
-            m = re.search(pat + r'[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', raw)
+            m = re.search(pat + r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', raw)
             if not m:
                 return None
             return tuple(int(m.group(i)) for i in range(1, 5))
 
 
         def swipe_up():
-            sh('adb shell input swipe 540 1900 540 900 300')
+            sh('adb shell input swipe 540 1750 540 950 300')
             time.sleep(1.2)
 
 
@@ -132,81 +102,62 @@ jobs:
             sh('adb shell am start -n %s/.MainActivity --ei tall 1' % PKG)
             time.sleep(12)
 
-            # 1. the settings screen, opened on the clock design (the card with the big day name)
             sh('adb shell am force-stop %s' % PKG)
             time.sleep(1)
             sh('adb shell am start -n %s/.ConfigureActivity --ei design 8 --ei size 2' % PKG)
             time.sleep(4)
-            found = None
+
+            # bring the switch row and the bar fully on screen, above the footer button
+            raw = dump()
+            sb = None
             for i in range(10):
                 raw = dump()
-                found = node(raw, 'كشيدة')
-                if found:
-                    say('kashida row after %d swipes' % i)
+                sb = node(raw, None, 'android.widget.SeekBar')
+                row = node(raw, 'كشيدة')
+                if sb and row and sb[3] < SCREEN_H - 430:
+                    say('bar fully on screen after %d swipes, bar %s row %s' % (i, sb, row))
                     break
                 swipe_up()
-            shot('h-cfg-1-off')
-            say('amount row while off: %s' % [t for t in texts(dump()) if 'مقدار' in t])
-            if not found:
-                say('kashida row NOT found')
-                return
+            say('label while off: %s' % [t for t in texts(dump()) if 'مقدار' in t])
+            shot('m-cfg-1-off')
+
+            # the switch on the كشيدة line
+            raw = dump()
+            row = node(raw, 'كشيدة')
             sws = [tuple(int(m.group(i)) for i in range(1, 5)) for m in re.finditer(
-                r'class="android\.widget\.Switch"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', dump())]
-            row_y = (found[1] + found[3]) // 2
+                r'class="android\.widget\.Switch"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', raw)]
             pick = None
-            for b in sws:
-                if abs((b[1] + b[3]) // 2 - row_y) < 90:
-                    pick = b
+            if row:
+                for b in sws:
+                    if abs((b[1] + b[3]) // 2 - (row[1] + row[3]) // 2) < 90:
+                        pick = b
             if not pick:
-                say('no switch on the row; switches %s row %s' % (sws, found))
+                say('no switch for the kashida row; switches %s row %s' % (sws, row))
                 return
             sh('adb shell input tap %d %d' % ((pick[0] + pick[2]) // 2, (pick[1] + pick[3]) // 2))
+            time.sleep(2)
+            raw = dump()
+            say('label while on: %s' % [t for t in texts(raw) if 'مقدار' in t])
+            shot('m-cfg-2-on')
+
+            # drag the bar to the far end
+            sb = node(dump(), None, 'android.widget.SeekBar')
+            if not sb:
+                say('no bar on screen')
+                return
+            y = (sb[1] + sb[3]) // 2
+            sh('adb shell input swipe %d %d %d %d 400' % (sb[0] + 8, y, sb[0] + int((sb[2] - sb[0]) * 0.97), y))
             time.sleep(2.5)
             raw = dump()
-            label = [t for t in texts(raw) if 'مقدار' in t]
-            say('after the switch: %s' % label)
-            for i in range(8):
-                if label:
-                    break
-                swipe_up()
-                raw = dump()
-                label = [t for t in texts(raw) if 'مقدار' in t]
-            shot('h-cfg-2-on')
-            say('amount row while on: %s' % label)
-            say('prefs: %s' % sh('adb shell cat /data/data/%s/shared_prefs/*.xml | grep -o "kash[^ ]*"' % PKG).strip()[:200])
-            # drag the amount to the far end
-            sb = node(raw, None, 'android.widget.SeekBar')
-            if sb:
-                x = sb[0] + int((sb[2] - sb[0]) * 0.97)
-                y = (sb[1] + sb[3]) // 2
-                sh('adb shell input swipe %d %d %d %d 400' % (sb[0] + 4, y, x, y))
-                time.sleep(2)
-                say('seekbar %s -> tap %d,%d' % (sb, x, y))
-                raw2 = dump()
-                say('after the drag: %s' % [t for t in texts(raw2) if 'مقدار' in t])
-                shot('h-cfg-3-max')
-            else:
-                say('no seekbar on screen')
-
-            # 3. the preview after the drag, and a scroll further down so the bar itself is on screen
-            for i in range(3):
-                swipe_up()
-            raw3 = dump()
-            shot('h-cfg-4-scrolled')
-            sb2 = node(raw3, None, 'android.widget.SeekBar')
-            say('seekbar now: %s' % (sb2,))
-            if sb2:
-                y = (sb2[1] + sb2[3]) // 2
-                sh('adb shell input swipe %d %d %d %d 400' % (sb2[0] + 6, y, sb2[0] + int((sb2[2]-sb2[0]) * 0.97), y))
-                time.sleep(2)
-                raw4 = dump()
-                say('label after the drag: %s' % [t for t in texts(raw4) if 'مقدار' in t])
-                shot('h-cfg-5-dragged')
+            say('label after the drag: %s' % [t for t in texts(raw) if 'مقدار' in t])
+            shot('m-cfg-3-max')
+            # and a picture of the preview alone, to show the drawing follows the number
+            say('preview texts: %s' % texts(raw)[:6])
 
 
         main()
         PY
-        python3 -c "import ast; ast.parse(open('ci/w123.py').read()); print('harness parses')"
+        python3 -c "import ast; ast.parse(open('ci/w124.py').read()); print('harness parses')"
     - name: Run on the emulator
       uses: reactivecircus/android-emulator-runner@v2
       with:
@@ -229,7 +180,7 @@ jobs:
           adb shell settings put global auto_time_zone 0 || true
           adb shell setprop persist.sys.timezone Africa/Cairo 2>/dev/null || true
           echo "device time: $(adb shell date)" | tee out/receipt/step.txt
-          python3 ci/w123.py > out/receipt/studio.log 2>&1 || true
+          python3 ci/w124.py > out/receipt/studio.log 2>&1 || true
           tail -220 out/receipt/studio.log || true
           adb logcat -d > out/receipt/logcat.txt 2>&1 || true
     - name: Publish the receipt
