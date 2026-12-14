@@ -1,0 +1,21 @@
+adb root: adbd is already running as root
+install: Performing Streamed Install
+Success
+version: versionName=0.8.26
+place: <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <int name="wx_t" value="18" />
+    <string name="wx_s">clear</string>
+    <string name="city">مركز الحمام</string>
+    <int name="wx_
+shot 2: 12-14 11:51:01.673  4758  4758 I MRBH    : shot design=6 size=2 px=966x1841 bytes=7113624
+prayer-966x1841.png: 82605 bytes
+shot 1: 12-14 11:51:11.359  5030  5030 I MRBH    : shot design=6 size=1 px=966x585 bytes=2260440
+prayer-966x585.png: 35453 bytes
+shot 0: 12-14 11:51:21.402  5217  5217 I MRBH    : shot design=6 size=0 px=462x585 bytes=1081080
+prayer-462x585.png: 26365 bytes
+prev_19.png: 21687 bytes
+providers: 6
+gallery tab: True
+prayer entry: False
+screen: ['كل التصاميم', 'الودجت', 'الكل', 'ساعة', 'تاريخ', 'مواقيت', 'مشغل', '9 تصاميم · 9 جاهزة الآن', 'تناظرية', 'قرص كلاسيكي بعقارب', 'قلّابة', 'أرقام تتقلّب كل دقيقة', 'خط عربي', 'رقمية', 'وقت كبير بخط واضح', 'هجرية', 'التاريخ الهجري وحده', 'تقويم الشهر', 'شهر كامل في بطاقة', 'ستايل الكلوك']
