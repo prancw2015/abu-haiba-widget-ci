@@ -1,0 +1,23 @@
+adb root: adbd is already running as root
+install: Performing Streamed Install
+Success
+version: versionName=0.8.28
+kashida row after 4 swipes
+screen f-cfg-1-off: 244390 bytes
+amount row while off: []
+after the switch: ['مقدار الكشيدة · 50% من الفراغ (أقصى 100%)']
+screen f-cfg-2-on: 248293 bytes
+amount row while on: ['مقدار الكشيدة · 50% من الفراغ (أقصى 100%)']
+prefs: 
+Traceback (most recent call last):
+  File "/home/runner/work/abu-haiba-widget-ci/abu-haiba-widget-ci/ci/w121.py", line 163, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/abu-haiba-widget-ci/abu-haiba-widget-ci/ci/w121.py", line 139, in main
+    sb = node(raw, None, 'android.widget.SeekBar')
+  File "/home/runner/work/abu-haiba-widget-ci/abu-haiba-widget-ci/ci/w121.py", line 70, in node
+    pat = r'text="%s"' % re.escape(needle)
+                         ~~~~~~~~~^^^^^^^^
+  File "/usr/lib/python3.14/re/__init__.py", line 312, in escape
+    pattern = str(pattern, 'latin1')
+TypeError: decoding to str: need a bytes-like object, NoneType found
