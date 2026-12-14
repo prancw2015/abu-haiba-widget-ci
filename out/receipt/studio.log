@@ -1,0 +1,14 @@
+adb root: adbd is already running as root
+install: Performing Streamed Install
+Success
+version: versionName=0.8.26
+PRAYERS: 12-14 12:11:21.499  4659  4659 I MRBH    : prayers in lat=30.59650 lon=31.50200 tz=2.00 zone=Africa/Cairo date=2026-12-14 method=0 madhab=0
+12-14 12:11:21.499  4659  4659 I MRBH    : prayers fajr=5:10 dhuhr=11:49 asr=14:36 maghrib=16:55 isha=18:18 tz=Africa/Cairo
+12-14 12:11:21.736  4659  4659 I MRBH    : prayers in lat=30.59650 lon=31.50200 tz=2.00 zone=Africa/Cairo date=2026-12-14 method=0 madhab=0
+12-14 12:11:21.743  4659  4659 I MRBH    : prayers in lat=30.59650 lon=31.50200 tz=2.00 zone=Africa/Cairo date=2026-12-14 method=0 madhab=0
+tall-final.png: 81900 bytes
+gallery: True
+filter مواقيت: True
+screen after filter: ['كل التصاميم', 'الودجت', 'الكل', 'ساعة', 'تاريخ', 'مواقيت', 'مشغل', '9 تصاميم · 9 جاهزة الآن', 'مواقيت الصلاة', 'الصلاة القادمة والعدّ', 'الرئيسية', 'الرياضة', 'الودجت', 'استوديو', 'الصور', 'الحي']
+open prayer design: True
+screen after design: ['معاينة', 'تصميم الودجت', 'إغلاق', 'التصميم', 'تناظرية', 'رقمية', 'قلّابة', 'هجرية', 'خط عربي', 'تقويم الشهر', 'الحجم', 'صغير', 'عريض', 'كبير', 'اللون', 'الخط', 'كايرو', 'تجوال', 'أميري', 'ريم كوفي']
