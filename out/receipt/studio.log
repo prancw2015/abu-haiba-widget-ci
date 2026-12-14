@@ -1,0 +1,7 @@
+adb root: adbd is already running as root
+install: Performing Streamed Install
+Success
+version: versionName=0.8.29
+label while off: ['مقدار الكشيدة · 0% من الفراغ (أقصى 100%)']
+screen m-cfg-1-off: 238895 bytes
+no switch for the kashida row; switches [(90, 1133, 212, 1144), (90, 1311, 212, 1382), (90, 1438, 212, 1509), (90, 1563, 212, 1634), (90, 1688, 212, 1759), (90, 1813, 212, 1884)] row None
