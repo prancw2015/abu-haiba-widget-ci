@@ -1,4 +1,4 @@
-name: Kashida switch on and the bar dragged to the end
+name: Kashida bar dragged to its full end in RTL
 on:
   workflow_dispatch: null
 permissions:
@@ -33,9 +33,9 @@ jobs:
     - name: Write the harness
       run: |
         mkdir -p ci out/receipt
-        cat > ci/w125.py <<'PY'
+        cat > ci/w126.py <<'PY'
         # -*- coding: utf-8 -*-
-        """0.8.29: the amount row sits under its switch inside the card; switch it on and drag the bar."""
+        """0.8.29: the amount bar is RTL, so full is on the left: drag it that way and read the number."""
         import os
         import re
         import subprocess
@@ -119,7 +119,7 @@ jobs:
                     break
                 swipe_up()
             say('label while off: %s' % [t for t in texts(dump()) if 'مقدار' in t])
-            shot('n-cfg-1-off')
+            shot('p-cfg-1-off')
 
             # the switch on the كشيدة line
             raw = dump()
@@ -140,7 +140,7 @@ jobs:
             time.sleep(2)
             raw = dump()
             say('label while on: %s' % [t for t in texts(raw) if 'مقدار' in t])
-            shot('n-cfg-2-on')
+            shot('p-cfg-2-on')
 
             # drag the bar to the far end
             sb = node(dump(), None, 'android.widget.SeekBar')
@@ -148,18 +148,19 @@ jobs:
                 say('no bar on screen')
                 return
             y = (sb[1] + sb[3]) // 2
-            sh('adb shell input swipe %d %d %d %d 400' % (sb[0] + 8, y, sb[0] + int((sb[2] - sb[0]) * 0.97), y))
+            # the screen is RTL: the bar's full end is on the left
+            sh('adb shell input swipe %d %d %d %d 500' % (sb[2] - 8, y, sb[0] + int((sb[2] - sb[0]) * 0.03), y))
             time.sleep(2.5)
             raw = dump()
             say('label after the drag: %s' % [t for t in texts(raw) if 'مقدار' in t])
-            shot('n-cfg-3-max')
+            shot('p-cfg-3-max')
             # and a picture of the preview alone, to show the drawing follows the number
             say('preview texts: %s' % texts(raw)[:6])
 
 
         main()
         PY
-        python3 -c "import ast; ast.parse(open('ci/w125.py').read()); print('harness parses')"
+        python3 -c "import ast; ast.parse(open('ci/w126.py').read()); print('harness parses')"
     - name: Run on the emulator
       uses: reactivecircus/android-emulator-runner@v2
       with:
@@ -182,7 +183,7 @@ jobs:
           adb shell settings put global auto_time_zone 0 || true
           adb shell setprop persist.sys.timezone Africa/Cairo 2>/dev/null || true
           echo "device time: $(adb shell date)" | tee out/receipt/step.txt
-          python3 ci/w125.py > out/receipt/studio.log 2>&1 || true
+          python3 ci/w126.py > out/receipt/studio.log 2>&1 || true
           tail -220 out/receipt/studio.log || true
           adb logcat -d > out/receipt/logcat.txt 2>&1 || true
     - name: Publish the receipt
