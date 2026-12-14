@@ -1,4 +1,4 @@
-name: Widget player card buttons, which action each tap sends
+name: Widget player buttons with notification access, one tap each
 on:
   workflow_dispatch: null
 permissions:
@@ -33,11 +33,12 @@ jobs:
     - name: Write the harness
       run: |
         mkdir -p ci out/receipt
-        cat > ci/w114.py <<'PY'
+        cat > ci/w115.py <<'PY'
         # -*- coding: utf-8 -*-
-        """Do the player card's three buttons each send their own action?
-        The card logs where it put the three targets, so the run taps exactly those points and reads which
-        command each tap produced."""
+        """Which action does each of the player card's three buttons send?
+        Needs notification access (the card draws a permission prompt without it) and something playing (a
+        fake track), then taps the three spots the card logs - in screen coordinates, card box + logged
+        offset - and reads the receiver's own line for each tap."""
         import os
         import re
         import subprocess
@@ -57,12 +58,27 @@ jobs:
 
         def dump():
             for _ in range(2):
-                sh('adb shell uiautomator dump /sdcard/w114.xml >/dev/null 2>&1')
-                raw = sh('adb shell cat /sdcard/w114.xml')
+                sh('adb shell uiautomator dump /sdcard/w115.xml >/dev/null 2>&1')
+                raw = sh('adb shell cat /sdcard/w115.xml')
                 if '<node' in raw:
                     return raw
                 time.sleep(1.5)
             return ''
+
+
+        def card_box():
+            raw = dump()
+            best = None
+            for tag in re.findall(r'<node[^>]*>', raw):
+                if 'LauncherAppWidgetHostView' not in tag:
+                    continue
+                m = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tag)
+                if not m:
+                    continue
+                b = tuple(int(v) for v in m.groups())
+                if b[2] - b[0] > 400 and (best is None or b[2] - b[0] > best[2] - best[0]):
+                    best = b
+            return best
 
 
         def tap_add():
@@ -92,7 +108,10 @@ jobs:
             time.sleep(1)
             say('install: %s' % sh('adb install -r app.apk 2>&1').strip()[-40:])
             say('version: %s' % sh('adb shell dumpsys package %s | grep -m1 versionName' % PKG).strip())
-            # a fake track, so the card draws its three buttons instead of the single open-player pill
+            # the card needs notification access, otherwise it draws the permission prompt instead
+            say('allow listener: %s' % sh('adb shell cmd notification allow_listener %s/%s.Media 2>&1' % (PKG, PKG)).strip()[:120])
+            time.sleep(2)
+            say('listeners: %s' % sh('adb shell settings get secure enabled_notification_listeners').strip()[:200])
             sh('adb shell am start -n %s/.MainActivity --ei fakeplayer 1' % PKG)
             time.sleep(8)
             sh('adb shell am force-stop %s' % PKG)
@@ -100,40 +119,40 @@ jobs:
             sh('adb logcat -c')
             sh('adb shell am start -n %s/.MainActivity --ei pindesign 9 --ei pinsize 0' % PKG)
             say('pin: %s' % tap_add())
-            time.sleep(10)
+            time.sleep(12)
             sh('adb shell input keyevent KEYCODE_HOME')
             time.sleep(4)
-            shot('pl1-card')
-
+            shot('pl3-card')
             log = sh('adb logcat -d -s MRBH')
             line = [l for l in log.splitlines() if 'player buttons' in l]
             say('BUTTONS: %s' % (line[-1].strip() if line else 'no player buttons line'))
+            box = card_box()
+            say('card box: %s' % (box,))
             tg = re.search(r'toggle=\((\d+),(\d+)\) r=(\d+)', log)
             lx = re.search(r'left=\((\d+)\) right=\((\d+)\)', log)
-            if not tg:
-                say('no toggle position logged')
+            if not tg or not box:
+                say('cannot tap: toggle=%s box=%s' % (bool(tg), box))
                 return
-            cx, cy, rad = int(tg.group(1)), int(tg.group(2)), int(tg.group(3))
+            cx, cy = int(tg.group(1)), int(tg.group(2))
             leftx = int(lx.group(1)) if lx else cx - 100
             rightx = int(lx.group(2)) if lx else cx + 100
-            say('positions: play=(%d,%d) left=(%d,%d) right=(%d,%d)' % (cx, cy, leftx, cy, rightx, cy))
-
-            for name, x in [('play', cx), ('left', leftx), ('right', rightx), ('play again', cx)]:
+            ox, oy = box[0], box[1]
+            say('screen: play=(%d,%d) left=(%d,%d) right=(%d,%d)' % (ox + cx, oy + cy, ox + leftx, oy + cy, ox + rightx, oy + cy))
+            for name, x in [('play', cx), ('left', leftx), ('right', rightx)]:
                 sh('adb logcat -c')
                 time.sleep(1)
-                sh('adb shell input tap %d %d' % (x, cy))
+                sh('adb shell input tap %d %d' % (ox + x, oy + cy))
                 time.sleep(3)
                 after = sh('adb logcat -d -s MRBH')
                 hits = [l.split('MRBH    : ')[-1].strip() for l in after.splitlines()
-                        if 'media command' in l or 'local send' in l or 'open player' in l or 'player' in l]
-                say('TAP %-10s x=%4d -> %s' % (name, x, hits[:4] if hits else 'no command logged'))
-            shot('pl2-after-taps')
-            say('FOCUS: %s' % sh('adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus').strip()[:120])
+                        if 'player tap' in l or 'media command' in l or 'local send' in l]
+                say('TAP %-6s x=%4d -> %s' % (name, ox + x, hits[:3] if hits else 'nothing'))
+            shot('pl4-after-taps')
 
 
         main()
         PY
-        python3 -c "import ast; ast.parse(open('ci/w114.py').read()); print('harness parses')"
+        python3 -c "import ast; ast.parse(open('ci/w115.py').read()); print('harness parses')"
     - name: Run on the emulator
       uses: reactivecircus/android-emulator-runner@v2
       with:
@@ -156,7 +175,7 @@ jobs:
           adb shell settings put global auto_time_zone 0 || true
           adb shell setprop persist.sys.timezone Africa/Cairo 2>/dev/null || true
           echo "device time: $(adb shell date)" | tee out/receipt/step.txt
-          python3 ci/w114.py > out/receipt/studio.log 2>&1 || true
+          python3 ci/w115.py > out/receipt/studio.log 2>&1 || true
           tail -220 out/receipt/studio.log || true
           adb logcat -d > out/receipt/logcat.txt 2>&1 || true
     - name: Publish the receipt
