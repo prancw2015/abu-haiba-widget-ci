@@ -1,0 +1,12 @@
+adb root: adbd is already running as root
+install: Performing Streamed Install
+Success
+version: versionName=0.8.24
+pin: True
+BUTTONS: 12-14 09:13:27.545  4922  4922 I MRBH    : player buttons id=2 k=1.0 toggle=(610,477) r=59 left=(434) right=(785) what2=next what3=prev
+positions: play=(610,477) left=(434,477) right=(785,477)
+TAP play       x= 610 -> no command logged
+TAP left       x= 434 -> no command logged
+TAP right      x= 785 -> no command logged
+TAP play again x= 610 -> ['player buttons id=2 k=1.0 toggle=(610,477) r=59 left=(434) right=(785) what2=next what3=prev']
+FOCUS: mCurrentFocus=Window{55b39d7 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLaunche
