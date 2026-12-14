@@ -1,4 +1,4 @@
-name: Kashida at 0, at the slider max and at 100 percent
+name: Kashida switch reveals the amount row
 on:
   workflow_dispatch: null
 permissions:
@@ -26,16 +26,16 @@ jobs:
         sha256sum v22.apk v23.apk app.apk | tee out/receipt/apk.txt
         grep -q 93e69b2370adc70b33dddfcad63a746406d4c63a3d2a162c6abc9001155453e1 out/receipt/apk.txt || { echo "0.8.22 MISMATCH"; exit 1; }
         grep -q d536ea1fcfa2f8597e9a828e354d45ec8c7b823bc29a700d8db8575b2572d00f out/receipt/apk.txt || { echo "0.8.23 MISMATCH"; exit 1; }
-        grep -q cc5f45f13683bcd972c23daa223dc82fb46f0ddd55349e8214dc66df5992e367 out/receipt/apk.txt || { echo "0.8.27 MISMATCH"; exit 1; }
+        grep -q 11a3d10cc8c65dec11d5a482dac9c954c597c777f470a8931ef76750f28b1f90 out/receipt/apk.txt || { echo "0.8.28 MISMATCH"; exit 1; }
         echo "all three match"
     - name: The picture library
       run: python3 -m pip install --quiet --disable-pip-version-check pillow
     - name: Write the harness
       run: |
         mkdir -p ci out/receipt
-        cat > ci/w119.py <<'PY'
+        cat > ci/w121.py <<'PY'
         # -*- coding: utf-8 -*-
-        """Kashida: what the option does, at 0%, at the maximum the slider allows, and at 100%."""
+        """0.8.28: the kashida switch must reveal the amount row, and the amount must reach the drawing."""
         import os
         import re
         import subprocess
@@ -43,6 +43,15 @@ jobs:
 
         PKG = 'com.mrabuhaiba.widgets'
         OUT = 'out/receipt'
+
+        CARDS = [
+            (0, 1, 966, 585, 'analog-wide'),
+            (1, 1, 966, 585, 'digital'),
+            (2, 1, 966, 585, 'flip'),
+            (3, 1, 966, 585, 'hijri'),
+            (5, 1, 966, 585, 'month'),
+            (7, 1, 966, 585, 'studio'),
+        ]
 
 
         def sh(cmd):
@@ -55,8 +64,8 @@ jobs:
 
         def dump():
             for _ in range(2):
-                sh('adb shell uiautomator dump /sdcard/w119.xml >/dev/null 2>&1')
-                raw = sh('adb shell cat /sdcard/w119.xml')
+                sh('adb shell uiautomator dump /sdcard/w121.xml >/dev/null 2>&1')
+                raw = sh('adb shell cat /sdcard/w121.xml')
                 if '<node' in raw:
                     return raw
                 time.sleep(1.5)
@@ -77,10 +86,9 @@ jobs:
             b = subprocess.run(['bash', '-lc', 'adb exec-out cat %s' % remote], capture_output=True).stdout
             if len(b) < 200:
                 say('%s: missing' % name)
-                return False
+                return
             open(os.path.join(OUT, name), 'wb').write(b)
             say('%s: %d bytes' % (name, len(b)))
-            return True
 
 
         def card(design, size, w, h, kash, name):
@@ -89,29 +97,24 @@ jobs:
             extra = ' --ei shotkash %d' % kash if kash else ''
             sh('adb shell am start -n %s/.MainActivity --ei shotdesign %d --ei shotsize %d --ei shotw %d --ei shoth %d%s'
                % (PKG, design, size, w, h, extra))
-            time.sleep(7)
+            time.sleep(6)
             remote = '/data/data/%s/files/shot_%d_%d%s.png' % (PKG, design, size, ('_k%d' % kash) if kash else '')
-            return pull(remote, name)
+            pull(remote, name)
 
 
-        def swipe_up():
-            sh('adb shell input swipe 540 1900 540 900 300')
-            time.sleep(1.2)
-
-
-        def find_row(raw, needle):
-            m = re.search(r'text="%s"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"' % re.escape(needle), raw)
+        def node(raw, needle, cls=None):
+            pat = r'text="%s"' % re.escape(needle)
+            if cls:
+                pat = r'class="%s"[^>]*' % re.escape(cls)
+            m = re.search(pat + r'[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', raw)
             if not m:
                 return None
             return tuple(int(m.group(i)) for i in range(1, 5))
 
 
-        def switches(raw):
-            out = []
-            for m in re.finditer(r'class="android\.widget\.Switch"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', raw):
-                b = tuple(int(m.group(i)) for i in range(1, 5))
-                out.append(b)
-            return out
+        def swipe_up():
+            sh('adb shell input swipe 540 1900 540 900 300')
+            time.sleep(1.2)
 
 
         def main():
@@ -123,76 +126,79 @@ jobs:
             time.sleep(1)
             say('install: %s' % sh('adb install -r app.apk 2>&1').strip()[-40:])
             say('version: %s' % sh('adb shell dumpsys package %s | grep -m1 versionName' % PKG).strip())
-            # a place, so the cards have their text like the real thing
             sh('adb shell am start -n %s/.MainActivity --ei tall 1' % PKG)
             time.sleep(12)
 
-            # the clock card (design 8, tall) and the analog card (design 0, tall): 0%, the slider's max (1%), 100%
-            say('--- clock card 966x1841')
-            card(8, 2, 966, 1841, 0, 'k-clock-0.png')
-            card(8, 2, 966, 1841, 1, 'k-clock-1.png')
-            card(8, 2, 966, 1841, 100, 'k-clock-100.png')
-            say('--- analog card 966x1213')
-            card(0, 2, 966, 1213, 0, 'k-analog-0.png')
-            card(0, 2, 966, 1213, 1, 'k-analog-1.png')
-            card(0, 2, 966, 1213, 100, 'k-analog-100.png')
-
-            # the settings screen itself
+            # 1. the settings screen, opened on the clock design (the card with the big day name)
             sh('adb shell am force-stop %s' % PKG)
             time.sleep(1)
-            sh('adb shell am start -n %s/.ConfigureActivity --ei design 0 --ei size 1' % PKG)
+            sh('adb shell am start -n %s/.ConfigureActivity --ei design 8 --ei size 2' % PKG)
             time.sleep(4)
-            shot('k-cfg-1-top')
             found = None
             for i in range(10):
                 raw = dump()
-                found = find_row(raw, 'كشيدة')
+                found = node(raw, 'كشيدة')
                 if found:
-                    say('kashida row found after %d swipes' % i)
+                    say('kashida row after %d swipes' % i)
                     break
                 swipe_up()
+            shot('f-cfg-1-off')
+            say('amount row while off: %s' % [t for t in texts(dump()) if 'مقدار' in t])
             if not found:
-                say('kashida row NOT found; texts: %s' % texts(dump())[:25])
+                say('kashida row NOT found')
                 return
-            shot('k-cfg-2-row-off')
-            say('kashida on screen: %s' % [t for t in texts(dump()) if 'كشيدة' in t or 'مقدار' in t])
-            # the switch on the same line as the كشيدة label
-            sws = switches(dump())
+            sws = [tuple(int(m.group(i)) for i in range(1, 5)) for m in re.finditer(
+                r'class="android\.widget\.Switch"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', dump())]
             row_y = (found[1] + found[3]) // 2
             pick = None
             for b in sws:
                 if abs((b[1] + b[3]) // 2 - row_y) < 90:
                     pick = b
             if not pick:
-                say('no switch on that line; switches: %s row: %s' % (sws, found))
+                say('no switch on the row; switches %s row %s' % (sws, found))
                 return
             sh('adb shell input tap %d %d' % ((pick[0] + pick[2]) // 2, (pick[1] + pick[3]) // 2))
-            time.sleep(2)
-            shot('k-cfg-3-row-on')
+            time.sleep(2.5)
             raw = dump()
-            say('after the switch: %s' % [t for t in texts(raw) if 'مقدار' in t])
-            # any chip row rebuilds the screen; then the kashida row is built again with the switch on
-            for needle in ('رفيع', 'عريض', 'منقط', 'بدون'):
-                b = find_row(raw, needle)
-                if b:
-                    sh('adb shell input tap %d %d' % ((b[0] + b[2]) // 2, (b[1] + b[3]) // 2))
-                    say('tapped %s to rebuild' % needle)
+            label = [t for t in texts(raw) if 'مقدار' in t]
+            say('after the switch: %s' % label)
+            for i in range(8):
+                if label:
                     break
-            time.sleep(2)
-            for i in range(6):
-                raw = dump()
-                if find_row(raw, 'مقدار الكشيدة') or find_row(raw, 'كشيدة'):
-                    if any('مقدار' in t for t in texts(raw)):
-                        break
                 swipe_up()
-            shot('k-cfg-4-slider')
-            say('after rebuild: %s' % [t for t in texts(dump()) if 'مقدار' in t or 'كشيدة' in t])
-            say('kashida prefs: %s' % sh('adb shell cat /data/data/%s/shared_prefs/*.xml | grep -o "kash[^ ]*"' % PKG).strip()[:200])
+                raw = dump()
+                label = [t for t in texts(raw) if 'مقدار' in t]
+            shot('f-cfg-2-on')
+            say('amount row while on: %s' % label)
+            say('prefs: %s' % sh('adb shell cat /data/data/%s/shared_prefs/*.xml | grep -o "kash[^ ]*"' % PKG).strip()[:200])
+            # drag the amount to the far end
+            sb = node(raw, None, 'android.widget.SeekBar')
+            if sb:
+                x = sb[0] + int((sb[2] - sb[0]) * 0.97)
+                y = (sb[1] + sb[3]) // 2
+                sh('adb shell input swipe %d %d %d %d 400' % (sb[0] + 4, y, x, y))
+                time.sleep(2)
+                say('seekbar %s -> tap %d,%d' % (sb, x, y))
+                raw2 = dump()
+                say('after the drag: %s' % [t for t in texts(raw2) if 'مقدار' in t])
+                shot('f-cfg-3-max')
+            else:
+                say('no seekbar on screen')
+
+            # 2. the clock card at 0, 50 and 100
+            card(8, 2, 966, 1841, 0, 'f-clock-0.png')
+            card(8, 2, 966, 1841, 50, 'f-clock-50.png')
+            card(8, 2, 966, 1841, 100, 'f-clock-100.png')
+
+            # 3. which cards does the option reach at all
+            for d, s, w, h, nm in CARDS:
+                card(d, s, w, h, 0, 'f-%s-0.png' % nm)
+                card(d, s, w, h, 100, 'f-%s-100.png' % nm)
 
 
         main()
         PY
-        python3 -c "import ast; ast.parse(open('ci/w119.py').read()); print('harness parses')"
+        python3 -c "import ast; ast.parse(open('ci/w121.py').read()); print('harness parses')"
     - name: Run on the emulator
       uses: reactivecircus/android-emulator-runner@v2
       with:
@@ -215,7 +221,7 @@ jobs:
           adb shell settings put global auto_time_zone 0 || true
           adb shell setprop persist.sys.timezone Africa/Cairo 2>/dev/null || true
           echo "device time: $(adb shell date)" | tee out/receipt/step.txt
-          python3 ci/w119.py > out/receipt/studio.log 2>&1 || true
+          python3 ci/w121.py > out/receipt/studio.log 2>&1 || true
           tail -220 out/receipt/studio.log || true
           adb logcat -d > out/receipt/logcat.txt 2>&1 || true
     - name: Publish the receipt
