@@ -1,4 +1,4 @@
-name: Kashida bar dragged to its full end in RTL
+name: The published update from 0.8.25 to 0.8.29 in the app itself
 on:
   workflow_dispatch: null
 permissions:
@@ -22,20 +22,22 @@ jobs:
         mkdir -p out/receipt
         curl -sL -o v22.apk 'https://drive.usercontent.google.com/download?id=1B4Oh4jZbyFuFTaaBb7w5UnSdQufYmdRA&export=download&confirm=t'
         curl -sL -o v23.apk 'https://drive.usercontent.google.com/download?id=1zNhTG021Olic83K_D4VqWt4HVQyaq1V8&export=download&confirm=t'
+        curl -sL -o v25.apk 'https://drive.usercontent.google.com/download?id=1DVBorGoPTnt0yAL2yWyDHe-uckRExTay&export=download&confirm=t'
         openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in apk/app.enc -out app.apk -pass env:APK_PASS
-        sha256sum v22.apk v23.apk app.apk | tee out/receipt/apk.txt
+        sha256sum v22.apk v23.apk v25.apk app.apk | tee out/receipt/apk.txt
         grep -q 93e69b2370adc70b33dddfcad63a746406d4c63a3d2a162c6abc9001155453e1 out/receipt/apk.txt || { echo "0.8.22 MISMATCH"; exit 1; }
         grep -q d536ea1fcfa2f8597e9a828e354d45ec8c7b823bc29a700d8db8575b2572d00f out/receipt/apk.txt || { echo "0.8.23 MISMATCH"; exit 1; }
         grep -q ba9fc096f8bfe624d7ff59cb7efbfbceaea527a3f1735f2ac253538415e766f0 out/receipt/apk.txt || { echo "0.8.29 MISMATCH"; exit 1; }
-        echo "all three match"
+        grep -q b5298da25bd2986397fae78a295579133d68beeb05005b4b66bc414b50c1f7a4 out/receipt/apk.txt || { echo "0.8.25 MISMATCH"; exit 1; }
+        echo "all match"
     - name: The picture library
       run: python3 -m pip install --quiet --disable-pip-version-check pillow
     - name: Write the harness
       run: |
         mkdir -p ci out/receipt
-        cat > ci/w126.py <<'PY'
+        cat > ci/w127.py <<'PY'
         # -*- coding: utf-8 -*-
-        """0.8.29: the amount bar is RTL, so full is on the left: drag it that way and read the number."""
+        """Does the published update reach a phone that is on 0.8.25: the in-app check, the notes, and the install."""
         import os
         import re
         import subprocess
@@ -43,7 +45,6 @@ jobs:
 
         PKG = 'com.mrabuhaiba.widgets'
         OUT = 'out/receipt'
-        SCREEN_H = 2400
 
 
         def sh(cmd):
@@ -55,9 +56,9 @@ jobs:
 
 
         def dump():
-            for _ in range(2):
-                sh('adb shell uiautomator dump /sdcard/w124.xml >/dev/null 2>&1')
-                raw = sh('adb shell cat /sdcard/w124.xml')
+            for _ in range(3):
+                sh('adb shell uiautomator dump /sdcard/w127.xml >/dev/null 2>&1')
+                raw = sh('adb shell cat /sdcard/w127.xml')
                 if '<node' in raw:
                     return raw
                 time.sleep(1.5)
@@ -74,20 +75,18 @@ jobs:
             say('screen %s: %d bytes' % (name, len(png)))
 
 
-        def node(raw, needle=None, cls=None):
-            if cls:
-                pat = r'class="%s"[^>]*' % re.escape(cls)
-            else:
-                pat = r'text="%s"' % re.escape(needle)
-            m = re.search(pat + r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', raw)
-            if not m:
-                return None
-            return tuple(int(m.group(i)) for i in range(1, 5))
+        def tap(needle, nth=0):
+            raw = dump()
+            ms = re.findall(r'text="%s[^"]*"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"' % re.escape(needle), raw)
+            if len(ms) <= nth:
+                return False
+            m = ms[nth]
+            sh('adb shell input tap %d %d' % ((int(m[0]) + int(m[2])) // 2, (int(m[1]) + int(m[3])) // 2))
+            return True
 
 
-        def swipe_up():
-            sh('adb shell input swipe 540 1750 540 950 300')
-            time.sleep(1.2)
+        def version():
+            return sh('adb shell dumpsys package %s | grep -m1 versionName' % PKG).strip()
 
 
         def main():
@@ -97,70 +96,49 @@ jobs:
             time.sleep(3)
             sh('adb uninstall %s' % PKG)
             time.sleep(1)
-            say('install: %s' % sh('adb install -r app.apk 2>&1').strip()[-40:])
-            say('version: %s' % sh('adb shell dumpsys package %s | grep -m1 versionName' % PKG).strip())
-            sh('adb shell am start -n %s/.MainActivity --ei tall 1' % PKG)
-            time.sleep(12)
-
-            sh('adb shell am force-stop %s' % PKG)
-            time.sleep(1)
-            sh('adb shell am start -n %s/.ConfigureActivity --ei design 8 --ei size 2' % PKG)
+            say('install 0.8.25: %s' % sh('adb install -r v25.apk 2>&1').strip()[-40:])
+            say('start: %s' % version())
+            sh('adb shell am start -n %s/.MainActivity' % PKG)
+            time.sleep(10)
+            say('tabs: %s' % texts(dump())[:14])
+            say('tap settings: %s' % tap('الإعدادات'))
             time.sleep(4)
-
-            # bring the switch row and the bar fully on screen, above the footer button
+            shot('u1-settings')
             raw = dump()
-            sb = None
-            for i in range(10):
-                raw = dump()
-                sb = node(raw, None, 'android.widget.SeekBar')
-                row = node(raw, 'كشيدة')
-                if sb and row and sb[3] < SCREEN_H - 430:
-                    say('bar fully on screen after %d swipes, bar %s row %s' % (i, sb, row))
+            say('settings rows: %s' % [t for t in texts(raw) if 'تحديث' in t or 'الإصدار' in t])
+            for i in range(6):
+                if any('تحديث التطبيق' in t for t in texts(dump())):
                     break
-                swipe_up()
-            say('label while off: %s' % [t for t in texts(dump()) if 'مقدار' in t])
-            shot('p-cfg-1-off')
-
-            # the switch on the كشيدة line
+                sh('adb shell input swipe 540 1700 540 900 300')
+                time.sleep(1.2)
+            say('tap update row: %s' % tap('تحديث التطبيق'))
+            time.sleep(8)
             raw = dump()
-            m = re.search(r'text="([^"]*مقدار الكشيدة[^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', raw)
-            lab = tuple(int(m.group(i)) for i in range(2, 6)) if m else None
-            sws = [tuple(int(x.group(i)) for i in range(1, 5)) for x in re.finditer(
-                r'class="android\.widget\.Switch"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', raw)]
-            pick = None
-            if lab:
-                above = [b for b in sws if (b[1] + b[3]) // 2 < lab[1]]
-                if above:
-                    pick = max(above, key=lambda b: (b[1] + b[3]) // 2)
-            row = lab
-            if not pick:
-                say('no switch above the amount label; switches %s label %s' % (sws, lab))
-                return
-            sh('adb shell input tap %d %d' % ((pick[0] + pick[2]) // 2, (pick[1] + pick[3]) // 2))
-            time.sleep(2)
-            raw = dump()
-            say('label while on: %s' % [t for t in texts(raw) if 'مقدار' in t])
-            shot('p-cfg-2-on')
-
-            # drag the bar to the far end
-            sb = node(dump(), None, 'android.widget.SeekBar')
-            if not sb:
-                say('no bar on screen')
-                return
-            y = (sb[1] + sb[3]) // 2
-            # the screen is RTL: the bar's full end is on the left
-            sh('adb shell input swipe %d %d %d %d 500' % (sb[2] - 8, y, sb[0] + int((sb[2] - sb[0]) * 0.03), y))
-            time.sleep(2.5)
-            raw = dump()
-            say('label after the drag: %s' % [t for t in texts(raw) if 'مقدار' in t])
-            shot('p-cfg-3-max')
-            # and a picture of the preview alone, to show the drawing follows the number
-            say('preview texts: %s' % texts(raw)[:6])
+            say('dialog: %s' % [t for t in texts(raw) if t][:14])
+            shot('u2-update-available')
+            # download and install
+            if tap('نزّل وثبّت'):
+                say('tapped the download button')
+                for i in range(20):
+                    time.sleep(3)
+                    raw = dump()
+                    ts = texts(raw)
+                    if any('Update' in t or 'تحديث' in t or 'تثبيت' in t for t in ts):
+                        shot('u3-installer')
+                        say('installer texts: %s' % ts[:12])
+                        if not tap('Update') and not tap('تحديث'):
+                            say('no install button tapped')
+                        break
+                time.sleep(12)
+                say('after install: %s' % version())
+                shot('u4-after')
+            else:
+                say('no download button on the dialog')
 
 
         main()
         PY
-        python3 -c "import ast; ast.parse(open('ci/w126.py').read()); print('harness parses')"
+        python3 -c "import ast; ast.parse(open('ci/w127.py').read()); print('harness parses')"
     - name: Run on the emulator
       uses: reactivecircus/android-emulator-runner@v2
       with:
@@ -183,7 +161,7 @@ jobs:
           adb shell settings put global auto_time_zone 0 || true
           adb shell setprop persist.sys.timezone Africa/Cairo 2>/dev/null || true
           echo "device time: $(adb shell date)" | tee out/receipt/step.txt
-          python3 ci/w126.py > out/receipt/studio.log 2>&1 || true
+          python3 ci/w127.py > out/receipt/studio.log 2>&1 || true
           tail -220 out/receipt/studio.log || true
           adb logcat -d > out/receipt/logcat.txt 2>&1 || true
     - name: Publish the receipt
