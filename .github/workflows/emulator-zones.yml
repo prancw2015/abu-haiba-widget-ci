@@ -1,4 +1,4 @@
-name: The outline in the ink colour, round accent digits
+name: The time-only design as design ten
 on:
   workflow_dispatch: null
 permissions:
@@ -27,7 +27,7 @@ jobs:
         sha256sum v22.apk v23.apk v25.apk app.apk | tee out/receipt/apk.txt
         grep -q 93e69b2370adc70b33dddfcad63a746406d4c63a3d2a162c6abc9001155453e1 out/receipt/apk.txt || { echo "0.8.22 MISMATCH"; exit 1; }
         grep -q d536ea1fcfa2f8597e9a828e354d45ec8c7b823bc29a700d8db8575b2572d00f out/receipt/apk.txt || { echo "0.8.23 MISMATCH"; exit 1; }
-        grep -q 0c3c3ad859b9d82904f3b9dbe8cb3d3f93a5f37e1c379be2f0ce363ed4b66e5b out/receipt/apk.txt || { echo "0.8.39 MISMATCH"; exit 1; }
+        grep -q 12deded0e4b7c45bd6c94f6b5d5fd3086c5c125f352c978e7b05f1dd75e0bd34 out/receipt/apk.txt || { echo "0.8.40 MISMATCH"; exit 1; }
         grep -q b5298da25bd2986397fae78a295579133d68beeb05005b4b66bc414b50c1f7a4 out/receipt/apk.txt || { echo "0.8.25 MISMATCH"; exit 1; }
         echo "all match"
     - name: The picture library
@@ -35,11 +35,10 @@ jobs:
     - name: Write the harness
       run: |
         mkdir -p ci out/receipt
-        cat > ci/w143.py <<'PY'
+        cat > ci/w144.py <<'PY'
         # -*- coding: utf-8 -*-
-        """0.8.39: the outline in the ink colour round accent digits, both themes, at a held minute."""
+        """0.8.40: the time-only design as design ten, drawn through the catalogue path."""
         import os
-        import re
         import subprocess
         import time
 
@@ -53,22 +52,6 @@ jobs:
 
         def say(m):
             print(m, flush=True)
-
-
-        def dump():
-            for _ in range(2):
-                sh('adb shell uiautomator dump /sdcard/w143.xml >/dev/null 2>&1')
-                raw = sh('adb shell cat /sdcard/w143.xml')
-                if '<node' in raw:
-                    return raw
-                time.sleep(1.5)
-            return ''
-
-
-        def shot(name):
-            png = subprocess.run(['bash', '-lc', 'adb exec-out screencap -p'], capture_output=True).stdout
-            open(os.path.join(OUT, name + '.png'), 'wb').write(png)
-            say('screen %s: %d bytes' % (name, len(png)))
 
 
         def pull(remote, name):
@@ -98,40 +81,25 @@ jobs:
             time.sleep(1)
             say('install: %s' % sh('adb install -r app.apk 2>&1').strip()[-40:])
             say('version: %s' % sh('adb shell dumpsys package %s | grep -m1 versionName' % PKG).strip())
+            # the new provider must be registered with the system, not only in our own list
+            say('provider: %s' % sh('adb shell dumpsys package %s | grep -c com.mrabuhaiba.widgets.TimeWidget' % PKG).strip())
             sh('adb shell am start -n %s/.MainActivity --ei tall 1' % PKG)
             time.sleep(10)
-            # the digits are the accent colour, so the outline is drawn in the ink colour to be seen
-            card(8, 1, 966, 585, ' --ei shotpalette 6', 'p-gold-off.png', 'shot_8_1.png')
-            card(8, 1, 966, 585, ' --ei shotpalette 6 --ei shotoutclock 0 --ei shotoutw 14',
-                 'p-gold-on.png', 'shot_8_1.png')
-            card(8, 1, 966, 585, ' --ei shotpalette 0', 'p-def-off.png', 'shot_8_1.png')
-            card(8, 1, 966, 585, ' --ei shotpalette 0 --ei shotoutclock 0 --ei shotoutw 14',
-                 'p-def-on.png', 'shot_8_1.png')
-            # a second theme where accent and text differ, and a thick outline, to show the range
-            card(8, 1, 966, 585, ' --ei shotpalette 1 --ei shotoutclock 2 --ei shotoutw 20',
-                 'p-cream-accent.png', 'shot_8_1.png')
-            # the settings section that holds the new control
-            sh('adb shell am force-stop %s' % PKG)
-            time.sleep(1)
-            sh('adb shell am start -n %s/.ConfigureActivity --ei design 8 --ei size 2' % PKG)
-            time.sleep(4)
-            for i in range(40):
-                raw = dump()
-                m = re.search(r'text="الستروك لكل عنصر"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', raw)
-                if m:
-                    y = int(m.group(2))
-                    say('stroke header y=%s after %d swipes' % (y, i))
-                    if 150 <= y <= 700:
-                        break
-                sh('adb shell input swipe 540 1400 540 1000 250')
-                time.sleep(0.9)
-            shot('p-settings')
+            # design ten through the catalogue, gold and default, 4x2 then 2x2
+            card(10, 0, 966, 585, ' --ei shotpalette 6', 'n-gold-wide.png', 'shot_10_0.png')
+            card(10, 0, 966, 585, ' --ei shotpalette 0', 'n-def-wide.png', 'shot_10_0.png')
+            card(10, 0, 483, 483, ' --ei shotpalette 0', 'n-def-2x2.png', 'shot_10_0.png')
+            card(10, 0, 966, 585, ' --ei shotpalette 0 --ei shotcolorclock 2', 'n-def-accent.png', 'shot_10_0.png')
+            card(10, 0, 966, 585, ' --ei shotpalette 0 --ei shotoutclock 0 --ei shotoutw 12',
+                 'n-def-outline.png', 'shot_10_0.png')
+            # a control: an existing design must look exactly as it did before this version
+            card(8, 1, 966, 585, ' --ei shotpalette 6', 'n-control-clock8.png', 'shot_8_1.png')
             say('done')
 
 
         main()
         PY
-        python3 -c "import ast; ast.parse(open('ci/w143.py').read()); print('harness parses')"
+        python3 -c "import ast; ast.parse(open('ci/w144.py').read()); print('harness parses')"
     - name: Run on the emulator
       uses: reactivecircus/android-emulator-runner@v2
       with:
@@ -154,7 +122,7 @@ jobs:
           adb shell settings put global auto_time_zone 0 || true
           adb shell setprop persist.sys.timezone Africa/Cairo 2>/dev/null || true
           echo "device time: $(adb shell date)" | tee out/receipt/step.txt
-          python3 ci/w143.py > out/receipt/studio.log 2>&1 || true
+          python3 ci/w144.py > out/receipt/studio.log 2>&1 || true
           tail -220 out/receipt/studio.log || true
           adb logcat -d > out/receipt/logcat.txt 2>&1 || true
     - name: Publish the receipt
