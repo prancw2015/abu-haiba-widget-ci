@@ -1,4 +1,4 @@
-name: The wide clock-style card laid out in bands
+name: One part can be sized on its own
 on:
   workflow_dispatch: null
 permissions:
@@ -27,7 +27,7 @@ jobs:
         sha256sum v22.apk v23.apk v25.apk app.apk | tee out/receipt/apk.txt
         grep -q 93e69b2370adc70b33dddfcad63a746406d4c63a3d2a162c6abc9001155453e1 out/receipt/apk.txt || { echo "0.8.22 MISMATCH"; exit 1; }
         grep -q d536ea1fcfa2f8597e9a828e354d45ec8c7b823bc29a700d8db8575b2572d00f out/receipt/apk.txt || { echo "0.8.23 MISMATCH"; exit 1; }
-        grep -q 10c5dca84f8316a8ddff1760742b88e1e77844a5158ba404d252b5d9ed187906 out/receipt/apk.txt || { echo "0.8.33 MISMATCH"; exit 1; }
+        grep -q 3b22704be5d238e616d77293a0bbb45e0bd2c5daa290ac062e7400da277d119e out/receipt/apk.txt || { echo "0.8.34 MISMATCH"; exit 1; }
         grep -q b5298da25bd2986397fae78a295579133d68beeb05005b4b66bc414b50c1f7a4 out/receipt/apk.txt || { echo "0.8.25 MISMATCH"; exit 1; }
         echo "all match"
     - name: The picture library
@@ -35,10 +35,11 @@ jobs:
     - name: Write the harness
       run: |
         mkdir -p ci out/receipt
-        cat > ci/w132.py <<'PY'
+        cat > ci/w133.py <<'PY'
         # -*- coding: utf-8 -*-
-        """0.8.32: one part can draw with its own face while the rest of the card keeps the card's face."""
+        """0.8.34: one part can be made bigger or smaller on its own, and the settings screen offers it."""
         import os
+        import re
         import subprocess
         import time
 
@@ -52,6 +53,26 @@ jobs:
 
         def say(m):
             print(m, flush=True)
+
+
+        def dump():
+            for _ in range(2):
+                sh('adb shell uiautomator dump /sdcard/w133.xml >/dev/null 2>&1')
+                raw = sh('adb shell cat /sdcard/w133.xml')
+                if '<node' in raw:
+                    return raw
+                time.sleep(1.5)
+            return ''
+
+
+        def texts(raw):
+            return [t for t in re.findall(r'text="([^"]*)"', raw) if t]
+
+
+        def shot(name):
+            png = subprocess.run(['bash', '-lc', 'adb exec-out screencap -p'], capture_output=True).stdout
+            open(os.path.join(OUT, name + '.png'), 'wb').write(png)
+            say('screen %s: %d bytes' % (name, len(png)))
 
 
         def pull(remote, name):
@@ -83,19 +104,36 @@ jobs:
             say('version: %s' % sh('adb shell dumpsys package %s | grep -m1 versionName' % PKG).strip())
             sh('adb shell am start -n %s/.MainActivity --ei tall 1' % PKG)
             time.sleep(12)
-            # the clock card: the card's own face, then the day name on the thuluth face
-            card(8, 2, 966, 1841, '', 'z-tall-default.png', 'shot_8_2.png')
-            card(8, 2, 966, 1841, ' --ei shotfontday 6', 'z-tall-day6.png', 'shot_8_2.png')
-            # the clock style wide and the calligraphy card
-            card(8, 1, 966, 585, '', 'z-wide-default.png', 'shot_8_1.png')
-            card(8, 1, 966, 585, ' --ei shotfontday 6', 'z-wide-day6.png', 'shot_8_1.png')
-            card(4, 1, 966, 585, '', 'z-calli-default.png', 'shot_4_1.png')
-            card(4, 1, 966, 585, ' --ei shotfontday 6', 'z-calli-day6.png', 'shot_4_1.png')
+            # the clock card: the day name at 100% then at 150%
+            card(8, 2, 966, 1841, '', 's3-tall-day100.png', 'shot_8_2.png')
+            card(8, 2, 966, 1841, ' --ei shotsizeday 150', 's3-tall-day150.png', 'shot_8_2.png')
+            # the same card with the flip digits at 140%
+            card(8, 2, 966, 1841, ' --ei shotsizeclock 140', 's3-tall-clock140.png', 'shot_8_2.png')
+            # the wide card: the day name at 100% then 150%
+            card(8, 1, 966, 585, '', 's3-wide-day100.png', 'shot_8_1.png')
+            card(8, 1, 966, 585, ' --ei shotsizeday 150', 's3-wide-day150.png', 'shot_8_1.png')
+            # the settings screen, scrolled to the new size section
+            sh('adb shell am force-stop %s' % PKG)
+            time.sleep(1)
+            sh('adb shell am start -n %s/.ConfigureActivity --ei design 8 --ei size 2' % PKG)
+            time.sleep(4)
+            for i in range(14):
+                raw = dump()
+                if any('الحجم لكل عنصر' in t for t in texts(raw)):
+                    say('size section found after %d swipes' % i)
+                    break
+                sh('adb shell input swipe 540 1700 540 900 300')
+                time.sleep(1.2)
+            for i in range(2):
+                sh('adb shell input swipe 540 1400 540 1100 250')
+                time.sleep(1.0)
+            shot('s3-settings')
+            say('rows: %s' % [t for t in texts(dump()) if '%' in t or 'الحجم' in t][:12])
 
 
         main()
         PY
-        python3 -c "import ast; ast.parse(open('ci/w132.py').read()); print('harness parses')"
+        python3 -c "import ast; ast.parse(open('ci/w133.py').read()); print('harness parses')"
     - name: Run on the emulator
       uses: reactivecircus/android-emulator-runner@v2
       with:
@@ -118,7 +156,7 @@ jobs:
           adb shell settings put global auto_time_zone 0 || true
           adb shell setprop persist.sys.timezone Africa/Cairo 2>/dev/null || true
           echo "device time: $(adb shell date)" | tee out/receipt/step.txt
-          python3 ci/w132.py > out/receipt/studio.log 2>&1 || true
+          python3 ci/w133.py > out/receipt/studio.log 2>&1 || true
           tail -220 out/receipt/studio.log || true
           adb logcat -d > out/receipt/logcat.txt 2>&1 || true
     - name: Publish the receipt
