@@ -1,4 +1,4 @@
-name: One part can be sized on its own
+name: One part can be sized on its own, clock slot wired
 on:
   workflow_dispatch: null
 permissions:
@@ -27,7 +27,7 @@ jobs:
         sha256sum v22.apk v23.apk v25.apk app.apk | tee out/receipt/apk.txt
         grep -q 93e69b2370adc70b33dddfcad63a746406d4c63a3d2a162c6abc9001155453e1 out/receipt/apk.txt || { echo "0.8.22 MISMATCH"; exit 1; }
         grep -q d536ea1fcfa2f8597e9a828e354d45ec8c7b823bc29a700d8db8575b2572d00f out/receipt/apk.txt || { echo "0.8.23 MISMATCH"; exit 1; }
-        grep -q 3b22704be5d238e616d77293a0bbb45e0bd2c5daa290ac062e7400da277d119e out/receipt/apk.txt || { echo "0.8.34 MISMATCH"; exit 1; }
+        grep -q d07338f0b80ea8a555ef5055ccec1ad75563ccfb204b4ab0760757331b656ac0 out/receipt/apk.txt || { echo "0.8.34 MISMATCH"; exit 1; }
         grep -q b5298da25bd2986397fae78a295579133d68beeb05005b4b66bc414b50c1f7a4 out/receipt/apk.txt || { echo "0.8.25 MISMATCH"; exit 1; }
         echo "all match"
     - name: The picture library
@@ -105,13 +105,13 @@ jobs:
             sh('adb shell am start -n %s/.MainActivity --ei tall 1' % PKG)
             time.sleep(12)
             # the clock card: the day name at 100% then at 150%
-            card(8, 2, 966, 1841, '', 's3-tall-day100.png', 'shot_8_2.png')
-            card(8, 2, 966, 1841, ' --ei shotsizeday 150', 's3-tall-day150.png', 'shot_8_2.png')
+            card(8, 2, 966, 1841, '', 't3-tall-day100.png', 'shot_8_2.png')
+            card(8, 2, 966, 1841, ' --ei shotsizeday 150', 't3-tall-day150.png', 'shot_8_2.png')
             # the same card with the flip digits at 140%
-            card(8, 2, 966, 1841, ' --ei shotsizeclock 140', 's3-tall-clock140.png', 'shot_8_2.png')
+            card(8, 2, 966, 1841, ' --ei shotsizeclock 140', 't3-tall-clock140.png', 'shot_8_2.png')
             # the wide card: the day name at 100% then 150%
-            card(8, 1, 966, 585, '', 's3-wide-day100.png', 'shot_8_1.png')
-            card(8, 1, 966, 585, ' --ei shotsizeday 150', 's3-wide-day150.png', 'shot_8_1.png')
+            card(8, 1, 966, 585, '', 't3-wide-day100.png', 'shot_8_1.png')
+            card(8, 1, 966, 585, ' --ei shotsizeday 150', 't3-wide-day150.png', 'shot_8_1.png')
             # the settings screen, scrolled to the new size section
             sh('adb shell am force-stop %s' % PKG)
             time.sleep(1)
@@ -127,7 +127,7 @@ jobs:
             for i in range(2):
                 sh('adb shell input swipe 540 1400 540 1100 250')
                 time.sleep(1.0)
-            shot('s3-settings')
+            shot('t3-settings')
             say('rows: %s' % [t for t in texts(dump()) if '%' in t or 'الحجم' in t][:12])
 
 
