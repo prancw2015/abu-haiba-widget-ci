@@ -35,9 +35,9 @@ jobs:
     - name: Write the harness
       run: |
         mkdir -p ci out/receipt
-        cat > ci/w149.py <<'PY'
+        cat > ci/w150.py <<'PY'
         # -*- coding: utf-8 -*-
-        """0.8.42: the real launcher - the picker with its preview, and the widget placed at both sizes."""
+        """0.8.42: does the pinned widget really land on the home screen, at both sizes?"""
         import os
         import re
         import subprocess
@@ -57,22 +57,18 @@ jobs:
 
         def dump():
             for _ in range(3):
-                sh('adb shell uiautomator dump /sdcard/w149.xml >/dev/null 2>&1')
-                raw = sh('adb shell cat /sdcard/w149.xml')
+                sh('adb shell uiautomator dump /sdcard/w150.xml >/dev/null 2>&1')
+                raw = sh('adb shell cat /sdcard/w150.xml')
                 if '<node' in raw:
                     return raw
                 time.sleep(1.2)
             return ''
 
 
-        def texts(raw):
-            return [t for t in re.findall(r'text="([^"]*)"', raw) if t.strip()]
-
-
-        def tap_text(raw, wanted, exact=False):
+        def tap_text(raw, wanted):
             for t in wanted:
                 for m in re.finditer(r'text="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', raw):
-                    if (m.group(1) == t) if exact else (t in m.group(1)):
+                    if t in m.group(1):
                         x = (int(m.group(2)) + int(m.group(4))) // 2
                         y = (int(m.group(3)) + int(m.group(5))) // 2
                         sh('adb shell input tap %d %d' % (x, y))
@@ -87,63 +83,13 @@ jobs:
             say('screen %s: %d bytes' % (name, len(png)))
 
 
-        def pull(remote, name):
-            b = subprocess.run(['bash', '-lc', 'adb exec-out cat %s' % remote], capture_output=True).stdout
-            if len(b) < 200:
-                say('%s: missing' % name)
-                return
-            open(os.path.join(OUT, name), 'wb').write(b)
-            say('%s: %d bytes' % (name, len(b)))
+        def widgets():
+            return sh('adb shell dumpsys appwidget')
 
 
-        def home():
-            sh('adb shell input keyevent KEYCODE_HOME')
-            time.sleep(2.5)
-
-
-        def place(design, size, tag):
-            sh('adb shell am force-stop %s' % PKG)
-            time.sleep(1)
-            sh('adb shell am start -n %s/.MainActivity --ei pindesign %d --ei pinsize %d' % (PKG, design, size))
-            time.sleep(5)
-            raw = dump()
-            say('%s dialog texts: %s' % (tag, texts(raw)[:8]))
-            if not tap_text(raw, ['Add', 'ADD', 'إضافة', 'أضف']):
-                say('%s: no add button found' % tag)
-                shot(tag + '-dialog')
-            time.sleep(3)
-            home()
-            time.sleep(2)
-            shot(tag + '-home')
-
-
-        def picker():
-            home()
-            # a long press on an empty spot of the home screen opens the launcher's menu
-            sh('adb shell input swipe 540 1700 540 1700 900')
-            time.sleep(2)
-            raw = dump()
-            say('menu texts: %s' % texts(raw)[:10])
-            if not tap_text(raw, ['Widgets', 'الودجات', 'الويدجت']):
-                say('no widgets entry in the menu')
-                shot('k-menu')
-                return
-            time.sleep(3)
-            raw = dump()
-            say('picker texts: %s' % texts(raw)[:12])
-            # walk the app list until our name shows up
-            for i in range(12):
-                raw = dump()
-                if 'Abu Haiba' in raw or 'أبو هيبة' in raw or 'هيبة' in raw:
-                    say('app found after %d steps' % i)
-                    break
-                sh('adb shell input swipe 540 1600 540 1100 250')
-                time.sleep(1.0)
-            if tap_text(raw, ['Abu Haiba', 'هيبة']):
-                time.sleep(3)
-            shot('k-picker')
-            raw = dump()
-            say('picker after: %s' % texts(raw)[:12])
+        def save(name, text):
+            open(os.path.join(OUT, name), 'w', encoding='utf-8').write(text)
+            say('wrote %s (%d bytes)' % (name, len(text)))
 
 
         def main():
@@ -155,17 +101,34 @@ jobs:
             time.sleep(1)
             say('install: %s' % sh('adb install -r app.apk 2>&1').strip()[-40:])
             say('version: %s' % sh('adb shell dumpsys package %s | grep -m1 versionName' % PKG).strip())
-            say('launcher: %s' % sh('adb shell dumpsys activity activities | grep -m2 mHomeProcess').strip()[:120])
-            home()
-            place(10, 1, 'k-4x2')
-            place(10, 0, 'k-2x2')
-            picker()
+            sh('adb shell input keyevent KEYCODE_HOME')
+            time.sleep(3)
+            for (size, tag) in [(1, 'k2-4x2'), (0, 'k2-2x2')]:
+                sh('adb shell am force-stop %s' % PKG)
+                time.sleep(1)
+                sh('adb shell am start -n %s/.MainActivity --ei pindesign 10 --ei pinsize %d' % (PKG, size))
+                time.sleep(5)
+                raw = dump()
+                if not tap_text(raw, ['Add to home screen', 'Add', 'إضافة']):
+                    say('%s: no add button' % tag)
+                time.sleep(5)
+                # the launcher may want one more tap to drop the widget
+                raw = dump()
+                say('%s after add: %s' % (tag, [t for t in re.findall(r'text="([^"]*)"', raw) if t.strip()][:8]))
+                shot(tag + '-added')
+                for page in range(3):
+                    shot('%s-page%d' % (tag, page))
+                    sh('adb shell input swipe 600 800 100 800 250')
+                    time.sleep(1.5)
+                sh('adb shell input keyevent KEYCODE_HOME')
+                time.sleep(1)
+                save(tag + '-appwidget.txt', widgets()[-4000:])
             say('done')
 
 
         main()
         PY
-        python3 -c "import ast; ast.parse(open('ci/w149.py').read()); print('harness parses')"
+        python3 -c "import ast; ast.parse(open('ci/w150.py').read()); print('harness parses')"
     - name: Run on the emulator
       uses: reactivecircus/android-emulator-runner@v2
       with:
@@ -188,7 +151,7 @@ jobs:
           adb shell settings put global auto_time_zone 0 || true
           adb shell setprop persist.sys.timezone Africa/Cairo 2>/dev/null || true
           echo "device time: $(adb shell date)" | tee out/receipt/step.txt
-          python3 ci/w149.py > out/receipt/studio.log 2>&1 || true
+          python3 ci/w150.py > out/receipt/studio.log 2>&1 || true
           tail -220 out/receipt/studio.log || true
           adb logcat -d > out/receipt/logcat.txt 2>&1 || true
     - name: Publish the receipt
