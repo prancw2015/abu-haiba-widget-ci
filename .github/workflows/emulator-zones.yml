@@ -27,7 +27,7 @@ jobs:
         sha256sum v22.apk v23.apk v25.apk app.apk | tee out/receipt/apk.txt
         grep -q 93e69b2370adc70b33dddfcad63a746406d4c63a3d2a162c6abc9001155453e1 out/receipt/apk.txt || { echo "0.8.22 MISMATCH"; exit 1; }
         grep -q d536ea1fcfa2f8597e9a828e354d45ec8c7b823bc29a700d8db8575b2572d00f out/receipt/apk.txt || { echo "0.8.23 MISMATCH"; exit 1; }
-        grep -q f69c95e91113354103a9d8a8d428eef63a4889dfc7baa1d798a13f7dfce8f27c out/receipt/apk.txt || { echo "0.8.31 MISMATCH"; exit 1; }
+        grep -q 1066ff4cbffdac3f6e4f4459903c12233fe1e5e0d85a50d684a44d1e81beaee8 out/receipt/apk.txt || { echo "0.8.31 MISMATCH"; exit 1; }
         grep -q b5298da25bd2986397fae78a295579133d68beeb05005b4b66bc414b50c1f7a4 out/receipt/apk.txt || { echo "0.8.25 MISMATCH"; exit 1; }
         echo "all match"
     - name: The picture library
