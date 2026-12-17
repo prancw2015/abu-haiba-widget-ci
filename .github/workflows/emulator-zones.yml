@@ -1,4 +1,4 @@
-name: Colour per part, the size section in view, and the kashida ceiling read off the screen
+name: The size section, one shot per scroll stop
 on:
   workflow_dispatch: null
 permissions:
@@ -35,9 +35,9 @@ jobs:
     - name: Write the harness
       run: |
         mkdir -p ci out/receipt
-        cat > ci/w136.py <<'PY'
+        cat > ci/w137.py <<'PY'
         # -*- coding: utf-8 -*-
-        """0.8.35: a part's own colour, and the settings screens that hold the three per-element sections."""
+        """The whole «الحجم لكل عنصر» section: a screenshot after every small scroll, so one of them has it."""
         import os
         import re
         import subprocess
@@ -57,8 +57,8 @@ jobs:
 
         def dump():
             for _ in range(2):
-                sh('adb shell uiautomator dump /sdcard/w134.xml >/dev/null 2>&1')
-                raw = sh('adb shell cat /sdcard/w134.xml')
+                sh('adb shell uiautomator dump /sdcard/w137.xml >/dev/null 2>&1')
+                raw = sh('adb shell cat /sdcard/w137.xml')
                 if '<node' in raw:
                     return raw
                 time.sleep(1.5)
@@ -72,25 +72,12 @@ jobs:
         def shot(name):
             png = subprocess.run(['bash', '-lc', 'adb exec-out screencap -p'], capture_output=True).stdout
             open(os.path.join(OUT, name + '.png'), 'wb').write(png)
-            say('screen %s: %d bytes' % (name, len(png)))
+            say('%s: %d bytes' % (name, len(png)))
 
 
-        def pull(remote, name):
-            b = subprocess.run(['bash', '-lc', 'adb exec-out cat %s' % remote], capture_output=True).stdout
-            if len(b) < 200:
-                say('%s: missing' % name)
-                return
-            open(os.path.join(OUT, name), 'wb').write(b)
-            say('%s: %d bytes' % (name, len(b)))
-
-
-        def card(design, size, w, h, extra, name, remote):
-            sh('adb shell am force-stop %s' % PKG)
-            time.sleep(1)
-            sh('adb shell am start -n %s/.MainActivity --ei shotdesign %d --ei shotsize %d --ei shotw %d --ei shoth %d%s'
-               % (PKG, design, size, w, h, extra))
-            time.sleep(6)
-            pull('/data/data/%s/files/%s' % (PKG, remote), name)
+        def header_y(raw, needle):
+            m = re.search(r'text="%s"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"' % re.escape(needle), raw)
+            return int(m.group(2)) if m else -1
 
 
         def main():
@@ -102,53 +89,23 @@ jobs:
             time.sleep(1)
             say('install: %s' % sh('adb install -r app.apk 2>&1').strip()[-40:])
             say('version: %s' % sh('adb shell dumpsys package %s | grep -m1 versionName' % PKG).strip())
-            sh('adb shell am start -n %s/.MainActivity --ei tall 1' % PKG)
-            time.sleep(12)
-            # the day name in the card's own colour, then in the accent colour
-            card(8, 2, 966, 1841, '', 'x4-tall-colour-default.png', 'shot_8_2.png')
-            card(8, 2, 966, 1841, ' --ei shotcolorday 2', 'x4-tall-colour-day-accent.png', 'shot_8_2.png')
-            # the clock digits in the accent colour
-            card(8, 2, 966, 1841, ' --ei shotcolorclock 0', 'x4-tall-colour-clock-ink.png', 'shot_8_2.png')
-            # the settings screens: the whole size section, then the colour section
-            sh('adb shell am force-stop %s' % PKG)
-            time.sleep(1)
             sh('adb shell am start -n %s/.ConfigureActivity --ei design 8 --ei size 2' % PKG)
-            time.sleep(4)
-            # walk down until the size header sits near the top of the list, then shoot
-            for i in range(40):
+            time.sleep(5)
+            # walk the list down in small steps, shooting each stop
+            for i in range(12):
                 raw = dump()
-                m = re.search(r'text="الحجم لكل عنصر"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', raw)
-                if m:
-                    say('size header y=%s after %d swipes' % (m.group(2), i))
-                    if 200 <= int(m.group(2)) <= 420:
-                        break
-                sh('adb shell input swipe 540 1400 540 1100 260')
-                time.sleep(1.0)
-            shot('x4-settings-size')
-            for i in range(40):
-                raw = dump()
-                m = re.search(r'text="اللون لكل عنصر"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', raw)
-                if m:
-                    say('colour header y=%s after %d swipes' % (m.group(2), i))
-                    if 200 <= int(m.group(2)) <= 500:
-                        break
-                sh('adb shell input swipe 540 1400 540 1100 260')
-                time.sleep(1.0)
-            shot('x4-settings-colour')
-            for i in range(20):
-                raw = dump()
-                lab = [t for t in texts(raw) if 'مقدار الكشيدة' in t]
-                if lab:
-                    say('kashida label: %s' % lab)
-                    shot('x4-settings-kashida')
-                    break
-                sh('adb shell input swipe 540 1100 540 1400 260')
-                time.sleep(1.0)
+                y = header_y(raw, 'الحجم لكل عنصر')
+                say('step %d: size header y=%s' % (i, y))
+                shot('y-settings-%02d' % i)
+                if y > 1500:
+                    pass
+                sh('adb shell input swipe 540 1300 540 1050 260')
+                time.sleep(1.3)
 
 
         main()
         PY
-        python3 -c "import ast; ast.parse(open('ci/w136.py').read()); print('harness parses')"
+        python3 -c "import ast; ast.parse(open('ci/w137.py').read()); print('harness parses')"
     - name: Run on the emulator
       uses: reactivecircus/android-emulator-runner@v2
       with:
@@ -171,7 +128,7 @@ jobs:
           adb shell settings put global auto_time_zone 0 || true
           adb shell setprop persist.sys.timezone Africa/Cairo 2>/dev/null || true
           echo "device time: $(adb shell date)" | tee out/receipt/step.txt
-          python3 ci/w136.py > out/receipt/studio.log 2>&1 || true
+          python3 ci/w137.py > out/receipt/studio.log 2>&1 || true
           tail -220 out/receipt/studio.log || true
           adb logcat -d > out/receipt/logcat.txt 2>&1 || true
     - name: Publish the receipt
