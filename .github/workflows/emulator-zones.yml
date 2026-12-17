@@ -1,4 +1,4 @@
-name: Kashida on the date capsules and the countdown, receipt as an artifact
+name: The tall analog day-name line split
 on:
   workflow_dispatch: null
 permissions:
