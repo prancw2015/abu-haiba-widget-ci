@@ -1,4 +1,4 @@
-name: A part colour of its own, and the size section shot
+name: Colour per part, the full size section, and a stable kashida range
 on:
   workflow_dispatch: null
 permissions:
@@ -27,7 +27,7 @@ jobs:
         sha256sum v22.apk v23.apk v25.apk app.apk | tee out/receipt/apk.txt
         grep -q 93e69b2370adc70b33dddfcad63a746406d4c63a3d2a162c6abc9001155453e1 out/receipt/apk.txt || { echo "0.8.22 MISMATCH"; exit 1; }
         grep -q d536ea1fcfa2f8597e9a828e354d45ec8c7b823bc29a700d8db8575b2572d00f out/receipt/apk.txt || { echo "0.8.23 MISMATCH"; exit 1; }
-        grep -q 2363da36f0ffb797412237f96300c4173deb8f0fc0638e6d8279d8416c1570dc out/receipt/apk.txt || { echo "0.8.35 MISMATCH"; exit 1; }
+        grep -q a6b0ad663e8ba9998278fd0284159c2ad40531406509473c77d3dea1e025b625 out/receipt/apk.txt || { echo "0.8.35 MISMATCH"; exit 1; }
         grep -q b5298da25bd2986397fae78a295579133d68beeb05005b4b66bc414b50c1f7a4 out/receipt/apk.txt || { echo "0.8.25 MISMATCH"; exit 1; }
         echo "all match"
     - name: The picture library
@@ -35,7 +35,7 @@ jobs:
     - name: Write the harness
       run: |
         mkdir -p ci out/receipt
-        cat > ci/w134.py <<'PY'
+        cat > ci/w135.py <<'PY'
         # -*- coding: utf-8 -*-
         """0.8.35: a part's own colour, and the settings screens that hold the three per-element sections."""
         import os
@@ -105,42 +105,41 @@ jobs:
             sh('adb shell am start -n %s/.MainActivity --ei tall 1' % PKG)
             time.sleep(12)
             # the day name in the card's own colour, then in the accent colour
-            card(8, 2, 966, 1841, '', 'u3-tall-colour-default.png', 'shot_8_2.png')
-            card(8, 2, 966, 1841, ' --ei shotcolorday 2', 'u3-tall-colour-day-accent.png', 'shot_8_2.png')
+            card(8, 2, 966, 1841, '', 'v4-tall-colour-default.png', 'shot_8_2.png')
+            card(8, 2, 966, 1841, ' --ei shotcolorday 2', 'v4-tall-colour-day-accent.png', 'shot_8_2.png')
             # the clock digits in the accent colour
-            card(8, 2, 966, 1841, ' --ei shotcolorclock 2', 'u3-tall-colour-clock-accent.png', 'shot_8_2.png')
+            card(8, 2, 966, 1841, ' --ei shotcolorclock 0', 'v4-tall-colour-clock-ink.png', 'shot_8_2.png')
             # the settings screens: the whole size section, then the colour section
             sh('adb shell am force-stop %s' % PKG)
             time.sleep(1)
             sh('adb shell am start -n %s/.ConfigureActivity --ei design 8 --ei size 2' % PKG)
             time.sleep(4)
             # walk down until the size header sits near the top of the list, then shoot
-            for i in range(20):
+            for i in range(26):
                 raw = dump()
-                ts = texts(raw)
-                if any('الحجم لكل عنصر' in t for t in ts):
-                    m = re.search(r'text="الحجم لكل عنصر"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', raw)
-                    if m and int(m.group(2)) > 250 and int(m.group(2)) < 700:
-                        say('size header at y=%s after %d swipes' % (m.group(2), i))
+                m = re.search(r'text="الحجم لكل عنصر"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', raw)
+                if m:
+                    say('size header y=%s after %d swipes' % (m.group(2), i))
+                    if 200 <= int(m.group(2)) <= 420:
                         break
                 sh('adb shell input swipe 540 1600 540 1000 300')
                 time.sleep(1.0)
-            shot('u3-settings-size')
-            for i in range(14):
+            shot('v4-settings-size')
+            for i in range(16):
                 raw = dump()
-                if any('اللون لكل عنصر' in t for t in texts(raw)):
-                    m = re.search(r'text="اللون لكل عنصر"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', raw)
-                    if m and int(m.group(2)) > 200 and int(m.group(2)) < 800:
-                        say('colour header at y=%s after %d swipes' % (m.group(2), i))
+                m = re.search(r'text="اللون لكل عنصر"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', raw)
+                if m:
+                    say('colour header y=%s after %d swipes' % (m.group(2), i))
+                    if 200 <= int(m.group(2)) <= 500:
                         break
                 sh('adb shell input swipe 540 1600 540 1000 300')
                 time.sleep(1.0)
-            shot('u3-settings-colour')
+            shot('v4-settings-colour')
 
 
         main()
         PY
-        python3 -c "import ast; ast.parse(open('ci/w134.py').read()); print('harness parses')"
+        python3 -c "import ast; ast.parse(open('ci/w135.py').read()); print('harness parses')"
     - name: Run on the emulator
       uses: reactivecircus/android-emulator-runner@v2
       with:
@@ -163,7 +162,7 @@ jobs:
           adb shell settings put global auto_time_zone 0 || true
           adb shell setprop persist.sys.timezone Africa/Cairo 2>/dev/null || true
           echo "device time: $(adb shell date)" | tee out/receipt/step.txt
-          python3 ci/w134.py > out/receipt/studio.log 2>&1 || true
+          python3 ci/w135.py > out/receipt/studio.log 2>&1 || true
           tail -220 out/receipt/studio.log || true
           adb logcat -d > out/receipt/logcat.txt 2>&1 || true
     - name: Publish the receipt
