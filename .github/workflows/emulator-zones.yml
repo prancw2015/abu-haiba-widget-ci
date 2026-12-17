@@ -1,4 +1,4 @@
-name: The published update from 0.8.25, receipt as an artifact
+name: Kashida on the date capsules and the countdown, receipt as an artifact
 on:
   workflow_dispatch: null
 permissions:
@@ -35,11 +35,11 @@ jobs:
     - name: Write the harness
       run: |
         mkdir -p ci out/receipt
-        cat > ci/w129.py <<'PY'
+        cat > ci/w128.py <<'PY'
         # -*- coding: utf-8 -*-
-        """The published update from 0.8.25: find the settings tab, run the in-app check, install 0.8.29."""
+        """0.8.30: kashida on the other text lines: the two date capsules and the countdown on the clock
+        card, the Hijri line and the Gregorian month on the wide analog."""
         import os
-        import re
         import subprocess
         import time
 
@@ -55,42 +55,24 @@ jobs:
             print(m, flush=True)
 
 
-        def dump():
-            for _ in range(3):
-                sh('adb shell uiautomator dump /sdcard/w129.xml >/dev/null 2>&1')
-                raw = sh('adb shell cat /sdcard/w129.xml')
-                if '<node' in raw:
-                    return raw
-                time.sleep(1.5)
-            return ''
+        def pull(remote, name):
+            b = subprocess.run(['bash', '-lc', 'adb exec-out cat %s' % remote], capture_output=True).stdout
+            if len(b) < 200:
+                say('%s: missing' % name)
+                return
+            open(os.path.join(OUT, name), 'wb').write(b)
+            say('%s: %d bytes' % (name, len(b)))
 
 
-        def texts(raw):
-            return [t for t in re.findall(r'text="([^"]*)"', raw) if t]
-
-
-        def descs(raw):
-            return [t for t in re.findall(r'content-desc="([^"]*)"', raw) if t]
-
-
-        def shot(name):
-            png = subprocess.run(['bash', '-lc', 'adb exec-out screencap -p'], capture_output=True).stdout
-            open(os.path.join(OUT, name + '.png'), 'wb').write(png)
-            say('screen %s: %d bytes' % (name, len(png)))
-
-
-        def tap(needle):
-            raw = dump()
-            m = re.search(r'(?:text|content-desc)="%s[^"]*"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"' % re.escape(needle), raw)
-            if not m:
-                return False
-            sh('adb shell input tap %d %d' % ((int(m.group(1)) + int(m.group(3))) // 2,
-                                              (int(m.group(2)) + int(m.group(4))) // 2))
-            return True
-
-
-        def version():
-            return sh('adb shell dumpsys package %s | grep -m1 versionName' % PKG).strip()
+        def card(design, size, w, h, kash, name):
+            sh('adb shell am force-stop %s' % PKG)
+            time.sleep(1)
+            extra = ' --ei shotkash %d' % kash if kash else ''
+            sh('adb shell am start -n %s/.MainActivity --ei shotdesign %d --ei shotsize %d --ei shotw %d --ei shoth %d%s'
+               % (PKG, design, size, w, h, extra))
+            time.sleep(6)
+            remote = '/data/data/%s/files/shot_%d_%d%s.png' % (PKG, design, size, ('_k%d' % kash) if kash else '')
+            pull(remote, name)
 
 
         def main():
@@ -100,62 +82,20 @@ jobs:
             time.sleep(3)
             sh('adb uninstall %s' % PKG)
             time.sleep(1)
-            say('install 0.8.25: %s' % sh('adb install -r v25.apk 2>&1').strip()[-40:])
-            say('start: %s' % version())
-            sh('adb shell am start -n %s/.MainActivity' % PKG)
-            time.sleep(10)
-            raw = dump()
-            say('texts: %s' % texts(raw)[:16])
-            say('descs: %s' % descs(raw)[:16])
-            ok = tap('الإعدادات')
-            if not ok:
-                say('no settings label; tapping along the bottom bar')
-                for x in (90, 270, 450, 630, 810, 990):
-                    sh('adb shell input tap %d 2290' % x)
-                    time.sleep(3)
-                    if any('تحديث التطبيق' in t for t in texts(dump())):
-                        say('settings opened at x=%d' % x)
-                        ok = True
-                        break
-            if not ok:
-                shot('v0-no-settings')
-                say('could not reach the settings tab')
-                return
-            time.sleep(2)
-            for i in range(8):
-                raw = dump()
-                if any('تحديث التطبيق' in t for t in texts(raw)):
-                    break
-                sh('adb shell input swipe 540 1700 540 900 300')
-                time.sleep(1.2)
-            shot('v1-settings')
-            say('rows: %s' % [t for t in texts(dump()) if 'تحديث' in t or 'الإصدار' in t])
-            say('tap update: %s' % tap('تحديث التطبيق'))
-            time.sleep(9)
-            raw = dump()
-            say('dialog: %s' % texts(raw)[:16])
-            shot('v2-update-available')
-            if tap('نزّل وثبّت'):
-                say('tapped download')
-                for i in range(24):
-                    time.sleep(3)
-                    ts = texts(dump())
-                    if any('Update' in t or 'تحديث' in t or 'تثبيت' in t for t in ts):
-                        shot('v3-installer')
-                        say('installer: %s' % ts[:12])
-                        if not tap('Update'):
-                            tap('تحديث')
-                        break
-                time.sleep(15)
-                say('after install: %s' % version())
-                shot('v4-after')
-            else:
-                say('no download button')
+            say('install: %s' % sh('adb install -r app.apk 2>&1').strip()[-40:])
+            say('version: %s' % sh('adb shell dumpsys package %s | grep -m1 versionName' % PKG).strip())
+            sh('adb shell am start -n %s/.MainActivity --ei tall 1' % PKG)
+            time.sleep(12)
+            for k in (0, 60, 100):
+                card(8, 2, 966, 1841, k, 'x-clock-%d.png' % k)
+            for k in (0, 60, 100):
+                card(0, 1, 966, 585, k, 'x-analog-%d.png' % k)
+            say('countdown log: %s' % sh("adb logcat -d -s MRBH | grep -i countdown | tail -4").strip()[:400])
 
 
         main()
         PY
-        python3 -c "import ast; ast.parse(open('ci/w129.py').read()); print('harness parses')"
+        python3 -c "import ast; ast.parse(open('ci/w128.py').read()); print('harness parses')"
     - name: Run on the emulator
       uses: reactivecircus/android-emulator-runner@v2
       with:
@@ -178,7 +118,7 @@ jobs:
           adb shell settings put global auto_time_zone 0 || true
           adb shell setprop persist.sys.timezone Africa/Cairo 2>/dev/null || true
           echo "device time: $(adb shell date)" | tee out/receipt/step.txt
-          python3 ci/w129.py > out/receipt/studio.log 2>&1 || true
+          python3 ci/w128.py > out/receipt/studio.log 2>&1 || true
           tail -220 out/receipt/studio.log || true
           adb logcat -d > out/receipt/logcat.txt 2>&1 || true
     - name: Publish the receipt
