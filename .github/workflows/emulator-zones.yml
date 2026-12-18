@@ -1,4 +1,4 @@
-name: Does the 2x2 time-only widget advance
+name: The 2x2 card over four minutes, and the emulator zone
 on:
   workflow_dispatch: null
 permissions:
@@ -35,9 +35,9 @@ jobs:
     - name: Write the harness
       run: |
         mkdir -p ci out/receipt
-        cat > ci/w155.py <<'PY'
+        cat > ci/w156.py <<'PY'
         # -*- coding: utf-8 -*-
-        """0.8.43: does the 2x2 time-only widget advance too? date + screenshot in the same breath, three times."""
+        """0.8.43: the 2x2 time-only widget, four looks over four minutes, and the emulator's own zone."""
         import os
         import re
         import subprocess
@@ -57,8 +57,8 @@ jobs:
 
         def dump():
             for _ in range(3):
-                sh('adb shell uiautomator dump /sdcard/w155.xml >/dev/null 2>&1')
-                raw = sh('adb shell cat /sdcard/w155.xml')
+                sh('adb shell uiautomator dump /sdcard/w156.xml >/dev/null 2>&1')
+                raw = sh('adb shell cat /sdcard/w156.xml')
                 if '<node' in raw:
                     return raw
                 time.sleep(1.2)
@@ -77,12 +77,23 @@ jobs:
             return False
 
 
-        def clock_check(tag):
+        def zones(tag):
+            say('%s | prop: %s | date: %s | utc: %s | auto_time: %s auto_tz: %s' % (
+                tag,
+                sh('adb shell getprop persist.sys.timezone').strip(),
+                sh('adb shell date').strip(),
+                sh('adb shell date -u').strip(),
+                sh('adb shell settings get global auto_time').strip(),
+                sh('adb shell settings get global auto_time_zone').strip()))
+
+
+        def shot(tag):
             date = sh('adb shell date').strip()
-            log = sh('adb logcat -d -s MRBH | grep -a "timecard text=" | tail -1').strip()
+            utc = sh('adb shell date -u').strip()
             png = subprocess.run(['bash', '-lc', 'adb exec-out screencap -p'], capture_output=True).stdout
             open(os.path.join(OUT, tag + '.png'), 'wb').write(png)
-            say('%s | device: %s | %s | shot %d bytes' % (tag, date, log[-90:], len(png)))
+            log = sh('adb logcat -d -s MRBH | grep -a "timecard text=" | tail -1').strip()
+            say('%s | device: %s | utc: %s | %s | shot %d bytes' % (tag, date, utc, log[-95:], len(png)))
 
 
         def main():
@@ -94,12 +105,20 @@ jobs:
             time.sleep(1)
             say('install: %s' % sh('adb install -r app.apk 2>&1').strip()[-40:])
             say('version: %s' % sh('adb shell dumpsys package %s | grep -m1 versionName' % PKG).strip())
-            say('timezone prop: %s' % sh('adb shell getprop persist.sys.timezone').strip())
-            say('tz of date: %s' % sh('adb shell date +%Z%z').strip())
-            say('12/24 setting: %s' % sh('adb shell settings get system time_12_24').strip())
-            say('auto_time: %s' % sh('adb shell settings get global auto_time').strip())
+
+            # 1. the emulator as it boots: property says Cairo, the running system may not
+            zones('before')
             sh('adb shell input keyevent KEYCODE_HOME')
             time.sleep(3)
+            shot('sb0')
+
+            # 2. set the zone through the alarm service, which notifies every running app
+            say('set-timezone: %s' % sh('adb shell cmd alarm set-timezone Africa/Cairo 2>&1').strip()[:120])
+            time.sleep(8)
+            zones('after')
+            shot('sb1')
+
+            # 3. the 2x2 time-only card
             sh('adb shell am force-stop %s' % PKG)
             time.sleep(1)
             sh('adb shell am start -n %s/.MainActivity --ei pindesign 10 --ei pinsize 0' % PKG)
@@ -108,16 +127,17 @@ jobs:
             time.sleep(5)
             sh('adb shell input keyevent KEYCODE_HOME')
             time.sleep(4)
-            for i in range(3):
-                clock_check('c-t%d' % i)
-                if i < 2:
-                    time.sleep(70)
+            say('placed: %s' % sh('adb shell dumpsys appwidget | grep -a "providers=" | head -3').strip()[:300])
+            for i in range(4):
+                shot('c-t%d' % i)
+                if i < 3:
+                    time.sleep(80)
             say('done')
 
 
         main()
         PY
-        python3 -c "import ast; ast.parse(open('ci/w155.py').read()); print('harness parses')"
+        python3 -c "import ast; ast.parse(open('ci/w156.py').read()); print('harness parses')"
     - name: Run on the emulator
       uses: reactivecircus/android-emulator-runner@v2
       with:
@@ -140,7 +160,7 @@ jobs:
           adb shell settings put global auto_time_zone 0 || true
           adb shell setprop persist.sys.timezone Africa/Cairo 2>/dev/null || true
           echo "device time: $(adb shell date)" | tee out/receipt/step.txt
-          python3 ci/w155.py > out/receipt/studio.log 2>&1 || true
+          python3 ci/w156.py > out/receipt/studio.log 2>&1 || true
           tail -220 out/receipt/studio.log || true
           adb logcat -d > out/receipt/logcat.txt 2>&1 || true
     - name: Publish the receipt
