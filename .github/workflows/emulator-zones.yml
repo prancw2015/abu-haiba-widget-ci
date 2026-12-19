@@ -35,9 +35,9 @@ jobs:
     - name: Write the harness
       run: |
         mkdir -p ci out/receipt
-        cat > ci/w164.py <<'PY'
+        cat > ci/w165.py <<'PY'
         # -*- coding: utf-8 -*-
-        """0.8.44: pin the tall gold card from its own gallery card, then look at the home screen."""
+        """0.8.44: place the gold card on the home screen and confirm the launcher's dialog the moment it shows."""
         import os
         import re
         import subprocess
@@ -57,8 +57,8 @@ jobs:
 
         def dump():
             for _ in range(3):
-                sh('adb shell uiautomator dump /sdcard/w164.xml >/dev/null 2>&1')
-                raw = sh('adb shell cat /sdcard/w164.xml')
+                sh('adb shell uiautomator dump /sdcard/w165.xml >/dev/null 2>&1')
+                raw = sh('adb shell cat /sdcard/w165.xml')
                 if '<node' in raw:
                     return raw
                 time.sleep(1.0)
@@ -87,6 +87,50 @@ jobs:
             say('%s | %s | shot %d bytes' % (tag, sh('adb shell date').strip(), len(png)))
 
 
+        def confirm_dialog(tag):
+            for k in range(12):
+                raw = dump()
+                if tap_text(raw, ['Add to home screen'], exact=True):
+                    say('confirmed the launcher dialog on try %d' % k)
+                    return True
+                time.sleep(1.5)
+            shot(tag + '-nodialog')
+            say('no launcher dialog; texts=%s' % texts(dump())[:12])
+            return False
+
+
+        def pin_from_gallery(size_label, tag):
+            sh('adb shell am force-stop %s' % PKG)
+            time.sleep(1)
+            sh('adb shell am start -n %s/.MainActivity' % PKG)
+            time.sleep(6)
+            tap_text(dump(), ['المعرض'])
+            time.sleep(3)
+            for k in range(6):
+                sh('adb shell input swipe 540 1700 540 700 400')
+                time.sleep(1.1)
+            time.sleep(2)
+            if not tap_text(dump(), ['الكلوك الدهبي']):
+                say('gold card not found')
+                return False
+            time.sleep(4)
+            if size_label:
+                if tap_text(dump(), [size_label], exact=True):
+                    time.sleep(3)
+                else:
+                    say('size %s not found in the sheet' % size_label)
+            raw = dump()
+            if not tap_text(raw, ['أضف إلى الشاشة']):
+                say('add button not found; texts=%s' % texts(raw)[:12])
+                return False
+            ok = confirm_dialog(tag)
+            time.sleep(6)
+            sh('adb shell input keyevent KEYCODE_HOME')
+            time.sleep(6)
+            shot(tag)
+            return ok
+
+
         def main():
             if not os.path.isdir(OUT):
                 os.makedirs(OUT)
@@ -97,51 +141,19 @@ jobs:
             say('install: %s' % sh('adb install -r app.apk 2>&1').strip()[-30:])
             sh('adb shell input keyevent KEYCODE_HOME')
             time.sleep(4)
-
-            sh('adb shell am start -n %s/.MainActivity' % PKG)
-            time.sleep(6)
-            tap_text(dump(), ['المعرض'])
-            time.sleep(3)
-            for k in range(6):
-                sh('adb shell input swipe 540 1700 540 700 400')
-                time.sleep(1.1)
-            time.sleep(2)
-            raw = dump()
-            say('gallery texts=%s' % texts(raw)[-8:])
-            if not tap_text(raw, ['الكلوك الدهبي']):
-                say('gold card not found in the gallery')
-            time.sleep(4)
-            shot('sheet')
-            raw = dump()
-            say('sheet texts=%s' % texts(raw)[:10])
-            # the sheet offers the sizes: pick the tall one so the full card lands on the screen
-            if tap_text(raw, ['طويل'], exact=True):
-                time.sleep(3)
-                raw = dump()
-                say('after size texts=%s' % texts(raw)[:12])
-            if tap_text(raw, ['أضف إلى الشاشة']):
-                time.sleep(5)
-                raw = dump()
-                say('after add texts=%s' % texts(raw)[:10])
-                shot('confirm')
-                for cand in ('Add to home screen', 'إضافة إلى الشاشة الرئيسية', 'إضافة', 'Add'):
-                    if tap_text(raw, [cand], exact=True):
-                        break
-            time.sleep(7)
-            sh('adb shell input keyevent KEYCODE_HOME')
-            time.sleep(6)
-            shot('home1')
+            say('wide: %s' % pin_from_gallery(None, 'home-wide'))
+            say('tall: %s' % pin_from_gallery('طويل', 'home-tall'))
             for k in (2, 3):
                 sh('adb shell input swipe 950 1200 130 1200 300')
                 time.sleep(2.5)
-                shot('home%d' % k)
+                shot('page%d' % k)
             say('gold instances=%s' % sh('adb shell dumpsys appwidget | grep -a -c "GoldTall"').strip())
             say('done')
 
 
         main()
         PY
-        python3 -c "import ast; ast.parse(open('ci/w164.py').read()); print('harness parses')"
+        python3 -c "import ast; ast.parse(open('ci/w165.py').read()); print('harness parses')"
     - name: Run on the emulator
       uses: reactivecircus/android-emulator-runner@v2
       with:
@@ -164,7 +176,7 @@ jobs:
           adb shell settings put global auto_time_zone 0 || true
           adb shell setprop persist.sys.timezone Africa/Cairo 2>/dev/null || true
           echo "device time: $(adb shell date)" | tee out/receipt/step.txt
-          python3 ci/w164.py > out/receipt/studio.log 2>&1 || true
+          python3 ci/w165.py > out/receipt/studio.log 2>&1 || true
           tail -220 out/receipt/studio.log || true
           adb logcat -d > out/receipt/logcat.txt 2>&1 || true
     - name: Publish the receipt
