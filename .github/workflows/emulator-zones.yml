@@ -1,4 +1,4 @@
-name: The gold theme in the gallery, picker and home screen
+name: The gold theme placed on the home screen
 on:
   workflow_dispatch: null
 permissions:
@@ -35,9 +35,9 @@ jobs:
     - name: Write the harness
       run: |
         mkdir -p ci out/receipt
-        cat > ci/w159.py <<'PY'
+        cat > ci/w160.py <<'PY'
         # -*- coding: utf-8 -*-
-        """0.8.44: the gold theme in the gallery, in the picker, and placed on the home screen."""
+        """0.8.44: put the tall gold card on the home screen and look at it there."""
         import os
         import re
         import subprocess
@@ -57,12 +57,16 @@ jobs:
 
         def dump():
             for _ in range(3):
-                sh('adb shell uiautomator dump /sdcard/w159.xml >/dev/null 2>&1')
-                raw = sh('adb shell cat /sdcard/w159.xml')
+                sh('adb shell uiautomator dump /sdcard/w160.xml >/dev/null 2>&1')
+                raw = sh('adb shell cat /sdcard/w160.xml')
                 if '<node' in raw:
                     return raw
                 time.sleep(1.2)
             return ''
+
+
+        def texts(raw):
+            return [m.group(1) for m in re.finditer(r'text="([^"]+)"', raw)]
 
 
         def tap_text(raw, wanted):
@@ -74,16 +78,6 @@ jobs:
                         sh('adb shell input tap %d %d' % (x, y))
                         say('tapped %s at %d,%d' % (m.group(1), x, y))
                         return True
-            return False
-
-
-        def tap_until(wanted, tries, gap):
-            for k in range(tries):
-                raw = dump()
-                if tap_text(raw, wanted):
-                    return True
-                time.sleep(gap)
-            say('never found %s' % wanted)
             return False
 
 
@@ -103,45 +97,38 @@ jobs:
             say('install: %s' % sh('adb install -r app.apk 2>&1').strip()[-40:])
             say('version: %s' % sh('adb shell dumpsys package %s | grep -m1 versionName' % PKG).strip())
             sh('adb shell input keyevent KEYCODE_HOME')
-            time.sleep(3)
-
-            # 1. the gallery, scrolled to the gold entry: its own preview must be the gold card
-            sh('adb shell am start -n %s/.MainActivity' % PKG)
-            time.sleep(5)
-            tap_text(dump(), ['المعرض'])
-            time.sleep(3)
-            for k in range(6):
-                sh('adb shell input swipe 540 1700 540 700 400')
-                time.sleep(1.2)
-            time.sleep(2)
-            shot('gallery')
-
-            # 2. the launcher's own widget picker, where the preview picture is the one baked into the apk
-            sh('adb shell input keyevent KEYCODE_HOME')
-            time.sleep(3)
-            sh('adb shell input swipe 540 1900 540 600 300')
             time.sleep(4)
-            shot('picker')
 
-            # 3. the tall gold card placed on the home screen
             sh('adb shell am force-stop %s' % PKG)
             time.sleep(1)
             sh('adb shell am start -n %s/.MainActivity --ei pindesign 11 --ei pinsize 2' % PKG)
-            time.sleep(6)
-            ok = tap_until(['Add to home screen', 'Add', 'إضافة'], 8, 2.5)
-            say('pin sheet tapped=%s' % ok)
-            time.sleep(6)
+            time.sleep(7)
+            shot('before-pin')
+            done = False
+            for k in range(12):
+                raw = dump()
+                if tap_text(raw, ['Add to home screen', 'Add', 'إضافة إلى']):
+                    done = True
+                    break
+                say('try %d texts=%s' % (k, texts(raw)[:8]))
+                time.sleep(2.5)
+            say('pin tapped=%s' % done)
+            if not done:
+                shot('pin-stuck')
+            time.sleep(7)
             sh('adb shell input keyevent KEYCODE_HOME')
-            time.sleep(5)
-            shot('home-tall')
-            say('widgets: %s' % sh('adb shell dumpsys appwidget | grep -a "providers=" | head -2').strip()[:200])
-            say('gold ids: %s' % sh('adb shell dumpsys appwidget | grep -a -A2 GoldTall | head -6').strip()[:300])
+            time.sleep(6)
+            shot('home1')
+            sh('adb shell input swipe 900 1200 120 1200 350')
+            time.sleep(3)
+            shot('home2')
+            say('instances: %s' % sh('adb shell dumpsys appwidget | grep -a -c "GoldTall"').strip())
             say('done')
 
 
         main()
         PY
-        python3 -c "import ast; ast.parse(open('ci/w159.py').read()); print('harness parses')"
+        python3 -c "import ast; ast.parse(open('ci/w160.py').read()); print('harness parses')"
     - name: Run on the emulator
       uses: reactivecircus/android-emulator-runner@v2
       with:
@@ -164,7 +151,7 @@ jobs:
           adb shell settings put global auto_time_zone 0 || true
           adb shell setprop persist.sys.timezone Africa/Cairo 2>/dev/null || true
           echo "device time: $(adb shell date)" | tee out/receipt/step.txt
-          python3 ci/w159.py > out/receipt/studio.log 2>&1 || true
+          python3 ci/w160.py > out/receipt/studio.log 2>&1 || true
           tail -220 out/receipt/studio.log || true
           adb logcat -d > out/receipt/logcat.txt 2>&1 || true
     - name: Publish the receipt
