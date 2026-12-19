@@ -35,9 +35,9 @@ jobs:
     - name: Write the harness
       run: |
         mkdir -p ci out/receipt
-        cat > ci/w161.py <<'PY'
+        cat > ci/w162.py <<'PY'
         # -*- coding: utf-8 -*-
-        """0.8.44: put the tall gold card on the home screen and look at it there."""
+        """0.8.44: confirm the launcher's own pin dialog so the gold tall card lands on the screen."""
         import os
         import re
         import subprocess
@@ -57,11 +57,11 @@ jobs:
 
         def dump():
             for _ in range(3):
-                sh('adb shell uiautomator dump /sdcard/w161.xml >/dev/null 2>&1')
-                raw = sh('adb shell cat /sdcard/w161.xml')
+                sh('adb shell uiautomator dump /sdcard/w162.xml >/dev/null 2>&1')
+                raw = sh('adb shell cat /sdcard/w162.xml')
                 if '<node' in raw:
                     return raw
-                time.sleep(1.2)
+                time.sleep(1.0)
             return ''
 
 
@@ -72,7 +72,7 @@ jobs:
         def tap_text(raw, wanted):
             for t in wanted:
                 for m in re.finditer(r'text="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', raw):
-                    if t in m.group(1):
+                    if m.group(1).strip() == t:
                         x = (int(m.group(2)) + int(m.group(4))) // 2
                         y = (int(m.group(3)) + int(m.group(5))) // 2
                         sh('adb shell input tap %d %d' % (x, y))
@@ -90,45 +90,44 @@ jobs:
         def main():
             if not os.path.isdir(OUT):
                 os.makedirs(OUT)
-            say('adb root: %s' % sh('adb root 2>&1').strip()[:60])
+            sh('adb root 2>&1')
             time.sleep(3)
             sh('adb uninstall %s' % PKG)
             time.sleep(1)
-            say('install: %s' % sh('adb install -r app.apk 2>&1').strip()[-40:])
-            say('version: %s' % sh('adb shell dumpsys package %s | grep -m1 versionName' % PKG).strip())
+            say('install: %s' % sh('adb install -r app.apk 2>&1').strip()[-30:])
             sh('adb shell input keyevent KEYCODE_HOME')
             time.sleep(4)
-
             sh('adb shell am force-stop %s' % PKG)
             time.sleep(1)
             sh('adb shell am start -n %s/.MainActivity --ei pindesign 11 --ei pinsize 2' % PKG)
-            time.sleep(7)
-            shot('before-pin')
-            done = False
-            for k in range(12):
-                raw = dump()
-                if tap_text(raw, ['أضف إلى الشاشة', 'Add to home screen']):
-                    done = True
+            time.sleep(9)
+            raw = dump()
+            say('dialog texts=%s' % texts(raw)[:10])
+            shot('dialog')
+            ok = False
+            for cand in ('إضافة', 'Add', 'إضافة إلى الشاشة الرئيسية', 'Add automatically', 'إضافة تلقائية'):
+                if tap_text(raw, [cand]):
+                    ok = True
                     break
-                say('try %d texts=%s' % (k, texts(raw)[:8]))
-                time.sleep(2.5)
-            say('pin tapped=%s' % done)
-            if not done:
-                shot('pin-stuck')
-            time.sleep(7)
+            say('launcher dialog tapped=%s' % ok)
+            if not ok:
+                sh('adb shell input tap 830 1440')
+                say('tapped the default dialog button by position')
+            time.sleep(8)
             sh('adb shell input keyevent KEYCODE_HOME')
             time.sleep(6)
             shot('home1')
-            sh('adb shell input swipe 900 1200 120 1200 350')
-            time.sleep(3)
-            shot('home2')
-            say('instances: %s' % sh('adb shell dumpsys appwidget | grep -a -c "GoldTall"').strip())
+            for k in (2, 3):
+                sh('adb shell input swipe 950 1200 130 1200 300')
+                time.sleep(2.5)
+                shot('home%d' % k)
+            say('instances=%s' % sh('adb shell dumpsys appwidget | grep -a -c "GoldTall"').strip())
             say('done')
 
 
         main()
         PY
-        python3 -c "import ast; ast.parse(open('ci/w161.py').read()); print('harness parses')"
+        python3 -c "import ast; ast.parse(open('ci/w162.py').read()); print('harness parses')"
     - name: Run on the emulator
       uses: reactivecircus/android-emulator-runner@v2
       with:
@@ -151,7 +150,7 @@ jobs:
           adb shell settings put global auto_time_zone 0 || true
           adb shell setprop persist.sys.timezone Africa/Cairo 2>/dev/null || true
           echo "device time: $(adb shell date)" | tee out/receipt/step.txt
-          python3 ci/w161.py > out/receipt/studio.log 2>&1 || true
+          python3 ci/w162.py > out/receipt/studio.log 2>&1 || true
           tail -220 out/receipt/studio.log || true
           adb logcat -d > out/receipt/logcat.txt 2>&1 || true
     - name: Publish the receipt
