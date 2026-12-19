@@ -35,9 +35,9 @@ jobs:
     - name: Write the harness
       run: |
         mkdir -p ci out/receipt
-        cat > ci/w167.py <<'PY'
+        cat > ci/w168.py <<'PY'
         # -*- coding: utf-8 -*-
-        """0.8.46: the live wallpaper tab and the wallpaper itself on the home screen."""
+        """0.8.46: set the live wallpaper and prove it is running."""
         import os
         import re
         import subprocess
@@ -57,8 +57,8 @@ jobs:
 
         def dump():
             for _ in range(3):
-                sh('adb shell uiautomator dump /sdcard/w167.xml >/dev/null 2>&1')
-                raw = sh('adb shell cat /sdcard/w167.xml')
+                sh('adb shell uiautomator dump /sdcard/w168.xml >/dev/null 2>&1')
+                raw = sh('adb shell cat /sdcard/w168.xml')
                 if '<node' in raw:
                     return raw
                 time.sleep(1.0)
@@ -116,7 +116,15 @@ jobs:
             for cand in ('Set wallpaper', 'تعيين خلفية', 'تعيين', 'Set as wallpaper'):
                 if tap_text(raw, [cand], exact=True):
                     break
-            time.sleep(6)
+            time.sleep(5)
+            for k in range(3):
+                comp = sh('adb shell dumpsys wallpaper | grep -a -m1 "mWallpaperComponent"').strip()
+                say('after tap %d: %s' % (k, comp[:120]))
+                if 'LiveWall' in comp:
+                    break
+                sh('adb shell input tap 540 2170')
+                time.sleep(5)
+            time.sleep(4)
             sh('adb shell input keyevent KEYCODE_HOME')
             time.sleep(6)
             shot('wall1')
@@ -128,7 +136,7 @@ jobs:
 
         main()
         PY
-        python3 -c "import ast; ast.parse(open('ci/w167.py').read()); print('harness parses')"
+        python3 -c "import ast; ast.parse(open('ci/w168.py').read()); print('harness parses')"
     - name: Run on the emulator
       uses: reactivecircus/android-emulator-runner@v2
       with:
@@ -151,7 +159,7 @@ jobs:
           adb shell settings put global auto_time_zone 0 || true
           adb shell setprop persist.sys.timezone Africa/Cairo 2>/dev/null || true
           echo "device time: $(adb shell date)" | tee out/receipt/step.txt
-          python3 ci/w167.py > out/receipt/studio.log 2>&1 || true
+          python3 ci/w168.py > out/receipt/studio.log 2>&1 || true
           tail -220 out/receipt/studio.log || true
           adb logcat -d > out/receipt/logcat.txt 2>&1 || true
     - name: Publish the receipt
