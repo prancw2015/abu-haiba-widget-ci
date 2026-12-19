@@ -35,7 +35,7 @@ jobs:
     - name: Write the harness
       run: |
         mkdir -p ci out/receipt
-        cat > ci/w169.py <<'PY'
+        cat > ci/w170.py <<'PY'
         # -*- coding: utf-8 -*-
         """0.8.46: set the live wallpaper and prove it is running."""
         import os
@@ -57,8 +57,8 @@ jobs:
 
         def dump():
             for _ in range(3):
-                sh('adb shell uiautomator dump /sdcard/w169.xml >/dev/null 2>&1')
-                raw = sh('adb shell cat /sdcard/w169.xml')
+                sh('adb shell uiautomator dump /sdcard/w170.xml >/dev/null 2>&1')
+                raw = sh('adb shell cat /sdcard/w170.xml')
                 if '<node' in raw:
                     return raw
                 time.sleep(1.0)
@@ -120,15 +120,20 @@ jobs:
                     break
             time.sleep(4)
             shot('after-set-tap')
-            say('after tap texts=%s' % texts(dump())[:12])
-            for k in range(3):
+            raw = dump()
+            say('after tap texts=%s' % texts(raw)[:12])
+            # the system asks where to put it: home screen and lock screen is what the tab promises
+            if tap_text(raw, ['Home screen and lock screen', 'Home screen'], exact=True):
+                time.sleep(6)
+            for k in range(4):
                 comp = sh('adb shell dumpsys wallpaper | grep -a -m1 "mWallpaperComponent"').strip()
-                say('after tap %d: %s' % (k, comp[:120]))
+                say('check %d: %s' % (k, comp[:140]))
                 if 'LiveWall' in comp:
                     break
-                sh('adb shell input tap 540 2170')
+                raw = dump()
+                if tap_text(raw, ['Home screen and lock screen', 'Home screen'], exact=True):
+                    say('pressed the placement choice again')
                 time.sleep(5)
-            time.sleep(4)
             sh('adb shell input keyevent KEYCODE_HOME')
             time.sleep(6)
             shot('wall1')
@@ -140,7 +145,7 @@ jobs:
 
         main()
         PY
-        python3 -c "import ast; ast.parse(open('ci/w169.py').read()); print('harness parses')"
+        python3 -c "import ast; ast.parse(open('ci/w170.py').read()); print('harness parses')"
     - name: Run on the emulator
       uses: reactivecircus/android-emulator-runner@v2
       with:
@@ -163,7 +168,7 @@ jobs:
           adb shell settings put global auto_time_zone 0 || true
           adb shell setprop persist.sys.timezone Africa/Cairo 2>/dev/null || true
           echo "device time: $(adb shell date)" | tee out/receipt/step.txt
-          python3 ci/w169.py > out/receipt/studio.log 2>&1 || true
+          python3 ci/w170.py > out/receipt/studio.log 2>&1 || true
           tail -220 out/receipt/studio.log || true
           adb logcat -d > out/receipt/logcat.txt 2>&1 || true
     - name: Publish the receipt
